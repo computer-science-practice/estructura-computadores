@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- biblioteca-o-sistema
+enunciado:
+  es: Supón que cada `write` cuesta 1 µs de entrar y salir del núcleo, más 1 ns por byte. ¿Cuántos microsegundos
+    cuesta escribir 4000 bytes de una vez? ¿Y byte a byte?
+  en: Suppose each `write` costs 1 µs for entering and leaving the kernel, plus 1 ns per byte. How many
+    microseconds does it take to write 4000 bytes at once? And byte by byte?
+columnas:
+- es: Forma
+  en: Way
+- µs
+filas:
+- - es: De una vez
+    en: At once
+  - ?5
+- - es: Byte a byte
+    en: Byte by byte
+  - ?4004
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 4000 ns son 4 µs.
+  en: 4000 ns is 4 µs.
+explicacion:
+  es: 1 + 4 = 5, frente a 4000 · 1 + 4 = 4004. Ver [[biblioteca-o-sistema]].
+  en: 1 + 4 = 5, against 4000 · 1 + 4 = 4004. See [[biblioteca-o-sistema]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-del-teclado
+- errores-del-sistema
+enunciado:
+  es: Un programa pide leer 100 bytes con `read` y después usa los 100. ¿Qué está mal?
+  en: A program asks to read 100 bytes with `read` and then uses all 100. What is wrong?
+opciones:
+- texto:
+    es: 'Nada: el sistema rellena con ceros'
+    en: 'Nothing: the system fills with zeros'
+  porque:
+    es: No toca lo que no lee.
+    en: It does not touch what it does not read.
+- texto:
+    es: Puede haber leído menos de 100
+    en: It may have read fewer than 100
+  correcta: true
+  porque:
+    es: 100 es el máximo, no lo que llega.
+    en: 100 is the maximum, not what arrives.
+- texto:
+    es: '`read` no puede leer 100 bytes de una vez'
+    en: '`read` cannot read 100 bytes at once'
+  porque:
+    es: Puede leer muchos más.
+    en: It can read many more.
+- texto:
+    es: Falta el 0 del final, y nada más
+    en: The final 0 is missing, and nothing else
+  porque:
+    es: También, pero lo primero es cuántos se han leído.
+    en: That too, but the first thing is how many were read.
+pistas:
+- es: ¿Qué devuelve `read`?
+  en: What does `read` return?
+explicacion:
+  es: Ver [[leer-del-teclado]].
+  en: See [[leer-del-teclado]].

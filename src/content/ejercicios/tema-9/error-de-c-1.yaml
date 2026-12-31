@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- errores-del-sistema
+- biblioteca-o-sistema
+enunciado:
+  es: En C, `open("x", 0)` devuelve −1 y `errno` vale 2. ¿Qué había dejado `syscall` en `rax`?
+  en: In C, `open("x", 0)` returns −1 and `errno` is 2. What had `syscall` left in `rax`?
+opciones:
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Sería el descriptor del teclado.
+    en: That would be the keyboard descriptor.
+- texto:
+    es: −2
+    en: −2
+  correcta: true
+  porque:
+    es: La biblioteca le cambia el signo y lo guarda en `errno`.
+    en: The library changes its sign and stores it in `errno`.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Sería un descriptor válido.
+    en: That would be a valid descriptor.
+- texto:
+    es: −1
+    en: −1
+  porque:
+    es: Eso es lo que devuelve la función de C, no el sistema.
+    en: That is what the C function returns, not the system.
+pistas:
+- es: El núcleo da el motivo en negativo.
+  en: The kernel gives the reason as a negative number.
+explicacion:
+  es: La función de la biblioteca traduce entre los dos acuerdos. Ver [[errores-del-sistema]].
+  en: The library function translates between the two agreements. See [[errores-del-sistema]].

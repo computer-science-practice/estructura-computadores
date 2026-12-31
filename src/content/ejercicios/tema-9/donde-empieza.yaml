@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compilar-c-y-asm
+enunciado:
+  es: En un programa que se enlaza con `gcc`, ¿dónde empieza la parte que escribes tú?
+  en: In a program linked with `gcc`, where does the part you write start?
+opciones:
+- texto:
+    es: En la primera línea del archivo
+    en: On the first line of the file
+  porque:
+    es: El orden de las funciones no importa.
+    en: The order of the functions does not matter.
+- texto:
+    es: En `_start`
+    en: In `_start`
+  porque:
+    es: 'Ya hay uno: el enlazador se quejaría de que hay dos.'
+    en: 'There is already one: the linker would complain about having two.'
+- texto:
+    es: En la primera función que tenga `global`
+    en: In the first function with `global`
+  porque:
+    es: '`global` solo la hace visible.'
+    en: '`global` only makes it visible.'
+- texto:
+    es: En `main`
+    en: In `main`
+  correcta: true
+  porque:
+    es: '`_start` lo pone la biblioteca de C, que llama a `main`.'
+    en: '`_start` is provided by the C library, which calls `main`.'
+pistas:
+- es: Es como en C.
+  en: It is as in C.
+explicacion:
+  es: Ver [[compilar-c-y-asm]].
+  en: See [[compilar-c-y-asm]].

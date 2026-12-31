@@ -1,0 +1,6 @@
+nombre: { es: "De texto a número y al revés", en: "From text to number and back" }
+tipo: metodo
+definicion:
+  es: "De texto a número: n = 10n + cifra. Al revés: los restos de dividir entre 10, de la última cifra a la primera."
+  en: "From text to number: n = 10n + digit. Back: the remainders of dividing by 10, from the last digit to the first."
+relacionados: [leer-del-teclado, dividir, push-y-pop]

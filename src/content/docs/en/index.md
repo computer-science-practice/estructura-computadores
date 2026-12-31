@@ -45,7 +45,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 6. [Decisions and loops](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. [Arrays, matrices and structures](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. [The stack and subroutines](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
-9. Joining C and assembly, and calling the system
+9. [Joining C and assembly, and calling the system](temario/tema-9/) · [summary](resumen/tema-9/) · [exercises](ejercicios/tema-9/) · [exam](ejercicios/tema-9/examen/)
 
 ### Inside the processor
 

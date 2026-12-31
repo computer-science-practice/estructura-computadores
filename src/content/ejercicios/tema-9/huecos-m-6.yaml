@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+- guardar-una-condicion
+enunciado:
+  es: 'Completa como lo haría un compilador: un `if` sin saltos.'
+  en: 'Complete it as a compiler would: an `if` without jumps.'
+codigo: "f:      mov eax, <<100>>\n        cmp edi, <<100>>\n        <<cmovle|cmovl>> eax, <<edi>>\n \
+  \       ret"
+c: "int f(int n) {\n    if (n > 100) n = 100;\n    return n;\n}"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 50
+  espera:
+    devuelve: 50
+- args:
+  - 100
+  espera:
+    devuelve: 100
+- args:
+  - 3000
+  espera:
+    devuelve: 100
+- args:
+  - -4
+  espera:
+    devuelve: -4
+pistas:
+- es: Empieza con el límite y se cambia por `n` si es menor.
+  en: Start with the limit and replace it with `n` if it is smaller.
+explicacion:
+  es: Con `cmovcc` no hay salto que adivinar. Ver [[leer-codigo-optimizado]].
+  en: With `cmovcc` there is no jump to guess. See [[leer-codigo-optimizado]].

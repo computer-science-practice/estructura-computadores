@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- leer-del-teclado
+- registros-de-syscall
+enunciado:
+  es: 'Completa: lee caracteres de uno en uno hasta el salto de línea y acaba con cuántas vocales minúsculas
+    hay.'
+  en: 'Complete it: read characters one at a time up to the line break and end with how many lower-case
+    vowels there are.'
+codigo: "section .bss\nc:      resb 1\nsection .data\nvoc:    db 'aeiou', 0\nsection .text\nglobal _start\n\
+  _start: xor ebx, ebx\nlee:    xor eax, eax\n        xor edi, edi\n        mov rsi, c\n        mov edx,\
+  \ <<1>>\n        syscall\n        <<movzx>> eax, byte [c]\n        cmp al, <<10>>\n        je  fin\n\
+  \        xor ecx, ecx\nmira:   cmp byte [voc + rcx], <<0>>\n        je  lee\n        cmp al, [voc +\
+  \ rcx]\n        je  <<una>>\n        inc ecx\n        jmp mira\nuna:    inc <<ebx>>\n        jmp lee\n\
+  fin:    mov edi, ebx\n        mov eax, 60\n        syscall"
+casos:
+- entrada: 'marejada
+
+    '
+  espera:
+    codigo: 4
+- entrada: 'xyz
+
+    '
+  espera:
+    codigo: 0
+- entrada: 'aeiou
+
+    '
+  espera:
+    codigo: 5
+pistas:
+- es: La cuenta no puede ir en `rcx`.
+  en: The count cannot go in `rcx`.
+explicacion:
+  es: '`ecx` se usa solo entre dos `syscall`, y `ebx` sobrevive a todos. Ver [[registros-de-syscall]].'
+  en: '`ecx` is only used between two `syscall`, and `ebx` survives all of them. See [[registros-de-syscall]].'

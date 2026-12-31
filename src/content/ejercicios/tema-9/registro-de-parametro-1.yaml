@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- tipos-de-c-en-registros
+- pasar-parametros
+enunciado:
+  es: '`long f(int n, char c, long *p)`. ¿En qué registro está cada cosa?'
+  en: '`long f(int n, char c, long *p)`. In which register is each thing?'
+columnas:
+- es: Qué
+  en: What
+- es: Registro
+  en: Register
+filas:
+- - '`n`'
+  - ?edi
+- - '`c`'
+  - ?sil
+- - '`p`'
+  - ?rdx
+- - es: Resultado
+    en: Result
+  - ?rax
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 4 bytes, 1 byte y 8 bytes.
+  en: 4 bytes, 1 byte and 8 bytes.
+explicacion:
+  es: El orden es `rdi`, `rsi`, `rdx`, y el tipo decide el tamaño. Ver [[tipos-de-c-en-registros]].
+  en: The order is `rdi`, `rsi`, `rdx`, and the type decides the size. See [[tipos-de-c-en-registros]].

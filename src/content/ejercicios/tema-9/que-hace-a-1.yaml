@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Qué calcula esta función sin signo?
+  en: What does this unsigned function compute?
+figura:
+  codigo:
+    es: "f:      lea edx, [rdi - 1]\n        xor eax, eax\n        test edx, edi\n        sete al\n  \
+      \      ret"
+    en: "f:      lea edx, [rdi - 1]\n        xor eax, eax\n        test edx, edi\n        sete al\n  \
+      \      ret"
+opciones:
+- texto:
+    es: Si `n` es potencia de 2
+    en: Whether `n` is a power of 2
+  correcta: true
+  porque:
+    es: 'n & (n − 1) quita el uno más bajo: si no queda nada, había uno como mucho. También da 1 con 0.'
+    en: 'n & (n − 1) removes the lowest one: if nothing is left, there was at most one. It also gives
+      1 for 0.'
+- texto:
+    es: Si `n` es mayor que 1
+    en: Whether `n` is greater than 1
+  porque:
+    es: Con 6 da 0.
+    en: With 6 it gives 0.
+- texto:
+    es: Si `n` es par
+    en: Whether `n` is even
+  porque:
+    es: Bastaría con `test edi, 1`.
+    en: '`test edi, 1` would be enough.'
+- texto:
+    es: Cuántos unos tiene `n`
+    en: How many ones `n` has
+  porque:
+    es: El resultado solo puede ser 0 o 1.
+    en: The result can only be 0 or 1.
+pistas:
+- es: Prueba con 8 y con 6 en binario.
+  en: Try with 8 and with 6 in binary.
+explicacion:
+  es: 8 & 7 = 0, pero 6 & 5 = 4. Ver [[leer-codigo-optimizado]].
+  en: 8 & 7 = 0, but 6 & 5 = 4. See [[leer-codigo-optimizado]].

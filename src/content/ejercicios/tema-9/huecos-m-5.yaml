@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- tipos-de-c-en-registros
+enunciado:
+  es: Completa la media de un vector de `short`, redondeada hacia el cero.
+  en: Complete the average of an array of `short`, rounded towards zero.
+codigo: "media:  xor eax, eax\n        xor ecx, ecx\notra:   <<movsx>> edx, word [rdi + rcx*<<2>>]\n \
+  \       add eax, <<edx>>\n        inc ecx\n        cmp ecx, <<esi>>\n        jl  otra\n        <<cdq>>\n\
+  \        idiv <<esi>>\n        ret"
+c: "int media(short *v, int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += v[i];\n    return\
+  \ s / n;\n}"
+subrutina: media
+devuelve: 4
+casos:
+- args:
+  - dw:
+    - 10
+    - 20
+    - 31
+  - 3
+  espera:
+    devuelve: 20
+- args:
+  - dw:
+    - -5
+    - -6
+  - 2
+  espera:
+    devuelve: -5
+- args:
+  - dw:
+    - 30000
+    - 30000
+    - 30000
+  - 3
+  espera:
+    devuelve: 30000
+pistas:
+- es: Cada `short` se amplía con signo a 32 bits.
+  en: Each `short` is extended with sign to 32 bits.
+explicacion:
+  es: Con 16 bits, 30000 + 30000 no cabría. Ver [[tipos-de-c-en-registros]].
+  en: With 16 bits, 30000 + 30000 would not fit. See [[tipos-de-c-en-registros]].

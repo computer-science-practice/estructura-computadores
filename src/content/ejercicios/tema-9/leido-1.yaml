@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: Se escribe `42` y se pulsa Intro. `read` lee hasta 8 bytes en `t`. Completa, en hexadecimal los
+    bytes.
+  en: '`42` is typed and Enter is pressed. `read` reads up to 8 bytes into `t`. Complete it, with the
+    bytes in hexadecimal.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - '`rax`'
+  - ?3
+- - es: Byte `t[0]`
+    en: Byte `t[0]`
+  - ?0x34
+- - es: Byte `t[1]`
+    en: Byte `t[1]`
+  - ?0x32
+- - es: Byte `t[2]`
+    en: Byte `t[2]`
+  - ?0x0A
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '''0'' es 0x30 y el salto de línea, 10.'
+  en: '''0'' is 0x30 and the line break, 10.'
+explicacion:
+  es: Son caracteres, y el último es el salto de línea. Ver [[leer-del-teclado]].
+  en: They are characters, and the last one is the line break. See [[leer-del-teclado]].

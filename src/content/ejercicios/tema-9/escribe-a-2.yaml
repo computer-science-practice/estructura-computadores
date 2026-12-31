@@ -1,0 +1,53 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- leer-del-teclado
+- texto-a-numero
+enunciado:
+  es: Lee un número de una o más cifras (y el salto de línea) y acaba con su **doble** como código de
+    salida.
+  en: Read a number of one or more digits (and the line break) and end with **twice** its value as exit
+    code.
+inicio:
+  es: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n"
+  en: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        ; write here\n"
+solucion:
+  es: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        xor edi, edi\n\
+    otra:   movzx ecx, byte [rsi]\n        sub ecx, '0'\n        cmp ecx, 9\n        ja  fin\n       \
+    \ imul edi, edi, 10\n        add edi, ecx\n        inc rsi\n        jmp otra\nfin:    add edi, edi\n\
+    \        mov eax, 60\n        syscall\n"
+  en: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        xor edi, edi\n\
+    otra:   movzx ecx, byte [rsi]\n        sub ecx, '0'\n        cmp ecx, 9\n        ja  fin\n       \
+    \ imul edi, edi, 10\n        add edi, ecx\n        inc rsi\n        jmp otra\nfin:    add edi, edi\n\
+    \        mov eax, 60\n        syscall\n"
+casos:
+- entrada: '4
+
+    '
+  espera:
+    codigo: 8
+- entrada: '25
+
+    '
+  espera:
+    codigo: 50
+- entrada: '110
+
+    '
+  espera:
+    codigo: 220
+- entrada: '0
+
+    '
+  espera:
+    codigo: 0
+pistas:
+- es: Lee, convierte con n = 10n + cifra, dobla y acaba.
+  en: Read, convert with n = 10n + digit, double and end.
+- es: El salto de línea sirve para parar.
+  en: The line break serves to stop.
+explicacion:
+  es: 'Junta tres piezas: `read`, la conversión y `exit`. Ver [[texto-a-numero]].'
+  en: 'It joins three pieces: `read`, the conversion and `exit`. See [[texto-a-numero]].'

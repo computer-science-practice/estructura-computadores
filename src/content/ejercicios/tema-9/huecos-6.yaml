@@ -1,0 +1,17 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- c-desde-asm
+- llamar-a-printf
+enunciado:
+  es: Completa la llamada a `printf("%d\n", 25)` desde `main`.
+  en: Complete the call to `printf("%d\n", 25)` from `main`.
+codigo: "<<extern>> printf\nsection .data\nf:      db \"%d\", 10, <<0>>\nsection .text\nglobal <<main>>\n\
+  main:   sub rsp, <<8>>\n        mov rdi, f\n        mov <<esi|rsi>>, 25\n        xor eax, eax\n    \
+  \    call printf\n        xor eax, eax\n        add rsp, 8\n        ret"
+pistas:
+- es: El texto acaba en 0 y la pila va alineada a 16.
+  en: The text ends in 0 and the stack is aligned to 16.
+explicacion:
+  es: 'Al entrar en `main`, `rsp` acaba en 8: con 8 más queda alineada. Ver [[c-desde-asm]].'
+  en: 'On entering `main`, `rsp` ends in 8: with 8 more it is aligned. See [[c-desde-asm]].'

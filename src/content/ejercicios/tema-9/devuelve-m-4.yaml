@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- tipos-de-c-en-registros
+enunciado:
+  es: ¿Qué devuelve `f(-3, 255)`?
+  en: What does `f(-3, 255)` return?
+figura:
+  codigo:
+    es: "; long f(int a, char c)\nf:      movsxd rax, edi\n        movsx rcx, sil\n        imul rax, rcx\n\
+      \        ret"
+    en: "; long f(int a, char c)\nf:      movsxd rax, edi\n        movsx rcx, sil\n        imul rax, rcx\n\
+      \        ret"
+base: 10
+solucion: '3'
+pistas:
+- es: Como `char` con signo, el byte 255 es −1.
+  en: As a signed `char`, the byte 255 is −1.
+explicacion:
+  es: −3 · −1 = 3. Ver [[tipos-de-c-en-registros]].
+  en: −3 · −1 = 3. See [[tipos-de-c-en-registros]].

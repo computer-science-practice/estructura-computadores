@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pila-alineada
+- c-desde-asm
+enunciado:
+  es: Un programa llama a `printf` con todos los parámetros bien puestos y se corta dentro de `printf`.
+    Al añadir `sub rsp, 8` antes, funciona. ¿Por qué?
+  en: A program calls `printf` with all the parameters in place and is cut off inside `printf`. Adding
+    `sub rsp, 8` before it, it works. Why?
+opciones:
+- texto:
+    es: Faltaba el 0 final del texto
+    en: The final 0 of the text was missing
+  porque:
+    es: Eso no se arregla moviendo `rsp`.
+    en: That is not fixed by moving `rsp`.
+- texto:
+    es: La pila no estaba alineada a 16
+    en: The stack was not aligned to 16
+  correcta: true
+  porque:
+    es: '`printf` usa instrucciones que exigen esa alineación.'
+    en: '`printf` uses instructions that demand that alignment.'
+- texto:
+    es: La pila estaba llena
+    en: The stack was full
+  porque:
+    es: Restar a `rsp` usa más pila, no menos.
+    en: Subtracting from `rsp` uses more stack, not less.
+- texto:
+    es: '`printf` necesita 8 bytes para su resultado'
+    en: '`printf` needs 8 bytes for its result'
+  porque:
+    es: El resultado va en `eax`.
+    en: The result goes in `eax`.
+pistas:
+- es: ¿Qué tiene que cumplir `rsp` antes de `call`?
+  en: What must `rsp` meet before `call`?
+explicacion:
+  es: Ver [[pila-alineada]].
+  en: See [[pila-alineada]].

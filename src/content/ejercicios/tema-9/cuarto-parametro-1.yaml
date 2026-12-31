@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-de-syscall
+enunciado:
+  es: ¿En qué registro va el **cuarto** parámetro de una llamada al sistema?
+  en: In which register does the **fourth** parameter of a system call go?
+opciones:
+- texto:
+    es: '`rcx`'
+    en: '`rcx`'
+  porque:
+    es: Es el cuarto al llamar a una función, no al sistema.
+    en: It is the fourth when calling a function, not the system.
+- texto:
+    es: '`r8`'
+    en: '`r8`'
+  porque:
+    es: Es el quinto.
+    en: It is the fifth.
+- texto:
+    es: '`r10`'
+    en: '`r10`'
+  correcta: true
+  porque:
+    es: '`rcx` no sirve: `syscall` lo usa para sí.'
+    en: '`rcx` is no use: `syscall` uses it for itself.'
+- texto:
+    es: '`rax`'
+    en: '`rax`'
+  porque:
+    es: Es el número de la llamada.
+    en: It is the number of the call.
+pistas:
+- es: Es la única diferencia con las funciones.
+  en: It is the only difference from functions.
+explicacion:
+  es: El orden es `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`. Ver [[registros-de-syscall]].
+  en: The order is `rdi`, `rsi`, `rdx`, `r10`, `r8`, `r9`. See [[registros-de-syscall]].

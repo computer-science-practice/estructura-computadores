@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- compilar-c-y-asm
+enunciado:
+  es: ¿Qué archivo sale de cada orden?
+  en: Which file comes out of each command?
+columnas:
+- es: Orden
+  en: Command
+- es: Archivo
+  en: File
+filas:
+- - '`nasm -f elf64 suma.asm`'
+  - ?suma.o
+- - '`gcc -S juego.c`'
+  - ?juego.s
+- - '`gcc -c juego.c`'
+  - ?juego.o
+- - '`gcc juego.o suma.o -o consola`'
+  - ?consola
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`.s` es ensamblador, y `.o`, código ya traducido sin enlazar.'
+  en: '`.s` is assembly, and `.o`, translated code not yet linked.'
+explicacion:
+  es: '`-c` compila sin enlazar, y `-S` se queda en el ensamblador. Ver [[compilar-c-y-asm]].'
+  en: '`-c` compiles without linking, and `-S` stops at the assembly. See [[compilar-c-y-asm]].'

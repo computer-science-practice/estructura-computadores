@@ -1,0 +1,20 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- asm-desde-c
+- registros-que-se-conservan
+enunciado:
+  es: 'Completa: aplica a cada elemento de `v` la función de C cuya dirección llega en `rdx`.'
+  en: 'Complete it: apply to each element of `v` the C function whose address arrives in `rdx`.'
+codigo: "aplica: push rbx\n        push r12\n        push r13\n        mov rbx, rdi\n        <<movsxd>>\
+  \ rsi, esi\n        lea r12, [rdi + rsi*<<4>>]\n        mov r13, rdx\notra:   cmp rbx, r12\n       \
+  \ <<jae|je|jge>> fin\n        mov edi, [<<rbx>>]\n        <<call>> r13\n        mov [rbx], eax\n   \
+  \     add rbx, 4\n        jmp otra\nfin:    pop r13\n        pop r12\n        pop <<rbx>>\n        ret"
+c: "void aplica(int *v, int n, int (*f)(int)) {\n    for (int i = 0; i < n; i++)\n        v[i] = f(v[i]);\n\
+  }"
+pistas:
+- es: La subrutina acaba al llegar a la dirección de detrás del último.
+  en: The subroutine ends on reaching the address after the last one.
+explicacion:
+  es: El puntero, el final y la función viven en registros que `f` tiene que conservar. Ver [[registros-que-se-conservan]].
+  en: The pointer, the end and the function live in registers that `f` has to preserve. See [[registros-que-se-conservan]].

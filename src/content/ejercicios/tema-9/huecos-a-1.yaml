@@ -1,0 +1,43 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- texto-a-numero
+- llamadas-mas-usadas
+enunciado:
+  es: 'Completa: escribe un número sin signo en decimal. Llena un sitio de la pila desde el final.'
+  en: 'Complete it: write an unsigned number in decimal. It fills some room on the stack from the end.'
+codigo:
+  es: "pon:    sub rsp, 24\n        lea rsi, [rsp + <<24>>]\n        mov rax, rdi\n        mov ecx, <<10>>\n\
+    otra:   xor edx, edx\n        div rcx\n        add edx, <<'0'|48>>\n        <<dec rsi|sub rsi, 1>>\n\
+    \        mov [rsi], dl\n        test rax, rax\n        jnz otra\n        lea rdx, [rsp + 24]\n   \
+    \     sub rdx, <<rsi>>            ; cuántos\n        mov eax, 1\n        mov edi, 1\n        syscall\n\
+    \        add rsp, <<24>>\n        ret"
+  en: "pon:    sub rsp, 24\n        lea rsi, [rsp + <<24>>]\n        mov rax, rdi\n        mov ecx, <<10>>\n\
+    otra:   xor edx, edx\n        div rcx\n        add edx, <<'0'|48>>\n        <<dec rsi|sub rsi, 1>>\n\
+    \        mov [rsi], dl\n        test rax, rax\n        jnz otra\n        lea rdx, [rsp + 24]\n   \
+    \     sub rdx, <<rsi>>            ; how many\n        mov eax, 1\n        mov edi, 1\n        syscall\n\
+    \        add rsp, <<24>>\n        ret"
+subrutina: pon
+casos:
+- args:
+  - 0
+  espera:
+    salida: '0'
+- args:
+  - 7
+  espera:
+    salida: '7'
+- args:
+  - 305
+  espera:
+    salida: '305'
+- args:
+  - 1234567890123
+  espera:
+    salida: '1234567890123'
+pistas:
+- es: Las cifras salen de la última a la primera.
+  en: The digits come out from last to first.
+explicacion:
+  es: Escribiendo hacia atrás no hace falta darles la vuelta. Ver [[texto-a-numero]].
+  en: Writing backwards, there is no need to turn them round. See [[texto-a-numero]].

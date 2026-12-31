@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- biblioteca-o-sistema
+enunciado:
+  es: Un programa escribe 100 000 líneas de 24 bytes. La biblioteca junta los textos en una zona de 4096 bytes
+    y hace un `write` cada vez que se llena, y otro al final con lo que quede. ¿Cuántos `write` hace?
+  en: A program writes 100,000 lines of 24 bytes. The library gathers the texts in a 4096-byte area and
+    makes a `write` each time it fills up, and another one at the end with what is left. How many `write`
+    does it make?
+base: 10
+solucion: '586'
+pistas:
+- es: Son 2 400 000 bytes.
+  en: That is 2,400,000 bytes.
+explicacion:
+  es: '2 400 000 / 4096 = 585,9: 586, en lugar de 100 000. Ver [[biblioteca-o-sistema]].'
+  en: '2,400,000 / 4096 = 585.9: 586, instead of 100,000. See [[biblioteca-o-sistema]].'

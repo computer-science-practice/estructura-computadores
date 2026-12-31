@@ -1,0 +1,9 @@
+nombre: { es: "Llamar a ensamblador desde C", en: "Calling assembly from C" }
+tipo: metodo
+definicion:
+  es: "La subrutina se declara con global en ensamblador y con un prototipo en C."
+  en: "The subroutine is declared with global in assembly and with a prototype in C."
+relacionados: [compilar-c-y-asm, tipos-de-c-en-registros, pasar-parametros]
+errores:
+  - es: "Un prototipo que no coincide con la subrutina: nadie avisa."
+    en: "A prototype that does not match the subroutine: nobody warns."

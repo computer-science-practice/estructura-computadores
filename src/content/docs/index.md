@@ -45,7 +45,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 6. [Decisiones y bucles](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. [Vectores, matrices y estructuras](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
 8. [La pila y las subrutinas](temario/tema-8/) · [resumen](resumen/tema-8/) · [ejercicios](ejercicios/tema-8/) · [examen](ejercicios/tema-8/examen/)
-9. Unir C y ensamblador, y llamar al sistema
+9. [Unir C y ensamblador, y llamar al sistema](temario/tema-9/) · [resumen](resumen/tema-9/) · [ejercicios](ejercicios/tema-9/) · [examen](ejercicios/tema-9/examen/)
 
 ### El procesador por dentro
 

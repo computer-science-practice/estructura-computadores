@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: El compilador ha hecho esto con una función. ¿Qué ponía en C?
+  en: The compiler has done this with a function. What did the C say?
+figura:
+  codigo:
+    es: "f:      mov eax, edi\n        cmp edi, esi\n        cmovg eax, esi\n        ret"
+    en: "f:      mov eax, edi\n        cmp edi, esi\n        cmovg eax, esi\n        ret"
+opciones:
+- texto:
+    es: '`return a > b;`'
+    en: '`return a > b;`'
+  porque:
+    es: El resultado sería 0 o 1, con `setg`.
+    en: The result would be 0 or 1, with `setg`.
+- texto:
+    es: '`return a < b ? a : b;`'
+    en: '`return a < b ? a : b;`'
+  correcta: true
+  porque:
+    es: 'Si a es mayor que b, se cambia por b: queda el menor.'
+    en: 'If a is greater than b, it is replaced by b: the smaller one is left.'
+- texto:
+    es: '`return a - b;`'
+    en: '`return a - b;`'
+  porque:
+    es: '`cmp` resta, pero no guarda el resultado.'
+    en: '`cmp` subtracts, but does not store the result.'
+- texto:
+    es: '`return a > b ? a : b;`'
+    en: '`return a > b ? a : b;`'
+  porque:
+    es: Entonces se cambiaría cuando a es **menor**.
+    en: Then it would be replaced when a is **smaller**.
+pistas:
+- es: '`cmovg` copia si `edi` > `esi`.'
+  en: '`cmovg` copies if `edi` > `esi`.'
+explicacion:
+  es: 'No hay saltos: el procesador no tiene que adivinar nada. Ver [[leer-codigo-optimizado]].'
+  en: 'There are no jumps: the processor does not have to guess anything. See [[leer-codigo-optimizado]].'

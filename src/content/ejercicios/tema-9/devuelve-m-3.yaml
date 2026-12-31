@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- texto-a-numero
+enunciado:
+  es: ¿Qué devuelve `f("64x9")`?
+  en: What does `f("64x9")` return?
+figura:
+  codigo:
+    es: "f:      xor eax, eax\notra:   movzx ecx, byte [rdi]\n        sub ecx, '0'\n        cmp ecx, 9\n\
+      \        ja  fin\n        imul eax, eax, 10\n        add eax, ecx\n        inc rdi\n        jmp\
+      \ otra\nfin:    ret"
+    en: "f:      xor eax, eax\notra:   movzx ecx, byte [rdi]\n        sub ecx, '0'\n        cmp ecx, 9\n\
+      \        ja  fin\n        imul eax, eax, 10\n        add eax, ecx\n        inc rdi\n        jmp\
+      \ otra\nfin:    ret"
+base: 10
+solucion: '64'
+pistas:
+- es: Se para en lo primero que no es una cifra.
+  en: It stops at the first thing that is not a digit.
+explicacion:
+  es: 'La "x" corta el bucle: 64. Ver [[texto-a-numero]].'
+  en: 'The "x" ends the loop: 64. See [[texto-a-numero]].'

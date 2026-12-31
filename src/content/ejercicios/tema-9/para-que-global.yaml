@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- asm-desde-c
+enunciado:
+  es: ¿Para qué se escribe `global suma` en el archivo de ensamblador?
+  en: Why is `global suma` written in the assembly file?
+opciones:
+- texto:
+    es: Para que `suma` sea lo primero que se ejecute
+    en: So that `suma` is the first thing to run
+  porque:
+    es: Eso lo decide `main` o `_start`.
+    en: That is decided by `main` or `_start`.
+- texto:
+    es: Para que la use todo el sistema
+    en: So that the whole system can use it
+  porque:
+    es: Solo la ven los archivos que se enlazan juntos.
+    en: Only the files linked together see it.
+- texto:
+    es: Para reservar memoria
+    en: To reserve memory
+  porque:
+    es: No reserva nada.
+    en: It reserves nothing.
+- texto:
+    es: Para poder llamar a `suma` desde otro archivo
+    en: So that `suma` can be called from another file
+  correcta: true
+  porque:
+    es: Sin `global`, la etiqueta solo se ve dentro de su archivo.
+    en: Without `global`, the label can only be seen inside its file.
+pistas:
+- es: ¿Quién tiene que encontrar la etiqueta?
+  en: Who has to find the label?
+explicacion:
+  es: Ver [[asm-desde-c]].
+  en: See [[asm-desde-c]].

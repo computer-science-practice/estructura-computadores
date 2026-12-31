@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- tipos-de-c-en-registros
+enunciado:
+  es: Completa la función, que devuelve 1 si la letra es una cifra.
+  en: Complete the function, which returns 1 if the character is a digit.
+codigo: "cifra:  xor eax, eax\n        sub edi, <<'0'|48>>\n        cmp <<dil|edi>>, 9\n        <<setbe>>\
+  \ al\n        ret"
+c: "int cifra(char c) {\n    return c >= '0' && c <= '9';\n}"
+subrutina: cifra
+devuelve: 4
+casos:
+- args:
+  - 48
+  espera:
+    devuelve: 1
+- args:
+  - 57
+  espera:
+    devuelve: 1
+- args:
+  - 97
+  espera:
+    devuelve: 0
+- args:
+  - 32
+  espera:
+    devuelve: 0
+pistas:
+- es: Restando '0', una cifra queda entre 0 y 9.
+  en: Subtracting '0', a digit ends up between 0 and 9.
+explicacion:
+  es: Con `setbe`, sin signo, los menores que '0' quedan enormes y dan 0. Ver [[tipos-de-c-en-registros]].
+  en: With `setbe`, unsigned, those below '0' become huge and give 0. See [[tipos-de-c-en-registros]].

@@ -1,0 +1,56 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: Al empezar, `rax` = 0, `rcx` = 0, `rdi` = 47. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 0, `rcx` = 0, `rdi` = 47. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rcx`'
+- '`rdi`'
+filas:
+- - 1. `mov eax, edi`
+  - '47'
+  - '0'
+  - '47'
+- - 2. `mov edx, 3435973837`
+  - '47'
+  - '0'
+  - '47'
+- - 3. `imul rax, rdx`
+  - '161490770339'
+  - '0'
+  - '47'
+- - 4. `shr rax, 35`
+  - ?4
+  - ?0
+  - ?47
+- - 5. `lea ecx, [rax + rax*4]`
+  - ?4
+  - ?20
+  - ?47
+- - 6. `add ecx, ecx`
+  - ?4
+  - ?40
+  - ?47
+- - 7. `sub edi, ecx`
+  - ?4
+  - ?40
+  - ?7
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: La multiplicación da un número muy grande, que `shr` reduce a n / 10.
+  en: The multiplication gives a very large number, which `shr` reduces to n / 10.
+explicacion:
+  es: Quedan el cociente, 4, y el resto, 7, sin usar `div`. Ver [[leer-codigo-optimizado]].
+  en: The quotient, 4, and the remainder, 7, are left, without using `div`. See [[leer-codigo-optimizado]].

@@ -1,0 +1,37 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- tipos-de-c-en-registros
+enunciado:
+  es: Escribe `int suma(char a, char b)`, que suma dos bytes con signo y devuelve un `int`.
+  en: Write `int suma(char a, char b)`, which adds two signed bytes and returns an `int`.
+inicio:
+  es: "suma:\n        ; escribe aquí\n        ret\n"
+  en: "suma:\n        ; write here\n        ret\n"
+solucion:
+  es: "suma:   movsx eax, dil\n        movsx ecx, sil\n        add eax, ecx\n        ret\n"
+  en: "suma:   movsx eax, dil\n        movsx ecx, sil\n        add eax, ecx\n        ret\n"
+casos:
+- args:
+  - 3
+  - 4
+  espera:
+    devuelve: 7
+- args:
+  - 100
+  - 100
+  espera:
+    devuelve: 200
+- args:
+  - -1
+  - -100
+  espera:
+    devuelve: -101
+subrutina: suma
+devuelve: 4
+pistas:
+- es: Amplía los dos antes de sumar.
+  en: Extend both before adding.
+explicacion:
+  es: Sumando solo los bytes, 100 + 100 daría −56. Ver [[tipos-de-c-en-registros]].
+  en: Adding only the bytes, 100 + 100 would give −56. See [[tipos-de-c-en-registros]].

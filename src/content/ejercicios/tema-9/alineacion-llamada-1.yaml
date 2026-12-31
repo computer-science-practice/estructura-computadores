@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- llamar-a-printf
+- pila-alineada
+- parametros-en-la-pila
+enunciado:
+  es: Desde `main`, nada más entrar, se llama a `printf` con 8 parámetros enteros en total. ¿Cuántos bytes
+    hay que restar a `rsp` antes de los dos `push`, como mínimo, para que la pila quede alineada en el
+    `call`?
+  en: From `main`, right on entry, `printf` is called with 8 integer parameters in total. At least how
+    many bytes must be subtracted from `rsp` before the two `push` for the stack to be aligned at the
+    `call`?
+base: 10
+solucion: '8'
+pistas:
+- es: Cuenta la dirección de vuelta de `main` y los dos `push`.
+  en: Count the return address of `main` and the two `push`.
+explicacion:
+  es: 8 + 16 = 24; con 8 más, 32. Ver [[pila-alineada]].
+  en: 8 + 16 = 24; with 8 more, 32. See [[pila-alineada]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: En Linux x86-64, ¿qué hace `syscall` con `rax` = 1?
+  en: On Linux x86-64, what does `syscall` do with `rax` = 1?
+opciones:
+- texto:
+    es: Leer
+    en: Read
+  porque:
+    es: '`read` es la 0.'
+    en: '`read` is number 0.'
+- texto:
+    es: Abrir un archivo
+    en: Open a file
+  porque:
+    es: '`open` es la 2.'
+    en: '`open` is number 2.'
+- texto:
+    es: Escribir
+    en: Write
+  correcta: true
+  porque:
+    es: '`write` es la 1.'
+    en: '`write` is number 1.'
+- texto:
+    es: Acabar
+    en: End
+  porque:
+    es: '`exit` es la 60.'
+    en: '`exit` is number 60.'
+pistas:
+- es: '0, 1, 2, 3: leer, escribir, abrir, cerrar.'
+  en: '0, 1, 2, 3: read, write, open, close.'
+explicacion:
+  es: Ver [[llamadas-mas-usadas]].
+  en: See [[llamadas-mas-usadas]].

@@ -1,0 +1,50 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: Lee una línea (hasta 32 bytes) y escríbela **en mayúsculas**. Solo hay letras de la "a" a la "z"
+    y espacios.
+  en: Read a line (up to 32 bytes) and write it **in capitals**. There are only letters from "a" to "z"
+    and spaces.
+inicio:
+  es: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n\n\
+    \        mov eax, 60\n        xor edi, edi\n        syscall\n"
+  en: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        ; write here\n\n\
+    \        mov eax, 60\n        xor edi, edi\n        syscall\n"
+solucion:
+  es: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 32\n        syscall\n        mov edx, eax\
+    \            ; cuántos\n        xor ecx, ecx\notra:   cmp ecx, edx\n        jge pon\n        cmp byte\
+    \ [t + rcx], 'a'\n        jb  paso\n        sub byte [t + rcx], 32\npaso:   inc ecx\n        jmp otra\n\
+    pon:    mov eax, 1\n        mov edi, 1\n        mov rsi, t\n        syscall\n\n        mov eax, 60\n\
+    \        xor edi, edi\n        syscall\n"
+  en: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 32\n        syscall\n        mov edx, eax\
+    \            ; how many\n        xor ecx, ecx\notra:   cmp ecx, edx\n        jge pon\n        cmp\
+    \ byte [t + rcx], 'a'\n        jb  paso\n        sub byte [t + rcx], 32\npaso:   inc ecx\n       \
+    \ jmp otra\npon:    mov eax, 1\n        mov edi, 1\n        mov rsi, t\n        syscall\n\n      \
+    \  mov eax, 60\n        xor edi, edi\n        syscall\n"
+casos:
+- entrada: 'marea
+
+    '
+  espera:
+    salida: 'MAREA
+
+      '
+- entrada: 'fin del juego
+
+    '
+  espera:
+    salida: 'FIN DEL JUEGO
+
+      '
+pistas:
+- es: Las mayúsculas están 32 por debajo.
+  en: Capitals are 32 below.
+- es: 'El espacio y el salto de línea no se tocan: son menores que "a".'
+  en: 'The space and the line break are not touched: they are below "a".'
+explicacion:
+  es: Se escriben tantos bytes como se han leído. Ver [[leer-del-teclado]].
+  en: As many bytes are written as were read. See [[leer-del-teclado]].

@@ -1,0 +1,29 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: Escribe en la pantalla el texto `t`, de 6 bytes. El final del programa ya está.
+  en: Write on the screen the text `t`, of 6 bytes. The end of the program is already there.
+inicio:
+  es: "section .data\nt:      db 'Vamos!'\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n\
+    \n        mov eax, 60\n        xor edi, edi\n        syscall\n"
+  en: "section .data\nt:      db 'Vamos!'\nsection .text\nglobal _start\n_start:\n        ; write here\n\
+    \n        mov eax, 60\n        xor edi, edi\n        syscall\n"
+solucion:
+  es: "section .data\nt:      db 'Vamos!'\nsection .text\nglobal _start\n_start:\n        mov eax, 1\n\
+    \        mov edi, 1\n        mov rsi, t\n        mov edx, 6\n        syscall\n\n        mov eax, 60\n\
+    \        xor edi, edi\n        syscall\n"
+  en: "section .data\nt:      db 'Vamos!'\nsection .text\nglobal _start\n_start:\n        mov eax, 1\n\
+    \        mov edi, 1\n        mov rsi, t\n        mov edx, 6\n        syscall\n\n        mov eax, 60\n\
+    \        xor edi, edi\n        syscall\n"
+casos:
+- espera:
+    salida: Vamos!
+    codigo: 0
+pistas:
+- es: Cuatro registros y `syscall`.
+  en: Four registers and `syscall`.
+explicacion:
+  es: Es `write(1, t, 6)`. Ver [[llamadas-mas-usadas]].
+  en: It is `write(1, t, 6)`. See [[llamadas-mas-usadas]].

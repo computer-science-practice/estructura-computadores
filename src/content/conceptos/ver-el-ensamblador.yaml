@@ -1,0 +1,6 @@
+nombre: { es: "Ver el ensamblador del compilador", en: "Seeing the compiler's assembly" }
+tipo: metodo
+definicion:
+  es: "gcc -S -masm=intel lo escribe en un archivo .s; objdump -d -M intel lo saca de un ejecutable."
+  en: "gcc -S -masm=intel writes it to a .s file; objdump -d -M intel gets it out of an executable."
+relacionados: [leer-codigo-optimizado, del-c-al-ejecutable]

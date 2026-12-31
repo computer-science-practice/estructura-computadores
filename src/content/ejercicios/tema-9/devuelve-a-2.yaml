@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+- recorrer-con-puntero
+enunciado:
+  es: ¿Qué devuelve `f({3, 8, 11, 14, 9, 6}, 6)`?
+  en: What does `f({3, 8, 11, 14, 9, 6}, 6)` return?
+figura:
+  codigo:
+    es: "; int f(int *v, int n), gcc -O2\nf:      test esi, esi\n        jle nada\n        movsxd rsi,\
+      \ esi\n        lea rdx, [rdi + rsi*4]\n        xor eax, eax\notra:   mov ecx, [rdi]\n        add\
+      \ rdi, 4\n        test cl, 1\n        cmovne ecx, eax\n        cmp eax, ecx\n        cmovl eax,\
+      \ ecx\n        cmp rdx, rdi\n        jne otra\n        ret\nnada:   xor eax, eax\n        ret"
+    en: "; int f(int *v, int n), gcc -O2\nf:      test esi, esi\n        jle nada\n        movsxd rsi,\
+      \ esi\n        lea rdx, [rdi + rsi*4]\n        xor eax, eax\notra:   mov ecx, [rdi]\n        add\
+      \ rdi, 4\n        test cl, 1\n        cmovne ecx, eax\n        cmp eax, ecx\n        cmovl eax,\
+      \ ecx\n        cmp rdx, rdi\n        jne otra\n        ret\nnada:   xor eax, eax\n        ret"
+base: 10
+solucion: '14'
+pistas:
+- es: Si el elemento es impar, se cambia por el máximo que se lleva.
+  en: If the element is odd, it is replaced by the maximum so far.
+explicacion:
+  es: 'Es el mayor de los pares: 14. Ver [[leer-codigo-optimizado]].'
+  en: 'It is the largest of the even ones: 14. See [[leer-codigo-optimizado]].'

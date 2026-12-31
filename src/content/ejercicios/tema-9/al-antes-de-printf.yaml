@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- llamar-a-printf
+enunciado:
+  es: ¿Por qué se pone `eax` a 0 antes de llamar a `printf`?
+  en: Why is `eax` set to 0 before calling `printf`?
+opciones:
+- texto:
+    es: '`printf` necesita un sitio limpio para su resultado'
+    en: '`printf` needs a clean place for its result'
+  porque:
+    es: El resultado lo pisa todo igual.
+    en: The result overwrites everything anyway.
+- texto:
+    es: El texto acaba en 0
+    en: The text ends in 0
+  porque:
+    es: Eso está en la memoria, no en `eax`.
+    en: That is in memory, not in `eax`.
+- texto:
+    es: 0 es el número de la llamada al sistema
+    en: 0 is the number of the system call
+  porque:
+    es: '`printf` no es una llamada al sistema.'
+    en: '`printf` is not a system call.'
+- texto:
+    es: '`al` dice cuántos registros de decimales se usan'
+    en: '`al` says how many decimal registers are used'
+  correcta: true
+  porque:
+    es: No se pasa ninguno.
+    en: None is passed.
+pistas:
+- es: Es cosa de las funciones con un número variable de parámetros.
+  en: It has to do with functions with a variable number of parameters.
+explicacion:
+  es: Ver [[llamar-a-printf]].
+  en: See [[llamar-a-printf]].

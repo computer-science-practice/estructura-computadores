@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+- pasar-parametros
+enunciado:
+  es: ¿Qué función de C da este código?
+  en: Which C function gives this code?
+figura:
+  codigo:
+    es: "f:      movsxd rsi, esi\n        mov dword [rdi + rsi*4], 0\n        ret"
+    en: "f:      movsxd rsi, esi\n        mov dword [rdi + rsi*4], 0\n        ret"
+opciones:
+- texto:
+    es: '`void f(int *p, int n) { p[n] = 0; }`'
+    en: '`void f(int *p, int n) { p[n] = 0; }`'
+  correcta: true
+  porque:
+    es: '`movsxd` amplía el índice, que es un `int`.'
+    en: '`movsxd` extends the index, which is an `int`.'
+- texto:
+    es: '`int f(int *p, int n) { return p[n]; }`'
+    en: '`int f(int *p, int n) { return p[n]; }`'
+  porque:
+    es: Escribe en la memoria; no la lee.
+    en: It writes to memory; it does not read it.
+- texto:
+    es: '`void f(char *p, int n) { p[n] = 0; }`'
+    en: '`void f(char *p, int n) { p[n] = 0; }`'
+  porque:
+    es: Con `char` sería `byte` y sin escala.
+    en: With `char` it would be `byte` and without a scale.
+- texto:
+    es: '`void f(int *p, int n) { p[0] = n; }`'
+    en: '`void f(int *p, int n) { p[0] = n; }`'
+  porque:
+    es: Se escribe un 0, no `n`.
+    en: A 0 is written, not `n`.
+pistas:
+- es: Mira la escala y el sentido de la copia.
+  en: Look at the scale and the direction of the copy.
+explicacion:
+  es: 'Escala 4 y `dword`: son `int`. Ver [[leer-codigo-optimizado]].'
+  en: 'Scale 4 and `dword`: they are `int`. See [[leer-codigo-optimizado]].'

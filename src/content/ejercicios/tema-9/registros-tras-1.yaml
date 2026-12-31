@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- registros-de-syscall
+- registros-que-se-conservan
+enunciado:
+  es: ¿Se puede contar con que el registro siga igual (1) o no (0) después de cada cosa?
+  en: Can the register be relied on to stay the same (1) or not (0) after each thing?
+columnas:
+- es: Registro
+  en: Register
+- '`call f`'
+- '`syscall`'
+filas:
+- - '`rbx`'
+  - ?1
+  - ?1
+- - '`rcx`'
+  - ?0
+  - ?0
+- - '`rsi`'
+  - ?0
+  - ?1
+- - '`r11`'
+  - ?0
+  - ?0
+- - '`r12`'
+  - ?1
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Una función puede perder nueve registros; `syscall`, solo `rcx` y `r11` (y `rax`, que trae el resultado).
+  en: A function may lose nine registers; `syscall`, only `rcx` and `r11` (and `rax`, which brings the
+    result).
+explicacion:
+  es: '`rsi` se conserva en una llamada al sistema, pero no en una función. Ver [[registros-de-syscall]].'
+  en: '`rsi` is preserved in a system call, but not in a function. See [[registros-de-syscall]].'

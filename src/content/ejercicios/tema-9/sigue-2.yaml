@@ -1,0 +1,29 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: 'Se escribe `hola` y se pulsa Intro.
+
+
+    ¿Con qué código de salida acaba?'
+  en: '`hola` is typed and Enter is pressed.
+
+
+    What exit code does it finish with?'
+figura:
+  codigo:
+    es: "section .bss\nt: resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n     \
+      \   xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        mov edi, eax\n\
+      \        mov eax, 60\n        syscall"
+    en: "section .bss\nt: resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n     \
+      \   xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        mov edi, eax\n\
+      \        mov eax, 60\n        syscall"
+base: 10
+solucion: '5'
+pistas:
+- es: El salto de línea también se lee.
+  en: The line break is read too.
+explicacion:
+  es: '"hola" y el salto de línea: 5 bytes. Ver [[leer-del-teclado]].'
+  en: '"hola" and the line break: 5 bytes. See [[leer-del-teclado]].'

@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- texto-a-numero
+- llamadas-mas-usadas
+enunciado:
+  es: ¿Qué escribe `pon(2748)`?
+  en: What does `pon(2748)` write?
+figura:
+  codigo:
+    es: "pon:    sub rsp, 24\n        lea rsi, [rsp + 24]\n        mov eax, edi\n        mov ecx, 16\n\
+      otra:   xor edx, edx\n        div ecx\n        add edx, '0'\n        cmp edx, '9'\n        jbe bien\n\
+      \        add edx, 7\nbien:   dec rsi\n        mov [rsi], dl\n        test eax, eax\n        jnz\
+      \ otra\n        lea rdx, [rsp + 24]\n        sub rdx, rsi\n        mov eax, 1\n        mov edi,\
+      \ 1\n        syscall\n        add rsp, 24\n        ret"
+    en: "pon:    sub rsp, 24\n        lea rsi, [rsp + 24]\n        mov eax, edi\n        mov ecx, 16\n\
+      otra:   xor edx, edx\n        div ecx\n        add edx, '0'\n        cmp edx, '9'\n        jbe bien\n\
+      \        add edx, 7\nbien:   dec rsi\n        mov [rsi], dl\n        test eax, eax\n        jnz\
+      \ otra\n        lea rdx, [rsp + 24]\n        sub rdx, rsi\n        mov eax, 1\n        mov edi,\
+      \ 1\n        syscall\n        add rsp, 24\n        ret"
+respuestas:
+  es:
+  - ABC
+  en:
+  - ABC
+pistas:
+- es: '''A'' es ''9'' + 8.'
+  en: '''A'' is ''9'' + 8.'
+explicacion:
+  es: 'Escribe el número en hexadecimal, llenando el sitio desde el final: ABC. Ver [[texto-a-numero]].'
+  en: 'It writes the number in hexadecimal, filling the room from the end: ABC. See [[texto-a-numero]].'

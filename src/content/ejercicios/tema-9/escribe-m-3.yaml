@@ -1,0 +1,45 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- tipos-de-c-en-registros
+- recorrer-con-indice
+enunciado:
+  es: Escribe `long suma(short *v, int n)`, que suma un vector de `short` con signo.
+  en: Write `long suma(short *v, int n)`, which adds an array of signed `short`.
+inicio:
+  es: "suma:\n        ; escribe aquí\n        ret\n"
+  en: "suma:\n        ; write here\n        ret\n"
+solucion:
+  es: "suma:   xor eax, eax\n        xor ecx, ecx\notra:   cmp ecx, esi\n        jge fin\n        movsx\
+    \ rdx, word [rdi + rcx*2]\n        add rax, rdx\n        inc ecx\n        jmp otra\nfin:    ret\n"
+  en: "suma:   xor eax, eax\n        xor ecx, ecx\notra:   cmp ecx, esi\n        jge fin\n        movsx\
+    \ rdx, word [rdi + rcx*2]\n        add rax, rdx\n        inc ecx\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - dw:
+    - 1
+    - -2
+    - 30000
+    - 30000
+  - 4
+  espera:
+    devuelve: 59999
+- args:
+  - dw:
+    - -1
+  - 1
+  espera:
+    devuelve: -1
+- args:
+  - dw:
+    - 5
+  - 0
+  espera:
+    devuelve: 0
+subrutina: suma
+pistas:
+- es: Amplía cada dato con `movsx`.
+  en: Extend each value with `movsx`.
+explicacion:
+  es: La escala es 2 y el resultado, de 64 bits. Ver [[tipos-de-c-en-registros]].
+  en: The scale is 2 and the result, 64 bits. See [[tipos-de-c-en-registros]].

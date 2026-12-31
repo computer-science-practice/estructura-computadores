@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ver-el-ensamblador
+enunciado:
+  es: 'Se ve este código para `x = x + 1;`: `mov eax, [rbp - 4]` · `add eax, 1` · `mov [rbp - 4], eax`.
+    ¿Cómo se ha compilado?'
+  en: 'This code is seen for `x = x + 1;`: `mov eax, [rbp - 4]` · `add eax, 1` · `mov [rbp - 4], eax`.
+    How has it been compiled?'
+opciones:
+- texto:
+    es: No es de un compilador
+    en: It is not from a compiler
+  porque:
+    es: Es lo más corriente sin optimizar.
+    en: It is the usual thing without optimising.
+- texto:
+    es: Sin optimizar, con `-O0`
+    en: Without optimising, with `-O0`
+  correcta: true
+  porque:
+    es: La variable va y viene de la pila en cada línea.
+    en: The variable goes to and from the stack on every line.
+- texto:
+    es: Con `objdump`
+    en: With `objdump`
+  porque:
+    es: '`objdump` no compila: enseña lo que hay.'
+    en: '`objdump` does not compile: it shows what is there.'
+- texto:
+    es: Optimizado, con `-O2`
+    en: Optimised, with `-O2`
+  porque:
+    es: Estaría en un registro.
+    en: It would be in a register.
+pistas:
+- es: ¿Dónde está la variable?
+  en: Where is the variable?
+explicacion:
+  es: Ver [[ver-el-ensamblador]].
+  en: See [[ver-el-ensamblador]].

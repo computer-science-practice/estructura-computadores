@@ -1,0 +1,6 @@
+nombre: { es: "Leer código optimizado", en: "Reading optimised code" }
+tipo: metodo
+definicion:
+  es: "Con -O2 el compilador usa lea para cuentas, xor para el 0, test para comparar con 0 y cmov en lugar de saltos."
+  en: "With -O2 the compiler uses lea for sums, xor for 0, test to compare with 0 and cmov instead of jumps."
+relacionados: [cuentas-con-lea, copiar-con-condicion, ver-el-ensamblador]

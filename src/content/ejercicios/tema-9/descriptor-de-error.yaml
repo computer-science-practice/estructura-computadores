@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- descriptores
+enunciado:
+  es: ¿Qué es el descriptor 2?
+  en: What is descriptor 2?
+opciones:
+- texto:
+    es: La salida de errores
+    en: The error output
+  correcta: true
+  porque:
+    es: Sale por la pantalla, aparte de la salida normal.
+    en: It goes to the screen, apart from the normal output.
+- texto:
+    es: La salida normal
+    en: The normal output
+  porque:
+    es: Es el 1.
+    en: That is 1.
+- texto:
+    es: El segundo archivo que se abre
+    en: The second file opened
+  porque:
+    es: Los que se abren empiezan en el 3.
+    en: Opened files start at 3.
+- texto:
+    es: El teclado
+    en: The keyboard
+  porque:
+    es: Es el 0.
+    en: That is 0.
+pistas:
+- es: 0, 1 y 2 ya están abiertos al empezar.
+  en: 0, 1 and 2 are already open at the start.
+explicacion:
+  es: Ver [[descriptores]].
+  en: See [[descriptores]].

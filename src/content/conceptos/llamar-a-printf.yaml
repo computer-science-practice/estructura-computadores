@@ -1,0 +1,6 @@
+nombre: { es: "Llamar a printf", en: "Calling printf" }
+tipo: regla
+definicion:
+  es: "En las funciones con un número variable de parámetros, al dice cuántos registros de decimales se usan: 0 si no hay."
+  en: "In functions with a variable number of parameters, al says how many decimal registers are used: 0 if there are none."
+relacionados: [c-desde-asm]

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asm-desde-c
+- valor-o-direccion
+enunciado:
+  es: Una subrutina espera en `rdi` la dirección de un `int`. En C, con `int n = 5;`, se escribe `sube(n);`.
+    ¿Qué pasa si el prototipo dice `void sube(int);`?
+  en: A subroutine expects the address of an `int` in `rdi`. In C, with `int n = 5;`, `sube(n);` is written.
+    What happens if the prototype says `void sube(int);`?
+opciones:
+- texto:
+    es: Suma 1 a una copia de `n`
+    en: It adds 1 to a copy of `n`
+  porque:
+    es: Haría falta una dirección válida.
+    en: A valid address would be needed.
+- texto:
+    es: Usa el 5 como dirección y el programa se corta
+    en: It uses the 5 as an address and the program is cut off
+  correcta: true
+  porque:
+    es: La dirección 5 no es del programa.
+    en: Address 5 does not belong to the program.
+- texto:
+    es: El compilador lo corrige con un `&`
+    en: The compiler corrects it with an `&`
+  porque:
+    es: Hace lo que dice el prototipo.
+    en: It does what the prototype says.
+- texto:
+    es: El ensamblador detecta que falta la dirección
+    en: The assembler detects that the address is missing
+  porque:
+    es: Los dos archivos se traducen por separado.
+    en: Both files are translated separately.
+pistas:
+- es: ¿Qué número llega en `rdi`?
+  en: Which number arrives in `rdi`?
+explicacion:
+  es: Con el prototipo correcto, `void sube(int *);`, el compilador sí avisaría. Ver [[asm-desde-c]].
+  en: With the right prototype, `void sube(int *);`, the compiler would warn. See [[asm-desde-c]].

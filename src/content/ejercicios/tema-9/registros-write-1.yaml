@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- llamadas-mas-usadas
+- registros-de-syscall
+enunciado:
+  es: Para escribir en la pantalla los 5 bytes que empiezan en 0x402010, ¿qué va en cada registro? Las
+    direcciones, en hexadecimal.
+  en: To write on the screen the 5 bytes that start at 0x402010, what goes in each register? Addresses,
+    in hexadecimal.
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`rax`'
+  - ?1
+- - '`rdi`'
+  - ?1
+- - '`rsi`'
+  - ?0x402010
+- - '`rdx`'
+  - ?5
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Número de la llamada, adónde, dirección y cuántos.
+  en: Number of the call, to where, address and how many.
+explicacion:
+  es: '`write` es la 1, y la pantalla, el descriptor 1. Ver [[llamadas-mas-usadas]].'
+  en: '`write` is 1, and the screen, descriptor 1. See [[llamadas-mas-usadas]].'

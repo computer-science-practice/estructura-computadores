@@ -1,0 +1,6 @@
+nombre: { es: "Llamadas de Linux más usadas", en: "Most used Linux calls" }
+tipo: definicion
+definicion:
+  es: "En x86-64: 0 read, 1 write, 2 open, 3 close y 60 exit."
+  en: "On x86-64: 0 read, 1 write, 2 open, 3 close and 60 exit."
+relacionados: [registros-de-syscall, descriptores, escribir-un-mensaje]

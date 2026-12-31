@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- biblioteca-o-sistema
+- variables-locales
+enunciado:
+  es: 'Completa: escribe los números de 1 a `n` (n ≤ 9) separados por espacios con **un solo** `write`,
+    preparando antes el texto en la pila.'
+  en: 'Complete it: write the numbers from 1 to `n` (n ≤ 9) separated by spaces with **a single** `write`,
+    preparing the text on the stack first.'
+codigo: "lista:  push rbp\n        mov rbp, rsp\n        sub rsp, <<32>>\n        mov rsi, rsp\n     \
+  \   xor ecx, ecx\notra:   inc ecx\n        lea eax, [rcx + <<'0'|48>>]\n        mov [rsi + rcx*2 - 2],\
+  \ al\n        mov byte [rsi + rcx*2 - <<1>>], ' '\n        cmp ecx, edi\n        jl  otra\n        lea\
+  \ edx, [rdi + <<rdi>>]\n        mov eax, 1\n        mov edi, <<1>>\n        syscall\n        <<leave>>\n\
+  \        ret"
+subrutina: lista
+casos:
+- args:
+  - 1
+  espera:
+    salida: '1 '
+- args:
+  - 3
+  espera:
+    salida: '1 2 3 '
+- args:
+  - 9
+  espera:
+    salida: '1 2 3 4 5 6 7 8 9 '
+pistas:
+- es: Cada número ocupa 2 bytes con su espacio.
+  en: Each number takes 2 bytes with its space.
+explicacion:
+  es: Se entra en el núcleo una vez, no `n`. Ver [[biblioteca-o-sistema]].
+  en: The kernel is entered once, not `n` times. See [[biblioteca-o-sistema]].

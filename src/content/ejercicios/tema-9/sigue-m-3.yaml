@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: ¿Qué escribe en la pantalla?
+  en: What does it write on the screen?
+figura:
+  codigo:
+    es: "section .data\nt:      db 'abc'\nsection .text\nglobal _start\n_start: mov ebx, 3\notra:   mov\
+      \ eax, 1\n        mov edi, 1\n        lea rsi, [t + rbx - 1]\n        mov edx, 1\n        syscall\n\
+      \        dec ebx\n        jnz otra\n        mov eax, 60\n        xor edi, edi\n        syscall"
+    en: "section .data\nt:      db 'abc'\nsection .text\nglobal _start\n_start: mov ebx, 3\notra:   mov\
+      \ eax, 1\n        mov edi, 1\n        lea rsi, [t + rbx - 1]\n        mov edx, 1\n        syscall\n\
+      \        dec ebx\n        jnz otra\n        mov eax, 60\n        xor edi, edi\n        syscall"
+respuestas:
+  es:
+  - cba
+  en:
+  - cba
+pistas:
+- es: '`rbx` va de 3 a 1.'
+  en: '`rbx` goes from 3 to 1.'
+explicacion:
+  es: 'Una letra cada vez, desde la última: "cba". Ver [[llamadas-mas-usadas]].'
+  en: 'One letter at a time, from the last one: "cba". See [[llamadas-mas-usadas]].'

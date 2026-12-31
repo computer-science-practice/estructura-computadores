@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- llamadas-mas-usadas
+- recorrer-un-texto
+enunciado:
+  es: 'Completa: escribe un texto de C, midiéndolo antes.'
+  en: 'Complete it: write a C text, measuring it first.'
+codigo: "pon:    xor <<edx|rdx>>, <<edx|rdx>>\nmide:   cmp byte [rdi + rdx], 0\n        je  listo\n  \
+  \      inc <<rdx|edx>>\n        jmp mide\nlisto:  mov rsi, <<rdi>>\n        mov eax, 1\n        mov\
+  \ edi, <<1>>\n        syscall\n        ret"
+c: "void pon(char *t) {\n    write(1, t, strlen(t));\n}"
+subrutina: pon
+casos:
+- args:
+  - txt: Nivel 2
+  espera:
+    salida: Nivel 2
+- args:
+  - txt: x
+  espera:
+    salida: x
+- args:
+  - txt: ''
+  espera:
+    salida: ''
+pistas:
+- es: La longitud va en `rdx`, así que se cuenta ahí.
+  en: The length goes in `rdx`, so count there.
+explicacion:
+  es: La dirección pasa de `rdi` a `rsi` antes de poner el descriptor en `rdi`. Ver [[llamadas-mas-usadas]].
+  en: The address moves from `rdi` to `rsi` before putting the descriptor in `rdi`. See [[llamadas-mas-usadas]].

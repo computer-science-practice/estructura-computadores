@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Qué devuelve `f(-40)`?
+  en: What does `f(-40)` return?
+figura:
+  codigo:
+    es: "f:      xor eax, eax\n        test edi, edi\n        setg al\n        shr edi, 31\n        sub\
+      \ eax, edi\n        ret"
+    en: "f:      xor eax, eax\n        test edi, edi\n        setg al\n        shr edi, 31\n        sub\
+      \ eax, edi\n        ret"
+base: 10
+solucion: '-1'
+pistas:
+- es: '`setg` da 1 si es mayor que 0; el desplazamiento, 1 si es negativo.'
+  en: '`setg` gives 1 if greater than 0; the shift, 1 if negative.'
+explicacion:
+  es: '0 − 1 = -1. La función da el signo: −1, 0 o 1. Ver [[leer-codigo-optimizado]].'
+  en: '0 − 1 = -1. The function gives the sign: −1, 0 or 1. See [[leer-codigo-optimizado]].'

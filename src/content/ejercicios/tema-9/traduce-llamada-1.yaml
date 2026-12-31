@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- registros-de-syscall
+- llamadas-mas-usadas
+enunciado:
+  es: Con `pread64` (número 17), `pread64(3, buf, 512, 1024)` lee 512 bytes a partir de la posición 1024
+    de un archivo. `buf` está en 0x403000. Completa los registros antes de `syscall`; la dirección, en
+    hexadecimal.
+  en: With `pread64` (number 17), `pread64(3, buf, 512, 1024)` reads 512 bytes from position 1024 of a
+    file. `buf` is at 0x403000. Complete the registers before `syscall`; the address, in hexadecimal.
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`rax`'
+  - ?17
+- - '`rdi`'
+  - ?3
+- - '`rsi`'
+  - ?0x403000
+- - '`rdx`'
+  - ?512
+- - '`r10`'
+  - ?1024
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El cuarto parámetro no va en `rcx`.
+  en: The fourth parameter does not go in `rcx`.
+explicacion:
+  es: El número, en `rax`; los parámetros, en orden, con `r10` en lugar de `rcx`. Ver [[registros-de-syscall]].
+  en: The number, in `rax`; the parameters, in order, with `r10` instead of `rcx`. See [[registros-de-syscall]].

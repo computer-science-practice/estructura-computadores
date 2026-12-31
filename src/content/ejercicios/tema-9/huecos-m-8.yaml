@@ -1,0 +1,52 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- campos-de-una-estructura
+- asm-desde-c
+enunciado:
+  es: Completa la función, que recibe un puntero a `struct Jugador { long puntos; int nivel; int vidas;
+    }`.
+  en: Complete the function, which receives a pointer to `struct Jugador { long puntos; int nivel; int
+    vidas; }`.
+codigo: "premia: add <<qword>> [rdi], 500\n        inc dword [rdi + <<8>>]\n        mov eax, [rdi + <<12>>]\n\
+  \        ret"
+c: "int premia(struct Jugador *j) {\n    j->puntos += 500;\n    j->nivel++;\n    return j->vidas;\n}"
+subrutina: premia
+devuelve: 4
+casos:
+- args:
+  - dd:
+    - 100
+    - 0
+    - 3
+    - 2
+  espera:
+    devuelve: 2
+    args:
+      '0':
+        dd:
+        - 600
+        - 0
+        - 4
+        - 2
+- args:
+  - dd:
+    - 0
+    - 0
+    - 0
+    - 5
+  espera:
+    devuelve: 5
+    args:
+      '0':
+        dd:
+        - 500
+        - 0
+        - 1
+        - 5
+pistas:
+- es: '`puntos` mide 8 bytes.'
+  en: '`puntos` takes 8 bytes.'
+explicacion:
+  es: Los desplazamientos son 0, 8 y 12, sin relleno. Ver [[campos-de-una-estructura]].
+  en: The offsets are 0, 8 and 12, without padding. See [[campos-de-una-estructura]].

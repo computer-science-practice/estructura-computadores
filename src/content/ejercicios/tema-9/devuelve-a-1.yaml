@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Qué devuelve `f(5678)`?
+  en: What does `f(5678)` return?
+figura:
+  codigo:
+    es: "; unsigned f(unsigned n), gcc -O2\nf:      mov eax, edi\n        mov edx, 3435973837\n      \
+      \  imul rax, rdx\n        shr rax, 35\n        lea eax, [rax + rax*4]\n        add eax, eax\n  \
+      \      sub edi, eax\n        mov eax, edi\n        ret"
+    en: "; unsigned f(unsigned n), gcc -O2\nf:      mov eax, edi\n        mov edx, 3435973837\n      \
+      \  imul rax, rdx\n        shr rax, 35\n        lea eax, [rax + rax*4]\n        add eax, eax\n  \
+      \      sub edi, eax\n        mov eax, edi\n        ret"
+base: 10
+solucion: '8'
+pistas:
+- es: Las cuatro primeras hacen n / 10.
+  en: The first four do n / 10.
+explicacion:
+  es: '567 · 5 · 2 = 5670, y 5678 − 5670 = 8: es `n % 10`. Ver [[leer-codigo-optimizado]].'
+  en: '567 · 5 · 2 = 5670, and 5678 − 5670 = 8: it is `n % 10`. See [[leer-codigo-optimizado]].'

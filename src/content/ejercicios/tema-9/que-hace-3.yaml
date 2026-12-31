@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Cuántas veces se ejecuta `add` si se llama a `f(6)`?
+  en: How many times is `add` executed if `f(6)` is called?
+figura:
+  codigo:
+    es: "f:      lea eax, [rdi + 1]\n        imul eax, edi\n        shr eax, 1\n        ret"
+    en: "f:      lea eax, [rdi + 1]\n        imul eax, edi\n        shr eax, 1\n        ret"
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: No hay ningún salto hacia atrás.
+    en: There is no backward jump.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Sería así con el bucle original.
+    en: That would be so with the original loop.
+- texto:
+    es: 'Ninguna: no hay `add`'
+    en: 'None: there is no `add`'
+  correcta: true
+  porque:
+    es: El compilador ha cambiado el bucle por una fórmula.
+    en: The compiler has replaced the loop with a formula.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: '`lea` e `imul` hacen la cuenta.'
+    en: '`lea` and `imul` do the sum.'
+pistas:
+- es: Busca un salto hacia atrás.
+  en: Look for a backward jump.
+explicacion:
+  es: 'La función sumaba de 1 a n: n(n + 1) / 2 = 21. Ver [[leer-codigo-optimizado]].'
+  en: 'The function added from 1 to n: n(n + 1) / 2 = 21. See [[leer-codigo-optimizado]].'

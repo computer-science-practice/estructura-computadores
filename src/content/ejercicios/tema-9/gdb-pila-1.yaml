@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- depurar-con-gdb
+- marco-de-pila
+enunciado:
+  es: 'En `gdb`, parado en la primera instrucción de `f`, `x/3gx $rsp` enseña estos 3 datos de 8 bytes:
+    0x401156, 0x7 y 0x9. A `f` se la llamó con 8 parámetros. Completa.'
+  en: 'In `gdb`, stopped at the first instruction of `f`, `x/3gx $rsp` shows these 3 values of 8 bytes:
+    0x401156, 0x7 and 0x9. `f` was called with 8 parameters. Complete it.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Dirección de vuelta (hexadecimal)
+    en: Return address (hexadecimal)
+  - ?0x401156
+- - es: Séptimo parámetro
+    en: Seventh parameter
+  - ?7
+- - es: Octavo parámetro
+    en: Eighth parameter
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'La cima es lo último guardado: lo hizo `call`.'
+  en: 'The top is the last thing stored: `call` did it.'
+explicacion:
+  es: Encima de la dirección de vuelta van los parámetros de la pila, el séptimo primero. Ver [[depurar-con-gdb]].
+  en: Above the return address are the parameters on the stack, the seventh first. See [[depurar-con-gdb]].

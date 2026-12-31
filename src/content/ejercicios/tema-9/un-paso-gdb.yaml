@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- depurar-con-gdb
+enunciado:
+  es: En `gdb`, ¿qué orden ejecuta **una** instrucción y, si es un `call`, entra en la subrutina?
+  en: In `gdb`, which command runs **one** instruction and, if it is a `call`, enters the subroutine?
+opciones:
+- texto:
+    es: '`break`'
+    en: '`break`'
+  porque:
+    es: Pone una parada; no ejecuta nada.
+    en: It sets a stop; it runs nothing.
+- texto:
+    es: '`nexti`'
+    en: '`nexti`'
+  porque:
+    es: Ejecuta la llamada entera de una vez.
+    en: It runs the whole call at once.
+- texto:
+    es: '`continue`'
+    en: '`continue`'
+  porque:
+    es: Sigue hasta la próxima parada.
+    en: It goes on until the next stop.
+- texto:
+    es: '`stepi`'
+    en: '`stepi`'
+  correcta: true
+  porque:
+    es: Se para en la primera instrucción de la subrutina.
+    en: It stops at the first instruction of the subroutine.
+pistas:
+- es: Hay dos que avanzan una instrucción.
+  en: There are two that move on one instruction.
+explicacion:
+  es: Ver [[depurar-con-gdb]].
+  en: See [[depurar-con-gdb]].

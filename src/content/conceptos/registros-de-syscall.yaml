@@ -1,0 +1,9 @@
+nombre: { es: "Registros de syscall", en: "Registers of syscall" }
+tipo: regla
+definicion:
+  es: "El número va en rax; los parámetros, en rdi, rsi, rdx, r10, r8 y r9; el resultado, en rax. Se pierden rcx y r11."
+  en: "The number goes in rax; the parameters, in rdi, rsi, rdx, r10, r8 and r9; the result, in rax. rcx and r11 are lost."
+relacionados: [llamadas-mas-usadas, pasar-parametros]
+errores:
+  - es: "Poner el cuarto parámetro en rcx."
+    en: "Putting the fourth parameter in rcx."

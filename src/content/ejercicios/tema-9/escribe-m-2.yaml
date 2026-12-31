@@ -1,0 +1,45 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- llamadas-mas-usadas
+- registros-de-syscall
+enunciado:
+  es: Escribe `void linea(char c, int n)`, que escribe `n` veces el carácter `c` (n ≥ 0), con `syscall`.
+  en: Write `void linea(char c, int n)`, which writes the character `c` `n` times (n ≥ 0), with `syscall`.
+inicio:
+  es: "linea:\n        ; escribe aquí\n        ret\n"
+  en: "linea:\n        ; write here\n        ret\n"
+solucion:
+  es: "linea:  push rbx\n        mov ebx, esi\n        push rdi                ; el carácter, en la pila\n\
+    otra:   test ebx, ebx\n        jle fin\n        mov eax, 1\n        mov edi, 1\n        mov rsi, rsp\n\
+    \        mov edx, 1\n        syscall\n        dec ebx\n        jmp otra\nfin:    pop rdi\n       \
+    \ pop rbx\n        ret\n"
+  en: "linea:  push rbx\n        mov ebx, esi\n        push rdi                ; the character, on the\
+    \ stack\notra:   test ebx, ebx\n        jle fin\n        mov eax, 1\n        mov edi, 1\n        mov\
+    \ rsi, rsp\n        mov edx, 1\n        syscall\n        dec ebx\n        jmp otra\nfin:    pop rdi\n\
+    \        pop rbx\n        ret\n"
+casos:
+- args:
+  - 42
+  - 4
+  espera:
+    salida: '****'
+- args:
+  - 61
+  - 1
+  espera:
+    salida: '='
+- args:
+  - 120
+  - 0
+  espera:
+    salida: ''
+subrutina: linea
+pistas:
+- es: '`write` necesita una dirección: guarda el carácter en la pila.'
+  en: '`write` needs an address: store the character on the stack.'
+- es: '`syscall` estropea `rcx` y `r11`.'
+  en: '`syscall` ruins `rcx` and `r11`.'
+explicacion:
+  es: La cima, `rsp`, es la dirección del carácter. Ver [[registros-de-syscall]].
+  en: The top, `rsp`, is the address of the character. See [[registros-de-syscall]].

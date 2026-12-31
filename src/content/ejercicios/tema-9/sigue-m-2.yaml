@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- texto-a-numero
+- push-y-pop
+enunciado:
+  es: ¿Qué número queda en `edi` al final? En decimal, con signo.
+  en: What number is left in `edi` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov eax, 5073\n        mov ebx, 10\n        xor edi, edi\notra:   xor edx, edx\n    \
+      \    div ebx\n        add edi, edx\n        test eax, eax\n        jnz otra"
+    en: "        mov eax, 5073\n        mov ebx, 10\n        xor edi, edi\notra:   xor edx, edx\n    \
+      \    div ebx\n        add edi, edx\n        test eax, eax\n        jnz otra"
+base: 10
+solucion: '15'
+pistas:
+- es: Los restos de dividir entre 10 son las cifras.
+  en: The remainders of dividing by 10 are the digits.
+explicacion:
+  es: 3 + 7 + 0 + 5 = 15. Ver [[texto-a-numero]].
+  en: 3 + 7 + 0 + 5 = 15. See [[texto-a-numero]].

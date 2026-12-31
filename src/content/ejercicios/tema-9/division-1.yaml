@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- texto-a-numero
+enunciado:
+  es: Para escribir 836 se divide entre 10 una y otra vez. Completa.
+  en: To write 836, divide by 10 again and again. Complete it.
+columnas:
+- es: Vuelta
+  en: Iteration
+- es: Cociente
+  en: Quotient
+- es: Resto
+  en: Remainder
+- es: Código del carácter
+  en: Character code
+filas:
+- - '1'
+  - ?83
+  - ?6
+  - ?54
+- - '2'
+  - ?8
+  - ?3
+  - ?51
+- - '3'
+  - ?0
+  - ?8
+  - ?56
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Al resto se le suma '0', que es 48.
+  en: '''0'', which is 48, is added to the remainder.'
+explicacion:
+  es: 'Las cifras salen al revés: 6, 3, 8. Ver [[texto-a-numero]].'
+  en: 'The digits come out backwards: 6, 3, 8. See [[texto-a-numero]].'

@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: ¿Qué escribe en la pantalla?
+  en: What does it write on the screen?
+figura:
+  codigo:
+    es: "section .data\nt: db 'Marea alta'\nsection .text\nglobal _start\n_start: mov eax, 1\n       \
+      \ mov edi, 1\n        mov rsi, t\n        mov edx, 5\n        syscall\n        mov eax, 60\n   \
+      \     xor edi, edi\n        syscall"
+    en: "section .data\nt: db 'Marea alta'\nsection .text\nglobal _start\n_start: mov eax, 1\n       \
+      \ mov edi, 1\n        mov rsi, t\n        mov edx, 5\n        syscall\n        mov eax, 60\n   \
+      \     xor edi, edi\n        syscall"
+respuestas:
+  es:
+  - Marea
+  en:
+  - Marea
+pistas:
+- es: ¿Cuántos bytes se escriben?
+  en: How many bytes are written?
+explicacion:
+  es: Con `rdx` = 5 solo sale "Marea". Ver [[llamadas-mas-usadas]].
+  en: With `rdx` = 5 only "Marea" comes out. See [[llamadas-mas-usadas]].

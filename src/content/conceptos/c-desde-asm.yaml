@@ -1,0 +1,9 @@
+nombre: { es: "Llamar a C desde ensamblador", en: "Calling C from assembly" }
+tipo: metodo
+definicion:
+  es: "extern declara la función. Antes de call, los parámetros en sus registros y la pila alineada a 16."
+  en: "extern declares the function. Before call, the parameters in their registers and the stack aligned to 16."
+relacionados: [pila-alineada, registros-que-se-conservan, llamar-a-printf]
+errores:
+  - es: "Olvidar el 0 final del texto."
+    en: "Forgetting the final 0 of the text."

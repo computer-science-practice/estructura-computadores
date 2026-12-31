@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- c-desde-asm
+enunciado:
+  es: '`puts` recibe la dirección de `db "Fin"`, sin el 0. ¿Qué escribe?'
+  en: '`puts` receives the address of `db "Fin"`, without the 0. What does it write?'
+opciones:
+- texto:
+    es: Nada, da un error
+    en: Nothing, it gives an error
+  porque:
+    es: No hay forma de detectarlo.
+    en: There is no way to detect it.
+- texto:
+    es: Solo las tres letras de "Fin"
+    en: Only the three letters of "Fin"
+  porque:
+    es: No sabe dónde acaba.
+    en: It does not know where it ends.
+- texto:
+    es: '"Fin" y más cosas, hasta un 0'
+    en: '"Fin" and more, up to a 0'
+  correcta: true
+  porque:
+    es: Las funciones de C buscan el 0.
+    en: C functions look for the 0.
+- texto:
+    es: '"Fin" y un 0'
+    en: '"Fin" and a 0'
+  porque:
+    es: El 0 no está en ningún sitio.
+    en: The 0 is nowhere.
+pistas:
+- es: ¿Cómo sabe una función de C dónde acaba un texto?
+  en: How does a C function know where a text ends?
+explicacion:
+  es: Ver [[c-desde-asm]] y [[recorrer-un-texto]].
+  en: See [[c-desde-asm]] and [[recorrer-un-texto]].

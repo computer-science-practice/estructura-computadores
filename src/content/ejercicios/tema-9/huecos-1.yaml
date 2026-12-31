@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: Completa para escribir el mensaje en la pantalla.
+  en: Complete it to write the message on the screen.
+codigo: "section .data\nt:      db 'Listo'\nsection .text\nglobal _start\n_start: mov eax, <<1>>\n   \
+  \     mov edi, <<1>>\n        mov <<rsi>>, t\n        mov edx, <<5>>\n        <<syscall>>\n        mov\
+  \ eax, 60\n        xor edi, edi\n        syscall"
+casos:
+- espera:
+    salida: Listo
+pistas:
+- es: '`write`, pantalla, dirección, cuántos.'
+  en: '`write`, screen, address, how many.'
+explicacion:
+  es: '`write` es la llamada 1. Ver [[llamadas-mas-usadas]].'
+  en: '`write` is call 1. See [[llamadas-mas-usadas]].'

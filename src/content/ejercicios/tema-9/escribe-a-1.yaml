@@ -1,0 +1,131 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- texto-a-numero
+enunciado:
+  es: Escribe `int aTexto(unsigned n, char *t)`, que deja en `t` las cifras de `n` en decimal, con un
+    0 al final, y devuelve cuántas cifras son.
+  en: Write `int aTexto(unsigned n, char *t)`, which leaves in `t` the digits of `n` in decimal, with
+    a 0 at the end, and returns how many digits there are.
+inicio:
+  es: "aTexto:\n        ; escribe aquí\n        ret\n"
+  en: "aTexto:\n        ; write here\n        ret\n"
+solucion:
+  es: "aTexto: mov eax, edi\n        mov r8d, 10\n        xor ecx, ecx\ncifra:  xor edx, edx\n       \
+    \ div r8d\n        add edx, '0'\n        push rdx\n        inc ecx\n        test eax, eax\n      \
+    \  jnz cifra\n        mov eax, ecx\nsaca:   pop rdx\n        mov [rsi], dl\n        inc rsi\n    \
+    \    dec ecx\n        jnz saca\n        mov byte [rsi], 0\n        ret\n"
+  en: "aTexto: mov eax, edi\n        mov r8d, 10\n        xor ecx, ecx\ncifra:  xor edx, edx\n       \
+    \ div r8d\n        add edx, '0'\n        push rdx\n        inc ecx\n        test eax, eax\n      \
+    \  jnz cifra\n        mov eax, ecx\nsaca:   pop rdx\n        mov [rsi], dl\n        inc rsi\n    \
+    \    dec ecx\n        jnz saca\n        mov byte [rsi], 0\n        ret\n"
+casos:
+- args:
+  - 0
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    devuelve: 1
+    args:
+      '1':
+        db:
+        - 48
+        - 0
+- args:
+  - 8
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    devuelve: 1
+    args:
+      '1':
+        db:
+        - 56
+        - 0
+- args:
+  - 950
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    devuelve: 3
+    args:
+      '1':
+        db:
+        - 57
+        - 53
+        - 48
+        - 0
+- args:
+  - 4294967295
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    devuelve: 10
+    args:
+      '1':
+        db:
+        - 52
+        - 50
+        - 57
+        - 52
+        - 57
+        - 54
+        - 55
+        - 50
+        - 57
+        - 53
+        - 0
+subrutina: aTexto
+devuelve: 4
+pistas:
+- es: Divide entre 10 y mete las cifras en la pila.
+  en: Divide by 10 and push the digits onto the stack.
+- es: 'Usa un bucle que haga al menos una vuelta: el 0 tiene una cifra.'
+  en: 'Use a loop with at least one iteration: 0 has one digit.'
+explicacion:
+  es: La pila devuelve las cifras en el orden en que se leen. Ver [[texto-a-numero]].
+  en: The stack gives the digits back in reading order. See [[texto-a-numero]].

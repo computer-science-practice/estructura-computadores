@@ -1,0 +1,328 @@
+---
+title: 'Tema 9. Unir C y ensamblador, y llamar al sistema'
+description: 'Llamar a ensamblador desde C y a C desde ensamblador, leer lo que genera el compilador y pedir cosas a Linux con syscall: leer, escribir, abrir y acabar.'
+sidebar:
+  label: '9. Unir C y ensamblador, y llamar al sistema'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Casi nadie escribe un programa entero en ensamblador. Lo normal es escribirlo en C y dejar en ensamblador unas pocas subrutinas. Como los dos siguen el mismo convenio de llamada, encajan sin más.
+
+## C que llama a ensamblador
+
+<Explica concepto="asm-desde-c">
+
+
+Hacen falta dos cosas:
+
+- En ensamblador, `global` deja que se vea la subrutina desde fuera.
+- En C, un **prototipo** dice qué recibe y qué devuelve.
+
+```c
+#include <stdio.h>
+int suma(int v[], int n);          // está en suma.asm
+
+int main(void) {
+    int puntos[3] = {120, 80, 300};
+    printf("%d\n", suma(puntos, 3));
+    return 0;
+}
+```
+
+```asm
+section .text
+global suma
+suma:   xor eax, eax
+        xor ecx, ecx
+otra:   cmp ecx, esi
+        jge fin
+        add eax, [rdi + rcx*4]
+        inc ecx
+        jmp otra
+fin:    ret
+```
+
+El compilador cree lo que diga el prototipo. Si no coincide con la subrutina, no avisa: el resultado sale mal.
+
+
+</Explica>
+
+<Explica concepto="compilar-c-y-asm">
+
+
+Cada archivo se traduce por su lado y `gcc` los enlaza:
+
+```text
+nasm -f elf64 suma.asm
+gcc principal.c suma.o -o programa
+./programa
+```
+
+Aquí **no hay `_start`**: lo pone la biblioteca de C, que prepara el programa y llama a `main`. Al volver de `main`, lo que devuelve es el código de salida.
+
+
+</Explica>
+
+<Explica concepto="tipos-de-c-en-registros">
+
+
+Qué parte del registro usa cada tipo, como parámetro y como resultado:
+
+| Tipo de C | Bytes | Primer parámetro | Resultado |
+|---|---|---|---|
+| `char` | 1 | `dil` | `al` |
+| `short` | 2 | `di` | `ax` |
+| `int` | 4 | `edi` | `eax` |
+| `long` | 8 | `rdi` | `rax` |
+| puntero | 8 | `rdi` | `rax` |
+
+Los números con decimales van en otros registros, `xmm0`, `xmm1`…, que no se usan en este curso.
+
+
+</Explica>
+
+## Ensamblador que llama a C
+
+<Explica concepto="c-desde-asm">
+
+
+`extern` avisa de que una etiqueta está en otro archivo. Con eso se puede llamar a cualquier función de C, también a las de la biblioteca:
+
+```asm
+extern puts
+section .data
+texto:  db "Fin de la partida", 0
+
+section .text
+global main
+main:   sub rsp, 8               ; alinea la pila
+        mov rdi, texto
+        call puts
+        xor eax, eax             ; return 0;
+        add rsp, 8
+        ret
+```
+
+Tres cosas que recordar: los textos acaban en 0, la pila va alineada a 16 y la función puede cambiar todos los registros que no se conservan.
+
+Al usar direcciones fijas, como `mov rdi, texto`, se enlaza con `gcc -no-pie`.
+
+
+</Explica>
+
+<Explica concepto="llamar-a-printf">
+
+
+`printf` admite un número **variable** de parámetros. En esas funciones, `al` dice cuántos registros de decimales se usan. Sin decimales, 0:
+
+```asm
+        mov rdi, formato         ; "Nivel %d\n"
+        mov esi, 4
+        xor eax, eax
+        call printf
+```
+
+
+</Explica>
+
+## Lo que escribe el compilador
+
+<Explica concepto="ver-el-ensamblador">
+
+
+`gcc -S -masm=intel programa.c` deja en `programa.s` el ensamblador que ha generado. `objdump -d -M intel programa` lo saca de un ejecutable ya hecho.
+
+Con `-O0` traduce línea a línea y guarda todas las variables en la pila. Con **`-O2`** optimiza: usa registros, quita lo que sobra y reordena.
+
+
+</Explica>
+
+<Explica concepto="leer-codigo-optimizado">
+
+
+Trucos que aparecen a menudo con `-O2`:
+
+| Se ve | Es |
+|---|---|
+| `xor eax, eax` | poner a 0 |
+| `lea rax, [rdi + rdi*4 + 10]` | una cuenta: 5a + 10 |
+| `test edi, edi` | comparar con 0 |
+| `cmovge eax, esi` | un `if` sin salto |
+| `imul` por un número raro y `shr` | una división entre una constante |
+| `jmp f` al final | `return f(…);` |
+
+Por ejemplo, `return a > b ? a : b;` se queda en:
+
+```asm
+cmp esi, edi
+mov eax, edi
+cmovge eax, esi
+ret
+```
+
+`mov` no cambia los indicadores: por eso puede ir entre `cmp` y `cmovge`.
+
+
+</Explica>
+
+## Llamar al sistema
+
+<Explica concepto="llamada-al-sistema">
+
+
+Un programa no puede leer el teclado, escribir en la pantalla ni abrir un archivo por su cuenta: se lo **pide al sistema operativo**. Esa petición es una **llamada al sistema**, y en x86-64 se hace con la instrucción `syscall`.
+
+`syscall` no salta a una dirección del programa. El procesador pasa a **modo núcleo**, con más permisos, y sigue en un punto que el sistema fijó al arrancar. Cuando acaba, el programa continúa en la instrucción siguiente.
+
+
+</Explica>
+
+<Explica concepto="registros-de-syscall">
+
+
+| Para qué | Registro |
+|---|---|
+| número de la llamada | `rax` |
+| parámetros | `rdi` `rsi` `rdx` `r10` `r8` `r9` |
+| resultado | `rax` |
+
+Se parece al convenio de C, con una diferencia: el **cuarto** parámetro va en `r10`, no en `rcx`. El motivo es que `syscall` usa `rcx` y `r11` para sí: su contenido se pierde. Los demás registros quedan como estaban.
+
+
+</Explica>
+
+<Explica concepto="llamadas-mas-usadas">
+
+
+Algunas llamadas de Linux en x86-64:
+
+| `rax` | Nombre | `rdi` | `rsi` | `rdx` |
+|---|---|---|---|---|
+| 0 | `read` | de dónde | dirección | cuántos bytes, como mucho |
+| 1 | `write` | adónde | dirección | cuántos bytes |
+| 2 | `open` | dirección del nombre | modo | permisos |
+| 3 | `close` | archivo | | |
+| 60 | `exit` | código de salida | | |
+
+Los números son de Linux para este procesador. En ARM son otros, y en Windows no se usan directamente.
+
+
+</Explica>
+
+<Explica concepto="descriptores">
+
+
+Un archivo abierto se identifica con un número, su **descriptor**. Al empezar, un programa ya tiene tres:
+
+| 0 | 1 | 2 |
+|---|---|---|
+| entrada (teclado) | salida (pantalla) | errores (pantalla) |
+
+`open` devuelve el siguiente libre, normalmente 3.
+
+
+</Explica>
+
+<Explica concepto="leer-del-teclado">
+
+
+`read` espera a que se escriba una línea y devuelve en `rax` **cuántos bytes** ha leído, con el salto de línea incluido:
+
+```asm
+section .bss
+buzon:  resb 16
+section .text
+global _start
+_start: xor eax, eax             ; read
+        xor edi, edi             ; teclado
+        mov rsi, buzon
+        mov edx, 16
+        syscall                  ; rax = bytes leídos
+        mov edx, eax             ; los mismos que se escriben
+        mov eax, 1
+        mov edi, 1
+        mov rsi, buzon
+        syscall
+        mov eax, 60
+        xor edi, edi
+        syscall
+```
+
+Un 0 significa que no hay más. Y lo leído son **caracteres**: "12" son los bytes 0x31 y 0x32, no el número 12.
+
+
+</Explica>
+
+<Explica concepto="texto-a-numero">
+
+
+Para pasar cifras a un número se recorre el texto con **n = 10n + cifra**:
+
+```asm
+        xor eax, eax
+otra:   movzx ecx, byte [rsi]
+        sub ecx, '0'
+        cmp ecx, 9
+        ja  fin                  ; no es una cifra
+        imul eax, eax, 10
+        add eax, ecx
+        inc rsi
+        jmp otra
+fin:
+```
+
+Para lo contrario se divide entre 10 una y otra vez. Los restos son las cifras, de la última a la primera, y la pila les da la vuelta.
+
+
+</Explica>
+
+<Explica concepto="errores-del-sistema">
+
+
+Si algo falla, `rax` vuelve con un número **negativo**, de −1 a −4095, que dice el motivo. Abrir un archivo que no existe da −2.
+
+En C, las funciones de la biblioteca devuelven −1 y dejan el motivo, ya en positivo, en la variable `errno`.
+
+```asm
+        syscall
+        test rax, rax
+        js  error
+```
+
+
+</Explica>
+
+<Explica concepto="biblioteca-o-sistema">
+
+
+`printf` no es una llamada al sistema: es una función normal que prepara el texto y, al final, hace una con `write`.
+
+Una llamada al sistema cuesta **mucho más** que llamar a una función, porque hay que entrar en el núcleo y volver. Por eso la biblioteca junta varios textos en la memoria y los escribe de una vez.
+
+
+</Explica>
+
+## Encontrar un fallo
+
+<Explica concepto="depurar-con-gdb">
+
+
+`gdb` ejecuta el programa de verdad y lo para donde se le diga:
+
+| Orden | Qué hace |
+|---|---|
+| `break suma` | se parará al llegar a `suma` |
+| `run` | empieza |
+| `stepi`, `nexti` | una instrucción; `nexti` no entra en los `call` |
+| `info registers` | enseña los registros |
+| `x/4dw $rdi` | enseña 4 enteros de 4 bytes desde `rdi` |
+| `continue` | sigue hasta la próxima parada |
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 9](../../ejercicios/tema-9/) escribes subrutinas para C, lees ensamblador hecho por el compilador y usas `read` y `write`. En la página solo funcionan las llamadas 0, 1 y 60; las demás, en tu ordenador. Con este tema acaba la parte de programar: el segundo de los [proyectos](../../proyectos/) la reúne entera.

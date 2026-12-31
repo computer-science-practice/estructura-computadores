@@ -1,0 +1,53 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- asm-desde-c
+- recorrer-un-texto
+enunciado:
+  es: 'Escribe `int palabras(char *t)`, que cuenta las palabras de un texto: grupos de caracteres separados
+    por uno o más espacios.'
+  en: 'Write `int palabras(char *t)`, which counts the words in a text: groups of characters separated
+    by one or more spaces.'
+inicio:
+  es: "palabras:\n        ; escribe aquí\n        ret\n"
+  en: "palabras:\n        ; write here\n        ret\n"
+solucion:
+  es: "palabras:\n        xor eax, eax\n        mov cl, ' '             ; el carácter anterior\notra:\
+    \   mov dl, [rdi]\n        test dl, dl\n        jz  fin\n        cmp dl, ' '\n        je  paso\n \
+    \       cmp cl, ' '\n        jne paso\n        inc eax                 ; empieza una palabra\npaso:\
+    \   mov cl, dl\n        inc rdi\n        jmp otra\nfin:    ret\n"
+  en: "palabras:\n        xor eax, eax\n        mov cl, ' '             ; the previous character\notra:\
+    \   mov dl, [rdi]\n        test dl, dl\n        jz  fin\n        cmp dl, ' '\n        je  paso\n \
+    \       cmp cl, ' '\n        jne paso\n        inc eax                 ; a word starts\npaso:   mov\
+    \ cl, dl\n        inc rdi\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - txt: una ficha roja
+  espera:
+    devuelve: 3
+- args:
+  - txt: '  dos   '
+  espera:
+    devuelve: 1
+- args:
+  - txt: ''
+  espera:
+    devuelve: 0
+- args:
+  - txt: a
+  espera:
+    devuelve: 1
+- args:
+  - txt: 'x y '
+  espera:
+    devuelve: 2
+subrutina: palabras
+devuelve: 4
+pistas:
+- es: Una palabra empieza donde hay una letra y antes había un espacio.
+  en: A word starts where there is a letter and before it there was a space.
+- es: Haz como si hubiera un espacio delante del texto.
+  en: Act as if there were a space before the text.
+explicacion:
+  es: Contar principios evita el lío de los espacios seguidos. Ver [[recorrer-un-texto]].
+  en: Counting starts avoids the trouble with repeated spaces. See [[recorrer-un-texto]].

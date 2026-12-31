@@ -1,0 +1,6 @@
+nombre: { es: "Depurar con gdb", en: "Debugging with gdb" }
+tipo: metodo
+definicion:
+  es: "Ejecuta el programa por partes: break pone una parada, stepi avanza una instrucción e info registers enseña los registros."
+  en: "It runs the program in parts: break sets a stop, stepi moves on one instruction and info registers shows the registers."
+relacionados: [seguir-un-programa]

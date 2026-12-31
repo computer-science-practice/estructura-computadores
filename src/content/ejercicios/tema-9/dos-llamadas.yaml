@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registros-que-se-conservan
+- c-desde-asm
+enunciado:
+  es: Una subrutina en ensamblador funciona sola, pero al llamar entre medias a `printf` para ver un valor
+    empieza a dar resultados raros. ¿Qué es lo más probable?
+  en: An assembly subroutine works on its own, but when `printf` is called in the middle to look at a
+    value, it starts giving odd results. What is most likely?
+opciones:
+- texto:
+    es: Tiene datos en registros que `printf` puede cambiar
+    en: It has data in registers that `printf` may change
+  correcta: true
+  porque:
+    es: '`rcx`, `rdx`, `rsi`, `rdi`, `r8` a `r11` y `rax` se pueden perder.'
+    en: '`rcx`, `rdx`, `rsi`, `rdi`, `r8` to `r11` and `rax` may be lost.'
+- texto:
+    es: '`printf` no se puede usar desde ensamblador'
+    en: '`printf` cannot be used from assembly'
+  porque:
+    es: Se puede, con `extern`.
+    en: It can, with `extern`.
+- texto:
+    es: Falta un `syscall` después
+    en: A `syscall` is missing afterwards
+  porque:
+    es: '`printf` ya lo hace por dentro.'
+    en: '`printf` already does it inside.'
+- texto:
+    es: '`printf` borra la sección de datos'
+    en: '`printf` erases the data section'
+  porque:
+    es: No la toca.
+    en: It does not touch it.
+pistas:
+- es: Compara los registros antes y después de la llamada.
+  en: Compare the registers before and after the call.
+explicacion:
+  es: Con `gdb` se ven los valores sin cambiar el programa. Ver [[registros-que-se-conservan]].
+  en: '`gdb` shows the values without changing the program. See [[registros-que-se-conservan]].'

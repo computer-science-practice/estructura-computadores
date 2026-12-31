@@ -1,0 +1,37 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- errores-del-sistema
+enunciado:
+  es: 'Completa: si `rax` es un error (negativo), deja en `rbx` el motivo en positivo; si no, un 0.'
+  en: 'Complete it: if `rax` is an error (negative), leave the reason in `rbx` as a positive number; otherwise,
+    a 0.'
+codigo: "        xor ebx, ebx\n        test rax, <<rax>>\n        <<jns|jge>> bien\n        mov rbx, rax\n\
+  \        <<neg>> rbx\nbien:   nop"
+casos:
+- registros:
+    rax: -2
+  espera:
+    registros:
+      rbx: 2
+- registros:
+    rax: 3
+  espera:
+    registros:
+      rbx: 0
+- registros:
+    rax: 0
+  espera:
+    registros:
+      rbx: 0
+- registros:
+    rax: -13
+  espera:
+    registros:
+      rbx: 13
+pistas:
+- es: Mira el signo y cámbialo.
+  en: Look at the sign and change it.
+explicacion:
+  es: Es lo que hace la biblioteca de C para dejar el motivo en `errno`. Ver [[errores-del-sistema]].
+  en: It is what the C library does to leave the reason in `errno`. See [[errores-del-sistema]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-de-syscall
+enunciado:
+  es: Un bucle que cuenta con `rcx` escribe una letra en cada vuelta con `syscall`, y no para nunca. ¿Por
+    qué?
+  en: A loop that counts with `rcx` writes a letter on each iteration with `syscall`, and never stops.
+    Why?
+opciones:
+- texto:
+    es: '`syscall` cambia `rcx`'
+    en: '`syscall` changes `rcx`'
+  correcta: true
+  porque:
+    es: Guarda ahí la dirección de vuelta.
+    en: It stores the return address there.
+- texto:
+    es: '`write` devuelve en `rcx`'
+    en: '`write` returns in `rcx`'
+  porque:
+    es: Devuelve en `rax`.
+    en: It returns in `rax`.
+- texto:
+    es: '`syscall` pone todos los registros a 0'
+    en: '`syscall` sets all the registers to 0'
+  porque:
+    es: Solo se pierden `rcx` y `r11`, y `rax` lleva el resultado.
+    en: Only `rcx` and `r11` are lost, and `rax` holds the result.
+- texto:
+    es: El sistema vuelve al principio del bucle
+    en: The system goes back to the start of the loop
+  porque:
+    es: Vuelve a la instrucción siguiente.
+    en: It goes back to the next instruction.
+pistas:
+- es: ¿Qué dos registros usa `syscall` para sí?
+  en: Which two registers does `syscall` use for itself?
+explicacion:
+  es: Con `ebx` funciona. Ver [[registros-de-syscall]].
+  en: With `ebx` it works. See [[registros-de-syscall]].

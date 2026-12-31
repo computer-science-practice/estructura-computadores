@@ -1,0 +1,39 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: Completa `n / 10` sin signo, sin dividir, como lo hace `gcc -O2`.
+  en: Complete unsigned `n / 10`, without dividing, as `gcc -O2` does.
+codigo: "f:      mov eax, <<edi>>\n        mov edx, 3435973837\n        <<imul>> rax, <<rdx>>\n      \
+  \  <<shr>> rax, <<35>>\n        ret"
+c: "unsigned f(unsigned n) {\n    return n / 10;\n}"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - 9
+  espera:
+    devuelve: 0
+- args:
+  - 10
+  espera:
+    devuelve: 1
+- args:
+  - 12345
+  espera:
+    devuelve: 1234
+- args:
+  - 4294967295
+  espera:
+    devuelve: 429496729
+pistas:
+- es: 3 435 973 837 ≈ 2³⁵ / 10.
+  en: 3,435,973,837 ≈ 2³⁵ / 10.
+explicacion:
+  es: '`mov eax, edi` limpia la mitad alta: el producto cabe en 64 bits. Ver [[leer-codigo-optimizado]].'
+  en: '`mov eax, edi` clears the upper half: the product fits in 64 bits. See [[leer-codigo-optimizado]].'

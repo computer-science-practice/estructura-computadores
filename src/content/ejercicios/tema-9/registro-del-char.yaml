@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-c-en-registros
+enunciado:
+  es: '`int f(char c)`. ¿Dónde llega `c`?'
+  en: '`int f(char c)`. Where does `c` arrive?'
+opciones:
+- texto:
+    es: En `sil`
+    en: In `sil`
+  porque:
+    es: Sería el segundo parámetro.
+    en: That would be the second parameter.
+- texto:
+    es: En `al`
+    en: In `al`
+  porque:
+    es: Ahí se devuelve un `char`.
+    en: That is where a `char` is returned.
+- texto:
+    es: En la pila
+    en: On the stack
+  porque:
+    es: Solo a partir del séptimo.
+    en: Only from the seventh on.
+- texto:
+    es: En `dil`
+    en: In `dil`
+  correcta: true
+  porque:
+    es: Es el primer byte de `rdi`.
+    en: It is the first byte of `rdi`.
+pistas:
+- es: Un `char` es 1 byte.
+  en: A `char` is 1 byte.
+explicacion:
+  es: Ver [[tipos-de-c-en-registros]].
+  en: See [[tipos-de-c-en-registros]].

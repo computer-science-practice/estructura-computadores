@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- registros-de-syscall
+enunciado:
+  es: 'Completa: escribe `edi` puntos seguidos (al menos uno). El contador tiene que sobrevivir a `syscall`.'
+  en: 'Complete it: write `edi` dots in a row (at least one). The counter must survive `syscall`.'
+codigo: "puntos: push rbx\n        mov <<ebx>>, edi\notra:   mov eax, 1\n        mov edi, 1\n        mov\
+  \ rsi, <<p>>\n        mov edx, <<1>>\n        syscall\n        dec <<ebx>>\n        jnz otra\n     \
+  \   pop <<rbx>>\n        ret\nsection .data\np:      db '.'"
+subrutina: puntos
+casos:
+- args:
+  - 3
+  espera:
+    salida: '...'
+- args:
+  - 1
+  espera:
+    salida: '.'
+pistas:
+- es: '`rcx` no sirve.'
+  en: '`rcx` is no use.'
+explicacion:
+  es: '`rbx` se conserva en `syscall`, pero hay que devolverlo a quien llamó. Ver [[registros-de-syscall]].'
+  en: '`rbx` is preserved by `syscall`, but it must be given back to the caller. See [[registros-de-syscall]].'

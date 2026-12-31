@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- errores-del-sistema
+enunciado:
+  es: Tras un `syscall` de `open`, `rax` = −2. ¿Qué ha pasado?
+  en: After an `open` `syscall`, `rax` = −2. What has happened?
+opciones:
+- texto:
+    es: Se han abierto 2 archivos
+    en: 2 files have been opened
+  porque:
+    es: '`open` abre uno.'
+    en: '`open` opens one.'
+- texto:
+    es: 'Ha fallado: el archivo no existe'
+    en: 'It has failed: the file does not exist'
+  correcta: true
+  porque:
+    es: Un número negativo pequeño es un motivo de error.
+    en: A small negative number is an error reason.
+- texto:
+    es: Se ha abierto con el descriptor 2
+    en: It has been opened with descriptor 2
+  porque:
+    es: Un descriptor nunca es negativo.
+    en: A descriptor is never negative.
+- texto:
+    es: Se han leído 2 bytes
+    en: 2 bytes have been read
+  porque:
+    es: '`open` no lee.'
+    en: '`open` does not read.'
+pistas:
+- es: ¿Puede ser negativo un descriptor?
+  en: Can a descriptor be negative?
+explicacion:
+  es: Ver [[errores-del-sistema]].
+  en: See [[errores-del-sistema]].

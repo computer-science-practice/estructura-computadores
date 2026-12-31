@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- asm-desde-c
+- valor-o-direccion
+enunciado:
+  es: Completa la subrutina para C, que suma `b` a la variable que señala `p`.
+  en: Complete the subroutine for C, which adds `b` to the variable that `p` points to.
+codigo: "<<global>> suma_a\nsuma_a: add [<<rdi>>], <<rsi>>\n        ret"
+c: "void suma_a(long *p, long b) {\n    *p += b;\n}"
+subrutina: suma_a
+casos:
+- args:
+  - dq:
+    - 100
+  - 20
+  espera:
+    args:
+      '0':
+        dq:
+        - 120
+- args:
+  - dq:
+    - 0
+  - -3
+  espera:
+    args:
+      '0':
+        dq:
+        - -3
+pistas:
+- es: ¿Qué hace visible la etiqueta desde C?
+  en: What makes the label visible from C?
+explicacion:
+  es: 'Los dos parámetros son de 64 bits: un puntero y un `long`. Ver [[asm-desde-c]].'
+  en: 'Both parameters are 64-bit: a pointer and a `long`. See [[asm-desde-c]].'

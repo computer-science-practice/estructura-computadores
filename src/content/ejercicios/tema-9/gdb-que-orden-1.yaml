@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- depurar-con-gdb
+enunciado:
+  es: '`suma` recibe en `rdi` un vector de `int` y falla. En `gdb`, parado al principio de `suma`, ¿cómo
+    se ven sus tres primeros elementos?'
+  en: '`suma` receives an array of `int` in `rdi` and fails. In `gdb`, stopped at the start of `suma`,
+    how do you see its first three elements?'
+opciones:
+- texto:
+    es: '`stepi 3`'
+    en: '`stepi 3`'
+  porque:
+    es: Avanza tres instrucciones.
+    en: It moves on three instructions.
+- texto:
+    es: '`info registers rdi`'
+    en: '`info registers rdi`'
+  porque:
+    es: Enseña la dirección, no lo que hay en ella.
+    en: It shows the address, not what is in it.
+- texto:
+    es: '`x/3dw $rdi`'
+    en: '`x/3dw $rdi`'
+  correcta: true
+  porque:
+    es: 3 datos, en decimal, de 4 bytes.
+    en: 3 values, in decimal, 4 bytes each.
+- texto:
+    es: '`break rdi`'
+    en: '`break rdi`'
+  porque:
+    es: '`break` pone paradas.'
+    en: '`break` sets stops.'
+pistas:
+- es: '`x` mira la memoria.'
+  en: '`x` looks at memory.'
+explicacion:
+  es: '`d` es decimal y `w`, 4 bytes. Ver [[depurar-con-gdb]].'
+  en: '`d` is decimal and `w`, 4 bytes. See [[depurar-con-gdb]].'

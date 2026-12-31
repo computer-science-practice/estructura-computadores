@@ -1,0 +1,35 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- leer-del-teclado
+- llamadas-mas-usadas
+enunciado:
+  es: 'Se escribe `tablero` y se pulsa Intro.
+
+
+    ¿Qué escribe en la pantalla?'
+  en: '`tablero` is typed and Enter is pressed.
+
+
+    What does it write on the screen?'
+figura:
+  codigo:
+    es: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n\
+      \        xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        lea edx,\
+      \ [rax - 3]\n        mov eax, 1\n        mov edi, 1\n        mov rsi, t + 2\n        syscall\n \
+      \       mov eax, 60\n        xor edi, edi\n        syscall"
+    en: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n\
+      \        xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        lea edx,\
+      \ [rax - 3]\n        mov eax, 1\n        mov edi, 1\n        mov rsi, t + 2\n        syscall\n \
+      \       mov eax, 60\n        xor edi, edi\n        syscall"
+respuestas:
+  es:
+  - blero
+  en:
+  - blero
+pistas:
+- es: Escribe desde el tercer byte, y tres menos de los leídos.
+  en: It writes from the third byte, and three fewer than those read.
+explicacion:
+  es: 'Se leen 8 bytes y se escriben 5 desde el tercero: "blero". Ver [[leer-del-teclado]].'
+  en: '8 bytes are read and 5 are written from the third one: "blero". See [[leer-del-teclado]].'

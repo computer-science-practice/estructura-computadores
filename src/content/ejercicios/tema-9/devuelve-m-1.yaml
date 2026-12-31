@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Qué devuelve `f(-7)`?
+  en: What does `f(-7)` return?
+figura:
+  codigo:
+    es: "; int f(int n), hecho por gcc -O2\nf:      mov eax, edi\n        shr eax, 31\n        add eax,\
+      \ edi\n        sar eax, 1\n        ret"
+    en: "; int f(int n), made by gcc -O2\nf:      mov eax, edi\n        shr eax, 31\n        add eax,\
+      \ edi\n        sar eax, 1\n        ret"
+base: 10
+solucion: '-3'
+pistas:
+- es: '`shr` con 31 deja el bit de signo: 1 en un negativo.'
+  en: '`shr` by 31 leaves the sign bit: 1 for a negative number.'
+explicacion:
+  es: (−7 + 1) / 2 = -3. Es `n / 2`, que en C redondea hacia el cero. Ver [[leer-codigo-optimizado]].
+  en: (−7 + 1) / 2 = -3. It is `n / 2`, which in C rounds towards zero. See [[leer-codigo-optimizado]].

@@ -1,0 +1,9 @@
+nombre: { es: "Leer del teclado", en: "Reading from the keyboard" }
+tipo: metodo
+definicion:
+  es: "read (0) con rdi = 0, la dirección en rsi y el máximo en rdx. Devuelve los bytes leídos, con el salto de línea."
+  en: "read (0) with rdi = 0, the address in rsi and the maximum in rdx. It returns the bytes read, including the line break."
+relacionados: [texto-a-numero, registros-de-syscall]
+errores:
+  - es: "Usar lo leído como un número sin convertirlo."
+    en: "Using what is read as a number without converting it."

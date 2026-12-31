@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+- tipos-de-c-en-registros
+enunciado:
+  es: 'Completa `int compara(char *a, char *b)`: 0 si son iguales; si no, la diferencia de los primeros
+    caracteres distintos.'
+  en: 'Complete `int compara(char *a, char *b)`: 0 if they are equal; otherwise, the difference between
+    the first different characters.'
+codigo: "compara:\n        <<movzx>> eax, byte [rdi]\n        movzx ecx, byte [<<rsi>>]\n        cmp eax,\
+  \ ecx\n        <<jne|jnz>> fin\n        test eax, <<eax>>\n        jz  fin\n        inc rdi\n      \
+  \  inc rsi\n        jmp <<compara>>\nfin:    <<sub>> eax, ecx\n        ret"
+c: "int compara(char *a, char *b) {\n    while (*a == *b && *a != 0) { a++; b++; }\n    return *a - *b;\n\
+  }"
+subrutina: compara
+devuelve: 4
+casos:
+- args:
+  - txt: mar
+  - txt: mar
+  espera:
+    devuelve: 0
+- args:
+  - txt: mar
+  - txt: mas
+  espera:
+    devuelve: -1
+- args:
+  - txt: marea
+  - txt: mar
+  espera:
+    devuelve: 101
+- args:
+  - txt: ''
+  - txt: a
+  espera:
+    devuelve: -97
+pistas:
+- es: Se para si son distintos o si se acaba.
+  en: It stops if they differ or if the text ends.
+explicacion:
+  es: Es `strcmp`. Si uno es más corto, se compara su 0 con una letra. Ver [[recorrer-un-texto]].
+  en: It is `strcmp`. If one is shorter, its 0 is compared with a letter. See [[recorrer-un-texto]].

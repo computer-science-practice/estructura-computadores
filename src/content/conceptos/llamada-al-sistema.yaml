@@ -1,0 +1,6 @@
+nombre: { es: "Llamada al sistema", en: "System call" }
+tipo: definicion
+definicion:
+  es: "Petición de un programa al sistema operativo. En x86-64, con syscall: el procesador pasa a modo núcleo y después vuelve."
+  en: "Request from a program to the operating system. In x86-64, with syscall: the processor switches to kernel mode and then returns."
+relacionados: [registros-de-syscall, biblioteca-o-sistema, acabar-el-programa]

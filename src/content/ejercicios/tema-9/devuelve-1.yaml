@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: ¿Qué devuelve `f(6)`?
+  en: What does `f(6)` return?
+figura:
+  codigo:
+    es: "f:      lea rax, [rdi + rdi*4 + 10]\n        ret"
+    en: "f:      lea rax, [rdi + rdi*4 + 10]\n        ret"
+base: 10
+solucion: '40'
+pistas:
+- es: '`lea` hace la cuenta.'
+  en: '`lea` does the sum.'
+explicacion:
+  es: 5 · 6 + 10 = 40. Ver [[leer-codigo-optimizado]].
+  en: 5 · 6 + 10 = 40. See [[leer-codigo-optimizado]].

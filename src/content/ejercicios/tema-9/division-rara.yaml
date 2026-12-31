@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: Para `n / 10`, sin signo, `gcc -O2` escribe una multiplicación por 3 435 973 837 y `shr rax, 35`.
+    ¿Por qué?
+  en: For `n / 10`, unsigned, `gcc -O2` writes a multiplication by 3,435,973,837 and `shr rax, 35`. Why?
+opciones:
+- texto:
+    es: Así ocupa menos memoria
+    en: It takes less memory that way
+  porque:
+    es: 'Ocupa más: es por la velocidad.'
+    en: 'It takes more: it is for speed.'
+- texto:
+    es: Es más exacto que `div`
+    en: It is more accurate than `div`
+  porque:
+    es: Los dos dan el mismo cociente entero.
+    en: Both give the same integer quotient.
+- texto:
+    es: Es más rápido que dividir
+    en: It is faster than dividing
+  correcta: true
+  porque:
+    es: 3 435 973 837 / 2³⁵ es casi exactamente 1/10.
+    en: 3,435,973,837 / 2³⁵ is almost exactly 1/10.
+- texto:
+    es: '`div` no admite 32 bits'
+    en: '`div` does not accept 32 bits'
+  porque:
+    es: Sí los admite.
+    en: It does.
+pistas:
+- es: ¿Cuánto vale 3 435 973 837 / 2³⁵?
+  en: How much is 3,435,973,837 / 2³⁵?
+explicacion:
+  es: Se puede hacer cuando el divisor es una constante. Ver [[leer-codigo-optimizado]].
+  en: It can be done when the divisor is a constant. See [[leer-codigo-optimizado]].

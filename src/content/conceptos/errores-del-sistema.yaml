@@ -1,0 +1,9 @@
+nombre: { es: "Errores de una llamada al sistema", en: "Errors of a system call" }
+tipo: regla
+definicion:
+  es: "rax vuelve con un número de −1 a −4095. En C, la función da −1 y el motivo queda en errno."
+  en: "rax comes back with a number from −1 to −4095. In C, the function gives −1 and the reason is left in errno."
+relacionados: [registros-de-syscall]
+errores:
+  - es: "Usar el resultado sin mirar si es negativo."
+    en: "Using the result without checking whether it is negative."

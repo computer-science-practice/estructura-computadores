@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: 'Completa: lee una línea y la vuelve a escribir, con los mismos bytes.'
+  en: 'Complete it: read a line and write it again, with the same bytes.'
+codigo: "section .bss\nt:      resb 64\nsection .text\nglobal _start\n_start:\n        <<xor eax, eax|mov\
+  \ eax, 0>>\n        xor edi, edi\n        mov rsi, t\n        mov edx, 64\n        syscall\n       \
+  \ mov <<edx>>, eax\n        mov eax, <<1>>\n        mov edi, <<1>>\n        syscall\n        mov eax,\
+  \ 60\n        xor edi, edi\n        syscall"
+casos:
+- entrada: 'hola
+
+    '
+  espera:
+    salida: 'hola
+
+      '
+- entrada: 'dos palabras
+
+    '
+  espera:
+    salida: 'dos palabras
+
+      '
+pistas:
+- es: '`rsi` sigue valiendo lo mismo después de `syscall`.'
+  en: '`rsi` still holds the same after `syscall`.'
+explicacion:
+  es: El resultado de `read` es la longitud de `write`. Ver [[leer-del-teclado]].
+  en: The result of `read` is the length for `write`. See [[leer-del-teclado]].

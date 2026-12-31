@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: Completa para leer del teclado hasta 32 bytes en `t`. El programa acaba con el número de bytes leídos.
+  en: Complete it to read up to 32 bytes from the keyboard into `t`. The program ends with the number
+    of bytes read.
+codigo: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        mov eax, <<0>>\n\
+  \        mov edi, <<0>>\n        mov rsi, <<t>>\n        mov <<edx|rdx>>, 32\n        syscall\n    \
+  \    mov edi, <<eax>>\n        mov eax, 60\n        syscall"
+casos:
+- entrada: 'ab
+
+    '
+  espera:
+    codigo: 3
+- entrada: 'marejada
+
+    '
+  espera:
+    codigo: 9
+pistas:
+- es: '`read` es la llamada 0, y el teclado, el descriptor 0.'
+  en: '`read` is call 0, and the keyboard, descriptor 0.'
+explicacion:
+  es: El resultado vuelve en `eax`, y hay que copiarlo antes de poner el 60. Ver [[leer-del-teclado]].
+  en: The result comes back in `eax`, and it must be copied before setting the 60. See [[leer-del-teclado]].

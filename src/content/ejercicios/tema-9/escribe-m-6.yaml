@@ -1,0 +1,61 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: Escribe `int limita(int n)`, que devuelve 0 si n < 0, 255 si n > 255 y `n` en otro caso, **sin saltos**.
+  en: Write `int limita(int n)`, which returns 0 if n < 0, 255 if n > 255 and `n` otherwise, **without
+    jumps**.
+inicio:
+  es: "limita:\n        ; escribe aquí\n        ret\n"
+  en: "limita:\n        ; write here\n        ret\n"
+solucion:
+  es: "limita: xor eax, eax\n        test edi, edi\n        cmovns eax, edi\n        mov ecx, 255\n  \
+    \      cmp eax, ecx\n        cmovg eax, ecx\n        ret\n"
+  en: "limita: xor eax, eax\n        test edi, edi\n        cmovns eax, edi\n        mov ecx, 255\n  \
+    \      cmp eax, ecx\n        cmovg eax, ecx\n        ret\n"
+casos:
+- args:
+  - -5
+  espera:
+    devuelve: 0
+- args:
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - 130
+  espera:
+    devuelve: 130
+- args:
+  - 255
+  espera:
+    devuelve: 255
+- args:
+  - 1000
+  espera:
+    devuelve: 255
+subrutina: limita
+devuelve: 4
+sin:
+- jmp
+- jl
+- jg
+- jle
+- jge
+- js
+- jns
+- ja
+- jb
+- jae
+- jbe
+- je
+- jne
+- jz
+- jnz
+pistas:
+- es: Dos `cmovcc`, uno por límite.
+  en: Two `cmovcc`, one per limit.
+explicacion:
+  es: '`cmovcc` no admite constantes: el 0 y el 255 van en registros. Ver [[leer-codigo-optimizado]].'
+  en: '`cmovcc` does not accept constants: the 0 and the 255 go in registers. See [[leer-codigo-optimizado]].'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- asm-desde-c
+- ver-el-ensamblador
+enunciado:
+  es: Una subrutina escrita a mano en ensamblador tarda 9 ms; la misma función en C, 40 ms con `-O0` y
+    8 ms con `-O2`. ¿Qué conviene?
+  en: A subroutine written by hand in assembly takes 9 ms; the same function in C, 40 ms with `-O0` and
+    8 ms with `-O2`. What is the best choice?
+opciones:
+- texto:
+    es: Juntar las dos y llamar a una u otra
+    en: Join both and call one or the other
+  porque:
+    es: Dos versiones que mantener, sin ganar nada.
+    en: Two versions to maintain, with nothing gained.
+- texto:
+    es: 'Usar la de ensamblador: siempre es más rápida'
+    en: 'Use the assembly one: it is always faster'
+  porque:
+    es: Aquí no lo es.
+    en: Here it is not.
+- texto:
+    es: Dejarla en C y compilar con `-O0`
+    en: Leave it in C and compile with `-O0`
+  porque:
+    es: Es la más lenta.
+    en: It is the slowest.
+- texto:
+    es: Dejarla en C y compilar con `-O2`
+    en: Leave it in C and compile with `-O2`
+  correcta: true
+  porque:
+    es: Es más rápida, más clara y sirve en otros procesadores.
+    en: It is faster, clearer and works on other processors.
+pistas:
+- es: Compara con la versión optimizada.
+  en: Compare with the optimised version.
+explicacion:
+  es: Antes de escribir ensamblador se mira qué hace ya el compilador. Ver [[ver-el-ensamblador]].
+  en: Before writing assembly, look at what the compiler already does. See [[ver-el-ensamblador]].

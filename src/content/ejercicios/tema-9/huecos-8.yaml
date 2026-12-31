@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: 'Completa lo que haría un compilador: `return a * 9;` con una sola cuenta.'
+  en: 'Complete what a compiler would do: `return a * 9;` with a single sum.'
+codigo: "f:      <<lea>> eax, [rdi + rdi*<<8>>]\n        ret"
+c: "int f(int a) {\n    return a * 9;\n}"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 3
+  espera:
+    devuelve: 27
+- args:
+  - -2
+  espera:
+    devuelve: -18
+pistas:
+- es: 9a = a + 8a.
+  en: 9a = a + 8a.
+explicacion:
+  es: La escala puede ser 8. Ver [[leer-codigo-optimizado]].
+  en: The scale can be 8. See [[leer-codigo-optimizado]].

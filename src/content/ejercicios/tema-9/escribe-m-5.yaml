@@ -1,0 +1,57 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- asm-desde-c
+- vector-de-estructuras
+enunciado:
+  es: Escribe `long total(struct Jugador *j, int n)`, que suma los puntos de `n` jugadores. `struct Jugador
+    { long puntos; int nivel; int vidas; }`.
+  en: Write `long total(struct Jugador *j, int n)`, which adds the points of `n` players. `struct Jugador
+    { long puntos; int nivel; int vidas; }`.
+inicio:
+  es: "total:\n        ; escribe aquí\n        ret\n"
+  en: "total:\n        ; write here\n        ret\n"
+solucion:
+  es: "total:  xor eax, eax\notra:   test esi, esi\n        jle fin\n        add rax, [rdi]\n        add\
+    \ rdi, 16\n        dec esi\n        jmp otra\nfin:    ret\n"
+  en: "total:  xor eax, eax\notra:   test esi, esi\n        jle fin\n        add rax, [rdi]\n        add\
+    \ rdi, 16\n        dec esi\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - dd:
+    - 100
+    - 0
+    - 1
+    - 3
+    - 250
+    - 0
+    - 2
+    - 3
+  - 2
+  espera:
+    devuelve: 350
+- args:
+  - dd:
+    - 7
+    - 0
+    - 9
+    - 9
+  - 1
+  espera:
+    devuelve: 7
+- args:
+  - dd:
+    - 7
+    - 0
+    - 9
+    - 9
+  - 0
+  espera:
+    devuelve: 0
+subrutina: total
+pistas:
+- es: Cada jugador ocupa 16 bytes.
+  en: Each player takes 16 bytes.
+explicacion:
+  es: El puntero avanza de estructura en estructura. Ver [[vector-de-estructuras]].
+  en: The pointer moves on from structure to structure. See [[vector-de-estructuras]].

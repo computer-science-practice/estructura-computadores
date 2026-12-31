@@ -1,0 +1,9 @@
+nombre: { es: "Los tipos de C en los registros", en: "C types in registers" }
+tipo: regla
+definicion:
+  es: "char usa 1 byte del registro; short, 2; int, 4; long y los punteros, 8."
+  en: "char uses 1 byte of the register; short, 2; int, 4; long and pointers, 8."
+ejemplo:
+  es: "Un int en el primer parámetro llega en edi."
+  en: "An int as first parameter arrives in edi."
+relacionados: [pasar-parametros, partes-de-un-registro]

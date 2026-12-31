@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- texto-a-numero
+enunciado:
+  es: El texto "472" se pasa a número con n = 10n + cifra. Completa `n` después de cada carácter.
+  en: The text "472" is turned into a number with n = 10n + digit. Complete `n` after each character.
+columnas:
+- es: Carácter
+  en: Character
+- '`n`'
+filas:
+- - '''4'''
+  - ?4
+- - '''7'''
+  - ?47
+- - '''2'''
+  - ?472
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Empieza con n = 0.
+  en: Start with n = 0.
+explicacion:
+  es: 0 · 10 + 4, 4 · 10 + 7 y 47 · 10 + 2. Ver [[texto-a-numero]].
+  en: 0 · 10 + 4, 4 · 10 + 7 and 47 · 10 + 2. See [[texto-a-numero]].

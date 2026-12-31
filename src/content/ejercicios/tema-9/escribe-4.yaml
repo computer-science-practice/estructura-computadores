@@ -1,0 +1,38 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- leer-del-teclado
+enunciado:
+  es: Lee del teclado en `t`, con sitio para 16 bytes, y acaba con el **primer carácter** como código
+    de salida.
+  en: Read from the keyboard into `t`, with room for 16 bytes, and end with the **first character** as
+    exit code.
+inicio:
+  es: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n\n\
+    \        mov eax, 60\n        syscall\n"
+  en: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        ; write here\n\n\
+    \        mov eax, 60\n        syscall\n"
+solucion:
+  es: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        movzx edi,\
+    \ byte [t]\n\n        mov eax, 60\n        syscall\n"
+  en: "section .bss\nt:      resb 16\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n  \
+    \      xor edi, edi\n        mov rsi, t\n        mov edx, 16\n        syscall\n        movzx edi,\
+    \ byte [t]\n\n        mov eax, 60\n        syscall\n"
+casos:
+- entrada: 'A
+
+    '
+  espera:
+    codigo: 65
+- entrada: '5 fichas
+
+    '
+  espera:
+    codigo: 53
+pistas:
+- es: Primero `read`; después, el byte a `edi`.
+  en: First `read`; then, the byte to `edi`.
+explicacion:
+  es: '`movzx` limpia el resto del registro. Ver [[leer-del-teclado]].'
+  en: '`movzx` clears the rest of the register. See [[leer-del-teclado]].'

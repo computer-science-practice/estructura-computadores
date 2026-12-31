@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-codigo-optimizado
+- recursividad-en-la-pila
+enunciado:
+  es: La función de C era `int f(int n, int a) { if (n == 0) return a; return f(n - 1, a * 2); }`. ¿Qué
+    ha hecho el compilador con la recursividad?
+  en: The C function was `int f(int n, int a) { if (n == 0) return a; return f(n - 1, a * 2); }`. What
+    has the compiler done with the recursion?
+figura:
+  codigo:
+    es: "f:      mov eax, esi\n        test edi, edi\n        je  fin\notra:   add eax, eax\n        sub\
+      \ edi, 1\n        jne otra\nfin:    ret"
+    en: "f:      mov eax, esi\n        test edi, edi\n        je  fin\notra:   add eax, eax\n        sub\
+      \ edi, 1\n        jne otra\nfin:    ret"
+opciones:
+- texto:
+    es: 'La ha borrado: el resultado es siempre `a`'
+    en: 'It has removed it: the result is always `a`'
+  porque:
+    es: '`eax` se dobla en cada vuelta.'
+    en: '`eax` doubles on each iteration.'
+- texto:
+    es: Ha guardado los datos en la pila
+    en: It has stored the data on the stack
+  porque:
+    es: No hay ni un `push`.
+    en: There is not a single `push`.
+- texto:
+    es: Ha hecho dos llamadas en una
+    en: It has made two calls in one
+  porque:
+    es: No hay ninguna llamada.
+    en: There are no calls.
+- texto:
+    es: La ha convertido en un bucle
+    en: It has turned it into a loop
+  correcta: true
+  porque:
+    es: 'La llamada estaba al final: basta con saltar al principio.'
+    en: 'The call was at the end: jumping to the start is enough.'
+pistas:
+- es: ¿Hay algún `call`?
+  en: Is there any `call`?
+explicacion:
+  es: Así no usa pila, por grande que sea `n`. Ver [[recursividad-en-la-pila]].
+  en: This way it uses no stack, however large `n` is. See [[recursividad-en-la-pila]].

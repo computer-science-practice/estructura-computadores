@@ -1,0 +1,37 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- texto-a-numero
+enunciado:
+  es: Completa la conversión de un texto de cifras en un número.
+  en: Complete the conversion of a text of digits into a number.
+codigo: "numero: xor eax, eax\notra:   movzx ecx, <<byte>> [rdi]\n        test ecx, ecx\n        jz  fin\n\
+  \        imul eax, eax, <<10>>\n        sub ecx, <<'0'|48>>\n        add <<eax>>, ecx\n        <<inc\
+  \ rdi|add rdi, 1>>\n        jmp otra\nfin:    ret"
+c: "int numero(char *t) {\n    int n = 0;\n    while (*t != 0) {\n        n = n * 10 + (*t - '0');\n \
+  \       t++;\n    }\n    return n;\n}"
+subrutina: numero
+devuelve: 4
+casos:
+- args:
+  - txt: '305'
+  espera:
+    devuelve: 305
+- args:
+  - txt: '7'
+  espera:
+    devuelve: 7
+- args:
+  - txt: ''
+  espera:
+    devuelve: 0
+- args:
+  - txt: '123456'
+  espera:
+    devuelve: 123456
+pistas:
+- es: n = 10n + cifra.
+  en: n = 10n + digit.
+explicacion:
+  es: Es la función `atoi` de C, sin signo. Ver [[texto-a-numero]].
+  en: It is C's `atoi` function, without a sign. See [[texto-a-numero]].

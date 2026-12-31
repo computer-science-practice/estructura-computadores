@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-codigo-optimizado
+enunciado:
+  es: El compilador ha escrito `xor eax, eax` · `ret`. ¿Qué ponía en C?
+  en: The compiler has written `xor eax, eax` · `ret`. What did the C say?
+opciones:
+- texto:
+    es: '`return 0;`'
+    en: '`return 0;`'
+  correcta: true
+  porque:
+    es: Un número con xor consigo mismo da 0.
+    en: A number xored with itself gives 0.
+- texto:
+    es: '`return a ^ b;`'
+    en: '`return a ^ b;`'
+  porque:
+    es: Harían falta dos registros distintos.
+    en: Two different registers would be needed.
+- texto:
+    es: '`return;`'
+    en: '`return;`'
+  porque:
+    es: Entonces no haría falta tocar `eax`.
+    en: Then there would be no need to touch `eax`.
+- texto:
+    es: '`return 1;`'
+    en: '`return 1;`'
+  porque:
+    es: Sería `mov eax, 1`.
+    en: That would be `mov eax, 1`.
+pistas:
+- es: ¿Qué deja `xor` de un registro consigo mismo?
+  en: What does `xor` of a register with itself leave?
+explicacion:
+  es: Es más corto que `mov eax, 0`. Ver [[leer-codigo-optimizado]].
+  en: It is shorter than `mov eax, 0`. See [[leer-codigo-optimizado]].

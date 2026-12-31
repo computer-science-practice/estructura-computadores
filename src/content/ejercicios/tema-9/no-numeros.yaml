@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- llamadas-mas-usadas
+enunciado:
+  es: El mismo programa en ensamblador x86-64, con `mov eax, 1` y `syscall`, ¿funciona en Windows?
+  en: Does the same x86-64 assembly program, with `mov eax, 1` and `syscall`, work on Windows?
+opciones:
+- texto:
+    es: Sí, porque el procesador es el mismo
+    en: Yes, because the processor is the same
+  porque:
+    es: Quien atiende `syscall` es el sistema.
+    en: It is the system that answers `syscall`.
+- texto:
+    es: 'No: Windows no usa ensamblador'
+    en: 'No: Windows does not use assembly'
+  porque:
+    es: Todos los programas acaban en instrucciones del procesador.
+    en: All programs end up as processor instructions.
+- texto:
+    es: Sí, si se traduce otra vez con NASM
+    en: Yes, if it is translated again with NASM
+  porque:
+    es: Se traduce, pero pide otra cosa.
+    en: It translates, but it asks for something else.
+- texto:
+    es: 'No: los números y las reglas son de Linux'
+    en: 'No: the numbers and the rules are Linux''s'
+  correcta: true
+  porque:
+    es: El procesador es el mismo, pero el sistema no.
+    en: The processor is the same, but the system is not.
+pistas:
+- es: ¿Quién decide qué significa el 1?
+  en: Who decides what the 1 means?
+explicacion:
+  es: Ver [[llamadas-mas-usadas]].
+  en: See [[llamadas-mas-usadas]].

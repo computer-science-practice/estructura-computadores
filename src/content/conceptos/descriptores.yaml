@@ -1,0 +1,6 @@
+nombre: { es: "Descriptor de archivo", en: "File descriptor" }
+tipo: definicion
+definicion:
+  es: "Número que identifica un archivo abierto. 0 es la entrada, 1 la salida y 2 los errores."
+  en: "Number that identifies an open file. 0 is the input, 1 the output and 2 the errors."
+relacionados: [llamadas-mas-usadas]

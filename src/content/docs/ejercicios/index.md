@@ -23,3 +23,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 6. [Decisiones y bucles](tema-6/) · [examen](tema-6/examen/)
 7. [Vectores, matrices y estructuras](tema-7/) · [examen](tema-7/examen/)
 8. [La pila y las subrutinas](tema-8/) · [examen](tema-8/examen/)
+9. [Unir C y ensamblador, y llamar al sistema](tema-9/) · [examen](tema-9/examen/)

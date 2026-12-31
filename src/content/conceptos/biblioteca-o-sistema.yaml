@@ -1,0 +1,9 @@
+nombre: { es: "Función de biblioteca y llamada al sistema", en: "Library function and system call" }
+tipo: definicion
+definicion:
+  es: "Una función de biblioteca es código del programa; una llamada al sistema entra en el núcleo y cuesta mucho más."
+  en: "A library function is code of the program; a system call enters the kernel and costs much more."
+ejemplo:
+  es: "printf prepara el texto y acaba usando write."
+  en: "printf prepares the text and ends up using write."
+relacionados: [llamada-al-sistema]

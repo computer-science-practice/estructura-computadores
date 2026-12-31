@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- biblioteca-o-sistema
+enunciado:
+  es: ¿Verdadero o falso? `printf` es una llamada al sistema.
+  en: True or false? `printf` is a system call.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién hace el trabajo de poner los números como texto?
+  en: Who does the job of turning numbers into text?
+explicacion:
+  es: Es una función de la biblioteca de C, que al final usa `write`. Ver [[biblioteca-o-sistema]].
+  en: It is a function in the C library, which ends up using `write`. See [[biblioteca-o-sistema]].

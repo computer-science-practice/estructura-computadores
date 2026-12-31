@@ -1,0 +1,6 @@
+nombre: { es: "Construir un programa de C y ensamblador", en: "Building a program from C and assembly" }
+tipo: metodo
+definicion:
+  es: "nasm -f elf64 traduce el ensamblador y gcc compila el C y lo enlaza todo. El programa empieza en main."
+  en: "nasm -f elf64 translates the assembly, and gcc compiles the C and links everything. The program starts at main."
+relacionados: [asm-desde-c, ensamblar-y-enlazar]

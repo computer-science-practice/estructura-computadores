@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- acabar-el-programa
+- registros-de-syscall
+enunciado:
+  es: Completa para acabar con el código de salida 3.
+  en: Complete it to end with exit code 3.
+codigo: "section .text\nglobal _start\n_start:\n        mov <<eax|rax>>, 60\n        mov <<edi|rdi>>,\
+  \ <<3>>\n        syscall"
+casos:
+- espera:
+    codigo: 3
+pistas:
+- es: El código es el primer parámetro de `exit`.
+  en: The code is the first parameter of `exit`.
+explicacion:
+  es: El número va en `rax` y el primer parámetro, en `rdi`. Ver [[registros-de-syscall]].
+  en: The number goes in `rax` and the first parameter, in `rdi`. See [[registros-de-syscall]].

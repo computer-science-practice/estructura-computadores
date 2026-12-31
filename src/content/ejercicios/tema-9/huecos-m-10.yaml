@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- texto-a-numero
+- leer-del-teclado
+enunciado:
+  es: 'Completa: lee dos cifras separadas por un espacio y acaba con su suma.'
+  en: 'Complete it: read two digits separated by a space and end with their sum.'
+codigo: "section .bss\nt:      resb 8\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n \
+  \       xor edi, edi\n        mov rsi, t\n        mov edx, 8\n        syscall\n        movzx edi, byte\
+  \ [<<t>>]\n        movzx eax, byte [t + <<2>>]\n        <<add>> edi, eax\n        sub edi, <<2*'0'|96>>\n\
+  \        mov eax, <<60>>\n        syscall"
+casos:
+- entrada: '4 5
+
+    '
+  espera:
+    codigo: 9
+- entrada: '9 9
+
+    '
+  espera:
+    codigo: 18
+- entrada: '0 3
+
+    '
+  espera:
+    codigo: 3
+pistas:
+- es: 'Hay que quitar ''0'' dos veces: 2 · 48.'
+  en: '''0'' has to be removed twice: 2 · 48.'
+explicacion:
+  es: Los bytes son cifra, espacio, cifra y salto de línea. Ver [[texto-a-numero]].
+  en: The bytes are digit, space, digit and line break. See [[texto-a-numero]].

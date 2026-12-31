@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- asm-desde-c
+enunciado:
+  es: Una subrutina deja el resultado en `rax`, de 64 bits, pero en C se declara `int total(void);`. ¿Qué
+    pasa con un resultado de 5 000 000 000?
+  en: A subroutine leaves its result in `rax`, 64 bits, but in C it is declared `int total(void);`. What
+    happens with a result of 5,000,000,000?
+opciones:
+- texto:
+    es: Sale bien, porque `rax` lo tiene entero
+    en: It is right, because `rax` holds it all
+  porque:
+    es: C solo mira `eax`.
+    en: C only looks at `eax`.
+- texto:
+    es: El enlazador no lo une
+    en: The linker does not join them
+  porque:
+    es: El enlazador solo mira los nombres.
+    en: The linker only looks at names.
+- texto:
+    es: C usa solo la mitad baja y sale otro número
+    en: C uses only the lower half and gets another number
+  correcta: true
+  porque:
+    es: 'Lee `eax`: 5 000 000 000 − 2³² = 705 032 704.'
+    en: 'It reads `eax`: 5,000,000,000 − 2³² = 705,032,704.'
+- texto:
+    es: El compilador avisa del error
+    en: The compiler reports the error
+  porque:
+    es: 'No ve el ensamblador: se fía del prototipo.'
+    en: 'It does not see the assembly: it trusts the prototype.'
+pistas:
+- es: ¿Qué parte de `rax` es un `int`?
+  en: Which part of `rax` is an `int`?
+explicacion:
+  es: Ver [[asm-desde-c]] y [[tipos-de-c-en-registros]].
+  en: See [[asm-desde-c]] and [[tipos-de-c-en-registros]].

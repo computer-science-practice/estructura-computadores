@@ -1,0 +1,36 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- leer-del-teclado
+- texto-a-numero
+enunciado:
+  es: 'Se escribe `12 5 100` y se pulsa Intro.
+
+
+    ¿Con qué código de salida acaba?'
+  en: '`12 5 100` is typed and Enter is pressed.
+
+
+    What exit code does it finish with?'
+figura:
+  codigo:
+    es: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n\
+      \        xor edi, edi\n        mov rsi, t\n        mov edx, 32\n        syscall\n        xor edi,\
+      \ edi\n        xor eax, eax\notra:   movzx ecx, byte [rsi]\n        inc rsi\n        cmp ecx, '\
+      \ '\n        je  sep\n        cmp ecx, 10\n        je  sep\n        imul eax, eax, 10\n        lea\
+      \ eax, [rax + rcx - '0']\n        jmp otra\nsep:    add edi, eax\n        xor eax, eax\n       \
+      \ cmp ecx, 10\n        jne otra\n        mov eax, 60\n        syscall"
+    en: "section .bss\nt:      resb 32\nsection .text\nglobal _start\n_start:\n        xor eax, eax\n\
+      \        xor edi, edi\n        mov rsi, t\n        mov edx, 32\n        syscall\n        xor edi,\
+      \ edi\n        xor eax, eax\notra:   movzx ecx, byte [rsi]\n        inc rsi\n        cmp ecx, '\
+      \ '\n        je  sep\n        cmp ecx, 10\n        je  sep\n        imul eax, eax, 10\n        lea\
+      \ eax, [rax + rcx - '0']\n        jmp otra\nsep:    add edi, eax\n        xor eax, eax\n       \
+      \ cmp ecx, 10\n        jne otra\n        mov eax, 60\n        syscall"
+base: 10
+solucion: '117'
+pistas:
+- es: Cada separador suma el número acumulado y empieza otro.
+  en: Each separator adds the number gathered and starts another.
+explicacion:
+  es: 12 + 5 + 100 = 117. Ver [[texto-a-numero]].
+  en: 12 + 5 + 100 = 117. See [[texto-a-numero]].

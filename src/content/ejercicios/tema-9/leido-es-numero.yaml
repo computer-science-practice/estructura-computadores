@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- texto-a-numero
+enunciado:
+  es: Se lee "7" del teclado y se suma 1 al byte leído. ¿Qué queda?
+  en: '"7" is read from the keyboard and 1 is added to the byte read. What is left?'
+opciones:
+- texto:
+    es: El número 71
+    en: The number 71
+  porque:
+    es: 0x37 + 1 = 0x38 = 56.
+    en: 0x37 + 1 = 0x38 = 56.
+- texto:
+    es: El número 8
+    en: The number 8
+  porque:
+    es: Antes habría que restar '0'.
+    en: '''0'' should be subtracted first.'
+- texto:
+    es: El carácter "8"
+    en: The character "8"
+  correcta: true
+  porque:
+    es: '''7'' es 0x37, y 0x38 es ''8''.'
+    en: '''7'' is 0x37, and 0x38 is ''8''.'
+- texto:
+    es: El carácter "71"
+    en: The character "71"
+  porque:
+    es: Un byte es un solo carácter.
+    en: One byte is a single character.
+pistas:
+- es: El código de '0' es 0x30.
+  en: The code for '0' is 0x30.
+explicacion:
+  es: Ver [[texto-a-numero]].
+  en: See [[texto-a-numero]].

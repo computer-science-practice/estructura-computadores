@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- llamada-al-sistema
+enunciado:
+  es: ¿En qué se diferencia `syscall` de un `call`?
+  en: How does `syscall` differ from a `call`?
+opciones:
+- texto:
+    es: '`syscall` guarda la vuelta en la pila del programa'
+    en: '`syscall` stores the return address on the program''s stack'
+  porque:
+    es: La guarda en `rcx`.
+    en: It stores it in `rcx`.
+- texto:
+    es: '`syscall` no vuelve'
+    en: '`syscall` does not return'
+  porque:
+    es: Vuelve a la instrucción siguiente, salvo en `exit`.
+    en: It returns to the next instruction, except in `exit`.
+- texto:
+    es: '`syscall` solo sirve para leer y escribir'
+    en: '`syscall` is only good for reading and writing'
+  porque:
+    es: Hay cientos de llamadas.
+    en: There are hundreds of calls.
+- texto:
+    es: El programa no elige a qué dirección se va
+    en: The program does not choose which address it goes to
+  correcta: true
+  porque:
+    es: La fijó el sistema al arrancar; así nadie entra por donde quiere.
+    en: The system set it when it started up; that way nobody gets in wherever they like.
+pistas:
+- es: Piensa en la seguridad.
+  en: Think about security.
+explicacion:
+  es: Ver [[llamada-al-sistema]].
+  en: See [[llamada-al-sistema]].

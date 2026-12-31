@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- biblioteca-o-sistema
+enunciado:
+  es: Un programa escribe 10 000 letras. ¿Qué es más rápido?
+  en: A program writes 10,000 characters. What is faster?
+opciones:
+- texto:
+    es: 'Da igual: se escriben los mismos bytes'
+    en: 'It does not matter: the same bytes are written'
+  porque:
+    es: Lo caro es entrar y salir del núcleo.
+    en: The expensive part is entering and leaving the kernel.
+- texto:
+    es: Juntarlas en un vector y hacer un solo `write`
+    en: Gathering them in an array and making a single `write`
+  correcta: true
+  porque:
+    es: Se entra una vez en el núcleo.
+    en: The kernel is entered once.
+- texto:
+    es: Un `write` por letra, pero en ensamblador
+    en: One `write` per character, but in assembly
+  porque:
+    es: El coste del núcleo es el mismo.
+    en: The cost of the kernel is the same.
+- texto:
+    es: Hacer un `write` por letra
+    en: Making one `write` per character
+  porque:
+    es: Se entra 10 000 veces.
+    en: It is entered 10,000 times.
+pistas:
+- es: ¿Qué cuesta más, copiar un byte o entrar en el núcleo?
+  en: What costs more, copying a byte or entering the kernel?
+explicacion:
+  es: Es lo que hace `printf` por dentro. Ver [[biblioteca-o-sistema]].
+  en: It is what `printf` does inside. See [[biblioteca-o-sistema]].

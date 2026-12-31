@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- errores-del-sistema
+- llamadas-mas-usadas
+enunciado:
+  es: 'Completa: escribe `n` bytes (en `rsi`) desde la dirección que llega en `rdi`. Si falla, devuelve
+    −1; si no, los bytes escritos.'
+  en: 'Complete it: write `n` bytes (in `rsi`) from the address that arrives in `rdi`. If it fails, return
+    −1; otherwise, the bytes written.'
+codigo: "escribe:\n        mov <<rdx>>, rsi\n        mov rsi, <<rdi>>\n        mov edi, 1\n        mov\
+  \ eax, 1\n        syscall\n        <<test>> rax, rax\n        jns bien\n        mov rax, <<-1>>\nbien:\
+  \   ret"
+subrutina: escribe
+casos:
+- args:
+  - txt: fila
+  - 4
+  espera:
+    salida: fila
+    devuelve: 4
+- args:
+  - txt: fila
+  - 2
+  espera:
+    salida: fi
+    devuelve: 2
+pistas:
+- es: Ordena los parámetros sin pisar ninguno.
+  en: Rearrange the parameters without overwriting any.
+explicacion:
+  es: Es lo que hace `write` de la biblioteca de C, que además deja el motivo en `errno`. Ver [[errores-del-sistema]].
+  en: It is what the C library's `write` does, which also leaves the reason in `errno`. See [[errores-del-sistema]].

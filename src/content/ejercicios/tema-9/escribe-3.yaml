@@ -1,0 +1,34 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- texto-a-numero
+enunciado:
+  es: 'Escribe `int valor(char c)`: el número de una cifra. `valor(''7'')` es 7.'
+  en: 'Write `int valor(char c)`: the number for a digit. `valor(''7'')` is 7.'
+inicio:
+  es: "valor:\n        ; escribe aquí\n        ret\n"
+  en: "valor:\n        ; write here\n        ret\n"
+solucion:
+  es: "valor:  movzx eax, dil\n        sub eax, '0'\n        ret\n"
+  en: "valor:  movzx eax, dil\n        sub eax, '0'\n        ret\n"
+casos:
+- args:
+  - 55
+  espera:
+    devuelve: 7
+- args:
+  - 48
+  espera:
+    devuelve: 0
+- args:
+  - 57
+  espera:
+    devuelve: 9
+subrutina: valor
+devuelve: 4
+pistas:
+- es: Las cifras van seguidas desde '0'.
+  en: Digits go in a row from '0'.
+explicacion:
+  es: '''7'' − ''0'' = 0x37 − 0x30 = 7. Ver [[texto-a-numero]].'
+  en: '''7'' − ''0'' = 0x37 − 0x30 = 7. See [[texto-a-numero]].'

@@ -1,0 +1,52 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- llamadas-mas-usadas
+- recorrer-una-matriz
+enunciado:
+  es: 'Escribe `void pinta(char *tab, int filas)`: el tablero tiene 5 columnas, y cada fila se escribe
+    seguida de un salto de línea. filas ≥ 1.'
+  en: 'Write `void pinta(char *tab, int filas)`: the board has 5 columns, and each row is written followed
+    by a line break. filas ≥ 1.'
+inicio:
+  es: "pinta:\n        ; escribe aquí\n        ret\n\nsection .data\nsalto:  db 10\n"
+  en: "pinta:\n        ; write here\n        ret\n\nsection .data\nsalto:  db 10\n"
+solucion:
+  es: "pinta:  push rbx\n        push r12\n        mov rbx, rdi\n        mov r12d, esi\notra:   mov eax,\
+    \ 1\n        mov edi, 1\n        mov rsi, rbx\n        mov edx, 5\n        syscall\n        mov eax,\
+    \ 1\n        mov edi, 1\n        mov rsi, salto\n        mov edx, 1\n        syscall\n        add\
+    \ rbx, 5\n        dec r12d\n        jnz otra\n        pop r12\n        pop rbx\n        ret\n\nsection\
+    \ .data\nsalto:  db 10\n"
+  en: "pinta:  push rbx\n        push r12\n        mov rbx, rdi\n        mov r12d, esi\notra:   mov eax,\
+    \ 1\n        mov edi, 1\n        mov rsi, rbx\n        mov edx, 5\n        syscall\n        mov eax,\
+    \ 1\n        mov edi, 1\n        mov rsi, salto\n        mov edx, 1\n        syscall\n        add\
+    \ rbx, 5\n        dec r12d\n        jnz otra\n        pop r12\n        pop rbx\n        ret\n\nsection\
+    \ .data\nsalto:  db 10\n"
+casos:
+- args:
+  - txt: ..R.....VVAARVV
+  - 3
+  espera:
+    salida: '..R..
+
+      ...VV
+
+      AARVV
+
+      '
+- args:
+  - txt: RRRRR
+  - 1
+  espera:
+    salida: 'RRRRR
+
+      '
+subrutina: pinta
+pistas:
+- es: 'Dos `write` por fila: los 5 bytes y el salto.'
+  en: 'Two `write` per row: the 5 bytes and the line break.'
+- es: El puntero y el contador, en registros que se conservan.
+  en: The pointer and the counter, in preserved registers.
+explicacion:
+  es: '`rcx` no sirve de contador con `syscall`. Ver [[llamadas-mas-usadas]].'
+  en: '`rcx` is no use as a counter with `syscall`. See [[llamadas-mas-usadas]].'

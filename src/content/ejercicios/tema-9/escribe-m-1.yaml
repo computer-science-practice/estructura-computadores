@@ -1,0 +1,49 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- texto-a-numero
+enunciado:
+  es: Escribe `long numero(char *t)`, que convierte un texto de cifras, quizá con un "-" delante, en un
+    número.
+  en: Write `long numero(char *t)`, which turns a text of digits, perhaps with a "-" in front, into a
+    number.
+inicio:
+  es: "numero:\n        ; escribe aquí\n        ret\n"
+  en: "numero:\n        ; write here\n        ret\n"
+solucion:
+  es: "numero: xor eax, eax\n        xor r8d, r8d            ; 1 si es negativo\n        cmp byte [rdi],\
+    \ '-'\n        jne otra\n        inc r8d\n        inc rdi\notra:   movzx ecx, byte [rdi]\n       \
+    \ test ecx, ecx\n        jz  fin\n        imul rax, rax, 10\n        sub ecx, '0'\n        add rax,\
+    \ rcx\n        inc rdi\n        jmp otra\nfin:    test r8d, r8d\n        jz  sale\n        neg rax\n\
+    sale:   ret\n"
+  en: "numero: xor eax, eax\n        xor r8d, r8d            ; 1 if negative\n        cmp byte [rdi],\
+    \ '-'\n        jne otra\n        inc r8d\n        inc rdi\notra:   movzx ecx, byte [rdi]\n       \
+    \ test ecx, ecx\n        jz  fin\n        imul rax, rax, 10\n        sub ecx, '0'\n        add rax,\
+    \ rcx\n        inc rdi\n        jmp otra\nfin:    test r8d, r8d\n        jz  sale\n        neg rax\n\
+    sale:   ret\n"
+casos:
+- args:
+  - txt: '42'
+  espera:
+    devuelve: 42
+- args:
+  - txt: '-17'
+  espera:
+    devuelve: -17
+- args:
+  - txt: '0'
+  espera:
+    devuelve: 0
+- args:
+  - txt: '9000000000'
+  espera:
+    devuelve: 9000000000
+subrutina: numero
+pistas:
+- es: Apunta el signo y sáltate el "-".
+  en: Note the sign and skip the "-".
+- es: Al final, cambia el signo si hace falta.
+  en: At the end, change the sign if needed.
+explicacion:
+  es: El último caso no cabe en 32 bits. Ver [[texto-a-numero]].
+  en: The last case does not fit in 32 bits. See [[texto-a-numero]].

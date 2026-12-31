@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- c-desde-asm
+enunciado:
+  es: '`extern printf` en un archivo de ensamblador significa que…'
+  en: '`extern printf` in an assembly file means that…'
+opciones:
+- texto:
+    es: otros archivos podrán usar `printf`
+    en: other files will be able to use `printf`
+  porque:
+    es: Eso sería `global`.
+    en: That would be `global`.
+- texto:
+    es: se copia el código de `printf` aquí
+    en: the code of `printf` is copied here
+  porque:
+    es: Solo se apunta el nombre.
+    en: Only the name is noted.
+- texto:
+    es: '`printf` está definida en otro sitio'
+    en: '`printf` is defined somewhere else'
+  correcta: true
+  porque:
+    es: El enlazador la buscará.
+    en: The linker will look for it.
+- texto:
+    es: '`printf` se llama en este momento'
+    en: '`printf` is called at this moment'
+  porque:
+    es: Para eso está `call`.
+    en: That is what `call` is for.
+pistas:
+- es: Es lo contrario de `global`.
+  en: It is the opposite of `global`.
+explicacion:
+  es: Ver [[c-desde-asm]].
+  en: See [[c-desde-asm]].
