@@ -40,3 +40,28 @@ docker compose run --rm taller make juego
 **Para seguir:** escribe `escribir_puntos` sin usar `div`. ¿Se te ocurre cómo dividir entre 10 con una multiplicación?
 
 **[Descargar el proyecto](proyecto-1.zip)** (ZIP, 17 pruebas)
+
+## Proyecto 2. El juego completo
+
+*Temas 8–9*
+
+"Marea" es un juego de fichas para la terminal. Eliges en qué columna cae cada ficha; si se juntan tres o más del mismo color, desaparecen, y cada cuatro turnos la marea sube una fila. El programa principal, en C, pinta y lleva los turnos. Todo lo demás se lo pide a nueve subrutinas en ensamblador.
+
+**Tu trabajo:** escribir las nueve de `consola.asm`. Un orden que funciona:
+
+1. `escribe` y `lee`: dos llamadas al sistema.
+2. `al_azar`, `soltar`, `desmarca`, `caer` y `subir`: cuentas y recorridos del tablero, con lo que llega desde C.
+3. `grupo`: encontrar las fichas unidas. Es la recursiva.
+4. `jugada`: siete parámetros, llamadas a tus subrutinas y a una función de C que llega como dirección.
+
+Las pruebas miran también lo que no se ve jugando: que devuelvas los registros que se conservan y que la pila esté alineada al llamar a C.
+
+**Para jugar:**
+
+```sh
+docker compose run --rm taller make juego
+```
+
+**Para seguir:** al caer, las fichas pueden formar otro grupo sin que nadie lo note. ¿Cómo harías que también desaparecieran, en cadena?
+
+**[Descargar el proyecto](proyecto-2.zip)** (ZIP, 19 pruebas)

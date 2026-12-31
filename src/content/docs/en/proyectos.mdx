@@ -40,3 +40,28 @@ docker compose run --rm workshop make game
 **To go further:** write `write_points` without using `div`. Can you think of how to divide by 10 with a multiplication?
 
 **[Download the project](project-1.zip)** (ZIP, 17 tests)
+
+## Project 2. The whole game
+
+*Topics 8–9*
+
+"Tide" is a tile game for the terminal. You choose the column where each tile falls; if three or more of the same colour are joined, they disappear, and every four turns the tide rises by one row. The main program, in C, draws and keeps track of the turns. It asks nine assembly subroutines for everything else.
+
+**Your job:** write the nine in `console.asm`. An order that works:
+
+1. `print_text` and `read_key`: two system calls.
+2. `random_below`, `drop`, `unmark`, `fall` and `rise`: arithmetic and going through the board, with what arrives from C.
+3. `group`: finding the joined tiles. This is the recursive one.
+4. `move`: seven parameters, calls to your own subroutines and to a C function that arrives as an address.
+
+The tests also check what cannot be seen while playing: that you give back the preserved registers and that the stack is aligned when calling C.
+
+**To play:**
+
+```sh
+docker compose run --rm workshop make game
+```
+
+**To go further:** when tiles fall they may form another group without anyone noticing. How would you make those disappear too, in a chain?
+
+**[Download the project](project-2.zip)** (ZIP, 19 tests)
