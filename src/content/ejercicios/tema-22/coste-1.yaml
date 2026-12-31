@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- coste-de-una-interrupcion
+enunciado:
+  es: Un dispositivo avisa 1000 veces por segundo, y cada interrupción cuesta 3 µs en total. ¿Qué porcentaje
+    del procesador se gasta?
+  en: A device gives notice 1000 times per second, and each interrupt costs 3 µs in total. What percentage
+    of the processor is spent?
+casillas:
+- respuesta: 0.3
+pistas:
+- es: Un segundo son 1 000 000 µs.
+  en: One second is 1,000,000 µs.
+explicacion:
+  es: 1000 · 3 = 3000 µs por segundo. Ver [[coste-de-una-interrupcion]].
+  en: 1000 · 3 = 3000 µs per second. See [[coste-de-una-interrupcion]].

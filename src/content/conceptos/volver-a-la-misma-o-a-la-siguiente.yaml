@@ -1,0 +1,6 @@
+nombre: { es: "Fallo, trampa y aborto", en: "Fault, trap and abort" }
+tipo: regla
+definicion:
+  es: "Tras un fallo se repite la misma instrucción; tras una trampa se sigue por la siguiente; tras un aborto no se sigue."
+  en: "After a fault the same instruction is repeated; after a trap the next one follows; after an abort there is no going on."
+relacionados: [excepcion, fallo-de-pagina]

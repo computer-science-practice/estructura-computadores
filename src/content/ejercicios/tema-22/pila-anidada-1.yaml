@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- lo-que-se-guarda
+- interrupciones-anidadas
+enunciado:
+  es: En x86-64, la rutina del disco (prioridad 1) guarda 4 registros; la de red (2), 6; y la del sonido
+    (3), 2. El circuito guarda 40 bytes en cada una. Si se anidan las tres, ¿cuántos bytes de la pila
+    del núcleo hacen falta como mucho?
+  en: In x86-64, the disk routine (priority 1) saves 4 registers; the network one (2), 6; and the sound
+    one (3), 2. The circuit saves 40 bytes in each. If all three are nested, how many bytes of the kernel
+    stack are needed at most?
+base: 10
+solucion: '216'
+pistas:
+- es: 'Suma lo de las tres: están empezadas a la vez.'
+  en: 'Add all three: they are all started at the same time.'
+explicacion:
+  es: 3 · 40 + (4 + 6 + 2) · 8 = 216. Ver [[lo-que-se-guarda]].
+  en: 3 · 40 + (4 + 6 + 2) · 8 = 216. See [[lo-que-se-guarda]].

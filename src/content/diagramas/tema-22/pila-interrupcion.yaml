@@ -1,0 +1,8 @@
+tipo: pila
+titulo: 'Pila del núcleo|Kernel stack'
+celdas:
+  - { texto: ss, tono: 0 }
+  - { texto: 'rsp', tono: 1, nota: 'pila del programa|program''s stack' }
+  - { texto: rflags, tono: 2, nota: indicadores|flags }
+  - { texto: cs, tono: 0, nota: 'modo|mode' }
+  - { texto: rip, tono: 3, nota: 'por dónde seguir|where to go on', marca: rsp }

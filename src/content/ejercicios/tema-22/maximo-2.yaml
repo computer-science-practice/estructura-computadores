@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- coste-de-una-interrupcion
+- demasiadas-interrupciones
+enunciado:
+  es: 'Un dispositivo da 8 bytes cada 20 µs con una interrupción por dato: 4 µs de cambio de contexto
+    y 5 de rutina. ¿Qué porcentaje del procesador se gasta? ¿Cuál es la máxima velocidad que se podría
+    atender así, en MB/s, sin hacer nada más?'
+  en: 'A device gives 8 bytes every 20 µs with one interrupt per piece of data: 4 µs of context change
+    and 5 of routine. What percentage of the processor is spent? What is the highest speed that could
+    be served this way, in MB/s, doing nothing else?'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - '%'
+  - ?45
+- - es: MB/s máximos
+    en: Maximum MB/s
+  - es: ?0,89
+    en: ?0.89
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Como mucho, una interrupción detrás de otra.
+  en: At most, one interrupt right after another.
+explicacion:
+  es: 8 bytes cada 9 µs. Ver [[coste-de-una-interrupcion]].
+  en: 8 bytes every 9 µs. See [[coste-de-una-interrupcion]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cual-de-ellos
+enunciado:
+  es: Tres dispositivos comparten una línea de aviso. ¿Cómo sabe la rutina cuál ha sido?
+  en: Three devices share a notice line. How does the routine know which one it was?
+opciones:
+- texto:
+    es: Atiende siempre a los tres sin preguntar
+    en: It always serves all three without asking
+  porque:
+    es: Se leerían datos que no existen.
+    en: Data that does not exist would be read.
+- texto:
+    es: Lee el registro de estado de cada uno
+    en: It reads each one's status register
+  correcta: true
+  porque:
+    es: El que tenga el aviso puesto.
+    en: The one with its notice set.
+- texto:
+    es: Mira el vector, que es distinto en cada uno
+    en: It looks at the vector, different for each one
+  porque:
+    es: Comparten línea y vector.
+    en: They share line and vector.
+- texto:
+    es: Lo busca en la pila, donde está el nombre
+    en: It looks on the stack, where the name is
+  porque:
+    es: En la pila está cómo volver.
+    en: The stack holds how to return.
+pistas:
+- es: El vector solo dice la línea.
+  en: The vector only gives the line.
+explicacion:
+  es: Ver [[cual-de-ellos]].
+  en: See [[cual-de-ellos]].

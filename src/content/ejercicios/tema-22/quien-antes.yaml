@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prioridades
+enunciado:
+  es: Hay dos interrupciones pendientes a la vez. ¿Cuál se atiende primero?
+  en: Two interrupts are pending at the same time. Which one is served first?
+opciones:
+- texto:
+    es: 'Ninguna: se anulan'
+    en: 'Neither: they cancel out'
+  porque:
+    es: Las dos se atienden.
+    en: Both are served.
+- texto:
+    es: Las dos a la vez
+    en: Both at once
+  porque:
+    es: El procesador hace una cosa cada vez.
+    en: The processor does one thing at a time.
+- texto:
+    es: La del dispositivo más rápido
+    en: That of the fastest device
+  porque:
+    es: Rápido no es lo mismo que urgente.
+    en: Fast is not the same as urgent.
+- texto:
+    es: La de más prioridad
+    en: The one with higher priority
+  correcta: true
+  porque:
+    es: Lo decide el controlador de interrupciones.
+    en: The interrupt controller decides.
+pistas:
+- es: ¿Quién ordena los avisos?
+  en: Who sorts the notices?
+explicacion:
+  es: Ver [[prioridades]].
+  en: See [[prioridades]].

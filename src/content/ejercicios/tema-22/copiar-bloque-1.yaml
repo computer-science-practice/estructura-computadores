@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- demasiadas-interrupciones
+- coste-de-una-interrupcion
+enunciado:
+  es: Un disco lee 200 MB/s y avisa cada bloque de 4096 bytes. Cada interrupción cuesta 2000 ciclos fijos,
+    y el procesador copia después el bloque a 1 ciclos por byte. Va a 2 GHz. Completa.
+  en: A disk reads 200 MB/s and gives notice for each 4096-byte block. Each interrupt costs 2000 fixed
+    cycles, and the processor then copies the block at 1 cycles per byte. It runs at 2 GHz. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Interrupciones por segundo
+    en: Interrupts per second
+  - es: ?48 828,13
+    en: ?48 828.13
+- - es: Ciclos por interrupción
+    en: Cycles per interrupt
+  - ?6096
+- - es: '% del procesador'
+    en: '% of the processor'
+  - es: ?14,88
+    en: ?14.88
+- - es: '% solo en copiar'
+    en: '% just copying'
+  - ?10
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Los avisos cuestan poco; copiar, no.
+  en: Notices cost little; copying does not.
+explicacion:
+  es: 'Casi todo se va en copiar: de quitarlo se ocupa el tema siguiente. Ver [[demasiadas-interrupciones]].'
+  en: 'Almost everything goes on copying: the next topic deals with removing it. See [[demasiadas-interrupciones]].'

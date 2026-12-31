@@ -1,0 +1,6 @@
+nombre: { es: "Excepción precisa", en: "Precise exception" }
+tipo: regla
+definicion:
+  es: "Acaban las instrucciones anteriores a la que falla y se anulan las posteriores, como si se hubieran ejecutado de una en una."
+  en: "The instructions before the failing one finish and the later ones are cancelled, as if they had run one at a time."
+relacionados: [riesgo-de-control, segmentacion]

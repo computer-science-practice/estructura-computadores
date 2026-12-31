@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- latencia-de-interrupcion
+enunciado:
+  es: ¿Por qué debe ser corta una rutina de servicio?
+  en: Why should a service routine be short?
+opciones:
+- texto:
+    es: Porque no cabe en la tabla
+    en: Because it does not fit in the table
+  porque:
+    es: En la tabla solo va su dirección.
+    en: Only its address goes in the table.
+- texto:
+    es: Porque no puede usar registros
+    en: Because it cannot use registers
+  porque:
+    es: Puede, si los guarda antes.
+    en: It can, if it saves them first.
+- texto:
+    es: Porque no hay sitio en la pila
+    en: Because there is no room on the stack
+  porque:
+    es: Su longitud no ocupa pila.
+    en: Its length takes no stack.
+- texto:
+    es: Para no retrasar a las demás
+    en: So as not to delay the others
+  correcta: true
+  porque:
+    es: Mientras tanto, esperan.
+    en: They wait in the meantime.
+pistas:
+- es: ¿Qué hacen las demás interrupciones mientras?
+  en: What do the other interrupts do meanwhile?
+explicacion:
+  es: Ver [[latencia-de-interrupcion]].
+  en: See [[latencia-de-interrupcion]].

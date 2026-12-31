@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-se-guarda
+- no-es-una-llamada
+enunciado:
+  es: Una rutina de servicio vuelve con `ret` tras quitar de la pila lo que sobra, en vez de con `iretq`.
+    ¿Qué falla?
+  en: A service routine returns with `ret` after removing the extra items from the stack, instead of with
+    `iretq`. What goes wrong?
+opciones:
+- texto:
+    es: El programa vuelve a empezar desde la primera instrucción
+    en: The program starts again from the first instruction
+  porque:
+    es: La dirección sí se recupera.
+    en: The address is recovered.
+- texto:
+    es: El programa sigue con los indicadores y el modo de la rutina
+    en: The program goes on with the flags and mode of the routine
+  correcta: true
+  porque:
+    es: '`ret` solo recupera la dirección.'
+    en: '`ret` only recovers the address.'
+- texto:
+    es: El dispositivo pierde el dato que había enviado
+    en: The device loses the data it had sent
+  porque:
+    es: El dato ya se recogió.
+    en: The data has been collected.
+- texto:
+    es: La rutina se repite sin fin, porque no quita el aviso
+    en: The routine repeats forever, because it does not withdraw the notice
+  porque:
+    es: Eso es otro fallo distinto.
+    en: That is a different mistake.
+pistas:
+- es: ¿Qué recupera `iretq` que `ret` no?
+  en: What does `iretq` recover that `ret` does not?
+explicacion:
+  es: Ver [[lo-que-se-guarda]].
+  en: See [[lo-que-se-guarda]].

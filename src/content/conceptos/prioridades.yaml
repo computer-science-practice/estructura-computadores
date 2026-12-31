@@ -1,0 +1,6 @@
+nombre: { es: "Prioridad de las interrupciones", en: "Interrupt priority" }
+tipo: definicion
+definicion:
+  es: "El controlador de interrupciones entrega primero la más urgente de las pendientes."
+  en: "The interrupt controller delivers the most urgent pending one first."
+relacionados: [interrupciones-anidadas, arbitraje]

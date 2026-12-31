@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- coste-de-una-interrupcion
+- coste-del-sondeo
+enunciado:
+  es: 'Con interrupciones, cada dato cuesta 8 µs. Con sondeo, se pregunta cada 100 µs, a 2 µs cada vez,
+    y se recoge a la vez todo lo que haya. ¿Con cuántos datos por segundo gastan lo mismo? ¿Qué conviene
+    con 5000 datos por segundo: I (interrupciones) o S (sondeo)?'
+  en: 'With interrupts, each piece of data costs 8 µs. With polling, it is asked every 100 µs, at 2 µs
+    each time, and everything there is gets collected together. At how many pieces of data per second
+    do they cost the same? Which is better with 5000 pieces per second: I (interrupts) or S (polling)?'
+columnas:
+- es: Qué
+  en: What
+- es: Respuesta
+  en: Answer
+filas:
+- - es: Datos por segundo
+    en: Pieces per second
+  - ?2500
+- - es: Con 5000
+    en: With 5000
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'El sondeo gasta siempre lo mismo: 10 000 preguntas por segundo.'
+  en: 'Polling always costs the same: 10,000 questions per second.'
+explicacion:
+  es: 10 000 · 2 / 8 = 2500. Ver [[coste-de-una-interrupcion]].
+  en: 10,000 · 2 / 8 = 2500. See [[coste-de-una-interrupcion]].

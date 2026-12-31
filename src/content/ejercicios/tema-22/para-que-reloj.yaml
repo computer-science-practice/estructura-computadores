@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interrupcion-del-reloj
+enunciado:
+  es: Un programa entra en un bucle sin fin. ¿Qué evita que se quede con el procesador?
+  en: A program enters an endless loop. What keeps it from holding on to the processor?
+opciones:
+- texto:
+    es: El predictor de saltos
+    en: The branch predictor
+  porque:
+    es: También lo acelera.
+    en: It speeds it up too.
+- texto:
+    es: La interrupción del reloj
+    en: The timer interrupt
+  correcta: true
+  porque:
+    es: Devuelve el control al sistema operativo.
+    en: It gives control back to the operating system.
+- texto:
+    es: La caché de instrucciones
+    en: The instruction cache
+  porque:
+    es: Hace el bucle más rápido.
+    en: It makes the loop faster.
+- texto:
+    es: El propio programa
+    en: The program itself
+  porque:
+    es: No hace otra cosa que repetir.
+    en: It does nothing but repeat.
+pistas:
+- es: Llega cada pocos milisegundos.
+  en: It arrives every few milliseconds.
+explicacion:
+  es: Ver [[interrupcion-del-reloj]].
+  en: See [[interrupcion-del-reloj]].

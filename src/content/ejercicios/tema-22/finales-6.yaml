@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: 'Avisos de dispositivos, en microsegundos: disco (D): avisa en 0, dura 50, prioridad 2; sonido (S):
+    avisa en 30, dura 5, prioridad 4; botones (B): avisa en 10, dura 20, prioridad 1; red (R): avisa en
+    40, dura 25, prioridad 3. El número de prioridad mayor es el más urgente. ¿Cuándo acaba cada rutina
+    si las interrupciones se anidan? ¿Y si no?'
+  en: 'Notices from devices, in microseconds: disk (D): notice at 0, lasts 50, priority 2; sound (S):
+    notice at 30, lasts 5, priority 4; buttons (B): notice at 10, lasts 20, priority 1; network (R): notice
+    at 40, lasts 25, priority 3. The highest priority number is the most urgent. When does each routine
+    finish if interrupts are nested? And if not?'
+columnas:
+- es: Dispositivo
+  en: Device
+- es: Anidadas
+  en: Nested
+- es: Sin anidar
+  en: Not nested
+filas:
+- - es: Disco
+    en: Disk
+  - ?80
+  - ?50
+- - es: Sonido
+    en: Sound
+  - ?35
+  - ?55
+- - es: Botones
+    en: Buttons
+  - ?100
+  - ?100
+- - es: Red
+    en: Network
+  - ?65
+  - ?80
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Sin anidar, la que ha empezado acaba siempre.
+  en: Without nesting, the one that has started always finishes.
+explicacion:
+  es: 'La última acaba en 100 en los dos casos: el trabajo es el mismo. Ver [[interrupciones-anidadas]].'
+  en: 'The last one finishes at 100 in both cases: the work is the same. See [[interrupciones-anidadas]].'

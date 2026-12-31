@@ -1,0 +1,6 @@
+nombre: { es: "Interrupción del reloj", en: "Timer interrupt" }
+tipo: definicion
+definicion:
+  es: "Aviso cada cierto tiempo con el que el sistema operativo recupera el control y reparte el procesador."
+  en: "Notice every so often with which the operating system regains control and shares out the processor."
+relacionados: [interrupcion]

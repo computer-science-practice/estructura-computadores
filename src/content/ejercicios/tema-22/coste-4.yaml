@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- coste-de-una-interrupcion
+enunciado:
+  es: Cambiar de contexto cuesta 3 µs y la rutina, 5. Hay 2000 interrupciones por segundo. ¿Cuántos milisegundos
+    por segundo se gastan?
+  en: The context change costs 3 µs and the routine, 5. There are 2000 interrupts per second. How many
+    milliseconds per second are spent?
+casillas:
+- respuesta: 16
+pistas:
+- es: Suma las dos partes y multiplica.
+  en: Add both parts and multiply.
+explicacion:
+  es: 2000 · 8 = 16 000 µs. Ver [[coste-de-una-interrupcion]].
+  en: 2000 · 8 = 16,000 µs. See [[coste-de-una-interrupcion]].

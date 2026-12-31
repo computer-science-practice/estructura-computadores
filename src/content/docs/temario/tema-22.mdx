@@ -1,0 +1,261 @@
+---
+title: 'Tema 22. Interrupciones y excepciones'
+description: 'Cómo avisa un dispositivo al procesador, qué se guarda para poder volver, qué pasa cuando avisan varios y cómo se tratan los errores del propio programa.'
+sidebar:
+  label: '22. Interrupciones y excepciones'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Preguntar sin parar "¿ya?" es una pérdida de tiempo. Lo contrario es que el dispositivo avise: el procesador hace su trabajo, y cuando llega el aviso lo deja, atiende y vuelve. Este mecanismo sirve además para los errores del programa y para pedir cosas al sistema operativo.
+
+## Avisar en vez de preguntar
+
+<Explica concepto="interrupcion">
+
+
+Una **interrupción** es una señal que envía un dispositivo para que el procesador deje lo que hace y lo atienda. Al acabar, el programa sigue donde estaba, como si nada hubiera pasado.
+
+Puede llegar en **cualquier** momento: el programa no la espera ni la llama.
+
+
+</Explica>
+
+<Explica concepto="que-hace-el-procesador">
+
+
+Al final de cada instrucción el procesador mira si hay alguna interrupción pendiente. Si la hay:
+
+1. acaba la instrucción que tiene entre manos;
+2. **guarda** el contador de programa y los indicadores;
+3. pasa a **modo núcleo** y deja de aceptar más interrupciones;
+4. salta a la **rutina de servicio** de ese dispositivo.
+
+Todo eso lo hace el circuito, sin ninguna instrucción del programa.
+
+
+</Explica>
+
+<Explica concepto="lo-que-se-guarda">
+
+
+En x86-64 se guarda en una pila del núcleo: `rip`, los indicadores, `rsp` y dos registros con el modo en que estaba el programa. Son 5 valores de 8 bytes. En algunas excepciones se añade un código de error.
+
+<Diagrama nombre="tema-22/pila-interrupcion" />
+
+RISC-V no usa la pila: deja la dirección en un registro especial, `mepc`, y la causa en otro, `mcause`.
+
+Los **indicadores** hacen falta porque la interrupción puede caer entre un `cmp` y su `jl`.
+
+
+</Explica>
+
+<Explica concepto="rutina-de-servicio">
+
+
+La **rutina de servicio** (*interrupt handler*) es código del sistema operativo. Hace siempre lo mismo:
+
+1. guarda los registros que va a usar;
+2. atiende al dispositivo: recoge el dato, por ejemplo;
+3. le dice que ya está atendido, para que retire el aviso;
+4. recupera los registros;
+5. vuelve con `iretq`, que restaura de una vez lo que guardó el circuito.
+
+```asm
+botones:
+        push rax
+        push rdx
+        mov  rdx, 0x20000000     ; registros de los botones
+        mov  eax, [rdx]          ; leerlos retira el aviso
+        mov  [ultimos], eax
+        pop  rdx
+        pop  rax
+        iretq
+```
+
+
+</Explica>
+
+<Explica concepto="no-es-una-llamada">
+
+
+Se parece a una subrutina, con tres diferencias:
+
+| | Subrutina | Rutina de servicio |
+|---|---|---|
+| Quién la llama | el programa, con `call` | un dispositivo, en cualquier momento |
+| Qué registros puede cambiar | los que diga el convenio | **ninguno** |
+| Cómo vuelve | `ret` | `iretq`: también indicadores y modo |
+
+
+</Explica>
+
+<Explica concepto="tabla-de-vectores">
+
+
+¿Dónde está la rutina de cada dispositivo? Cada interrupción lleva un número, su **vector**. El procesador lo usa como índice en una tabla que preparó el sistema operativo al arrancar.
+
+En x86-64 la tabla tiene 256 entradas de 16 bytes. Los números del 0 al 31 son del propio procesador; los demás, para dispositivos.
+
+**Ejemplo.** La entrada del vector 33 está en el principio de la tabla + 33 · 16 = 528 bytes.
+
+
+</Explica>
+
+## Cuando avisan varios
+
+<Explica concepto="enmascarar">
+
+
+El programa del sistema puede **enmascarar** las interrupciones: dejarlas pendientes un rato. En x86-64, `cli` las bloquea y `sti` las permite. Se hace en trozos cortos en los que una interrupción estropearía algo, como cambiar una lista a medias.
+
+Una interrupción enmascarada no se pierde: espera. Pero si el mismo dispositivo avisa dos veces mientras tanto, puede quedar un solo aviso.
+
+
+</Explica>
+
+<Explica concepto="prioridades">
+
+
+El **controlador de interrupciones** es el circuito que recibe los avisos de todos. Si hay varios pendientes, entrega primero el de más **prioridad**.
+
+El orden se decide por la prisa: antes el sonido, que se corta si no llega a tiempo, que una tecla, que puede esperar unos milisegundos.
+
+
+</Explica>
+
+<Explica concepto="interrupciones-anidadas">
+
+
+¿Y si llega una mientras se atiende otra?
+
+- **Sin anidar**: espera a que acabe la primera, aunque sea más urgente.
+- **Anidadas**: una de **más** prioridad interrumpe a la rutina en marcha. Las de igual o menor prioridad esperan.
+
+**Ejemplo.** Un botón (prioridad 1) avisa en el instante 2 y necesita 4 unidades; el sonido (prioridad 2) avisa en el 4 y necesita 2.
+
+<Diagrama nombre="tema-22/anidadas" />
+
+El botón acaba en el 8 en vez de en el 6. Sin anidar, el sonido habría empezado en el 6.
+
+
+</Explica>
+
+<Explica concepto="cual-de-ellos">
+
+
+Si varios dispositivos comparten la misma línea de aviso, el vector no basta para saber quién ha sido. La rutina pregunta al registro de estado de cada uno. Los buses actuales, como PCI Express, lo evitan: cada dispositivo envía su aviso como un mensaje con su propio número.
+
+
+</Explica>
+
+## Excepciones
+
+<Explica concepto="excepcion">
+
+
+Una **excepción** usa el mismo mecanismo, pero la causa es la **instrucción** que se está ejecutando:
+
+| Vector en x86-64 | Causa |
+|---|---|
+| 0 | dividir entre 0 |
+| 3 | `int3`, la que ponen los depuradores para parar |
+| 6 | código de instrucción no válido |
+| 13 | hacer algo no permitido, como `cli` en un programa normal |
+| 14 | fallo de página (tema 20) |
+
+
+</Explica>
+
+<Explica concepto="interrupcion-o-excepcion">
+
+
+- La **interrupción** viene de fuera y es **asíncrona**: no tiene que ver con la instrucción en marcha.
+- La **excepción** viene de dentro y es **síncrona**: si se repite el programa con los mismos datos, sale en la misma instrucción.
+
+
+</Explica>
+
+<Explica concepto="volver-a-la-misma-o-a-la-siguiente">
+
+
+Tras una interrupción se sigue por la instrucción **siguiente**. Con las excepciones depende:
+
+- **Fallo** (*fault*): se guarda la dirección de la **misma** instrucción, para repetirla cuando se arregle la causa. Es el caso del fallo de página.
+- **Trampa** (*trap*): se guarda la de la **siguiente**. Es el caso de `int3`.
+- **Aborto** (*abort*): no se puede seguir.
+
+Si el fallo no tiene arreglo, como dividir entre 0, el sistema operativo suele cerrar el programa.
+
+
+</Explica>
+
+<Explica concepto="llamada-al-sistema-como-excepcion">
+
+
+`syscall` (tema 9) es una entrada voluntaria en el núcleo: el programa la pide, el procesador guarda por dónde seguir, cambia de modo y salta a una dirección fijada al arrancar. En RISC-V la instrucción es `ecall`, y se trata como una excepción más.
+
+Interrupción, excepción y llamada al sistema son las **tres únicas** puertas de entrada al núcleo.
+
+
+</Explica>
+
+<Explica concepto="excepciones-y-segmentacion">
+
+
+En un procesador segmentado hay cinco instrucciones a medias. Si la que está en EX falla, las de delante tienen que acabar y las de detrás, **anularse**, como en un salto mal predicho (tema 16). Así parece que el programa se paró justo en ella: es una **excepción precisa**.
+
+Si fallan dos en el mismo ciclo, se atiende la de la instrucción que va antes en el programa.
+
+
+</Explica>
+
+## Lo que cuestan
+
+<Explica concepto="coste-de-una-interrupcion">
+
+
+Entrar, guardar registros y volver cuesta tiempo, aunque la rutina casi no haga nada. Además vacía las etapas y ensucia la caché.
+
+**tiempo ocupado = interrupciones por segundo × (cambio de contexto + rutina)**
+
+**Ejemplo.** Botones: 10 avisos por segundo de 2 µs son 20 µs por segundo, el 0,002 %. Con sondeo 60 veces por segundo se gastaría aunque nadie tocara nada.
+
+
+</Explica>
+
+<Explica concepto="demasiadas-interrupciones">
+
+
+Con un dispositivo rápido, una interrupción por dato no es posible.
+
+**Ejemplo.** Un disco a 500 MB/s que avisa cada 8 bytes haría 62,5 millones de interrupciones por segundo. A 1 µs cada una son 62,5 segundos de trabajo **por segundo**.
+
+Hay dos salidas: avisar cada **bloque** en vez de cada dato, o que el dato no pase por el procesador (tema 23). Las tarjetas de red muy rápidas incluso vuelven al sondeo cuando hay mucho tráfico.
+
+
+</Explica>
+
+<Explica concepto="latencia-de-interrupcion">
+
+
+La **latencia** de una interrupción es lo que pasa desde el aviso hasta que empieza su rutina. La alargan los trozos con las interrupciones enmascaradas y las rutinas de más prioridad.
+
+Por eso una rutina debe ser **corta**: apunta lo imprescindible y deja el resto para después, ya con las interrupciones permitidas.
+
+
+</Explica>
+
+<Explica concepto="interrupcion-del-reloj">
+
+
+Un **reloj** programable avisa cada cierto tiempo, por ejemplo cada 4 ms. Gracias a él, el sistema operativo recupera el control aunque un programa se quede en un bucle sin fin, y puede dar paso a otro. Así parece que muchos programas funcionan a la vez.
+
+
+</Explica>
+
+## Para practicar
+
+En Linux, `watch -n1 cat /proc/interrupts` enseña cuántas interrupciones ha recibido cada procesador. Mueve el ratón y mira qué línea crece.

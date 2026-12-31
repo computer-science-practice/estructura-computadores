@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- excepcion
+enunciado:
+  es: ¿Qué vector de x86-64 le corresponde a cada caso? (0, 3, 6, 13 o 14)
+  en: Which x86-64 vector does each case have? (0, 3, 6, 13 or 14)
+columnas:
+- es: Caso
+  en: Case
+- Vector
+filas:
+- - es: Un programa normal ejecuta `cli`
+    en: A normal program runs `cli`
+  - ?13
+- - es: '`div ecx` con `ecx` = 0'
+    en: '`div ecx` with `ecx` = 0'
+  - ?0
+- - es: Se escribe en una página de solo lectura
+    en: A read-only page is written
+  - ?14
+- - es: Se salta a unos bytes que no son una instrucción
+    en: A jump to bytes that are not an instruction
+  - ?6
+- - es: El depurador ha puesto `int3`
+    en: The debugger has placed `int3`
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Un permiso de la tabla de páginas que falta también da un fallo de página.
+  en: A missing page table permission is also a page fault.
+explicacion:
+  es: El 14 sale tanto si la página no está como si no se permite el acceso. Ver [[excepcion]].
+  en: Vector 14 comes up both when the page is missing and when the access is not allowed. See [[excepcion]].

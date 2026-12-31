@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- que-hace-el-procesador
+- rutina-de-servicio
+- lo-que-se-guarda
+enunciado:
+  es: '¿Quién hace cada cosa en x86-64: el circuito (C) o la rutina de servicio (R)?'
+  en: 'Who does each thing in x86-64: the circuit (C) or the service routine (R)?'
+columnas:
+- es: Tarea
+  en: Task
+- es: Quién
+  en: Who
+filas:
+- - es: Guardar `rip` y los indicadores
+    en: Saving `rip` and the flags
+  - ?C
+- - es: Guardar `rax`, si se va a usar
+    en: Saving `rax`, if it is going to be used
+  - ?R
+- - es: Leer la dirección de la tabla de vectores
+    en: Reading the address from the vector table
+  - ?C
+- - es: Decirle al dispositivo que está atendido
+    en: Telling the device it has been attended to
+  - ?R
+- - es: Pasar a modo núcleo
+    en: Switching to kernel mode
+  - ?C
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El circuito hace lo que no puede hacer una instrucción.
+  en: The circuit does what no instruction could do.
+explicacion:
+  es: El circuito no sabe qué registros usará la rutina. Ver [[que-hace-el-procesador]].
+  en: The circuit does not know which registers the routine will use. See [[que-hace-el-procesador]].

@@ -1,0 +1,6 @@
+nombre: { es: "Interrupciones anidadas", en: "Nested interrupts" }
+tipo: definicion
+definicion:
+  es: "Una interrupción de más prioridad interrumpe la rutina de otra. Las de igual o menos prioridad esperan."
+  en: "An interrupt of higher priority interrupts another one's routine. Those of equal or lower priority wait."
+relacionados: [prioridades, latencia-de-interrupcion]

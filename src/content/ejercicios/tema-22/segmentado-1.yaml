@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- excepciones-y-segmentacion
+enunciado:
+  es: 'En un procesador de cinco etapas, en un mismo ciclo están: `I1` en WB, `I2` en MEM, `I3` en EX,
+    `I4` en ID e `I5` en IF. `I3` divide entre 0. ¿Qué pasa con cada una para que la excepción sea precisa?
+    A (acaba) o N (se anula).'
+  en: 'In a five-stage processor, in one cycle there are: `I1` in WB, `I2` in MEM, `I3` in EX, `I4` in
+    ID and `I5` in IF. `I3` divides by 0. What happens to each for the exception to be precise? A (it
+    finishes) or N (it is cancelled).'
+columnas:
+- es: Instrucción
+  en: Instruction
+- A/N
+filas:
+- - '`I1`'
+  - ?A
+- - '`I2`'
+  - ?A
+- - '`I3`'
+  - ?N
+- - '`I4`'
+  - ?N
+- - '`I5`'
+  - ?N
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La que falla no puede dejar ningún resultado.
+  en: The failing one cannot leave any result.
+explicacion:
+  es: La división no escribe nada, y las de detrás es como si no hubieran empezado. Ver [[excepciones-y-segmentacion]].
+  en: The division writes nothing, and it is as if those behind had not started. See [[excepciones-y-segmentacion]].

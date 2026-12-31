@@ -67,6 +67,6 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### Entrada y salida
 
 21. [Buses, dispositivos y entrada/salida programada](temario/tema-21/) · [resumen](resumen/tema-21/) · [ejercicios](ejercicios/tema-21/) · [examen](ejercicios/tema-21/examen/)
-22. Interrupciones y excepciones
+22. [Interrupciones y excepciones](temario/tema-22/) · [resumen](resumen/tema-22/) · [ejercicios](ejercicios/tema-22/) · [examen](ejercicios/tema-22/examen/)
 23. Acceso directo a memoria (DMA)
 

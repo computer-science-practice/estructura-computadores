@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- interrupcion-o-excepcion
+enunciado:
+  es: ¿Interrupción (I) o excepción (E)?
+  en: Interrupt (I) or exception (E)?
+columnas:
+- es: Suceso
+  en: Event
+- I/E
+filas:
+- - es: Se pulsa una tecla
+    en: A key is pressed
+  - ?I
+- - es: Un `div` con divisor 0
+    en: A `div` with divisor 0
+  - ?E
+- - es: Llega un paquete por la red
+    en: A packet arrives over the network
+  - ?I
+- - es: Se lee una página que no está
+    en: A page that is not there is read
+  - ?E
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿La causa la instrucción?
+  en: Does the instruction cause it?
+explicacion:
+  es: Ver [[interrupcion-o-excepcion]].
+  en: See [[interrupcion-o-excepcion]].

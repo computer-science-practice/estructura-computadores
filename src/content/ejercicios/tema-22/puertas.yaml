@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamada-al-sistema-como-excepcion
+enunciado:
+  es: ¿Cuál de estas **no** hace entrar en el núcleo?
+  en: Which of these does **not** enter the kernel?
+opciones:
+- texto:
+    es: La instrucción `syscall`
+    en: The `syscall` instruction
+  porque:
+    es: Es la entrada voluntaria.
+    en: It is the voluntary entry.
+- texto:
+    es: Una división entre 0
+    en: A division by 0
+  porque:
+    es: Es una excepción.
+    en: It is an exception.
+- texto:
+    es: Un aviso de la tarjeta de red
+    en: A notice from the network card
+  porque:
+    es: Es una interrupción.
+    en: It is an interrupt.
+- texto:
+    es: La instrucción `call`
+    en: The `call` instruction
+  correcta: true
+  porque:
+    es: Se queda en el programa.
+    en: It stays in the program.
+pistas:
+- es: Hay tres puertas.
+  en: There are three doors.
+explicacion:
+  es: Ver [[llamada-al-sistema-como-excepcion]].
+  en: See [[llamada-al-sistema-como-excepcion]].

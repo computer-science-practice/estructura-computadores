@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- que-hace-el-procesador
+- rutina-de-servicio
+enunciado:
+  es: Numera en orden lo que ocurre en una interrupción.
+  en: Number in order what happens in an interrupt.
+columnas:
+- es: Paso
+  en: Step
+- es: Orden
+  en: Order
+filas:
+- - es: Se guardan el PC y los indicadores
+    en: The PC and the flags are saved
+  - ?2
+- - es: '`iretq`'
+    en: '`iretq`'
+  - ?5
+- - es: Acaba la instrucción en marcha
+    en: The running instruction finishes
+  - ?1
+- - es: Se salta a la rutina
+    en: The routine is jumped to
+  - ?3
+- - es: Se atiende al dispositivo
+    en: The device is attended to
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Primero, lo del circuito; después, la rutina.
+  en: First, what the circuit does; then, the routine.
+explicacion:
+  es: Los tres primeros los hace el circuito. Ver [[que-hace-el-procesador]].
+  en: The circuit does the first three. See [[que-hace-el-procesador]].

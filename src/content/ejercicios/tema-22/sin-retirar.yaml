@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- rutina-de-servicio
+enunciado:
+  es: Una rutina no avisa al dispositivo de que ya está atendido. ¿Qué pasa al volver con `iretq`?
+  en: A routine does not tell the device that it has been attended to. What happens on returning with
+    `iretq`?
+opciones:
+- texto:
+    es: Se produce una excepción de código no válido
+    en: An invalid code exception occurs
+  porque:
+    es: El código es correcto.
+    en: The code is correct.
+- texto:
+    es: Se vuelve a interrumpir enseguida, y así sin parar
+    en: It is interrupted again at once, and so on forever
+  correcta: true
+  porque:
+    es: El aviso sigue puesto.
+    en: The notice is still there.
+- texto:
+    es: El procesador salta a la rutina de otro dispositivo
+    en: The processor jumps to another device's routine
+  porque:
+    es: El vector es el mismo.
+    en: The vector is the same.
+- texto:
+    es: El programa sigue y el dispositivo queda mudo
+    en: The program goes on and the device falls silent
+  porque:
+    es: Sigue avisando.
+    en: It keeps giving notice.
+pistas:
+- es: ¿Quién quita la señal?
+  en: Who removes the signal?
+explicacion:
+  es: Ver [[rutina-de-servicio]].
+  en: See [[rutina-de-servicio]].

@@ -1,0 +1,6 @@
+nombre: { es: "Una interrupción por bloque", en: "One interrupt per block" }
+tipo: regla
+definicion:
+  es: "Con un dispositivo rápido no se puede avisar por cada dato: se avisa por cada bloque."
+  en: "With a fast device it is not possible to give notice for each piece of data: notice is given for each block."
+relacionados: [coste-de-una-interrupcion]

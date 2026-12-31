@@ -1,0 +1,67 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: 'Avisos de dispositivos, en unidades de tiempo: disco (D): avisa en 0, dura 6, prioridad 1; reloj
+    (T): avisa en 1, dura 1, prioridad 4; sonido (S): avisa en 3, dura 2, prioridad 3; red (R): avisa
+    en 4, dura 3, prioridad 2. El número de prioridad mayor es el más urgente. Las interrupciones se anidan:
+    una de más prioridad interrumpe a otra. ¿Quién usa el procesador en cada unidad? Escribe la letra
+    del dispositivo, o P si es el programa.'
+  en: 'Notices from devices, in units of time: disk (D): notice at 0, lasts 6, priority 1; timer (T):
+    notice at 1, lasts 1, priority 4; sound (S): notice at 3, lasts 2, priority 3; network (R): notice
+    at 4, lasts 3, priority 2. The highest priority number is the most urgent. Interrupts are nested:
+    one with higher priority interrupts another. Who uses the processor in each unit? Write the letter
+    of the device, or P for the program.'
+columnas:
+- es: Unidad
+  en: Unit
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '10'
+- '11'
+filas:
+- - es: Usa el procesador
+    en: Uses the processor
+  - ?D
+  - ?T
+  - ?D
+  - ?S
+  - ?S
+  - ?R
+  - ?R
+  - ?R
+  - ?D
+  - ?D
+  - ?D
+  - ?D
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: En cada aviso, compara su prioridad con la de lo que se está ejecutando.
+  en: At each notice, compare its priority with that of what is running.
+explicacion:
+  es: 'Acaban en: T, 2, S, 5, R, 8, D, 12. Ver [[interrupciones-anidadas]].'
+  en: 'They finish at: T, 2, S, 5, R, 8, D, 12. See [[interrupciones-anidadas]].'

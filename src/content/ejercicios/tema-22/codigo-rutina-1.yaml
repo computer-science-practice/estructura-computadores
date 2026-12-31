@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- rutina-de-servicio
+- lo-que-se-guarda
+enunciado:
+  es: Esta rutina de servicio tiene un error. ¿Con cuántos bytes de más queda la pila al llegar a `iretq`?
+  en: This service routine has a mistake. How many extra bytes are left on the stack on reaching `iretq`?
+figura:
+  codigo:
+    es: "sonido: push rcx\n        push rdx\n        push rax\n        ; … atiende al dispositivo\n  \
+      \      pop  rax\n        pop  rdx\n        iretq"
+    en: "sonido: push rcx\n        push rdx\n        push rax\n        ; … attends to the device\n   \
+      \     pop  rax\n        pop  rdx\n        iretq"
+base: 10
+solucion: '8'
+pistas:
+- es: Cuenta los `push` y los `pop`.
+  en: Count the `push` and the `pop`.
+explicacion:
+  es: 'Falta el `pop rcx`: `iretq` tomaría `rcx` por la dirección de vuelta. Ver [[rutina-de-servicio]].'
+  en: 'The `pop rcx` is missing: `iretq` would take `rcx` for the return address. See [[rutina-de-servicio]].'

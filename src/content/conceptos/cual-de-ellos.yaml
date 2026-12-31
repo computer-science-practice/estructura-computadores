@@ -1,0 +1,6 @@
+nombre: { es: "Dispositivos que comparten aviso", en: "Devices sharing a notice" }
+tipo: regla
+definicion:
+  es: "Si comparten línea, la rutina pregunta el estado de cada uno para saber quién ha avisado."
+  en: "If they share a line, the routine asks the status of each one to find out who gave notice."
+relacionados: [tabla-de-vectores, registros-del-controlador]

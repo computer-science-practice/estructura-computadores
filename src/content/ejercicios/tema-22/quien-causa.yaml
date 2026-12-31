@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interrupcion-o-excepcion
+- excepcion
+enunciado:
+  es: ¿Quién causa una excepción?
+  en: Who causes an exception?
+opciones:
+- texto:
+    es: La instrucción que se ejecuta
+    en: The instruction being executed
+  correcta: true
+  porque:
+    es: Por ejemplo, una división entre 0.
+    en: For example, a division by 0.
+- texto:
+    es: Un dispositivo
+    en: A device
+  porque:
+    es: Eso es una interrupción.
+    en: That is an interrupt.
+- texto:
+    es: El controlador del disco
+    en: The disk controller
+  porque:
+    es: Avisa con una interrupción.
+    en: It gives notice with an interrupt.
+- texto:
+    es: El reloj del sistema
+    en: The system timer
+  porque:
+    es: También es una interrupción.
+    en: That is an interrupt too.
+pistas:
+- es: ¿Viene de dentro o de fuera?
+  en: Does it come from inside or outside?
+explicacion:
+  es: Ver [[interrupcion-o-excepcion]].
+  en: See [[interrupcion-o-excepcion]].

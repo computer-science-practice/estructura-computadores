@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-vectores
+enunciado:
+  es: ¿Para qué sirve el vector de una interrupción?
+  en: What is the vector of an interrupt for?
+opciones:
+- texto:
+    es: Para guardar los registros
+    en: To save the registers
+  porque:
+    es: Van a la pila.
+    en: They go to the stack.
+- texto:
+    es: Para encontrar su rutina
+    en: To find its routine
+  correcta: true
+  porque:
+    es: Es el índice en la tabla.
+    en: It is the index into the table.
+- texto:
+    es: Para llevar el dato leído
+    en: To carry the data read
+  porque:
+    es: El dato lo recoge la rutina.
+    en: The routine collects the data.
+- texto:
+    es: Para decir cuánto dura
+    en: To say how long it lasts
+  porque:
+    es: Eso depende de la rutina.
+    en: That depends on the routine.
+pistas:
+- es: Es un número pequeño.
+  en: It is a small number.
+explicacion:
+  es: Ver [[tabla-de-vectores]].
+  en: See [[tabla-de-vectores]].

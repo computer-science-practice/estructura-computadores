@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- demasiadas-interrupciones
+- coste-de-una-interrupcion
+enunciado:
+  es: Un dispositivo da 3 MB/s y avisa cada 4 bytes. Cada interrupción cuesta 2 µs. ¿Cuántas hay por segundo?
+    ¿Qué porcentaje del procesador harían falta? (Puede pasar de 100.)
+  en: A device gives 3 MB/s and sends a notice every 4 bytes. Each interrupt costs 2 µs. How many are
+    there per second? What percentage of the processor would be needed? (It may exceed 100.)
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Interrupciones por segundo
+    en: Interrupts per second
+  - ?750 000
+- - '%'
+  - ?150
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Bytes por segundo entre bytes de cada aviso.
+  en: Bytes per second divided by bytes per notice.
+explicacion:
+  es: 750 000 · 2 µs. No es posible. Ver [[demasiadas-interrupciones]].
+  en: 750,000 · 2 µs. It is not possible. See [[demasiadas-interrupciones]].

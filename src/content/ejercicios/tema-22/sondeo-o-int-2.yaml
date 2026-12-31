@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- coste-de-una-interrupcion
+- coste-del-sondeo
+enunciado:
+  es: Un sensor da 5 datos por segundo. Con interrupciones, cada uno cuesta 10 µs. Con sondeo, se le pregunta
+    50 veces por segundo, a 1 µs cada una, y recoger el dato está incluido. ¿Cuántos microsegundos por
+    segundo gasta cada técnica?
+  en: A sensor gives 5 pieces of data per second. With interrupts, each costs 10 µs. With polling, it
+    is asked 50 times per second, at 1 µs each, collecting included. How many microseconds per second
+    does each technique spend?
+columnas:
+- es: Técnica
+  en: Technique
+- µs
+filas:
+- - es: Interrupciones
+    en: Interrupts
+  - ?50
+- - es: Sondeo
+    en: Polling
+  - ?50
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El sondeo cuesta aunque no haya dato.
+  en: Polling costs even if there is no data.
+explicacion:
+  es: 5 · 10 y 50 · 1. Aquí empatan. Ver [[coste-de-una-interrupcion]].
+  en: 5 · 10 and 50 · 1. Here they tie. See [[coste-de-una-interrupcion]].

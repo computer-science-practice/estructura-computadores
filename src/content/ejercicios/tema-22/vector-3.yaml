@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- tabla-de-vectores
+enunciado:
+  es: En x86-64, cada entrada de la tabla de interrupciones ocupa 16 bytes. La tabla empieza en la dirección
+    0x1000. ¿En qué dirección está la entrada del vector 200?
+  en: In x86-64, each entry of the interrupt table takes 16 bytes. The table starts at address 0x1000.
+    At which address is the entry for vector 200?
+base: 16
+solucion: 1C80
+pistas:
+- es: Principio + vector · 16.
+  en: Start + vector · 16.
+explicacion:
+  es: 200 · 16 = 3200 = 0xC80. Ver [[tabla-de-vectores]].
+  en: 200 · 16 = 3200 = 0xC80. See [[tabla-de-vectores]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- volver-a-la-misma-o-a-la-siguiente
+enunciado:
+  es: Una instrucción de 4 bytes está en 0x401020 y provoca lo que se dice. ¿Qué dirección se guarda para
+    volver?
+  en: A 4-byte instruction is at 0x401020 and causes what is stated. Which address is saved for returning?
+columnas:
+- es: Caso
+  en: Case
+- es: Dirección
+  en: Address
+filas:
+- - es: Fallo de página
+    en: Page fault
+  - ?0x401020
+- - es: Trampa
+    en: Trap
+  - ?0x401024
+- - es: Interrupción que llega mientras se ejecuta
+    en: Interrupt arriving while it runs
+  - ?0x401024
+- - es: Código no válido (fallo)
+    en: Invalid code (fault)
+  - ?0x401020
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: En un fallo se repite; en los demás casos, la instrucción ya ha acabado.
+  en: In a fault it is repeated; in the other cases, the instruction has already finished.
+explicacion:
+  es: Ver [[volver-a-la-misma-o-a-la-siguiente]].
+  en: See [[volver-a-la-misma-o-a-la-siguiente]].

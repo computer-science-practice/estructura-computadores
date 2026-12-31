@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-hace-el-procesador
+enunciado:
+  es: ¿En qué modo se ejecuta la rutina de servicio?
+  en: In which mode does the service routine run?
+opciones:
+- texto:
+    es: En ninguno
+    en: In none
+  porque:
+    es: Siempre hay un modo.
+    en: There is always a mode.
+- texto:
+    es: En modo núcleo
+    en: In kernel mode
+  correcta: true
+  porque:
+    es: Tiene que tocar el dispositivo.
+    en: It has to touch the device.
+- texto:
+    es: En el del programa interrumpido
+    en: In that of the interrupted program
+  porque:
+    es: No podría leer sus registros.
+    en: It could not read its registers.
+- texto:
+    es: En modo usuario
+    en: In user mode
+  porque:
+    es: Los programas no tocan los dispositivos.
+    en: Programs do not touch devices.
+pistas:
+- es: ¿Quién puede usar los controladores?
+  en: Who can use the controllers?
+explicacion:
+  es: Ver [[que-hace-el-procesador]].
+  en: See [[que-hace-el-procesador]].

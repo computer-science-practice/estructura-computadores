@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-se-guarda
+enunciado:
+  es: ¿Por qué se guardan los indicadores al interrumpir?
+  en: Why are the flags saved on interrupting?
+opciones:
+- texto:
+    es: Porque se borran al cambiar de modo
+    en: Because they are erased on changing mode
+  porque:
+    es: No es ese el motivo.
+    en: That is not the reason.
+- texto:
+    es: Porque puede caer entre un `cmp` y su salto
+    en: Because it may fall between a `cmp` and its jump
+  correcta: true
+  porque:
+    es: La rutina los cambiaría.
+    en: The routine would change them.
+- texto:
+    es: Porque ahí está la dirección de vuelta
+    en: Because the return address is there
+  porque:
+    es: Está en `rip`.
+    en: It is in `rip`.
+- texto:
+    es: Porque dicen qué dispositivo ha avisado
+    en: Because they say which device gave notice
+  porque:
+    es: Eso lo dice el vector.
+    en: The vector says that.
+pistas:
+- es: ¿Quién usa los indicadores después?
+  en: Who uses the flags afterwards?
+explicacion:
+  es: Ver [[lo-que-se-guarda]].
+  en: See [[lo-que-se-guarda]].

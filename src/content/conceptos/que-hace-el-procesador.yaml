@@ -1,0 +1,6 @@
+nombre: { es: "Qué hace el procesador al interrumpirlo", en: "What the processor does when interrupted" }
+tipo: metodo
+definicion:
+  es: "Acaba la instrucción, guarda el contador de programa y los indicadores, pasa a modo núcleo, deja de aceptar interrupciones y salta a la rutina."
+  en: "It finishes the instruction, saves the program counter and the flags, switches to kernel mode, stops accepting interrupts and jumps to the routine."
+relacionados: [lo-que-se-guarda, rutina-de-servicio, ciclo-de-ejecucion]

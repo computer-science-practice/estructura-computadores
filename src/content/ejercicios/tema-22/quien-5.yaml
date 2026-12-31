@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: 'Avisos de dispositivos, en unidades de tiempo: botones (B): avisa en 1, dura 4, prioridad 1; sonido
+    (S): avisa en 3, dura 2, prioridad 3; red (R): avisa en 4, dura 2, prioridad 2. El número de prioridad
+    mayor es el más urgente. No se anidan: una rutina empezada acaba siempre, y después va la pendiente
+    de más prioridad. ¿Quién usa el procesador en cada unidad? Escribe la letra del dispositivo, o P si
+    es el programa.'
+  en: 'Notices from devices, in units of time: buttons (B): notice at 1, lasts 4, priority 1; sound (S):
+    notice at 3, lasts 2, priority 3; network (R): notice at 4, lasts 2, priority 2. The highest priority
+    number is the most urgent. They are not nested: a routine that has started always finishes, and then
+    the highest priority pending one goes. Who uses the processor in each unit? Write the letter of the
+    device, or P for the program.'
+columnas:
+- es: Unidad
+  en: Unit
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - es: Usa el procesador
+    en: Uses the processor
+  - ?P
+  - ?B
+  - ?B
+  - ?B
+  - ?B
+  - ?S
+  - ?S
+  - ?R
+  - ?R
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: En cada aviso, compara su prioridad con la de lo que se está ejecutando.
+  en: At each notice, compare its priority with that of what is running.
+explicacion:
+  es: 'Acaban en: B, 5, S, 7, R, 9. Ver [[interrupciones-anidadas]].'
+  en: 'They finish at: B, 5, S, 7, R, 9. See [[interrupciones-anidadas]].'

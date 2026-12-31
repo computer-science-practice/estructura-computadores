@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- coste-de-una-interrupcion
+enunciado:
+  es: La consola atiende el reloj (250 veces por segundo, 4 µs), el sonido (100 veces, 50 µs), la red
+    (3000 veces, 6 µs) y los botones (20 veces, 5 µs). ¿Qué porcentaje del procesador gastan entre todos?
+    ¿Qué porcentaje se lleva el que más?
+  en: The console serves the timer (250 times per second, 4 µs), the sound (100 times, 50 µs), the network
+    (3000 times, 6 µs) and the buttons (20 times, 5 µs). What percentage of the processor do they all
+    spend? What percentage does the largest one take?
+columnas:
+- es: Qué
+  en: What
+- '%'
+filas:
+- - es: Todos
+    en: All
+  - es: ?2,41
+    en: ?2.41
+- - es: El mayor
+    en: The largest
+  - es: ?1,8
+    en: ?1.8
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Veces por tiempo, y suma.
+  en: Times by time, and add.
+explicacion:
+  es: 1000 + 5000 + 18 000 + 100 = 24 100 µs por segundo. Ver [[coste-de-una-interrupcion]].
+  en: 1000 + 5000 + 18,000 + 100 = 24,100 µs per second. See [[coste-de-una-interrupcion]].

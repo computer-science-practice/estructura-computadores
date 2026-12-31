@@ -1,0 +1,6 @@
+nombre: { es: "Interrupción", en: "Interrupt" }
+tipo: definicion
+definicion:
+  es: "Señal de un dispositivo para que el procesador deje lo que hace, lo atienda y siga después donde estaba."
+  en: "Signal from a device so that the processor leaves what it is doing, attends to it and later goes on where it was."
+relacionados: [que-hace-el-procesador, sondeo, excepcion]

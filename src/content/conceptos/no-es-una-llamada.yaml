@@ -1,0 +1,9 @@
+nombre: { es: "Rutina de servicio y subrutina", en: "Service routine and subroutine" }
+tipo: regla
+definicion:
+  es: "La rutina de servicio puede empezar en cualquier momento, no puede cambiar ningún registro y vuelve con iretq."
+  en: "The service routine can start at any time, cannot change any register and returns with iretq."
+relacionados: [rutina-de-servicio]
+errores:
+  - es: "Cambiar un registro creyendo que quien llama ya lo ha guardado."
+    en: "Changing a register in the belief that the caller has already saved it."

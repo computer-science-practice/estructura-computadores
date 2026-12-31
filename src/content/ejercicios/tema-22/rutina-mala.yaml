@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-es-una-llamada
+- rutina-de-servicio
+enunciado:
+  es: Una rutina de servicio usa `rcx` sin guardarlo. ¿Qué se nota?
+  en: A service routine uses `rcx` without saving it. What is noticed?
+opciones:
+- texto:
+    es: Todos los programas fallan siempre en la misma línea
+    en: All programs always fail at the same line
+  porque:
+    es: El aviso llega en cualquier momento.
+    en: The notice arrives at any time.
+- texto:
+    es: Un error al ensamblar la rutina de servicio
+    en: An error on assembling the service routine
+  porque:
+    es: El código es válido.
+    en: The code is valid.
+- texto:
+    es: Programas que fallan de vez en cuando y sin motivo aparente
+    en: Programs that fail now and then for no apparent reason
+  correcta: true
+  porque:
+    es: Solo si llega mientras usan `rcx`.
+    en: Only if it arrives while they are using `rcx`.
+- texto:
+    es: El dispositivo deja de avisar tras la primera interrupción
+    en: The device stops giving notice after the first interrupt
+  porque:
+    es: El dispositivo no usa `rcx`.
+    en: The device does not use `rcx`.
+pistas:
+- es: ¿Cuándo importa que cambie `rcx`?
+  en: When does it matter that `rcx` changes?
+explicacion:
+  es: Ver [[no-es-una-llamada]].
+  en: See [[no-es-una-llamada]].

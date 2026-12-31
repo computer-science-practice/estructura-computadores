@@ -1,0 +1,6 @@
+nombre: { es: "Latencia de una interrupción", en: "Interrupt latency" }
+tipo: definicion
+definicion:
+  es: "Tiempo desde el aviso hasta que empieza su rutina. La alargan las interrupciones enmascaradas y las de más prioridad."
+  en: "Time from the notice until its routine starts. Masked interrupts and higher priority ones lengthen it."
+relacionados: [enmascarar, interrupciones-anidadas]

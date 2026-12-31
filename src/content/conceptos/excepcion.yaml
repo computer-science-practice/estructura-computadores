@@ -1,0 +1,6 @@
+nombre: { es: "Excepción", en: "Exception" }
+tipo: definicion
+definicion:
+  es: "Interrupción causada por la propia instrucción: dividir entre 0, código no válido, algo no permitido o fallo de página."
+  en: "Interruption caused by the instruction itself: dividing by 0, invalid code, something not allowed or a page fault."
+relacionados: [interrupcion-o-excepcion, fallo-de-pagina, codigos-no-validos]

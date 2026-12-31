@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- volver-a-la-misma-o-a-la-siguiente
+- excepcion
+enunciado:
+  es: Un depurador para un programa cambiando el primer byte de una instrucción por `int3`, que ocupa
+    un byte y es una trampa. Al parar, ¿qué tiene que hacer para seguir bien?
+  en: A debugger stops a program by replacing the first byte of an instruction with `int3`, which takes
+    one byte and is a trap. Once stopped, what does it have to do to go on correctly?
+opciones:
+- texto:
+    es: Volver a ejecutar el programa desde el principio
+    en: Run the program again from the start
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Reponer el byte y volver una dirección atrás
+    en: Put the byte back and move one address back
+  correcta: true
+  porque:
+    es: Se guardó la dirección siguiente al `int3`.
+    en: The address after the `int3` was saved.
+- texto:
+    es: 'Nada: el programa sigue por la siguiente instrucción'
+    en: 'Nothing: the program goes on with the next instruction'
+  porque:
+    es: Seguiría en mitad de la original.
+    en: It would go on in the middle of the original one.
+- texto:
+    es: Reponer el byte y avanzar una dirección
+    en: Put the byte back and move one address forward
+  porque:
+    es: Se alejaría más del principio.
+    en: It would move further from the start.
+pistas:
+- es: ¿Qué dirección se guarda en una trampa?
+  en: Which address is saved in a trap?
+explicacion:
+  es: Ver [[volver-a-la-misma-o-a-la-siguiente]].
+  en: See [[volver-a-la-misma-o-a-la-siguiente]].

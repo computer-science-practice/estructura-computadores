@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- excepciones-y-segmentacion
+- volver-a-la-misma-o-a-la-siguiente
+enunciado:
+  es: Las instrucciones ocupan 4 bytes. En el mismo ciclo, la de 0x1010 provoca un fallo de página de
+    datos en MEM, y la de 0x1018, un código no válido en ID. ¿Cuál se atiende? ¿Qué dirección se guarda?
+    Si se resuelve, ¿llegará a verse la otra excepción? (1 sí, 0 no)
+  en: Instructions take 4 bytes. In the same cycle, the one at 0x1010 causes a data page fault in MEM,
+    and the one at 0x1018, an invalid code in ID. Which vector is served? Which address is saved? If it
+    is solved, will the other exception come up? (1 yes, 0 no)
+columnas:
+- es: Qué
+  en: What
+- es: Respuesta
+  en: Answer
+filas:
+- - es: Vector atendido
+    en: Vector served
+  - ?14
+- - es: Dirección guardada
+    en: Saved address
+  - ?0x1010
+- - es: ¿Sale después la otra?
+    en: Does the other come up later?
+  - ?1
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Va primero la instrucción más antigua.
+  en: The oldest instruction goes first.
+explicacion:
+  es: Al repetir desde 0x1010, se vuelve a llegar a 0x1018 y falla entonces. Ver [[excepciones-y-segmentacion]].
+  en: On repeating from 0x1010, 0x1018 is reached again and fails then. See [[excepciones-y-segmentacion]].

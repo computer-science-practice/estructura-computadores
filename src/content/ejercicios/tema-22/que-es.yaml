@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interrupcion
+enunciado:
+  es: ¿Qué es una interrupción?
+  en: What is an interrupt?
+opciones:
+- texto:
+    es: Una orden del procesador a un dispositivo
+    en: An order from the processor to a device
+  porque:
+    es: Va en sentido contrario.
+    en: It goes the other way.
+- texto:
+    es: Un aviso de un dispositivo al procesador
+    en: A notice from a device to the processor
+  correcta: true
+  porque:
+    es: El procesador lo atiende y después sigue.
+    en: The processor attends to it and then goes on.
+- texto:
+    es: Un error que cierra el programa
+    en: An error that closes the program
+  porque:
+    es: El programa sigue después como si nada.
+    en: The program goes on afterwards as if nothing had happened.
+- texto:
+    es: Una pausa que pide el programa
+    en: A pause the program asks for
+  porque:
+    es: El programa no la pide.
+    en: The program does not ask for it.
+pistas:
+- es: ¿Quién avisa a quién?
+  en: Who alerts whom?
+explicacion:
+  es: Ver [[interrupcion]].
+  en: See [[interrupcion]].

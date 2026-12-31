@@ -1,0 +1,6 @@
+nombre: { es: "Rutina de servicio", en: "Service routine" }
+tipo: definicion
+definicion:
+  es: "Código del sistema operativo que atiende una interrupción: guarda los registros, atiende, retira el aviso, los recupera y vuelve con iretq."
+  en: "Operating system code that attends to an interrupt: it saves the registers, attends, withdraws the notice, recovers them and returns with iretq."
+relacionados: [no-es-una-llamada, tabla-de-vectores]

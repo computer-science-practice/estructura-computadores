@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-hace-el-procesador
+enunciado:
+  es: ¿Cuándo mira el procesador si hay interrupciones pendientes?
+  en: When does the processor check for pending interrupts?
+opciones:
+- texto:
+    es: Solo cuando el programa llama a una subrutina
+    en: Only when the program calls a subroutine
+  porque:
+    es: No depende del programa.
+    en: It does not depend on the program.
+- texto:
+    es: Al acabar el programa
+    en: When the program ends
+  porque:
+    es: Puede no acabar nunca.
+    en: It may never end.
+- texto:
+    es: Al acabar cada instrucción
+    en: On finishing each instruction
+  correcta: true
+  porque:
+    es: No se deja ninguna a medias.
+    en: None is left halfway.
+- texto:
+    es: Cada segundo
+    en: Every second
+  porque:
+    es: Sería demasiado tarde.
+    en: It would be far too late.
+pistas:
+- es: Es el último paso del ciclo de ejecución.
+  en: It is the last step of the execution cycle.
+explicacion:
+  es: Ver [[que-hace-el-procesador]].
+  en: See [[que-hace-el-procesador]].

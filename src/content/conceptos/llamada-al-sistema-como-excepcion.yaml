@@ -1,0 +1,6 @@
+nombre: { es: "Las puertas del núcleo", en: "The doors to the kernel" }
+tipo: regla
+definicion:
+  es: "Solo se entra al núcleo por una interrupción, una excepción o una llamada al sistema. En RISC-V, ecall es una excepción más."
+  en: "The kernel is only entered by an interrupt, an exception or a system call. In RISC-V, ecall is one more exception."
+relacionados: [llamada-al-sistema]

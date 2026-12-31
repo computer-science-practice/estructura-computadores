@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lo-que-se-guarda
+- volver-a-la-misma-o-a-la-siguiente
+- llamada-al-sistema-como-excepcion
+enunciado:
+  es: En RISC-V, las instrucciones ocupan 4 bytes. Un `ecall` en 0x80 deja en `mepc` su propia dirección.
+    ¿Qué tiene que dejar el sistema operativo en `mepc` antes de volver en cada caso?
+  en: In RISC-V, instructions take 4 bytes. An `ecall` at 0x80 leaves its own address in `mepc`. What
+    does the operating system have to leave in `mepc` before returning in each case?
+columnas:
+- es: Caso
+  en: Case
+- '`mepc`'
+filas:
+- - es: El `ecall` de 0x80, ya atendido
+    en: The `ecall` at 0x80, already served
+  - ?0x84
+- - es: Un fallo de página en el `lw` de 0x90, ya resuelto
+    en: A page fault in the `lw` at 0x90, already solved
+  - ?0x90
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: ¿Hay que repetir la instrucción?
+  en: Does the instruction have to be repeated?
+explicacion:
+  es: Si no sumara 4, el `ecall` se repetiría sin fin. Ver [[llamada-al-sistema-como-excepcion]].
+  en: If it did not add 4, the `ecall` would repeat forever. See [[llamada-al-sistema-como-excepcion]].

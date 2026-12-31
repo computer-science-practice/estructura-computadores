@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: 'Avisos de dispositivos, en microsegundos: disco (D): avisa en 0, dura 100, prioridad 1; red (R):
+    avisa en 20, dura 30, prioridad 3; botones (B): avisa en 30, dura 40, prioridad 2; sonido (S): avisa
+    en 45, dura 10, prioridad 4; reloj (T): avisa en 60, dura 5, prioridad 5. El número de prioridad mayor
+    es el más urgente. ¿Cuándo acaba cada rutina si las interrupciones se anidan? ¿Y si no?'
+  en: 'Notices from devices, in microseconds: disk (D): notice at 0, lasts 100, priority 1; network (R):
+    notice at 20, lasts 30, priority 3; buttons (B): notice at 30, lasts 40, priority 2; sound (S): notice
+    at 45, lasts 10, priority 4; timer (T): notice at 60, lasts 5, priority 5. The highest priority number
+    is the most urgent. When does each routine finish if interrupts are nested? And if not?'
+columnas:
+- es: Dispositivo
+  en: Device
+- es: Anidadas
+  en: Nested
+- es: Sin anidar
+  en: Not nested
+filas:
+- - es: Disco
+    en: Disk
+  - ?185
+  - ?100
+- - es: Red
+    en: Network
+  - ?60
+  - ?145
+- - es: Botones
+    en: Buttons
+  - ?105
+  - ?185
+- - es: Sonido
+    en: Sound
+  - ?55
+  - ?115
+- - es: Reloj
+    en: Timer
+  - ?65
+  - ?105
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Sin anidar, la que ha empezado acaba siempre.
+  en: Without nesting, the one that has started always finishes.
+explicacion:
+  es: 'La última acaba en 185 en los dos casos: el trabajo es el mismo. Ver [[interrupciones-anidadas]].'
+  en: 'The last one finishes at 185 in both cases: the work is the same. See [[interrupciones-anidadas]].'

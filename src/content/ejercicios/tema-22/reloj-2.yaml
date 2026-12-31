@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- interrupcion-del-reloj
+- coste-de-una-interrupcion
+enunciado:
+  es: El reloj avisa cada 1 ms, y atenderlo cuesta 5 µs. ¿Cuántos avisos hay por segundo? ¿Qué porcentaje
+    del procesador gastan?
+  en: The timer gives notice every 1 ms, and serving it costs 5 µs. How many notices are there per second?
+    What percentage of the processor do they spend?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Avisos
+    en: Notices
+  - ?1000
+- - '%'
+  - es: ?0,5
+    en: ?0.5
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Un segundo son 1000 ms.
+  en: One second is 1000 ms.
+explicacion:
+  es: 5 µs de cada 1000. Ver [[interrupcion-del-reloj]].
+  en: 5 µs out of every 1000. See [[interrupcion-del-reloj]].

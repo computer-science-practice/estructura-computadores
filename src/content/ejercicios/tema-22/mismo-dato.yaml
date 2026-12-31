@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- interrupcion-o-excepcion
+enunciado:
+  es: Un programa se ejecuta diez veces con los mismos datos y siempre se para en la misma instrucción.
+    ¿Qué es lo más probable?
+  en: A program is run ten times with the same data and always stops at the same instruction. What is
+    most likely?
+opciones:
+- texto:
+    es: Una excepción
+    en: An exception
+  correcta: true
+  porque:
+    es: 'Es síncrona: depende de la instrucción.'
+    en: 'It is synchronous: it depends on the instruction.'
+- texto:
+    es: Una interrupción de la red
+    en: A network interrupt
+  porque:
+    es: Llegaría cada vez en un sitio.
+    en: It would arrive at a different place each time.
+- texto:
+    es: La interrupción del reloj
+    en: The timer interrupt
+  porque:
+    es: No para el programa.
+    en: It does not stop the program.
+- texto:
+    es: Un fallo de caché
+    en: A cache miss
+  porque:
+    es: El programa no se entera.
+    en: The program does not notice.
+pistas:
+- es: ¿Qué se repite igual?
+  en: What repeats exactly?
+explicacion:
+  es: Ver [[interrupcion-o-excepcion]].
+  en: See [[interrupcion-o-excepcion]].

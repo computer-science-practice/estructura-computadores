@@ -1,0 +1,6 @@
+nombre: { es: "Vector de interrupción", en: "Interrupt vector" }
+tipo: definicion
+definicion:
+  es: "Número de cada interrupción. Es el índice en la tabla donde está la dirección de su rutina. En x86-64, 256 entradas de 16 bytes."
+  en: "Number of each interrupt. It is the index into the table with the address of its routine. In x86-64, 256 entries of 16 bytes."
+relacionados: [rutina-de-servicio, cual-de-ellos]

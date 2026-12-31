@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- llamada-al-sistema-como-excepcion
+- interrupcion-o-excepcion
+enunciado:
+  es: ¿Cómo entra en el núcleo cada caso? I (interrupción), E (excepción) o S (llamada al sistema).
+  en: How does each case enter the kernel? I (interrupt), E (exception) or S (system call).
+columnas:
+- es: Caso
+  en: Case
+- es: Entrada
+  en: Entry
+filas:
+- - es: El programa pide leer un archivo
+    en: The program asks to read a file
+  - ?S
+- - es: El disco ha acabado de leer
+    en: The disk has finished reading
+  - ?I
+- - es: El programa usa un puntero nulo
+    en: The program uses a null pointer
+  - ?E
+- - es: Se acaba el tiempo que tenía el programa
+    en: The program's time is up
+  - ?I
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '¿Quién lo provoca: el programa queriendo, el programa sin querer o algo de fuera?'
+  en: 'Who causes it: the program on purpose, the program by accident or something from outside?'
+explicacion:
+  es: El tiempo lo cuenta el reloj, que es un dispositivo. Ver [[llamada-al-sistema-como-excepcion]].
+  en: The timer, which is a device, counts the time. See [[llamada-al-sistema-como-excepcion]].

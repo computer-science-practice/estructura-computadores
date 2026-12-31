@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- demasiadas-interrupciones
+- coste-del-sondeo
+enunciado:
+  es: Una tarjeta de red recibe millones de paquetes por segundo. ¿Por qué el sistema quita sus interrupciones
+    y pasa a preguntar?
+  en: A network card receives millions of packets per second. Why does the system turn off its interrupts
+    and switch to asking?
+opciones:
+- texto:
+    es: Porque las interrupciones de red no se pueden enmascarar ni un momento
+    en: Because network interrupts cannot be masked even for a moment
+  porque:
+    es: Se pueden, y es lo que se hace.
+    en: They can, and that is what is done.
+- texto:
+    es: Porque así la tarjeta recibe menos paquetes y descansa
+    en: Because that way the card receives fewer packets and rests
+  porque:
+    es: Llegan los mismos.
+    en: The same number arrive.
+- texto:
+    es: Porque con sondeo el procesador no hace ningún trabajo
+    en: Because with polling the processor does no work at all
+  porque:
+    es: Lo hace todo él.
+    en: It does everything.
+- texto:
+    es: Casi siempre hay algo, y preguntar cuesta menos que interrumpir
+    en: There is almost always something, and asking costs less than interrupting
+  correcta: true
+  porque:
+    es: Se ahorra el cambio de contexto de cada paquete.
+    en: The context change for each packet is saved.
+pistas:
+- es: ¿Cuándo no se pierde el tiempo preguntando?
+  en: When is asking not a waste of time?
+explicacion:
+  es: Ver [[demasiadas-interrupciones]].
+  en: See [[demasiadas-interrupciones]].

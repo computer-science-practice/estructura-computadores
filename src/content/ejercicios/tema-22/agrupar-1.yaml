@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- demasiadas-interrupciones
+- coste-de-una-interrupcion
+enunciado:
+  es: Un micrófono da 48000 muestras por segundo y cada interrupción cuesta 2 µs. ¿Qué porcentaje del
+    procesador se gasta si avisa en cada muestra? ¿Y si avisa cada 480 muestras, sin contar la copia?
+    ¿Cuántos milisegundos de sonido se acumulan antes de cada aviso?
+  en: A microphone gives 48000 samples per second and each interrupt costs 2 µs. What percentage of the
+    processor is spent if it gives notice for each sample? And if it does so every 480 samples, not counting
+    the copy? How many milliseconds of sound build up before each notice?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: '%, cada muestra'
+    en: '%, each sample'
+  - es: ?9,6
+    en: ?9.6
+- - es: '%, cada 480'
+    en: '%, every 480'
+  - es: ?0,02
+    en: ?0.02
+- - es: Retraso (ms)
+    en: Delay (ms)
+  - ?10
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Menos avisos, pero el sonido llega más tarde.
+  en: Fewer notices, but the sound arrives later.
+explicacion:
+  es: 48000 / 480 = 100 avisos por segundo. Ver [[demasiadas-interrupciones]].
+  en: 48000 / 480 = 100 notices per second. See [[demasiadas-interrupciones]].

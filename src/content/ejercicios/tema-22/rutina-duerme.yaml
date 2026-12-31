@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- latencia-de-interrupcion
+- rutina-de-servicio
+enunciado:
+  es: Una rutina de servicio del teclado espera con sondeo a que el disco acabe una escritura. ¿Por qué
+    es mala idea?
+  en: A keyboard service routine waits by polling for the disk to finish a write. Why is that a bad idea?
+opciones:
+- texto:
+    es: El sondeo solo se permite en modo usuario, y daría un error
+    en: Polling is only allowed in user mode, and would give an error
+  porque:
+    es: 'Al contrario: los registros son del núcleo.'
+    en: 'The opposite: the registers belong to the kernel.'
+- texto:
+    es: El disco no puede funcionar mientras se ejecuta una rutina
+    en: The disk cannot work while a routine is running
+  porque:
+    es: El controlador trabaja solo.
+    en: The controller works by itself.
+- texto:
+    es: El teclado escribe en el disco sin permiso del sistema operativo
+    en: The keyboard writes to the disk without the operating system's permission
+  porque:
+    es: La rutina es parte del sistema.
+    en: The routine is part of the system.
+- texto:
+    es: Durante milisegundos no se atiende nada de igual o menos prioridad
+    en: For milliseconds nothing of equal or lower priority is served
+  correcta: true
+  porque:
+    es: Debe apuntar el trabajo y salir.
+    en: It should note the work down and leave.
+pistas:
+- es: ¿Cuánto dura una escritura en disco?
+  en: How long does a disk write last?
+explicacion:
+  es: Ver [[latencia-de-interrupcion]].
+  en: See [[latencia-de-interrupcion]].

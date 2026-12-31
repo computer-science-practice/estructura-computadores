@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: Se está ejecutando una rutina de prioridad 3 y las interrupciones se anidan. ¿Cuál de estas la interrumpe
+    (1) y cuál espera (0)?
+  en: A routine of priority 3 is running and interrupts are nested. Which of these interrupts it (1) and
+    which waits (0)?
+columnas:
+- es: Prioridad del aviso
+  en: Priority of the notice
+- es: Interrumpe
+  en: Interrupts
+filas:
+- - '2'
+  - ?0
+- - '3'
+  - ?0
+- - '5'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Tiene que ser **más** urgente.
+  en: It has to be **more** urgent.
+explicacion:
+  es: Con la misma prioridad se espera. Ver [[interrupciones-anidadas]].
+  en: With the same priority it waits. See [[interrupciones-anidadas]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- coste-de-una-interrupcion
+enunciado:
+  es: Un programa tarda 2 s sin interrupciones. El sistema recibe 5000 por segundo **de tiempo real**,
+    y cada una cuesta 10 µs. ¿Cuántos segundos tarda el programa con ellas?
+  en: A program takes 2 s with no interrupts. The system receives 5000 per second **of elapsed time**,
+    and each costs 10 µs. How many seconds does the program take with them?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: '% que queda para el programa'
+    en: '% left for the program'
+  - ?95
+- - es: Segundos
+    en: Seconds
+  - es: ?2,105
+    en: ?2.105
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: En cada segundo, 50 ms son para las interrupciones.
+  en: In each second, 50 ms go to interrupts.
+explicacion:
+  es: 2 / 0,95 ≈ 2,105, y no 2 · 1,05 = 2,1. Ver [[coste-de-una-interrupcion]].
+  en: 2 / 0.95 ≈ 2.105, and not 2 · 1.05 = 2.1. See [[coste-de-una-interrupcion]].

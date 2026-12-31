@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- interrupciones-anidadas
+- prioridades
+enunciado:
+  es: 'Avisos de dispositivos, en unidades de tiempo: botones (B): avisa en 1, dura 3, prioridad 1; sonido
+    (S): avisa en 2, dura 2, prioridad 2. El número de prioridad mayor es el más urgente. Las interrupciones
+    se anidan: una de más prioridad interrumpe a otra. ¿Quién usa el procesador en cada unidad? Escribe
+    la letra del dispositivo, o P si es el programa.'
+  en: 'Notices from devices, in units of time: buttons (B): notice at 1, lasts 3, priority 1; sound (S):
+    notice at 2, lasts 2, priority 2. The highest priority number is the most urgent. Interrupts are nested:
+    one with higher priority interrupts another. Who uses the processor in each unit? Write the letter
+    of the device, or P for the program.'
+columnas:
+- es: Unidad
+  en: Unit
+- '0'
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+filas:
+- - es: Usa el procesador
+    en: Uses the processor
+  - ?P
+  - ?B
+  - ?S
+  - ?S
+  - ?B
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: En cada aviso, compara su prioridad con la de lo que se está ejecutando.
+  en: At each notice, compare its priority with that of what is running.
+explicacion:
+  es: 'Acaban en: S, 4, B, 6. Ver [[interrupciones-anidadas]].'
+  en: 'They finish at: S, 4, B, 6. See [[interrupciones-anidadas]].'

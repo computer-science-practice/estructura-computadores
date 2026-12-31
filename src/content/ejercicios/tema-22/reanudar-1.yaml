@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-hace-el-procesador
+- lo-que-se-guarda
+enunciado:
+  es: Llega una interrupción mientras se ejecuta un `div` de 30 ciclos. ¿Qué hace normalmente el procesador?
+  en: An interrupt arrives while a 30-cycle `div` is running. What does the processor normally do?
+opciones:
+- texto:
+    es: Acaba el `div` y después atiende el aviso
+    en: It finishes the `div` and then serves the notice
+  correcta: true
+  porque:
+    es: Así solo hay que guardar por dónde seguir.
+    en: That way only where to go on has to be saved.
+- texto:
+    es: Descarta el aviso, porque llega a destiempo
+    en: It discards the notice, because it is badly timed
+  porque:
+    es: Queda pendiente.
+    en: It is left pending.
+- texto:
+    es: Deja el `div` a medias y lo sigue después
+    en: It leaves the `div` halfway and resumes it later
+  porque:
+    es: Habría que guardar los pasos intermedios.
+    en: The intermediate steps would have to be saved.
+- texto:
+    es: Atiende el aviso y pone el cociente a 0
+    en: It serves the notice and sets the quotient to 0
+  porque:
+    es: El resultado sería falso.
+    en: The result would be wrong.
+pistas:
+- es: ¿Cuándo se mira si hay avisos?
+  en: When are notices checked for?
+explicacion:
+  es: Por eso una instrucción larga alarga la latencia. Ver [[que-hace-el-procesador]].
+  en: That is why a long instruction lengthens the latency. See [[que-hace-el-procesador]].

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- enmascarar
+enunciado:
+  es: Un controlador solo recuerda si hay un aviso pendiente, no cuántos. Las interrupciones están enmascaradas
+    de 0 a 50 µs. Un dispositivo avisa en 10, 20 y 45, y luego en 70 y 90. ¿Cuántas veces se ejecuta su
+    rutina, que dura 5 µs?
+  en: A controller only remembers whether a notice is pending, not how many. Interrupts are masked from
+    0 to 50 µs. A device gives notice at 10, 20 and 45, and then at 70 and 90. How many times does its
+    routine, lasting 5 µs, run?
+base: 10
+solucion: '3'
+pistas:
+- es: Los tres primeros quedan en un solo aviso.
+  en: The first three end up as a single notice.
+explicacion:
+  es: Una vez en el 50, otra en el 70 y otra en el 90. Por eso la rutina debe recoger todo lo que haya.
+    Ver [[enmascarar]].
+  en: Once at 50, once at 70 and once at 90. That is why the routine must collect everything there is.
+    See [[enmascarar]].

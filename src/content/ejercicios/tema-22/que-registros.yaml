@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-es-una-llamada
+enunciado:
+  es: ¿Qué registros puede dejar cambiados una rutina de servicio?
+  en: Which registers can a service routine leave changed?
+opciones:
+- texto:
+    es: Todos
+    en: All of them
+  porque:
+    es: Rompería el programa.
+    en: It would break the program.
+- texto:
+    es: Los que diga el convenio
+    en: Those the convention says
+  porque:
+    es: Eso vale entre subrutinas.
+    en: That holds between subroutines.
+- texto:
+    es: Solo `rax`
+    en: Only `rax`
+  porque:
+    es: El programa podía estar usándolo.
+    en: The program could be using it.
+- texto:
+    es: Ninguno
+    en: None
+  correcta: true
+  porque:
+    es: El programa no sabe que ha pasado.
+    en: The program does not know it happened.
+pistas:
+- es: El programa no la ha llamado.
+  en: The program did not call it.
+explicacion:
+  es: Ver [[no-es-una-llamada]].
+  en: See [[no-es-una-llamada]].

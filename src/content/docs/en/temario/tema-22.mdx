@@ -1,0 +1,261 @@
+---
+title: 'Topic 22. Interrupts and exceptions'
+description: 'How a device alerts the processor, what is saved in order to return, what happens when several give notice and how the program''s own errors are handled.'
+sidebar:
+  label: '22. Interrupts and exceptions'
+  order: 22
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Constantly asking "ready yet?" is a waste of time. The opposite is for the device to give notice: the processor does its work, and when the notice arrives it leaves it, attends and comes back. This mechanism also serves for errors in the program and for asking the operating system for things.
+
+## Giving notice instead of asking
+
+<Explica concepto="interrupcion">
+
+
+An **interrupt** is a signal sent by a device so that the processor leaves what it is doing and attends to it. When it finishes, the program goes on where it was, as if nothing had happened.
+
+It can arrive at **any** time: the program neither waits for it nor calls it.
+
+
+</Explica>
+
+<Explica concepto="que-hace-el-procesador">
+
+
+At the end of each instruction the processor checks whether any interrupt is pending. If there is:
+
+1. it finishes the instruction in hand;
+2. it **saves** the program counter and the flags;
+3. it switches to **kernel mode** and stops accepting more interrupts;
+4. it jumps to the **service routine** for that device.
+
+The circuit does all of that, without any instruction from the program.
+
+
+</Explica>
+
+<Explica concepto="lo-que-se-guarda">
+
+
+In x86-64 it is saved on a kernel stack: `rip`, the flags, `rsp` and two registers with the mode the program was in. That is 5 values of 8 bytes. Some exceptions add an error code.
+
+<Diagrama nombre="tema-22/pila-interrupcion" />
+
+RISC-V does not use the stack: it leaves the address in a special register, `mepc`, and the cause in another, `mcause`.
+
+The **flags** are needed because the interrupt may fall between a `cmp` and its `jl`.
+
+
+</Explica>
+
+<Explica concepto="rutina-de-servicio">
+
+
+The **service routine** (*interrupt handler*) is operating system code. It always does the same:
+
+1. it saves the registers it is going to use;
+2. it attends to the device: collecting the data, for example;
+3. it tells the device that it has been attended to, so that the notice is withdrawn;
+4. it recovers the registers;
+5. it returns with `iretq`, which restores in one go what the circuit saved.
+
+```asm
+botones:
+        push rax
+        push rdx
+        mov  rdx, 0x20000000     ; registers of the buttons
+        mov  eax, [rdx]          ; reading them withdraws the notice
+        mov  [ultimos], eax
+        pop  rdx
+        pop  rax
+        iretq
+```
+
+
+</Explica>
+
+<Explica concepto="no-es-una-llamada">
+
+
+It looks like a subroutine, with three differences:
+
+| | Subroutine | Service routine |
+|---|---|---|
+| Who calls it | the program, with `call` | a device, at any time |
+| Which registers it can change | those the convention says | **none** |
+| How it returns | `ret` | `iretq`: flags and mode too |
+
+
+</Explica>
+
+<Explica concepto="tabla-de-vectores">
+
+
+Where is the routine for each device? Each interrupt carries a number, its **vector**. The processor uses it as an index into a table the operating system prepared on starting up.
+
+In x86-64 the table has 256 entries of 16 bytes. Numbers 0 to 31 belong to the processor itself; the rest are for devices.
+
+**Example.** The entry for vector 33 is at the start of the table + 33 · 16 = 528 bytes.
+
+
+</Explica>
+
+## When several give notice
+
+<Explica concepto="enmascarar">
+
+
+System code can **mask** interrupts: leave them pending for a while. In x86-64, `cli` blocks them and `sti` allows them. It is done in short stretches where an interrupt would spoil something, such as changing a list halfway.
+
+A masked interrupt is not lost: it waits. But if the same device gives notice twice in the meantime, only one notice may be left.
+
+
+</Explica>
+
+<Explica concepto="prioridades">
+
+
+The **interrupt controller** is the circuit that receives everyone's notices. If several are pending, it delivers the one with the highest **priority** first.
+
+The order is decided by urgency: sound, which cuts out if it is not served in time, goes before a key, which can wait a few milliseconds.
+
+
+</Explica>
+
+<Explica concepto="interrupciones-anidadas">
+
+
+What if one arrives while another is being served?
+
+- **Not nested**: it waits for the first to finish, even if it is more urgent.
+- **Nested**: one with **higher** priority interrupts the running routine. Those of equal or lower priority wait.
+
+**Example.** A button (priority 1) gives notice at time 2 and needs 4 units; the sound (priority 2) gives notice at 4 and needs 2.
+
+<Diagrama nombre="tema-22/anidadas" />
+
+The button finishes at 8 instead of 6. Without nesting, the sound would have started at 6.
+
+
+</Explica>
+
+<Explica concepto="cual-de-ellos">
+
+
+If several devices share the same notice line, the vector is not enough to know who it was. The routine asks the status register of each one. Current buses, such as PCI Express, avoid this: each device sends its notice as a message with its own number.
+
+
+</Explica>
+
+## Exceptions
+
+<Explica concepto="excepcion">
+
+
+An **exception** uses the same mechanism, but the cause is the **instruction** being executed:
+
+| Vector in x86-64 | Cause |
+|---|---|
+| 0 | dividing by 0 |
+| 3 | `int3`, the one debuggers place in order to stop |
+| 6 | invalid instruction code |
+| 13 | doing something not allowed, such as `cli` in a normal program |
+| 14 | page fault (topic 20) |
+
+
+</Explica>
+
+<Explica concepto="interrupcion-o-excepcion">
+
+
+- An **interrupt** comes from outside and is **asynchronous**: it has nothing to do with the running instruction.
+- An **exception** comes from inside and is **synchronous**: if the program is repeated with the same data, it comes up at the same instruction.
+
+
+</Explica>
+
+<Explica concepto="volver-a-la-misma-o-a-la-siguiente">
+
+
+After an interrupt, execution goes on with the **next** instruction. With exceptions it depends:
+
+- **Fault**: the address of the **same** instruction is saved, to repeat it once the cause is fixed. This is the case of the page fault.
+- **Trap**: the address of the **next** one is saved. This is the case of `int3`.
+- **Abort**: it is not possible to go on.
+
+If the fault cannot be fixed, as with dividing by 0, the operating system usually closes the program.
+
+
+</Explica>
+
+<Explica concepto="llamada-al-sistema-como-excepcion">
+
+
+`syscall` (topic 9) is a voluntary entry into the kernel: the program asks for it, the processor saves where to go on, changes mode and jumps to an address set on starting up. In RISC-V the instruction is `ecall`, and it is treated as one more exception.
+
+Interrupt, exception and system call are the **only three** doors into the kernel.
+
+
+</Explica>
+
+<Explica concepto="excepciones-y-segmentacion">
+
+
+In a pipelined processor there are five instructions halfway through. If the one in EX fails, those ahead have to finish and those behind have to be **cancelled**, as in a mispredicted jump (topic 16). That way the program seems to have stopped exactly at it: this is a **precise exception**.
+
+If two fail in the same cycle, the one from the instruction that comes first in the program is served.
+
+
+</Explica>
+
+## What they cost
+
+<Explica concepto="coste-de-una-interrupcion">
+
+
+Entering, saving registers and returning takes time, even if the routine hardly does anything. It also empties the stages and pollutes the cache.
+
+**busy time = interrupts per second × (context change + routine)**
+
+**Example.** Buttons: 10 notices per second of 2 µs are 20 µs per second, 0.002%. Polling 60 times per second would cost time even if nobody touched anything.
+
+
+</Explica>
+
+<Explica concepto="demasiadas-interrupciones">
+
+
+With a fast device, one interrupt per piece of data is not possible.
+
+**Example.** A 500 MB/s disk giving notice every 8 bytes would make 62.5 million interrupts per second. At 1 µs each, that is 62.5 seconds of work **per second**.
+
+There are two ways out: giving notice for each **block** instead of each piece of data, or keeping the data from going through the processor (topic 23). Very fast network cards even go back to polling when there is a lot of traffic.
+
+
+</Explica>
+
+<Explica concepto="latencia-de-interrupcion">
+
+
+The **latency** of an interrupt is the time from the notice until its routine starts. It is lengthened by stretches with interrupts masked and by routines of higher priority.
+
+That is why a routine must be **short**: it notes down the essentials and leaves the rest for later, with interrupts allowed again.
+
+
+</Explica>
+
+<Explica concepto="interrupcion-del-reloj">
+
+
+A programmable **timer** gives notice every so often, for example every 4 ms. Thanks to it, the operating system regains control even if a program gets stuck in an endless loop, and can let another one in. That way many programs seem to run at once.
+
+
+</Explica>
+
+## To practise
+
+On Linux, `watch -n1 cat /proc/interrupts` shows how many interrupts each processor has received. Move the mouse and see which line grows.

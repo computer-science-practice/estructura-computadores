@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- latencia-de-interrupcion
+enunciado:
+  es: Un aviso llega cuando el sistema acaba de enmascarar las interrupciones, y las permite 12 µs después.
+    Hay además otra más urgente pendiente, cuya rutina dura 7 µs, y entrar en cada rutina cuesta 1 µs.
+    ¿Cuántos microsegundos pasan hasta que empieza la rutina del aviso?
+  en: A notice arrives when the system has just masked interrupts, and it allows them 12 µs later. There
+    is also a more urgent one pending, whose routine lasts 7 µs, and entering each routine costs 1 µs.
+    How many microseconds go by until the routine for the notice starts?
+casillas:
+- respuesta: 21
+pistas:
+- es: Suma todo lo que va antes, y las dos entradas.
+  en: Add everything that goes first, and both entries.
+explicacion:
+  es: 12 + 1 + 7 + 1 = 21. Ver [[latencia-de-interrupcion]].
+  en: 12 + 1 + 7 + 1 = 21. See [[latencia-de-interrupcion]].

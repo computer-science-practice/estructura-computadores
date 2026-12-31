@@ -1,0 +1,6 @@
+nombre: { es: "Lo que guarda el circuito", en: "What the circuit saves" }
+tipo: regla
+definicion:
+  es: "En x86-64, en la pila del núcleo: rip, indicadores, rsp y dos registros con el modo. En RISC-V, la dirección en mepc y la causa en mcause."
+  en: "In x86-64, on the kernel stack: rip, flags, rsp and two registers with the mode. In RISC-V, the address in mepc and the cause in mcause."
+relacionados: [que-hace-el-procesador]

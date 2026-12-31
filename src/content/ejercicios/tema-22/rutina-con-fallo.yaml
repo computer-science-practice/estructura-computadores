@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- excepcion
+- enmascarar
+enunciado:
+  es: Las interrupciones están enmascaradas con `cli` y el código divide entre 0. ¿Qué pasa?
+  en: Interrupts are masked with `cli` and the code divides by 0. What happens?
+opciones:
+- texto:
+    es: Queda pendiente hasta ejecutar `sti`
+    en: It is left pending until `sti` runs
+  porque:
+    es: 'La instrucción no puede acabar: no hay a qué esperar.'
+    en: 'The instruction cannot finish: there is nothing to wait for.'
+- texto:
+    es: Se ignora y el cociente queda a 0
+    en: It is ignored and the quotient is left at 0
+  porque:
+    es: En x86-64 siempre hay excepción.
+    en: In x86-64 there is always an exception.
+- texto:
+    es: El procesador se apaga por seguridad
+    en: The processor switches off for safety
+  porque:
+    es: Tiene una rutina para eso.
+    en: It has a routine for that.
+- texto:
+    es: Se atiende la excepción de inmediato
+    en: The exception is served at once
+  correcta: true
+  porque:
+    es: '`cli` solo afecta a los avisos de fuera.'
+    en: '`cli` only affects notices from outside.'
+pistas:
+- es: ¿Se puede seguir sin atenderla?
+  en: Can it go on without serving it?
+explicacion:
+  es: Ver [[excepcion]].
+  en: See [[excepcion]].

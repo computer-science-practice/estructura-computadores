@@ -1,0 +1,7 @@
+tipo: ciclos
+desde: 0
+filas:
+  - { nombre: 'Sonido|Sound', v: '. . . . S S . . . .' }
+  - { nombre: 'Botón|Button', v: '. . B B . . B B . .' }
+  - { nombre: 'Programa|Program', v: 'P P . . . . . . P P' }
+tonos: [S, B, P]

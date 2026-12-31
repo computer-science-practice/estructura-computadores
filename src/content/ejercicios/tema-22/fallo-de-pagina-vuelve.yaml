@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- volver-a-la-misma-o-a-la-siguiente
+enunciado:
+  es: Tras resolver un fallo de página, ¿por dónde sigue el programa?
+  en: After a page fault is solved, where does the program go on?
+opciones:
+- texto:
+    es: Por la siguiente
+    en: With the next one
+  porque:
+    es: Se saltaría la que falló.
+    en: It would skip the one that failed.
+- texto:
+    es: 'No sigue: se cierra'
+    en: 'It does not go on: it is closed'
+  porque:
+    es: Solo si la dirección no es suya.
+    en: Only if the address is not its own.
+- texto:
+    es: Por el principio del programa
+    en: With the start of the program
+  porque:
+    es: Se perdería todo lo hecho.
+    en: Everything done would be lost.
+- texto:
+    es: Por la misma instrucción
+    en: With the same instruction
+  correcta: true
+  porque:
+    es: No llegó a hacer su trabajo.
+    en: It did not get to do its job.
+pistas:
+- es: Es un fallo, no una trampa.
+  en: It is a fault, not a trap.
+explicacion:
+  es: Ver [[volver-a-la-misma-o-a-la-siguiente]].
+  en: See [[volver-a-la-misma-o-a-la-siguiente]].

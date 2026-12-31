@@ -1,0 +1,6 @@
+nombre: { es: "Enmascarar interrupciones", en: "Masking interrupts" }
+tipo: definicion
+definicion:
+  es: "Dejarlas pendientes durante un trozo de código. En x86-64, cli las bloquea y sti las permite."
+  en: "Leaving them pending during a stretch of code. In x86-64, cli blocks them and sti allows them."
+relacionados: [latencia-de-interrupcion]

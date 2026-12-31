@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- enmascarar
+- llamada-al-sistema-como-excepcion
+enunciado:
+  es: ¿Por qué un programa normal no puede ejecutar `cli`?
+  en: Why can a normal program not run `cli`?
+opciones:
+- texto:
+    es: Porque `cli` borra la memoria de los demás
+    en: Because `cli` erases everyone else's memory
+  porque:
+    es: Solo bloquea interrupciones.
+    en: It only blocks interrupts.
+- texto:
+    es: Porque tardaría demasiado en ejecutarse
+    en: Because it would take too long to run
+  porque:
+    es: Es muy corta.
+    en: It is very short.
+- texto:
+    es: Porque `cli` solo existe en los procesadores ARM
+    en: Because `cli` exists only in ARM processors
+  porque:
+    es: Es de x86.
+    en: It is an x86 one.
+- texto:
+    es: Podría quedarse con el procesador para siempre
+    en: It could keep the processor forever
+  correcta: true
+  porque:
+    es: Sin la interrupción del reloj, nadie se lo quita.
+    en: Without the timer interrupt, nobody takes it away.
+pistas:
+- es: ¿Qué interrupción le devuelve el control al sistema?
+  en: Which interrupt gives control back to the system?
+explicacion:
+  es: Ver [[enmascarar]].
+  en: See [[enmascarar]].

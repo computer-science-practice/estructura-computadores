@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interrupcion
+- coste-de-una-interrupcion
+enunciado:
+  es: ¿Cuándo conviene más la interrupción que el sondeo?
+  en: When is an interrupt better than polling?
+opciones:
+- texto:
+    es: Si no hay otro programa que ejecutar
+    en: If there is no other program to run
+  porque:
+    es: No se aprovecharía el tiempo.
+    en: The time would not be used.
+- texto:
+    es: Si el dispositivo avisa pocas veces
+    en: If the device gives notice rarely
+  correcta: true
+  porque:
+    es: El procesador trabaja mientras tanto.
+    en: The processor works in the meantime.
+- texto:
+    es: Si contesta siempre al instante
+    en: If it always answers at once
+  porque:
+    es: Cambiar de tarea costaría más que esperar.
+    en: Switching tasks would cost more than waiting.
+- texto:
+    es: Si llega un dato cada pocos nanosegundos
+    en: If data arrives every few nanoseconds
+  porque:
+    es: Habría demasiadas.
+    en: There would be too many.
+pistas:
+- es: ¿Cuándo se pierde más tiempo preguntando?
+  en: When is most time lost asking?
+explicacion:
+  es: Ver [[coste-de-una-interrupcion]].
+  en: See [[coste-de-una-interrupcion]].

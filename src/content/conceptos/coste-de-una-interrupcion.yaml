@@ -1,0 +1,6 @@
+nombre: { es: "Coste de las interrupciones", en: "Cost of interrupts" }
+tipo: regla
+definicion:
+  es: "Avisos por segundo por la suma del cambio de contexto y la rutina."
+  en: "Notices per second times the sum of the context change and the routine."
+relacionados: [coste-del-sondeo, demasiadas-interrupciones]

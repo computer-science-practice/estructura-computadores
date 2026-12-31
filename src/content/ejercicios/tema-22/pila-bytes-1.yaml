@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- lo-que-se-guarda
+enunciado:
+  es: En x86-64 el circuito guarda cinco valores de 8 bytes, y la rutina guarda además tres registros
+    con `push`. ¿Cuántos bytes de pila son?
+  en: In x86-64 the circuit saves five 8-byte values, and the routine also saves three registers with
+    `push`. How many bytes of stack is that?
+base: 10
+solucion: '64'
+pistas:
+- es: Cuenta los valores.
+  en: Count the values.
+explicacion:
+  es: (5 + 3) · 8 = 64. Ver [[lo-que-se-guarda]].
+  en: (5 + 3) · 8 = 64. See [[lo-que-se-guarda]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- enmascarar
+enunciado:
+  es: ¿Qué pasa con una interrupción que llega mientras están enmascaradas?
+  en: What happens to an interrupt that arrives while they are masked?
+opciones:
+- texto:
+    es: Se pierde
+    en: It is lost
+  porque:
+    es: El controlador la recuerda.
+    en: The controller remembers it.
+- texto:
+    es: Cierra el programa
+    en: It closes the program
+  porque:
+    es: No es un error.
+    en: It is not an error.
+- texto:
+    es: Se atiende igual
+    en: It is served all the same
+  porque:
+    es: Entonces no servirían de nada.
+    en: Then masking would be useless.
+- texto:
+    es: Queda pendiente
+    en: It is left pending
+  correcta: true
+  porque:
+    es: Se atiende al permitirlas.
+    en: It is served once they are allowed.
+pistas:
+- es: Enmascarar no es borrar.
+  en: Masking is not erasing.
+explicacion:
+  es: Ver [[enmascarar]].
+  en: See [[enmascarar]].

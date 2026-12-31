@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- enmascarar
+- interrupcion
+enunciado:
+  es: El programa suma 1 a un contador con tres instrucciones (leer, sumar, escribir), y una rutina de
+    servicio también le suma 1. El contador vale 5. La interrupción llega **entre leer y sumar**. ¿Cuánto
+    vale al final?
+  en: The program adds 1 to a counter with three instructions (read, add, write), and a service routine
+    also adds 1 to it. The counter is 5. The interrupt arrives **between reading and adding**. What is
+    its final value?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Solo hay dos sumas.
+    en: There are only two additions.
+- texto:
+    es: '6'
+    en: '6'
+  correcta: true
+  porque:
+    es: El programa escribe 5 + 1 y pisa el 6 de la rutina.
+    en: The program writes 5 + 1 over the routine's 6.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Los dos escriben algo mayor.
+    en: Both write something larger.
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Eso sería si no se pisaran.
+    en: That would be if they did not step on each other.
+pistas:
+- es: El programa ya tenía el 5 en un registro.
+  en: The program already had the 5 in a register.
+explicacion:
+  es: Ver [[enmascarar]].
+  en: See [[enmascarar]].

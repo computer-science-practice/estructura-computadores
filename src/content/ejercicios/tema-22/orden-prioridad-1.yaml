@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- prioridades
+- latencia-de-interrupcion
+enunciado:
+  es: Hay que repartir prioridades entre el sonido (se corta en 1 ms), el disco (tiene un búfer grande)
+    y los botones (nadie nota 20 ms). ¿Qué orden conviene, de más a menos?
+  en: Priorities have to be shared among the sound (it cuts out in 1 ms), the disk (it has a large buffer)
+    and the buttons (nobody notices 20 ms). Which order is best, from highest to lowest?
+opciones:
+- texto:
+    es: Sonido, botones, disco
+    en: Sound, buttons, disk
+  correcta: true
+  porque:
+    es: Primero, el que antes estropea algo.
+    en: First, the one that spoils something soonest.
+- texto:
+    es: Disco, botones, sonido
+    en: Disk, buttons, sound
+  porque:
+    es: El sonido queda el último.
+    en: Sound comes last.
+- texto:
+    es: Botones, disco, sonido
+    en: Buttons, disk, sound
+  porque:
+    es: El sonido se cortaría.
+    en: Sound would cut out.
+- texto:
+    es: Disco, sonido, botones
+    en: Disk, sound, buttons
+  porque:
+    es: El disco puede esperar con su búfer.
+    en: The disk can wait with its buffer.
+pistas:
+- es: ¿Quién tiene más prisa, no más datos?
+  en: Who is in the greatest hurry, rather than having the most data?
+explicacion:
+  es: Mover más datos no da más prisa si hay búfer. Ver [[prioridades]].
+  en: Moving more data does not make it more urgent if there is a buffer. See [[prioridades]].

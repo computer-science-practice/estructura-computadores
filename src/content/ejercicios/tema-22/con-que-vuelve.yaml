@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- rutina-de-servicio
+- no-es-una-llamada
+enunciado:
+  es: ¿Con qué instrucción vuelve una rutina de servicio en x86-64?
+  en: Which instruction does a service routine return with in x86-64?
+opciones:
+- texto:
+    es: '`iretq`'
+    en: '`iretq`'
+  correcta: true
+  porque:
+    es: Recupera también los indicadores y el modo.
+    en: It also recovers the flags and the mode.
+- texto:
+    es: '`sti`'
+    en: '`sti`'
+  porque:
+    es: Esa permite interrupciones.
+    en: That one allows interrupts.
+- texto:
+    es: '`syscall`'
+    en: '`syscall`'
+  porque:
+    es: Esa entra en el núcleo.
+    en: That one enters the kernel.
+- texto:
+    es: '`ret`'
+    en: '`ret`'
+  porque:
+    es: Solo recupera la dirección.
+    en: It only recovers the address.
+pistas:
+- es: Hay que restaurar más que la dirección.
+  en: More than the address has to be restored.
+explicacion:
+  es: Ver [[rutina-de-servicio]].
+  en: See [[rutina-de-servicio]].

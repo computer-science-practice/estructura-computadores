@@ -1,0 +1,6 @@
+nombre: { es: "Interrupción y excepción", en: "Interrupt and exception" }
+tipo: regla
+definicion:
+  es: "La interrupción viene de fuera y es asíncrona. La excepción la causa la instrucción y es síncrona."
+  en: "An interrupt comes from outside and is asynchronous. An exception is caused by the instruction and is synchronous."
+relacionados: [interrupcion, excepcion]
