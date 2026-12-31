@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dma
+enunciado:
+  es: ¿Cuándo interviene el procesador en una transferencia por DMA?
+  en: When does the processor take part in a DMA transfer?
+opciones:
+- texto:
+    es: Al principio y al final
+    en: At the start and at the end
+  correcta: true
+  porque:
+    es: La programa y atiende el aviso.
+    en: It sets it up and serves the notice.
+- texto:
+    es: En cada byte
+    en: On every byte
+  porque:
+    es: Eso pasa sin DMA.
+    en: That is what happens without DMA.
+- texto:
+    es: Solo si hay errores
+    en: Only if there are errors
+  porque:
+    es: También la pone en marcha.
+    en: It also starts it.
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Alguien tiene que decir qué copiar.
+    en: Someone has to say what to copy.
+pistas:
+- es: Programar y recoger el aviso.
+  en: Set up and collect the notice.
+explicacion:
+  es: Ver [[dma]].
+  en: See [[dma]].

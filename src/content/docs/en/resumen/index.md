@@ -44,4 +44,4 @@ A condensed version of each topic, for revision.
 
 21. [Buses, devices and programmed input/output](tema-21/)
 22. [Interrupts and exceptions](tema-22/)
-23. Direct memory access (DMA)
+23. [Direct memory access (DMA)](tema-23/)

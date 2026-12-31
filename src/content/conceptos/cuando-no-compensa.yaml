@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo no compensa el DMA", en: "When DMA does not pay off" }
+tipo: regla
+definicion:
+  es: "Con pocos bytes, programarlo cuesta más que copiarlos con el procesador."
+  en: "With few bytes, setting it up costs more than copying them with the processor."
+relacionados: [coste-del-dma]

@@ -46,3 +46,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 
 21. [Buses, dispositivos y entrada/salida programada](tema-21/) · [examen](tema-21/examen/)
 22. [Interrupciones y excepciones](tema-22/) · [examen](tema-22/examen/)
+23. [Acceso directo a memoria (DMA)](tema-23/) · [examen](tema-23/examen/)

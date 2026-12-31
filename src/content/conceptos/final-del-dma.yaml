@@ -1,0 +1,6 @@
+nombre: { es: "Final de una transferencia", en: "End of a transfer" }
+tipo: regla
+definicion:
+  es: "Cuando la cuenta llega a 0, el controlador avisa con una sola interrupción para todo el bloque."
+  en: "When the count reaches 0, the controller gives notice with a single interrupt for the whole block."
+relacionados: [interrupcion, demasiadas-interrupciones]

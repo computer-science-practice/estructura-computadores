@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- copiar-de-verdad
+enunciado:
+  es: Un servidor lee del disco por DMA y, aun así, el procesador pasa mucho tiempo copiando. ¿Qué está
+    pasando?
+  en: A server reads from the disk by DMA and yet the processor spends a lot of time copying. What is
+    happening?
+opciones:
+- texto:
+    es: El procesador vigila cada byte del DMA
+    en: The processor watches every byte of the DMA
+  porque:
+    es: No interviene hasta el final.
+    en: It does not take part until the end.
+- texto:
+    es: Copia del búfer del sistema al del programa
+    en: It copies from the system's buffer to the program's
+  correcta: true
+  porque:
+    es: El DMA deja los datos en el primero.
+    en: DMA leaves the data in the first one.
+- texto:
+    es: El DMA avisa una vez por cada byte leído
+    en: DMA gives notice once for each byte read
+  porque:
+    es: Avisa una vez por bloque.
+    en: It gives notice once per block.
+- texto:
+    es: El disco no puede escribir en la memoria
+    en: The disk cannot write to memory
+  porque:
+    es: Con DMA lo hace.
+    en: With DMA it does.
+pistas:
+- es: ¿Dónde deja los datos el dispositivo?
+  en: Where does the device leave the data?
+explicacion:
+  es: Ver [[copiar-de-verdad]].
+  en: See [[copiar-de-verdad]].

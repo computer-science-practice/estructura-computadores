@@ -1,0 +1,6 @@
+nombre: { es: "Doble búfer", en: "Double buffer" }
+tipo: metodo
+definicion:
+  es: "Mientras el dispositivo usa un búfer, el programa usa el otro; después se cambian."
+  en: "While the device uses one buffer, the program uses the other; then they swap."
+relacionados: [velocidades-muy-distintas, dma]

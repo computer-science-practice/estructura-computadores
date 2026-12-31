@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dma
+enunciado:
+  es: ¿Qué permite el DMA?
+  en: What does DMA allow?
+opciones:
+- texto:
+    es: Que un programa use la memoria de otro
+    en: One program using another's memory
+  porque:
+    es: La protección sigue igual.
+    en: Protection stays the same.
+- texto:
+    es: Leer el disco sin pasar por la memoria
+    en: Reading the disk without going through memory
+  porque:
+    es: Los datos acaban en la memoria.
+    en: The data ends up in memory.
+- texto:
+    es: Mover datos sin que los copie el procesador
+    en: Moving data without the processor copying it
+  correcta: true
+  porque:
+    es: Los copia el controlador de DMA.
+    en: The DMA controller copies it.
+- texto:
+    es: Ejecutar instrucciones desde el disco
+    en: Running instructions from the disk
+  porque:
+    es: Las instrucciones se leen de la memoria.
+    en: Instructions are read from memory.
+pistas:
+- es: ¿Quién hace la copia?
+  en: Who does the copying?
+explicacion:
+  es: Ver [[dma]].
+  en: See [[dma]].

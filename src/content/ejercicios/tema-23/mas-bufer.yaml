@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- doble-bufer
+enunciado:
+  es: El sonido de la consola se corta a veces. Alguien pasa los dos búferes de 10 a 40 ms. ¿Qué se gana
+    y qué se pierde?
+  en: The console's sound sometimes cuts out. Someone changes the two buffers from 10 to 40 ms. What is
+    gained and what is lost?
+opciones:
+- texto:
+    es: Se corta menos, pero el sonido llega más tarde
+    en: It cuts out less, but the sound arrives later
+  correcta: true
+  porque:
+    es: Lo que se prepara ahora suena después del búfer actual.
+    en: What is prepared now plays after the current buffer.
+- texto:
+    es: Se corta más, porque hay más interrupciones
+    en: It cuts out more, because there are more interrupts
+  porque:
+    es: Hay cuatro veces menos.
+    en: There are four times fewer.
+- texto:
+    es: 'Se corta igual: solo cambia la memoria usada'
+    en: 'It cuts out the same: only the memory used changes'
+  porque:
+    es: Hay más tiempo para preparar el siguiente.
+    en: There is more time to prepare the next one.
+- texto:
+    es: Se corta menos y el sonido llega antes
+    en: It cuts out less and the sound arrives earlier
+  porque:
+    es: Hay más sonido esperando delante.
+    en: There is more sound waiting ahead.
+pistas:
+- es: Un búfer más largo es más margen y más espera.
+  en: A longer buffer is more margin and more waiting.
+explicacion:
+  es: Ver [[doble-bufer]].
+  en: See [[doble-bufer]].

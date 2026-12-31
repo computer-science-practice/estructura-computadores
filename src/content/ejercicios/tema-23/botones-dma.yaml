@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-no-compensa
+- las-tres-tecnicas
+enunciado:
+  es: Alguien propone leer los botones de la consola, 1 byte, con DMA. ¿Qué te parece?
+  en: Someone suggests reading the console's buttons, 1 byte, with DMA. What do you think?
+opciones:
+- texto:
+    es: 'Bien: así no hace falta ninguna interrupción'
+    en: 'Good: that way no interrupt is needed'
+  porque:
+    es: El DMA también avisa al acabar.
+    en: DMA also gives notice on finishing.
+- texto:
+    es: 'Bien: el DMA siempre es más rápido'
+    en: 'Good: DMA is always faster'
+  porque:
+    es: Con pocos bytes no.
+    en: Not with few bytes.
+- texto:
+    es: 'Mal: programarlo cuesta más que leer el byte'
+    en: 'Bad: setting it up costs more than reading the byte'
+  correcta: true
+  porque:
+    es: Y habría una interrupción igual.
+    en: And there would be an interrupt anyway.
+- texto:
+    es: 'Mal: el DMA no puede escribir en la memoria'
+    en: 'Bad: DMA cannot write to memory'
+  porque:
+    es: Es justo lo que hace.
+    en: That is just what it does.
+pistas:
+- es: ¿Cuántos bytes ahorra?
+  en: How many bytes does it save?
+explicacion:
+  es: Ver [[cuando-no-compensa]].
+  en: See [[cuando-no-compensa]].

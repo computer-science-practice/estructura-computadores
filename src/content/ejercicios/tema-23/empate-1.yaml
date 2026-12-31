@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cuando-no-compensa
+enunciado:
+  es: Programar y acabar un DMA cuesta 2000 ns. Copiar con el procesador, 1 ns por byte. ¿Con cuántos
+    bytes cuestan lo mismo?
+  en: Setting up and finishing a DMA costs 2000 ns. Copying with the processor, 1 ns per byte. With how
+    many bytes do they cost the same?
+casillas:
+- respuesta: 2000
+pistas:
+- es: Divide el coste fijo entre el de cada byte.
+  en: Divide the fixed cost by that of each byte.
+explicacion:
+  es: 2000 / 1 = 2000 bytes. Ver [[cuando-no-compensa]].
+  en: 2000 / 1 = 2000 bytes. See [[cuando-no-compensa]].

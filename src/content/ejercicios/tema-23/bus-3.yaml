@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-de-bus
+- robo-de-ciclo
+enunciado:
+  es: Un DMA mueve 16384 bytes en datos de 16 bytes. Pedir y soltar el bus cuesta 10 ns en total, y cada
+    dato, 4 ns. Completa según los datos que pasa cada vez que coge el bus.
+  en: A DMA moves 16384 bytes in pieces of 16 bytes. Asking for the bus and releasing it cost 10 ns in
+    total, and each piece, 4 ns. Complete it according to the pieces it passes each time it takes the
+    bus.
+columnas:
+- es: Datos por vez
+  en: Pieces per time
+- es: Veces
+  en: Times
+- es: Tiempo de bus (ns)
+  en: Bus time (ns)
+filas:
+- - '2'
+  - ?512
+  - ?9216
+- - '8'
+  - ?128
+  - ?5376
+- - '64'
+  - ?16
+  - ?4256
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: Son 1024 datos en total.
+  en: There are 1024 pieces in total.
+explicacion:
+  es: 'Con 64 por vez: 16 · (10 + 64 · 4). Ver [[tiempo-de-bus]].'
+  en: 'With 64 per time: 16 · (10 + 64 · 4). See [[tiempo-de-bus]].'

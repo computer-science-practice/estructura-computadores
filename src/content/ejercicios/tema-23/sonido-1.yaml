@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- doble-bufer
+enunciado:
+  es: El sonido usa 48000 muestras por segundo, de 4 bytes cada una, y cada búfer guarda 480 muestras.
+    ¿Cuántos bytes tiene cada búfer? ¿Cuántos milisegundos hay para preparar el siguiente?
+  en: Sound uses 48000 samples per second, of 4 bytes each, and each buffer holds 480 samples. How many
+    bytes does each buffer have? How many milliseconds are there to prepare the next one?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - Bytes
+  - ?1920
+- - es: Milisegundos
+    en: Milliseconds
+  - ?10
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Hay lo que tarda en sonar el otro.
+  en: There is as long as the other takes to play.
+explicacion:
+  es: 480 / 48000 segundos. Ver [[doble-bufer]].
+  en: 480 / 48000 seconds. See [[doble-bufer]].

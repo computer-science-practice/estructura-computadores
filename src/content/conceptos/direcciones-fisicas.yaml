@@ -1,0 +1,6 @@
+nombre: { es: "El DMA usa direcciones físicas", en: "DMA uses physical addresses" }
+tipo: regla
+definicion:
+  es: "El dispositivo no pasa por la tabla de páginas. Un búfer en marcos separados se describe con una lista de trozos. La IOMMU traduce y comprueba sus direcciones."
+  en: "The device does not go through the page table. A buffer in separate frames is described with a list of pieces. The IOMMU translates and checks its addresses."
+relacionados: [direccion-virtual-y-fisica, pagina-y-marco]

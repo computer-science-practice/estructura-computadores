@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- las-tres-tecnicas
+enunciado:
+  es: Responde P si lo hace el procesador, C si lo hace el controlador y N si no lo hace nadie.
+  en: Answer P if the processor does it, C if the controller does it and N if nobody does.
+columnas:
+- es: Técnica
+  en: Technique
+- es: ¿Quién espera?
+  en: Who waits?
+- es: ¿Quién copia?
+  en: Who copies?
+filas:
+- - es: Sondeo
+    en: Polling
+  - ?P
+  - ?P
+- - es: Interrupciones
+    en: Interrupts
+  - ?N
+  - ?P
+- - DMA
+  - ?N
+  - ?C
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Cada técnica le quita un trabajo más al procesador.
+  en: Each technique takes one more job off the processor.
+explicacion:
+  es: Primero se quita la espera y luego la copia. Ver [[las-tres-tecnicas]].
+  en: First the waiting is removed, and then the copying. See [[las-tres-tecnicas]].

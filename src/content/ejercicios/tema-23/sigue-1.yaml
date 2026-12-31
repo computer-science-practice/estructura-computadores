@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- dma-y-cache
+enunciado:
+  es: La caché es de escritura posterior y nadie vigila el bus. Al empezar, x vale 5 en la memoria y no
+    está en la caché. ¿Cuánto vale x en cada sitio después de cada paso?
+  en: The cache is write-back and nobody watches the bus. At the start, x is 5 in memory and is not in
+    the cache. What is x in each place after each step?
+columnas:
+- es: Paso
+  en: Step
+- es: Caché
+  en: Cache
+- es: Memoria
+  en: Memory
+filas:
+- - es: El procesador lee x
+    en: The processor reads x
+  - ?5
+  - ?5
+- - es: El dispositivo escribe 9 en x por DMA
+    en: The device writes 9 to x by DMA
+  - ?5
+  - ?9
+- - es: El procesador lee x
+    en: The processor reads x
+  - ?5
+  - ?9
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: El procesador usa la caché; el dispositivo, solo la memoria.
+  en: The processor uses the cache; the device, only memory.
+explicacion:
+  es: En el paso 3, el procesador lee un valor viejo. Ver [[dma-y-cache]].
+  en: In step 3, the processor reads an old value. See [[dma-y-cache]].

@@ -1,0 +1,6 @@
+nombre: { es: "De un botón a la pantalla", en: "From a button to the screen" }
+tipo: regla
+definicion:
+  es: "Interrupción, rutina que lee el registro del controlador, llamada al sistema del juego, cálculo en la caché y DMA hacia la pantalla."
+  en: "Interrupt, routine that reads the controller's register, system call from the game, calculation in the cache and DMA to the screen."
+relacionados: [rutina-de-servicio, llamada-al-sistema, dma]

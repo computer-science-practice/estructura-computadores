@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- programar-el-dma
+enunciado:
+  es: Un programa prepara el DMA con este código y, a veces, el dispositivo escribe en una dirección equivocada.
+    `mov dword [rdi+12], 1` (empezar) · `mov qword [rdi], rsi` (dirección) · `mov dword [rdi+8], 512`
+    (bytes). ¿Por qué?
+  en: A program sets up the DMA with this code and, sometimes, the device writes to a wrong address. `mov
+    dword [rdi+12], 1` (start) · `mov qword [rdi], rsi` (address) · `mov dword [rdi+8], 512` (bytes).
+    Why?
+opciones:
+- texto:
+    es: Falta apagar las interrupciones al acabar
+    en: Interrupts are not turned off at the end
+  porque:
+    es: Eso no cambia la dirección.
+    en: That does not change the address.
+- texto:
+    es: Usa `rsi`, que es una dirección virtual
+    en: It uses `rsi`, which is a virtual address
+  porque:
+    es: Entonces fallaría siempre, no a veces.
+    en: Then it would always fail, not sometimes.
+- texto:
+    es: Da la orden de empezar antes que los datos
+    en: It gives the order to start before the data
+  correcta: true
+  porque:
+    es: El controlador usa la dirección que hubiera.
+    en: The controller uses whatever address was there.
+- texto:
+    es: 512 bytes no caben en un registro
+    en: 512 bytes do not fit in a register
+  porque:
+    es: Se escribe el número 512, no los bytes.
+    en: The number 512 is written, not the bytes.
+pistas:
+- es: Mira el orden.
+  en: Look at the order.
+explicacion:
+  es: Ver [[programar-el-dma]].
+  en: See [[programar-el-dma]].

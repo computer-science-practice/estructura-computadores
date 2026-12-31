@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- direcciones-fisicas
+enunciado:
+  es: 'Un búfer de 12288 bytes empieza en la dirección virtual 2E00. Las páginas son de 4 KiB (0x1000)
+    y la tabla dice, de página a marco: 2 → 15, 3 → 16, 4 → 61, 5 → 8. Escribe la lista de trozos para
+    el dispositivo, juntando los que queden seguidos en la memoria. Las direcciones, en hexadecimal; los
+    bytes, en decimal.'
+  en: 'A buffer of 12288 bytes starts at virtual address 2E00. Pages are 4 KiB (0x1000) and the table
+    says, from page to frame: 2 → 15, 3 → 16, 4 → 61, 5 → 8. Write the list of pieces for the device,
+    joining those that are consecutive in memory. Addresses, in hexadecimal; bytes, in decimal.'
+columnas:
+- es: Trozo
+  en: Piece
+- es: Dirección física
+  en: Physical address
+- Bytes
+filas:
+- - '1'
+  - ?15e00
+  - ?4608
+- - '2'
+  - ?61000
+  - ?4096
+- - '3'
+  - ?8000
+  - ?3584
+casillas:
+- texto
+- hex
+- num
+titulos: true
+pistas:
+- es: Cada trozo acaba, como mucho, al final de su página.
+  en: Each piece ends, at most, at the end of its page.
+explicacion:
+  es: En total, 4608 + 4096 + 3584 = 12288 bytes. Ver [[direcciones-fisicas]].
+  en: In total, 4608 + 4096 + 3584 = 12288 bytes. See [[direcciones-fisicas]].

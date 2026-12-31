@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- robo-de-ciclo
+enunciado:
+  es: ¿Qué hace el DMA con robo de ciclo?
+  en: What does DMA do with cycle stealing?
+opciones:
+- texto:
+    es: Quita instrucciones al programa
+    en: It takes instructions from the program
+  porque:
+    es: Solo usa el bus un momento.
+    en: It only uses the bus for a moment.
+- texto:
+    es: Coge el bus para un dato y lo suelta
+    en: It takes the bus for one piece of data and releases it
+  correcta: true
+  porque:
+    es: Y vuelve a pedirlo.
+    en: And asks for it again.
+- texto:
+    es: Se queda el bus hasta el final
+    en: It keeps the bus until the end
+  porque:
+    es: Eso sería una ráfaga muy larga.
+    en: That would be a very long burst.
+- texto:
+    es: Sube la frecuencia del reloj
+    en: It raises the clock frequency
+  porque:
+    es: La frecuencia no cambia.
+    en: The frequency does not change.
+pistas:
+- es: '"Un ciclo" cada vez.'
+  en: '"One cycle" at a time.'
+explicacion:
+  es: Ver [[robo-de-ciclo]].
+  en: See [[robo-de-ciclo]].

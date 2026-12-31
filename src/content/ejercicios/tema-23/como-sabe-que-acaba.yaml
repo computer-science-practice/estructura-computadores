@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final-del-dma
+enunciado:
+  es: ¿Cómo sabe el controlador de DMA que ha terminado?
+  en: How does the DMA controller know it has finished?
+opciones:
+- texto:
+    es: Porque su cuenta llega a 0
+    en: Because its count reaches 0
+  correcta: true
+  porque:
+    es: La resta con cada dato.
+    en: It takes away from it with each piece of data.
+- texto:
+    es: Porque se lo dice el programa
+    en: Because the program tells it
+  porque:
+    es: El programa está con otra cosa.
+    en: The program is busy with something else.
+- texto:
+    es: Porque se llena la memoria
+    en: Because memory fills up
+  porque:
+    es: Copia lo que se le ha pedido.
+    en: It copies what it was asked to.
+- texto:
+    es: Porque encuentra un byte 0
+    en: Because it finds a byte that is 0
+  porque:
+    es: Un 0 puede ser un dato normal.
+    en: A 0 may be ordinary data.
+pistas:
+- es: Se le dijo cuántos bytes eran.
+  en: It was told how many bytes there were.
+explicacion:
+  es: Ver [[final-del-dma]].
+  en: See [[final-del-dma]].

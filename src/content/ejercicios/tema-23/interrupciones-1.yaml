@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- final-del-dma
+enunciado:
+  es: Se leen 512 KiB por DMA en bloques de 8 KiB. ¿Cuántas interrupciones hay?
+  en: 512 KiB are read by DMA in 8 KiB blocks. How many interrupts are there?
+casillas:
+- respuesta: 64
+pistas:
+- es: Una por bloque.
+  en: One per block.
+explicacion:
+  es: 512 / 8 = 64. Ver [[final-del-dma]].
+  en: 512 / 8 = 64. See [[final-del-dma]].

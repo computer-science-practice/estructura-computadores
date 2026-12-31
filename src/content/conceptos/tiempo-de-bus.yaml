@@ -1,0 +1,9 @@
+nombre: { es: "Tiempo de bus del DMA", en: "Bus time of DMA" }
+tipo: regla
+definicion:
+  es: "Veces que se coge el bus por la suma de pedirlo, pasar los datos de esa vez y soltarlo."
+  en: "Times the bus is taken times the sum of asking for it, passing that time's data and releasing it."
+ejemplo:
+  es: "512 datos en ráfagas de 16: 32 · (4 + 32) = 1152 ns."
+  en: "512 pieces in bursts of 16: 32 · (4 + 32) = 1152 ns."
+relacionados: [robo-de-ciclo]

@@ -1,0 +1,203 @@
+---
+title: 'Topic 23. Direct memory access (DMA)'
+description: 'How to move whole blocks without the processor copying each piece of data: the DMA controller, sharing the bus, the problem with the cache and when each technique is best.'
+sidebar:
+  label: '23. Direct memory access (DMA)'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+With interrupts, the processor no longer waits. But it still copies each piece of data itself, and copying a 1 GB file is hundreds of millions of instructions that calculate nothing. That work has to be taken off it too.
+
+## Letting someone else copy
+
+<Explica concepto="dma">
+
+
+**Direct memory access** (DMA) lets a **DMA controller** move the data between a device and memory. The processor only takes part **at the start and at the end**.
+
+In the meantime, it runs something else.
+
+
+</Explica>
+
+<Explica concepto="programar-el-dma">
+
+
+At the start, the processor writes to the controller's registers:
+
+- the **address** in memory;
+- **how many** bytes;
+- the **direction**: from the device to memory, or the other way;
+- the order to **start**.
+
+```asm
+; rdi: registers of the DMA controller
+        mov  qword [rdi], rsi        ; physical address of the buffer
+        mov  dword [rdi+8], 4096     ; bytes
+        mov  dword [rdi+12], 1       ; bit 0, empezar; bit 0, start; bit 1 at 0, towards memory
+```
+
+
+</Explica>
+
+<Explica concepto="final-del-dma">
+
+
+The controller copies one piece of data, moves the address forward, takes it off the count and repeats. When the count reaches 0, it gives notice with **one** interrupt for the **whole** block.
+
+**Example.** Reading 1 MiB in 4 KiB blocks is 256 interrupts. With one for every 8 bytes it would be 131,072.
+
+
+</Explica>
+
+<Explica concepto="dma-en-el-dispositivo">
+
+
+There used to be a single DMA controller for the whole computer. Today each fast device carries **its own** inside: the SSD, the network card and the graphics card write to memory themselves.
+
+
+</Explica>
+
+## Sharing memory
+
+<Explica concepto="dos-que-usan-la-memoria">
+
+
+With DMA there are **two** using memory: the processor and the controller. If both want it at once, one waits.
+
+The cache helps a lot: as long as the processor hits in it, it does not need memory, and the controller can use it without getting in the way.
+
+
+</Explica>
+
+<Explica concepto="robo-de-ciclo">
+
+
+How long does the controller keep the bus?
+
+- **Cycle stealing**: it takes the bus for **one piece of data**, releases it and asks for it again. The processor hardly notices.
+- **Burst**: it takes the bus for **several consecutive pieces**. Less time is lost asking for it and releasing it, but the processor may wait longer.
+
+
+</Explica>
+
+<Explica concepto="tiempo-de-bus">
+
+
+Each time the bus is taken, asking and releasing have to be paid for:
+
+**bus time = times × (ask + pieces per time × time of one piece + release)**
+
+**Example.** 4096 bytes, 8 at a time, are 512 pieces. Asking and releasing cost 4 ns in total, and each piece, 2 ns.
+
+- One by one: 512 · (4 + 2) = 3072 ns.
+- In bursts of 16: 32 · (4 + 32) = **1152 ns**.
+
+
+</Explica>
+
+## Beware of addresses and the cache
+
+<Explica concepto="direcciones-fisicas">
+
+
+The device does not go through the program's page table: it works with **physical** addresses. Two things follow:
+
+- the operating system has to translate the buffer's address, and cannot move that page while the copy lasts;
+- a buffer that is consecutive for the program may be in **separate** frames. The device is then given a **list** of pieces.
+
+A device could write anywhere in memory. To prevent it, many computers have an **IOMMU**, which translates and checks its addresses too.
+
+
+</Explica>
+
+<Explica concepto="dma-y-cache">
+
+
+The cache keeps copies, and DMA changes or reads memory **behind its back**:
+
+- **The device writes** to memory a block that is in the cache: the processor would read the **old** copy. Those lines have to be invalidated.
+- **The device reads** a block that the cache holds dirty (topic 19): it would take the **old** value. It has to be written to memory first.
+
+In x86-64 the circuit solves it by itself: it watches what goes over the bus. In many small gadgets with ARM the driver has to do it.
+
+
+</Explica>
+
+<Explica concepto="doble-bufer">
+
+
+If the device writes to a buffer the program is reading, new and old data get mixed. It is solved with **two buffers**: while one is being filled, the other is used, and then they swap.
+
+**Example.** The console's sound: the controller plays a 10 ms buffer and, meanwhile, the game prepares the next one. If it takes more than 10 ms, the sound cuts out.
+
+
+</Explica>
+
+## Choosing the technique
+
+<Explica concepto="coste-del-dma">
+
+
+What the processor spends no longer depends on the size of the block:
+
+**processor time = blocks × (setting up + final interrupt)**
+
+**Example.** A 200 MB/s disk with 64 kB blocks makes 3125 blocks per second. At 4 µs each, that is 12.5 ms per second: **1.25%**. If it copied the data itself at 1 ns per byte, it would be another 200 ms: 20% more.
+
+
+</Explica>
+
+<Explica concepto="las-tres-tecnicas">
+
+
+| | Polling | Interrupts | DMA |
+|---|---|---|---|
+| Who waits | the processor | nobody | nobody |
+| Who copies | the processor | the processor | the controller |
+| Notices | none | one per piece of data | one per block |
+| Good for | almost immediate answers | little data, now and then | large blocks |
+| On the console | start-up | buttons | sound, screen, card |
+
+
+</Explica>
+
+<Explica concepto="cuando-no-compensa">
+
+
+Setting up DMA costs the same for 4 bytes as for a million. With **few** bytes, it is faster for the processor to copy them.
+
+**Example.** Setting up and finishing costs 3000 ns, and copying, 0.5 ns per byte. They tie at 3000 / 0.5 = **6000** bytes.
+
+
+</Explica>
+
+<Explica concepto="copiar-de-verdad">
+
+
+DMA takes the data to memory, not to the program. If the operating system then copies it from its buffer to the program's, the processor moves each byte again. Servers avoid that second copy by sending the DMA straight to the program's memory.
+
+
+</Explica>
+
+## The whole computer
+
+<Explica concepto="todo-junto">
+
+
+Pressing a button on the console uses the whole subject:
+
+1. the button controller asks for an **interrupt** (topic 22);
+2. the processor empties its **stages** (16), saves where it was and enters the kernel;
+3. the routine reads the controller's **register** (21) and notes the button down;
+4. the game, on its next pass, reads the button with a **system call** (9), and moves the tile on the board, which is in the **cache** (18);
+5. the screen is redrawn, and **DMA** carries the image without the processor touching it.
+
+
+</Explica>
+
+## To practise
+
+Take the final exam once you have reviewed all 23 topics. If you like what lies underneath, the next step is Operating Systems.

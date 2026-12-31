@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programar-el-dma
+enunciado:
+  es: ¿Qué dato **no** hace falta darle al controlador de DMA?
+  en: Which piece of data does the DMA controller **not** need?
+opciones:
+- texto:
+    es: Los registros del programa
+    en: The program's registers
+  correcta: true
+  porque:
+    es: No le sirven para copiar.
+    en: They are no use to it for copying.
+- texto:
+    es: La dirección de la memoria
+    en: The address in memory
+  porque:
+    es: Tiene que saber dónde escribir.
+    en: It has to know where to write.
+- texto:
+    es: El sentido de la copia
+    en: The direction of the copy
+  porque:
+    es: Puede ir hacia la memoria o desde ella.
+    en: It may go to memory or from it.
+- texto:
+    es: Cuántos bytes
+    en: How many bytes
+  porque:
+    es: Tiene que saber cuándo parar.
+    en: It has to know when to stop.
+pistas:
+- es: Dónde, cuánto y hacia dónde.
+  en: Where, how much and which way.
+explicacion:
+  es: Ver [[programar-el-dma]].
+  en: See [[programar-el-dma]].

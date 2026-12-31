@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- direcciones-fisicas
+enunciado:
+  es: Durante un DMA, el sistema operativo quiere usar para otra cosa el marco donde se está escribiendo.
+    ¿Puede?
+  en: During a DMA, the operating system wants to use the frame being written to for something else. Can
+    it?
+opciones:
+- texto:
+    es: No, hasta que acabe la copia
+    en: No, until the copy finishes
+  correcta: true
+  porque:
+    es: El dispositivo seguiría escribiendo en ese marco.
+    en: The device would go on writing to that frame.
+- texto:
+    es: Sí, si vacía antes la caché
+    en: Yes, if it empties the cache first
+  porque:
+    es: El problema está en la memoria.
+    en: The problem is in memory.
+- texto:
+    es: Sí, el DMA se da cuenta y se para
+    en: Yes, the DMA notices and stops
+  porque:
+    es: Solo conoce la dirección que se le dio.
+    en: It only knows the address it was given.
+- texto:
+    es: Sí, si cambia la tabla de páginas
+    en: Yes, if it changes the page table
+  porque:
+    es: El dispositivo no la mira.
+    en: The device does not look at it.
+pistas:
+- es: El dispositivo tiene apuntada una dirección física.
+  en: The device has a physical address noted down.
+explicacion:
+  es: Ver [[direcciones-fisicas]].
+  en: See [[direcciones-fisicas]].

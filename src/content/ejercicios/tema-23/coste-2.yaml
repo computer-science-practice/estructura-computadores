@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- coste-del-dma
+enunciado:
+  es: Un disco lee 300 MB/s en bloques de 60 kB. Programar cada bloque cuesta 2 µs, y atender su interrupción,
+    4 µs. ¿Qué porcentaje del procesador gasta con DMA? ¿Cuánto gastaría **además** si copiase él los
+    datos, a 0,5 ns por byte?
+  en: A disk reads 300 MB/s in blocks of 60 kB. Setting up each block costs 2 µs, and serving its interrupt,
+    4 µs. What percentage of the processor does it use with DMA? How much **more** would it use if it
+    copied the data itself, at 0.5 ns per byte?
+columnas:
+- es: Qué
+  en: What
+- '%'
+filas:
+- - DMA
+  - ?3
+- - es: La copia
+    en: The copy
+  - ?15
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Primero, cuántos bloques hay por segundo.
+  en: First, how many blocks there are per second.
+explicacion:
+  es: 5000 bloques · 6 µs = 30000 µs por segundo. Ver [[coste-del-dma]].
+  en: 5000 blocks · 6 µs = 30000 µs per second. See [[coste-del-dma]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-fisicas
+enunciado:
+  es: ¿Para qué sirve la IOMMU?
+  en: What is the IOMMU for?
+opciones:
+- texto:
+    es: Para que un dispositivo no escriba donde no debe
+    en: So that a device does not write where it should not
+  correcta: true
+  porque:
+    es: Traduce y comprueba sus direcciones.
+    en: It translates and checks its addresses.
+- texto:
+    es: Para guardar los datos más usados
+    en: To keep the most used data
+  porque:
+    es: Eso es la caché.
+    en: That is the cache.
+- texto:
+    es: Para acelerar las multiplicaciones
+    en: To speed up multiplications
+  porque:
+    es: No calcula.
+    en: It does not calculate.
+- texto:
+    es: Para decidir qué interrupción va antes
+    en: To decide which interrupt goes first
+  porque:
+    es: Eso es el controlador de interrupciones.
+    en: That is the interrupt controller.
+pistas:
+- es: Es a los dispositivos lo que la tabla de páginas a los programas.
+  en: It is to devices what the page table is to programs.
+explicacion:
+  es: Ver [[direcciones-fisicas]].
+  en: See [[direcciones-fisicas]].

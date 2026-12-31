@@ -46,3 +46,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 
 21. [Buses, devices and programmed input/output](tema-21/) · [exam](tema-21/examen/)
 22. [Interrupts and exceptions](tema-22/) · [exam](tema-22/examen/)
+23. [Direct memory access (DMA)](tema-23/) · [exam](tema-23/examen/)

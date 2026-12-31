@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- dma-y-cache
+enunciado:
+  es: La caché es de escritura posterior y nadie vigila el bus. Al empezar, x vale 50 en la memoria y
+    no está en la caché. ¿Cuánto vale x en cada sitio después de cada paso?
+  en: The cache is write-back and nobody watches the bus. At the start, x is 50 in memory and is not in
+    the cache. What is x in each place after each step?
+columnas:
+- es: Paso
+  en: Step
+- es: Caché
+  en: Cache
+- es: Memoria
+  en: Memory
+filas:
+- - es: El procesador lee x
+    en: The processor reads x
+  - ?50
+  - ?50
+- - es: El procesador escribe 51 en x
+    en: The processor writes 51 to x
+  - ?51
+  - ?50
+- - es: Se invalida la línea de x
+    en: The line of x is invalidated
+  - —
+  - ?50
+- - es: El procesador lee x
+    en: The processor reads x
+  - ?50
+  - ?50
+- - es: El dispositivo escribe 60 en x por DMA
+    en: The device writes 60 to x by DMA
+  - ?50
+  - ?60
+- - es: El procesador lee x
+    en: The processor reads x
+  - ?50
+  - ?60
+- - es: El dispositivo lee x por DMA
+    en: The device reads x by DMA
+  - ?50
+  - ?60
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: El procesador usa la caché; el dispositivo, solo la memoria.
+  en: The processor uses the cache; the device, only memory.
+explicacion:
+  es: En el paso 3 se pierde el 51, que solo estaba en la caché. En el paso 6, el procesador lee un valor
+    viejo. Ver [[dma-y-cache]].
+  en: In step 3 the 51, which was only in the cache, is lost. In step 6, the processor reads an old value.
+    See [[dma-y-cache]].

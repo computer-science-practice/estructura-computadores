@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- final-del-dma
+enunciado:
+  es: Se leen 64 KiB por DMA en un solo bloque. ¿Cuántas interrupciones recibe el procesador al acabar?
+  en: 64 KiB are read by DMA in a single block. How many interrupts does the processor receive at the
+    end?
+opciones:
+- texto:
+    es: Una
+    en: One
+  correcta: true
+  porque:
+    es: Una por bloque.
+    en: One per block.
+- texto:
+    es: '64'
+    en: '64'
+  porque:
+    es: No hay una por KiB.
+    en: There is not one per KiB.
+- texto:
+    es: 65 536
+    en: 65,536
+  porque:
+    es: Sería una por byte.
+    en: That would be one per byte.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: No sabría que ha acabado.
+    en: It would not know it has finished.
+pistas:
+- es: El tamaño del bloque no importa.
+  en: The size of the block does not matter.
+explicacion:
+  es: Ver [[final-del-dma]].
+  en: See [[final-del-dma]].

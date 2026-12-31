@@ -1,0 +1,203 @@
+---
+title: 'Tema 23. Acceso directo a memoria (DMA)'
+description: 'Cómo mover bloques enteros sin que el procesador copie cada dato: el controlador de DMA, el reparto del bus, el problema con la caché y cuándo conviene cada técnica.'
+sidebar:
+  label: '23. Acceso directo a memoria (DMA)'
+  order: 23
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Con interrupciones, el procesador ya no espera. Pero sigue copiando él cada dato, y copiar un archivo de 1 GB son cientos de millones de instrucciones que no calculan nada. Falta quitarle también ese trabajo.
+
+## Que copie otro
+
+<Explica concepto="dma">
+
+
+El **acceso directo a memoria** (*direct memory access*, DMA) deja que un **controlador de DMA** mueva los datos entre un dispositivo y la memoria. El procesador solo interviene **al principio y al final**.
+
+Mientras tanto, ejecuta otra cosa.
+
+
+</Explica>
+
+<Explica concepto="programar-el-dma">
+
+
+Al principio, el procesador escribe en los registros del controlador:
+
+- la **dirección** de la memoria;
+- **cuántos** bytes;
+- el **sentido**: del dispositivo a la memoria, o al revés;
+- la orden de **empezar**.
+
+```asm
+; rdi: registros del controlador de DMA
+        mov  qword [rdi], rsi        ; dirección física del búfer
+        mov  dword [rdi+8], 4096     ; bytes
+        mov  dword [rdi+12], 1       ; bit 0, empezar; bit 1 a 0, hacia la memoria
+```
+
+
+</Explica>
+
+<Explica concepto="final-del-dma">
+
+
+El controlador copia un dato, avanza la dirección, resta de la cuenta y repite. Cuando la cuenta llega a 0, avisa con **una** interrupción para **todo** el bloque.
+
+**Ejemplo.** Leer 1 MiB en bloques de 4 KiB son 256 interrupciones. Con una por cada 8 bytes serían 131 072.
+
+
+</Explica>
+
+<Explica concepto="dma-en-el-dispositivo">
+
+
+Antes había un único controlador de DMA para todo el ordenador. Hoy cada dispositivo rápido lleva **el suyo** dentro: el SSD, la tarjeta de red y la gráfica escriben ellos mismos en la memoria.
+
+
+</Explica>
+
+## Compartir la memoria
+
+<Explica concepto="dos-que-usan-la-memoria">
+
+
+Con DMA hay **dos** que usan la memoria: el procesador y el controlador. Si los dos la quieren a la vez, uno espera.
+
+La caché ayuda mucho: mientras el procesador acierte en ella, no necesita la memoria, y el controlador puede usarla sin molestar.
+
+
+</Explica>
+
+<Explica concepto="robo-de-ciclo">
+
+
+¿Cuánto tiempo se queda el controlador con el bus?
+
+- **Robo de ciclo** (*cycle stealing*): coge el bus para **un dato**, lo suelta y vuelve a pedirlo. El procesador casi no lo nota.
+- **Ráfaga** (*burst*): coge el bus para **varios datos seguidos**. Se pierde menos tiempo en pedirlo y soltarlo, pero el procesador puede esperar más.
+
+
+</Explica>
+
+<Explica concepto="tiempo-de-bus">
+
+
+Cada vez que se coge el bus se paga pedirlo y soltarlo:
+
+**tiempo de bus = veces × (pedir + datos por vez × tiempo de un dato + soltar)**
+
+**Ejemplo.** 4096 bytes de 8 en 8 son 512 datos. Pedir y soltar cuesta 4 ns en total, y cada dato, 2 ns.
+
+- De uno en uno: 512 · (4 + 2) = 3072 ns.
+- En ráfagas de 16: 32 · (4 + 32) = **1152 ns**.
+
+
+</Explica>
+
+## Cuidado con las direcciones y la caché
+
+<Explica concepto="direcciones-fisicas">
+
+
+El dispositivo no pasa por la tabla de páginas del programa: trabaja con direcciones **físicas**. De ahí salen dos cosas:
+
+- el sistema operativo tiene que traducir la dirección del búfer, y no puede mover esa página mientras dure la copia;
+- un búfer seguido para el programa puede estar en marcos **separados**. Entonces se le da al dispositivo una **lista** de trozos.
+
+Un dispositivo podría escribir en cualquier parte de la memoria. Para impedirlo, muchos ordenadores tienen una **IOMMU**, que traduce y comprueba también sus direcciones.
+
+
+</Explica>
+
+<Explica concepto="dma-y-cache">
+
+
+La caché guarda copias, y el DMA cambia o lee la memoria **por detrás**:
+
+- **El dispositivo escribe** en la memoria un bloque que está en la caché: el procesador leería la copia **vieja**. Hay que invalidar esas líneas.
+- **El dispositivo lee** un bloque que la caché tiene sucio (tema 19): se llevaría el valor **viejo**. Hay que escribirlo antes en la memoria.
+
+En x86-64 el circuito lo resuelve solo: vigila lo que pasa por el bus. En muchos aparatos pequeños con ARM lo tiene que hacer el driver.
+
+
+</Explica>
+
+<Explica concepto="doble-bufer">
+
+
+Si el dispositivo escribe en un búfer que el programa está leyendo, se mezclan datos nuevos y viejos. Se arregla con **dos búferes**: mientras se llena uno, se usa el otro, y luego se cambian.
+
+**Ejemplo.** El sonido de la consola: el controlador reproduce un búfer de 10 ms y, mientras, el juego prepara el siguiente. Si tarda más de 10 ms, el sonido se corta.
+
+
+</Explica>
+
+## Elegir la técnica
+
+<Explica concepto="coste-del-dma">
+
+
+Lo que gasta el procesador ya no depende del tamaño del bloque:
+
+**tiempo del procesador = bloques × (programar + interrupción final)**
+
+**Ejemplo.** Un disco de 200 MB/s con bloques de 64 kB hace 3125 bloques por segundo. A 4 µs cada uno son 12,5 ms por segundo: el **1,25 %**. Si copiase él los datos a 1 ns por byte, serían además 200 ms: un 20 % más.
+
+
+</Explica>
+
+<Explica concepto="las-tres-tecnicas">
+
+
+| | Sondeo | Interrupciones | DMA |
+|---|---|---|---|
+| Quién espera | el procesador | nadie | nadie |
+| Quién copia | el procesador | el procesador | el controlador |
+| Avisos | ninguno | uno por dato | uno por bloque |
+| Va bien con | respuestas casi inmediatas | pocos datos, de vez en cuando | bloques grandes |
+| En la consola | arranque | botones | sonido, pantalla, tarjeta |
+
+
+</Explica>
+
+<Explica concepto="cuando-no-compensa">
+
+
+Programar el DMA cuesta lo mismo para 4 bytes que para un millón. Con **pocos** bytes, copiarlos el procesador es más rápido.
+
+**Ejemplo.** Programar y acabar cuesta 3000 ns, y copiar, 0,5 ns por byte. Empatan en 3000 / 0,5 = **6000** bytes.
+
+
+</Explica>
+
+<Explica concepto="copiar-de-verdad">
+
+
+El DMA lleva los datos hasta la memoria, no hasta el programa. Si el sistema operativo los copia después desde su búfer al del programa, el procesador vuelve a mover cada byte. Los servidores evitan esa segunda copia mandando el DMA directamente a la memoria del programa.
+
+
+</Explica>
+
+## El computador entero
+
+<Explica concepto="todo-junto">
+
+
+Al pulsar un botón de la consola se usa toda la asignatura:
+
+1. el controlador de los botones pide una **interrupción** (tema 22);
+2. el procesador vacía sus **etapas** (16), guarda por dónde iba y entra en el núcleo;
+3. la rutina lee el **registro** del controlador (21) y apunta el botón;
+4. el juego, en su siguiente vuelta, lee el botón con una **llamada al sistema** (9), y mueve la ficha en el tablero, que está en la **caché** (18);
+5. la pantalla se redibuja, y el **DMA** lleva la imagen sin que el procesador la toque.
+
+
+</Explica>
+
+## Para practicar
+
+Haz el examen final cuando hayas repasado los 23 temas. Si te gusta lo que hay por debajo, lo siguiente es Sistemas Operativos.

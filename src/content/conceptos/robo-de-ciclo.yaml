@@ -1,0 +1,6 @@
+nombre: { es: "Robo de ciclo y ráfaga", en: "Cycle stealing and burst" }
+tipo: definicion
+definicion:
+  es: "Robo de ciclo, el controlador coge el bus para un dato cada vez. Ráfaga, para varios seguidos."
+  en: "Cycle stealing, the controller takes the bus for one piece of data at a time. Burst, for several in a row."
+relacionados: [tiempo-de-bus, dos-que-usan-la-memoria]

@@ -1,0 +1,6 @@
+nombre: { es: "Procesador y DMA comparten la memoria", en: "Processor and DMA share memory" }
+tipo: regla
+definicion:
+  es: "Si los dos quieren la memoria a la vez, uno espera. La caché hace que el procesador la necesite menos."
+  en: "If both want memory at once, one waits. The cache makes the processor need it less."
+relacionados: [robo-de-ciclo, arbitraje]

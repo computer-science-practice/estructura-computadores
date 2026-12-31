@@ -1,0 +1,9 @@
+nombre: { es: "DMA y caché", en: "DMA and cache" }
+tipo: regla
+definicion:
+  es: "Si el dispositivo escribe en la memoria, se invalidan las copias de la caché. Si lee, antes se guardan los bloques sucios."
+  en: "If the device writes to memory, the copies in the cache are invalidated. If it reads, dirty blocks are saved first."
+relacionados: [escritura-posterior, bit-de-validez]
+errores:
+  - es: "Olvidar que la caché puede tener un valor distinto del de la memoria."
+    en: "Forgetting that the cache may hold a different value from memory."

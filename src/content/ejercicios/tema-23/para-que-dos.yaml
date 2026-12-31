@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- doble-bufer
+enunciado:
+  es: ¿Para qué se usan dos búferes con el sonido?
+  en: What are two buffers used for with sound?
+opciones:
+- texto:
+    es: Para tener una copia por si falla
+    en: To have a copy in case it fails
+  porque:
+    es: Llevan datos distintos.
+    en: They hold different data.
+- texto:
+    es: Para preparar uno mientras suena el otro
+    en: To prepare one while the other plays
+  correcta: true
+  porque:
+    es: Así no se mezclan ni hay huecos.
+    en: That way they do not mix and there are no gaps.
+- texto:
+    es: Para que suene el doble de fuerte
+    en: So that it sounds twice as loud
+  porque:
+    es: No cambia el volumen.
+    en: The volume does not change.
+- texto:
+    es: Para no usar interrupciones
+    en: So as not to use interrupts
+  porque:
+    es: Hacen falta para cambiarlos.
+    en: They are needed to swap them.
+pistas:
+- es: El dispositivo y el programa trabajan a la vez.
+  en: The device and the program work at the same time.
+explicacion:
+  es: Ver [[doble-bufer]].
+  en: See [[doble-bufer]].

@@ -1,0 +1,6 @@
+nombre: { es: "DMA dentro de cada dispositivo", en: "DMA inside each device" }
+tipo: regla
+definicion:
+  es: "Los dispositivos rápidos de hoy llevan su propio controlador de DMA y escriben ellos en la memoria."
+  en: "Today's fast devices carry their own DMA controller and write to memory themselves."
+relacionados: [dma, buses-de-hoy]

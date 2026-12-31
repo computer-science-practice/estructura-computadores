@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- programar-el-dma
+- final-del-dma
+enunciado:
+  es: Numera del 1 al 4 los pasos de una lectura por DMA.
+  en: Number from 1 to 4 the steps of a read by DMA.
+columnas:
+- es: Paso
+  en: Step
+- es: Orden
+  en: Order
+filas:
+- - es: El controlador interrumpe al procesador
+    en: The controller interrupts the processor
+  - ?3
+- - es: El procesador escribe dirección, cantidad y sentido
+    en: The processor writes address, amount and direction
+  - ?1
+- - es: El programa usa los datos
+    en: The program uses the data
+  - ?4
+- - es: El controlador copia los datos en la memoria
+    en: The controller copies the data to memory
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El aviso llega cuando ya está todo copiado.
+  en: The notice arrives when everything has been copied.
+explicacion:
+  es: Programar, copiar, avisar y usar. Ver [[final-del-dma]].
+  en: Set up, copy, give notice and use. See [[final-del-dma]].

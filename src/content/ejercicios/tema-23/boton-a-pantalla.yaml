@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- todo-junto
+enunciado:
+  es: Al pulsar un botón, la ficha se mueve en la pantalla. ¿Qué parte **no** hace el procesador?
+  en: On pressing a button, the tile moves on the screen. Which part does the processor **not** do?
+opciones:
+- texto:
+    es: Calcular la casilla nueva de la ficha
+    en: Calculating the tile's new square
+  porque:
+    es: Lo hace el juego.
+    en: The game does it.
+- texto:
+    es: Guardar por dónde iba el programa interrumpido
+    en: Saving where the interrupted program was
+  porque:
+    es: Lo hace al atender la interrupción.
+    en: It does so on serving the interrupt.
+- texto:
+    es: Llevar la imagen de la memoria a la pantalla
+    en: Taking the image from memory to the screen
+  correcta: true
+  porque:
+    es: Lo hace el DMA.
+    en: DMA does it.
+- texto:
+    es: Leer el registro del controlador de los botones
+    en: Reading the register of the button controller
+  porque:
+    es: Lo hace la rutina de servicio.
+    en: The service routine does it.
+pistas:
+- es: ¿Dónde hay un bloque grande?
+  en: Where is there a large block?
+explicacion:
+  es: Ver [[todo-junto]].
+  en: See [[todo-junto]].

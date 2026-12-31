@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- las-tres-tecnicas
+enunciado:
+  es: Hay que pasar una imagen de 2 MB a la pantalla. ¿Qué técnica conviene?
+  en: A 2 MB image has to be sent to the screen. Which technique is best?
+opciones:
+- texto:
+    es: Una excepción
+    en: An exception
+  porque:
+    es: No sirve para mover datos.
+    en: It is not for moving data.
+- texto:
+    es: Sondeo
+    en: Polling
+  porque:
+    es: El procesador esperaría y copiaría.
+    en: The processor would wait and copy.
+- texto:
+    es: Una interrupción por byte
+    en: One interrupt per byte
+  porque:
+    es: Serían dos millones.
+    en: That would be two million.
+- texto:
+    es: DMA
+    en: DMA
+  correcta: true
+  porque:
+    es: Es un bloque grande.
+    en: It is a large block.
+pistas:
+- es: Bloque grande.
+  en: A large block.
+explicacion:
+  es: Ver [[las-tres-tecnicas]].
+  en: See [[las-tres-tecnicas]].

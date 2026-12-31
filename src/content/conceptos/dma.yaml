@@ -1,0 +1,6 @@
+nombre: { es: "Acceso directo a memoria (DMA)", en: "Direct memory access (DMA)" }
+tipo: definicion
+definicion:
+  es: "Un controlador mueve los datos entre un dispositivo y la memoria. El procesador solo interviene al principio y al final."
+  en: "A controller moves the data between a device and memory. The processor only takes part at the start and at the end."
+relacionados: [programar-el-dma, las-tres-tecnicas, interrupcion]

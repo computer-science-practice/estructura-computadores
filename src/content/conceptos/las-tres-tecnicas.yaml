@@ -1,0 +1,6 @@
+nombre: { es: "Sondeo, interrupciones y DMA", en: "Polling, interrupts and DMA" }
+tipo: regla
+definicion:
+  es: "Sondeo, el procesador espera y copia. Interrupciones, no espera, pero copia. DMA, ni espera ni copia."
+  en: "Polling, the processor waits and copies. Interrupts, it does not wait, but copies. DMA, it neither waits nor copies."
+relacionados: [sondeo, interrupcion, dma]

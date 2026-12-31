@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dma-y-cache
+enunciado:
+  es: Un dispositivo escribe por DMA en un bloque que está en la caché, y nadie vigila el bus. ¿Qué puede
+    pasar?
+  en: A device writes by DMA to a block that is in the cache, and nobody watches the bus. What may happen?
+opciones:
+- texto:
+    es: Que la caché crezca
+    en: The cache grows
+  porque:
+    es: Su tamaño es fijo.
+    en: Its size is fixed.
+- texto:
+    es: Que el procesador lea el valor viejo
+    en: The processor reads the old value
+  correcta: true
+  porque:
+    es: Lo encuentra en la caché.
+    en: It finds it in the cache.
+- texto:
+    es: Que se borre la tabla de páginas
+    en: The page table is erased
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Que el dispositivo se pare
+    en: The device stops
+  porque:
+    es: No sabe nada de la caché.
+    en: It knows nothing about the cache.
+pistas:
+- es: El procesador mira antes en la caché.
+  en: The processor looks in the cache first.
+explicacion:
+  es: Ver [[dma-y-cache]].
+  en: See [[dma-y-cache]].

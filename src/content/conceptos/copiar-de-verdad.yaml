@@ -1,0 +1,6 @@
+nombre: { es: "La segunda copia", en: "The second copy" }
+tipo: regla
+definicion:
+  es: "Si el sistema copia los datos de su búfer al del programa, el procesador vuelve a mover cada byte."
+  en: "If the system copies the data from its buffer to the program's, the processor moves each byte again."
+relacionados: [coste-del-dma, direcciones-fisicas]

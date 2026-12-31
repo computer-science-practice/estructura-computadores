@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- robo-de-ciclo
+- latencia-de-interrupcion
+enunciado:
+  es: Un DMA usa ráfagas larguísimas para ir más rápido, y ahora otro dispositivo pierde datos de vez
+    en cuando. ¿Por qué?
+  en: A DMA uses extremely long bursts to go faster, and now another device loses data now and then. Why?
+opciones:
+- texto:
+    es: Las ráfagas hacen que el bus pase menos datos en total
+    en: Bursts make the bus pass less data in total
+  porque:
+    es: Pasa más, porque pierde menos en pedirlo.
+    en: It passes more, because less is lost asking.
+- texto:
+    es: El otro espera el bus más de lo que aguanta su búfer
+    en: The other waits for the bus longer than its buffer can hold
+  correcta: true
+  porque:
+    es: Le siguen llegando datos y no puede sacarlos.
+    en: Data keeps arriving and it cannot send it out.
+- texto:
+    es: La ráfaga borra los registros del otro dispositivo
+    en: The burst erases the other device's registers
+  porque:
+    es: Solo escribe donde se le ha dicho.
+    en: It only writes where it was told.
+- texto:
+    es: El otro dispositivo tiene que usar siempre sondeo
+    en: The other device always has to use polling
+  porque:
+    es: Eso no depende de la ráfaga.
+    en: That does not depend on the burst.
+pistas:
+- es: ¿Quién más quiere el bus?
+  en: Who else wants the bus?
+explicacion:
+  es: Ver [[robo-de-ciclo]].
+  en: See [[robo-de-ciclo]].

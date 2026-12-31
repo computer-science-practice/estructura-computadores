@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- dma-y-cache
+- escritura-posterior
+enunciado:
+  es: El programa prepara un búfer y el driver manda a la tarjeta de sonido que lo lea por DMA. La caché
+    es de escritura posterior y nadie vigila el bus. ¿Qué falta antes de empezar?
+  en: The program prepares a buffer and the driver tells the sound card to read it by DMA. The cache is
+    write-back and nobody watches the bus. What is missing before starting?
+opciones:
+- texto:
+    es: Leer el búfer entero desde el programa
+    en: Read the whole buffer from the program
+  porque:
+    es: Lo leería de la caché, y la memoria sigue igual.
+    en: It would read it from the cache, and memory stays the same.
+- texto:
+    es: Guardar en la memoria las líneas sucias del búfer
+    en: Save the buffer's dirty lines to memory
+  correcta: true
+  porque:
+    es: Lo nuevo puede estar solo en la caché.
+    en: What is new may be only in the cache.
+- texto:
+    es: Invalidar las líneas del búfer sin guardarlas
+    en: Invalidate the buffer's lines without saving them
+  porque:
+    es: Se perdería lo que se acaba de escribir.
+    en: What was just written would be lost.
+- texto:
+    es: Bajar la prioridad de la interrupción
+    en: Lower the priority of the interrupt
+  porque:
+    es: No cambia los datos.
+    en: It does not change the data.
+pistas:
+- es: ¿Dónde está el último valor escrito?
+  en: Where is the last value written?
+explicacion:
+  es: Ver [[dma-y-cache]].
+  en: See [[dma-y-cache]].

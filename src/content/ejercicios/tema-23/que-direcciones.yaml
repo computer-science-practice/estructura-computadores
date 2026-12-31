@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direcciones-fisicas
+enunciado:
+  es: ¿Con qué direcciones trabaja un dispositivo que hace DMA, si no hay IOMMU?
+  en: What addresses does a device doing DMA work with, if there is no IOMMU?
+opciones:
+- texto:
+    es: Físicas
+    en: Physical
+  correcta: true
+  porque:
+    es: No pasa por la tabla de páginas.
+    en: It does not go through the page table.
+- texto:
+    es: De la caché
+    en: Those of the cache
+  porque:
+    es: Escribe en la memoria.
+    en: It writes to memory.
+- texto:
+    es: Relativas a `rip`
+    en: Relative to `rip`
+  porque:
+    es: '`rip` es del procesador.'
+    en: '`rip` belongs to the processor.'
+- texto:
+    es: Virtuales del programa
+    en: The program's virtual ones
+  porque:
+    es: No las sabría traducir.
+    en: It could not translate them.
+pistas:
+- es: La traducción la hace el procesador.
+  en: The processor does the translation.
+explicacion:
+  es: Ver [[direcciones-fisicas]].
+  en: See [[direcciones-fisicas]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cuando-no-compensa
+enunciado:
+  es: Un DMA cuesta 2400 ns de procesador, sea cual sea el tamaño. Copiar con el procesador cuesta 400
+    ns para empezar y 0,5 ns por byte. ¿A partir de cuántos bytes conviene el DMA?
+  en: A DMA costs 2400 ns of processor, whatever the size. Copying with the processor costs 400 ns to
+    start and 0.5 ns per byte. From how many bytes is DMA better?
+casillas:
+- respuesta: 4000
+pistas:
+- es: Iguala los dos costes.
+  en: Make the two costs equal.
+explicacion:
+  es: (2400 − 400) / 0,5 = 4000. Ver [[cuando-no-compensa]].
+  en: (2400 − 400) / 0.5 = 4000. See [[cuando-no-compensa]].

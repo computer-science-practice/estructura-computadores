@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-no-compensa
+enunciado:
+  es: ¿Cuándo **no** compensa usar DMA?
+  en: When does using DMA **not** pay off?
+opciones:
+- texto:
+    es: Con bloques muy grandes
+    en: With very large blocks
+  porque:
+    es: Ahí es donde más compensa.
+    en: That is where it pays off most.
+- texto:
+    es: Con muy pocos bytes
+    en: With very few bytes
+  correcta: true
+  porque:
+    es: Programarlo cuesta más que copiarlos.
+    en: Setting it up costs more than copying them.
+- texto:
+    es: Con datos que van a la memoria
+    en: With data going to memory
+  porque:
+    es: Para eso está.
+    en: That is what it is for.
+- texto:
+    es: Con dispositivos rápidos
+    en: With fast devices
+  porque:
+    es: Suelen usarlo.
+    en: They usually use it.
+pistas:
+- es: Programarlo cuesta siempre lo mismo.
+  en: Setting it up always costs the same.
+explicacion:
+  es: Ver [[cuando-no-compensa]].
+  en: See [[cuando-no-compensa]].

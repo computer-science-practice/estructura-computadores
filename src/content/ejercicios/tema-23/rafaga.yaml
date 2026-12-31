@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- robo-de-ciclo
+enunciado:
+  es: ¿Qué ventaja tiene pasar los datos en ráfagas?
+  en: What advantage does passing data in bursts have?
+opciones:
+- texto:
+    es: El procesador nunca espera
+    en: The processor never waits
+  porque:
+    es: Puede esperar más.
+    en: It may wait longer.
+- texto:
+    es: Los datos ocupan menos
+    en: The data takes up less space
+  porque:
+    es: Son los mismos bytes.
+    en: They are the same bytes.
+- texto:
+    es: Se pide el bus menos veces
+    en: The bus is asked for fewer times
+  correcta: true
+  porque:
+    es: Se pierde menos tiempo en pedirlo.
+    en: Less time is lost asking for it.
+- texto:
+    es: No hace falta interrupción
+    en: No interrupt is needed
+  porque:
+    es: Al final hay que avisar igual.
+    en: Notice still has to be given at the end.
+pistas:
+- es: Pedir y soltar también cuesta.
+  en: Asking and releasing cost time too.
+explicacion:
+  es: Ver [[robo-de-ciclo]].
+  en: See [[robo-de-ciclo]].

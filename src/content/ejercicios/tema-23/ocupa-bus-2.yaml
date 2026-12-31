@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tiempo-de-bus
+- dos-que-usan-la-memoria
+enunciado:
+  es: 'Cada vez que un DMA coge el bus paga 10 ns en pedirlo y soltarlo, y pasa 20 datos de 8 bytes, a
+    2 ns cada uno. ¿Cuántos MB/s pasaría si no parase nunca? Un dispositivo da 1000 MB/s: ¿qué porcentaje
+    del tiempo tiene ocupado el bus?'
+  en: 'Each time a DMA takes the bus it pays 10 ns for asking and releasing, and passes 20 pieces of 8 bytes,
+    at 2 ns each. How many MB/s would it pass if it never stopped? A device gives 1000 MB/s: what percentage
+    of the time does it keep the bus busy?'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - MB/s
+  - ?3200
+- - '%'
+  - es: ?31,25
+    en: ?31.25
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Un byte por nanosegundo son 1000 MB/s.
+  en: One byte per nanosecond is 1000 MB/s.
+explicacion:
+  es: 160 bytes en 50 ns. Ver [[tiempo-de-bus]].
+  en: 160 bytes in 50 ns. See [[tiempo-de-bus]].

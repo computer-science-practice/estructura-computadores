@@ -44,4 +44,4 @@ Versión condensada de cada tema, pensada para repasar.
 
 21. [Buses, dispositivos y entrada/salida programada](tema-21/)
 22. [Interrupciones y excepciones](tema-22/)
-23. Acceso directo a memoria (DMA)
+23. [Acceso directo a memoria (DMA)](tema-23/)

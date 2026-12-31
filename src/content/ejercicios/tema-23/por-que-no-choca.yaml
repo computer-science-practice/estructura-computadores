@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-que-usan-la-memoria
+enunciado:
+  es: Durante un DMA, el procesador casi no se frena. ¿Por qué?
+  en: During a DMA, the processor hardly slows down. Why?
+opciones:
+- texto:
+    es: Porque el procesador se para
+    en: Because the processor stops
+  porque:
+    es: Sigue ejecutando.
+    en: It goes on running.
+- texto:
+    es: Porque encuentra casi todo en la caché
+    en: Because it finds nearly everything in the cache
+  correcta: true
+  porque:
+    es: Deja libre la memoria.
+    en: It leaves memory free.
+- texto:
+    es: Porque la memoria hace todo a la vez
+    en: Because memory does everything at once
+  porque:
+    es: Si chocan, uno espera.
+    en: If they clash, one waits.
+- texto:
+    es: Porque el DMA no usa la memoria
+    en: Because DMA does not use memory
+  porque:
+    es: Escribe en ella.
+    en: It writes to it.
+pistas:
+- es: ¿De dónde saca sus datos el procesador?
+  en: Where does the processor get its data?
+explicacion:
+  es: Ver [[dos-que-usan-la-memoria]].
+  en: See [[dos-que-usan-la-memoria]].

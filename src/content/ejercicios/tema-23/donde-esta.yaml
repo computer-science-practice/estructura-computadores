@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dma-en-el-dispositivo
+enunciado:
+  es: ¿Dónde está el controlador de DMA de un SSD actual?
+  en: Where is the DMA controller of a current SSD?
+opciones:
+- texto:
+    es: En la tabla de páginas
+    en: In the page table
+  porque:
+    es: Ahí solo hay traducciones.
+    en: There are only translations there.
+- texto:
+    es: En el propio SSD
+    en: In the SSD itself
+  correcta: true
+  porque:
+    es: Cada dispositivo rápido lleva el suyo.
+    en: Each fast device carries its own.
+- texto:
+    es: En la caché
+    en: In the cache
+  porque:
+    es: La caché guarda copias.
+    en: The cache keeps copies.
+- texto:
+    es: En el sistema operativo
+    en: In the operating system
+  porque:
+    es: Es un circuito, no un programa.
+    en: It is a circuit, not a program.
+pistas:
+- es: Ya no hay uno solo para todos.
+  en: There is no longer a single one for all.
+explicacion:
+  es: Ver [[dma-en-el-dispositivo]].
+  en: See [[dma-en-el-dispositivo]].

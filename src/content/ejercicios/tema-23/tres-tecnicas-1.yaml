@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- las-tres-tecnicas
+- coste-del-dma
+enunciado:
+  es: Un dispositivo da 4 bytes cada 1000 ns. Con sondeo, el procesador espera todo ese tiempo. Con interrupciones,
+    gasta 500 ns por cada 4 bytes. Con DMA, 3000 ns por operación. ¿Cuántos nanosegundos de procesador
+    gasta cada técnica?
+  en: A device gives 4 bytes every 1000 ns. With polling, the processor waits all that time. With interrupts,
+    it spends 500 ns for every 4 bytes. With DMA, 3000 ns per operation. How many nanoseconds of processor
+    does each technique use?
+columnas:
+- Bytes
+- es: Sondeo
+  en: Polling
+- es: Interrupciones
+  en: Interrupts
+- DMA
+filas:
+- - '4'
+  - ?1000
+  - ?500
+  - ?3000
+- - '256'
+  - ?64000
+  - ?32000
+  - ?3000
+- - '65536'
+  - ?16384000
+  - ?8192000
+  - ?3000
+casillas:
+- texto
+- num
+- num
+- num
+titulos: true
+pistas:
+- es: Solo el DMA no depende de los bytes.
+  en: Only DMA does not depend on the bytes.
+explicacion:
+  es: Con 4 bytes gana la interrupción; con 65 536, el DMA. Ver [[las-tres-tecnicas]].
+  en: With 4 bytes the interrupt wins; with 65,536, DMA. See [[las-tres-tecnicas]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- dma-y-cache
+enunciado:
+  es: Un driver va a leer un bloque del disco por DMA en un procesador donde nadie vigila el bus. ¿Qué
+    tiene que hacer con la caché?
+  en: A driver is about to read a block from the disk by DMA on a processor where nobody watches the bus.
+    What does it have to do with the cache?
+opciones:
+- texto:
+    es: 'Nada: el disco actualiza la caché'
+    en: 'Nothing: the disk updates the cache'
+  porque:
+    es: El disco solo escribe en la memoria.
+    en: The disk only writes to memory.
+- texto:
+    es: Invalidar las líneas del búfer
+    en: Invalidate the lines of the buffer
+  correcta: true
+  porque:
+    es: Así la próxima lectura va a la memoria.
+    en: That way the next read goes to memory.
+- texto:
+    es: Apagar la caché para siempre
+    en: Turn the cache off for good
+  porque:
+    es: Todo iría muchísimo más lento.
+    en: Everything would be far slower.
+- texto:
+    es: Guardar las líneas después de la copia
+    en: Save the lines after the copy
+  porque:
+    es: Taparía los datos nuevos con los viejos.
+    en: It would cover the new data with the old.
+pistas:
+- es: El búfer puede estar en la caché con datos viejos.
+  en: The buffer may be in the cache with old data.
+explicacion:
+  es: Ver [[dma-y-cache]].
+  en: See [[dma-y-cache]].

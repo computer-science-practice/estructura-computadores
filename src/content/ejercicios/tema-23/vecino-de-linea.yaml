@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dma-y-cache
+enunciado:
+  es: Un búfer de DMA empieza a mitad de una línea de la caché. La otra mitad guarda un contador que el
+    programa sigue cambiando durante la copia. Nadie vigila el bus. ¿Qué puede pasar?
+  en: A DMA buffer starts halfway through a cache line. The other half holds a counter that the program
+    keeps changing during the copy. Nobody watches the bus. What may happen?
+opciones:
+- texto:
+    es: Nada, porque son direcciones distintas
+    en: Nothing, because they are different addresses
+  porque:
+    es: Distintas, pero en la misma línea.
+    en: Different, but in the same line.
+- texto:
+    es: Que al guardar la línea se borren datos del dispositivo
+    en: Saving the line wipes out data from the device
+  correcta: true
+  porque:
+    es: La línea se escribe entera.
+    en: The line is written whole.
+- texto:
+    es: Que el dispositivo cambie el valor del contador
+    en: The device changes the value of the counter
+  porque:
+    es: Solo escribe en su mitad.
+    en: It only writes to its half.
+- texto:
+    es: Que el contador salga siempre de la caché
+    en: The counter always leaves the cache
+  porque:
+    es: No es lo que rompe los datos.
+    en: That is not what breaks the data.
+pistas:
+- es: La caché no guarda bytes sueltos.
+  en: The cache does not save single bytes.
+explicacion:
+  es: Ver [[dma-y-cache]]. Por eso los búferes de DMA empiezan y acaban en el borde de una línea.
+  en: See [[dma-y-cache]]. That is why DMA buffers start and end at the edge of a line.

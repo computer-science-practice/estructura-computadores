@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dma-y-cache
+- escritura-posterior
+enunciado:
+  es: Nadie vigila el bus. Un driver lee por DMA en un búfer cuyas líneas están **sucias**, y las invalida
+    solo al acabar la copia. ¿Por qué puede fallar?
+  en: Nobody watches the bus. A driver reads by DMA into a buffer whose lines are **dirty**, and invalidates
+    them only when the copy ends. Why may it fail?
+opciones:
+- texto:
+    es: Una línea sucia no se puede invalidar de ninguna forma
+    en: A dirty line cannot be invalidated in any way
+  porque:
+    es: Se puede; lo que tenía se pierde.
+    en: It can; what it held is lost.
+- texto:
+    es: La caché puede guardar una línea sucia a mitad de la copia
+    en: The cache may save a dirty line halfway through the copy
+  correcta: true
+  porque:
+    es: Taparía los datos nuevos con los viejos.
+    en: It would cover the new data with the old.
+- texto:
+    es: El dispositivo puede leer las líneas sucias de la caché
+    en: The device may read the dirty lines from the cache
+  porque:
+    es: El dispositivo solo ve la memoria.
+    en: The device only sees memory.
+- texto:
+    es: La interrupción final puede llegar antes que la copia
+    en: The final interrupt may arrive before the copy
+  porque:
+    es: Llega cuando la cuenta es 0.
+    en: It arrives when the count is 0.
+pistas:
+- es: ¿Cuándo escribe la caché una línea sucia?
+  en: When does the cache write a dirty line?
+explicacion:
+  es: Ver [[dma-y-cache]]. Hay que dejarlas limpias o invalidarlas **antes** de empezar.
+  en: See [[dma-y-cache]]. They have to be cleaned or invalidated **before** starting.

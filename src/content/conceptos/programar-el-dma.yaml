@@ -1,0 +1,6 @@
+nombre: { es: "Programar una transferencia por DMA", en: "Setting up a DMA transfer" }
+tipo: metodo
+definicion:
+  es: "Se escriben en el controlador la dirección, la cantidad, el sentido y la orden de empezar."
+  en: "The address, the amount, the direction and the order to start are written to the controller."
+relacionados: [registros-del-controlador, final-del-dma]

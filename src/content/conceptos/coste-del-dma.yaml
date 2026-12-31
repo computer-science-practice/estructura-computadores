@@ -1,0 +1,6 @@
+nombre: { es: "Coste del DMA para el procesador", en: "Cost of DMA for the processor" }
+tipo: regla
+definicion:
+  es: "Bloques por la suma de programar cada uno y atender su interrupción. No depende de los bytes del bloque."
+  en: "Blocks times the sum of setting each one up and serving its interrupt. It does not depend on the bytes in the block."
+relacionados: [coste-de-una-interrupcion, cuando-no-compensa]
