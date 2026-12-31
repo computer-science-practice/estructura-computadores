@@ -1,0 +1,72 @@
+---
+title: Computer Organisation
+description: Study material for understanding how a computer runs a program (x86-64 assembly, the processor from the inside, cache and virtual memory, and input and output) for Computer Science degree students.
+tableOfContents: false
+---
+
+You write `total = total + points;` and the program adds. Between that line and the result there are instructions, registers, caches, a processor that
+starts one instruction before finishing the previous one, and devices that speak up when they have something to say. This subject follows that path.
+
+It has five parts: the pieces of the **computer** and how its speed is measured; **programming in assembly** for x86-64, the one in most desktop
+computers; the **processor from the inside**, built piece by piece with a few RISC-V instructions; **memory**, from the cache to virtual
+memory; and **input and output**.
+
+Assembly is written and run on the page itself, step by step. The same example appears in several topics: a handheld video game console
+with a tile game on a board.
+
+You need to be able to read and write simple C programs, like those in
+[Programming Fundamentals](https://computer-science-practice.github.io/fundamentos-programacion/en/), and to know binary and the circuits in
+[Computer Fundamentals](https://computer-science-practice.github.io/fundamentos-computadores/en/).
+
+Depending on the university, this subject has other names, such as "Computer Architecture" or "Organización de Computadores" in Spanish, and
+sometimes uses another processor. The content may also vary: compare it with the syllabus of your own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with worked examples, programs and drawings.
+- **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### The computer
+
+1. [How a computer is organised](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
+2. Measuring performance
+
+### Programming in assembly
+
+3. Registers, memory and the first program
+4. Moving data: addressing modes
+5. Arithmetic and bitwise operations
+6. Decisions and loops
+7. Arrays, matrices and structures
+8. The stack and subroutines
+9. Joining C and assembly, and calling the system
+
+### Inside the processor
+
+10. Instruction sets: x86-64, ARM and RISC-V
+11. Encoding instructions
+12. The datapath
+13. The control unit, hardwired and microprogrammed
+14. Multiplying, dividing and computing with fractions
+15. Pipelining
+16. Pipeline hazards
+
+### Memory
+
+17. Types of memory and the hierarchy
+18. The cache: where each block is stored
+19. The cache: replacement, writing and performance
+20. Virtual memory
+
+### Input and output
+
+21. Buses, devices and programmed input/output
+22. Interrupts and exceptions
+23. Direct memory access (DMA)
+

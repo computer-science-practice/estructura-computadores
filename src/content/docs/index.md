@@ -1,0 +1,72 @@
+---
+title: Estructura de Computadores
+description: Material de refuerzo para entender cómo ejecuta un computador un programa (ensamblador x86-64, el procesador por dentro, la memoria caché y virtual y la entrada y salida) para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Escribes `total = total + puntos;` y el programa suma. Entre esa línea y el resultado hay instrucciones, registros, cachés, un procesador que
+empieza una instrucción antes de acabar la anterior y dispositivos que avisan cuando tienen algo que decir. Esta asignatura recorre ese camino.
+
+Tiene cinco partes: las piezas del **computador** y cómo se mide su rapidez; **programar en ensamblador** x86-64, el de la mayoría de los
+ordenadores de sobremesa; el **procesador por dentro**, que se construye pieza a pieza con unas pocas instrucciones de RISC-V; la **memoria**, desde la
+caché hasta la memoria virtual, y la **entrada y salida**.
+
+El ensamblador se escribe y se ejecuta en la propia página, paso a paso. Un mismo ejemplo aparece en varios temas: una consola de videojuegos portátil
+con un juego de fichas sobre un tablero.
+
+Hace falta saber leer y escribir programas sencillos en C, como los de
+[Fundamentos de la Programación](https://computer-science-practice.github.io/fundamentos-programacion/), y conocer el binario y los circuitos de
+[Fundamentos de Computadores](https://computer-science-practice.github.io/fundamentos-computadores/).
+
+Según la universidad, esta materia tiene otros nombres, como "Organización de Computadores" o "Estructura y Organización de Computadores", y a veces
+usa otro procesador. El contenido también puede variar: compáralo con la guía docente de la tuya.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos resueltos, programas y dibujos.
+- **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### El computador
+
+1. [Cómo se organiza un computador](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
+2. Medir el rendimiento
+
+### Programar en ensamblador
+
+3. Registros, memoria y el primer programa
+4. Mover datos: los modos de direccionamiento
+5. Operaciones aritméticas y con bits
+6. Decisiones y bucles
+7. Vectores, matrices y estructuras
+8. La pila y las subrutinas
+9. Unir C y ensamblador, y llamar al sistema
+
+### El procesador por dentro
+
+10. Juegos de instrucciones: x86-64, ARM y RISC-V
+11. Codificar instrucciones
+12. El camino de datos
+13. La unidad de control, cableada y microprogramada
+14. Multiplicar, dividir y calcular con decimales
+15. Segmentación
+16. Los riesgos de la segmentación
+
+### La memoria
+
+17. Tipos de memoria y jerarquía
+18. La caché: dónde se guarda cada bloque
+19. La caché: reemplazo, escritura y rendimiento
+20. Memoria virtual
+
+### Entrada y salida
+
+21. Buses, dispositivos y entrada/salida programada
+22. Interrupciones y excepciones
+23. Acceso directo a memoria (DMA)
+

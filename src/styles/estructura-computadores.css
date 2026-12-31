@@ -1,0 +1,14 @@
+/* Estilos propios de Estructura de Computadores. */
+
+/* Paleta: el verde bosque de su logo (tono 105). Más claro en modo oscuro y más oscuro en modo claro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(105, 35%, 13%);
+	--sl-color-accent: hsl(102, 45%, 55%);
+	--sl-color-accent-high: hsl(98, 55%, 84%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(100, 45%, 90%);
+	--sl-color-accent: hsl(105, 69%, 23%);
+	--sl-color-accent-high: hsl(106, 65%, 14%);
+}
