@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- disco-magnetico
+enunciado:
+  es: Un disco gira a 5400 vueltas por minuto. ¿Cuántos milisegundos se espera de media a que el dato
+    pase por debajo?
+  en: A disk spins at 5400 turns per minute. How many milliseconds is the average wait for the data to
+    pass underneath?
+casillas:
+- respuesta: 5.55555556
+pistas:
+- es: Es media vuelta. Un minuto son 60 000 ms.
+  en: It is half a turn. One minute is 60,000 ms.
+explicacion:
+  es: Una vuelta, 60 000 / 5400 ≈ 11,11 ms; media, 5,56. Ver [[disco-magnetico]].
+  en: One turn, 60,000 / 5400 ≈ 11.11 ms; half, 5.56. See [[disco-magnetico]].

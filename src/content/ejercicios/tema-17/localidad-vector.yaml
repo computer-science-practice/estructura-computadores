@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- localidad-espacial
+enunciado:
+  es: Un programa lee `v[0]`, `v[1]`, `v[2]`… una vez cada uno. ¿Qué localidad tienen esos datos?
+  en: A program reads `v[0]`, `v[1]`, `v[2]`… once each. Which locality does that data have?
+opciones:
+- texto:
+    es: Temporal
+    en: Temporal
+  porque:
+    es: Ninguno se repite.
+    en: None is repeated.
+- texto:
+    es: Espacial
+    en: Spatial
+  correcta: true
+  porque:
+    es: Cada uno está al lado del anterior.
+    en: Each one is next to the previous one.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Están seguidos en memoria.
+    en: They are consecutive in memory.
+- texto:
+    es: Las dos
+    en: Both
+  porque:
+    es: Cada elemento se lee una sola vez.
+    en: Each element is read only once.
+pistas:
+- es: ¿Se vuelve a leer algún elemento?
+  en: Is any element read again?
+explicacion:
+  es: Ver [[localidad-espacial]].
+  en: See [[localidad-espacial]].

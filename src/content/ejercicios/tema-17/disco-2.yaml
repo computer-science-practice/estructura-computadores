@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disco-magnetico
+enunciado:
+  es: Un disco tarda 5 ms de media en la búsqueda, gira a 10000 vueltas por minuto y transfiere 250 MB/s.
+    ¿Cuántos milisegundos tarda en leer 500 kB seguidos, en un sitio cualquiera?
+  en: A disk takes 5 ms on average to seek, spins at 10000 turns per minute and transfers 250 MB/s. How
+    many milliseconds does it take to read 500 consecutive kB, anywhere?
+casillas:
+- respuesta: 10
+pistas:
+- es: Búsqueda, media vuelta y transferencia.
+  en: Seek, half a turn and transfer.
+explicacion:
+  es: 5 + 3 + 2 ≈ 10 ms. Ver [[disco-magnetico]].
+  en: 5 + 3 + 2 ≈ 10 ms. See [[disco-magnetico]].

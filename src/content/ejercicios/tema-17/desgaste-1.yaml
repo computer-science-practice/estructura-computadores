@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- memoria-flash
+enunciado:
+  es: Un SSD de 1 TB aguanta 600 borrados en cada bloque y reparte bien el desgaste. Se escriben en él
+    80 GB al día, y por cada byte pedido acaba escribiendo 2, porque mueve datos para poder borrar. ¿Cuántos
+    años dura? (365 días)
+  en: A 1 TB SSD withstands 600 erasures in each block and spreads the wear well. 80 GB per day are written
+    to it, and for each byte requested it ends up writing 2, because it moves data in order to erase.
+    How many years does it last? (365 days)
+casillas:
+- respuesta: 10.2739726
+pistas:
+- es: En total se pueden escribir 600 veces 1 TB.
+  en: In total, 600 times 1 TB can be written.
+explicacion:
+  es: 600 000 GB entre 160 GB al día son 3750 días. Ver [[memoria-flash]].
+  en: 600,000 GB divided by 160 GB per day is 3750 days. See [[memoria-flash]].

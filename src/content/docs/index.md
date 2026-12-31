@@ -59,7 +59,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### La memoria
 
-17. Tipos de memoria y jerarquía
+17. [Tipos de memoria y jerarquía](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
 18. La caché: dónde se guarda cada bloque
 19. La caché: reemplazo, escritura y rendimiento
 20. Memoria virtual

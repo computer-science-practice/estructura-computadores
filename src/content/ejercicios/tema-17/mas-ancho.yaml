@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- chips-de-memoria
+- ancho-de-banda-de-memoria
+enunciado:
+  es: Se pasa de un bus de datos de 64 bits a uno de 128 con el doble de chips iguales. ¿Qué cambia?
+  en: A 64-bit data bus is replaced with a 128-bit one with twice as many identical chips. What changes?
+opciones:
+- texto:
+    es: Se dobla la capacidad y nada más
+    en: Capacity doubles and nothing else
+  porque:
+    es: Cada transferencia lleva el doble de bytes.
+    en: Each transfer carries twice as many bytes.
+- texto:
+    es: Se dobla la frecuencia del reloj
+    en: The clock frequency doubles
+  porque:
+    es: El reloj no ha cambiado.
+    en: The clock has not changed.
+- texto:
+    es: Se reduce a la mitad el tiempo de acceso
+    en: The access time is halved
+  porque:
+    es: Cada chip tarda lo mismo.
+    en: Each chip takes the same time.
+- texto:
+    es: Se doblan la capacidad y el ancho de banda
+    en: Capacity and bandwidth double
+  correcta: true
+  porque:
+    es: Responde el doble de chips a la vez.
+    en: Twice as many chips answer at once.
+pistas:
+- es: ¿Cuántos bytes lleva cada transferencia?
+  en: How many bytes does each transfer carry?
+explicacion:
+  es: Ver [[ancho-de-banda-de-memoria]].
+  en: See [[ancho-de-banda-de-memoria]].

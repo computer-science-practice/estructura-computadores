@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bloques-entre-niveles
+- localidad-espacial
+enunciado:
+  es: Un vector de 600 elementos de 8 bytes empieza al principio de un bloque de 64 bytes. Se lee entero,
+    y la caché está vacía. ¿Cuántos accesos hay y cuántos bloques se traen?
+  en: An array of 600 elements of 8 bytes starts at the beginning of a 64-byte block. It is read in full,
+    and the cache is empty. How many accesses are there and how many blocks are brought?
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Accesos
+    en: Accesses
+  - ?600
+- - es: Bloques
+    en: Blocks
+  - ?75
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántos bytes hay entre un acceso y el siguiente?
+  en: How many bytes are there between one access and the next?
+explicacion:
+  es: Cada 8 bytes hay un acceso; el vector ocupa 4800 bytes. Ver [[bloques-entre-niveles]].
+  en: There is one access every 8 bytes; the array takes 4800 bytes. See [[bloques-entre-niveles]].

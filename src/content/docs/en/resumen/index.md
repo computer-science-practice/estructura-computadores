@@ -35,7 +35,7 @@ A condensed version of each topic, for revision.
 
 ## Memory
 
-17. Types of memory and the hierarchy
+17. [Types of memory and the hierarchy](tema-17/)
 18. The cache: where each block is stored
 19. The cache: replacement, writing and performance
 20. Virtual memory

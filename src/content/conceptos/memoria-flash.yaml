@@ -1,0 +1,6 @@
+nombre: { es: "Memoria flash", en: "Flash memory" }
+tipo: definicion
+definicion:
+  es: "La de los SSD. Se lee y escribe por páginas, se borra por bloques, y cada bloque aguanta un número limitado de borrados."
+  en: "The one in SSDs. Read and written by pages, erased by blocks, and each block withstands a limited number of erasures."
+relacionados: [memoria-rom, disco-magnetico]

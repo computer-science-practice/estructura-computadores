@@ -34,3 +34,7 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 14. [Multiplying, dividing and computing with fractions](tema-14/) · [exam](tema-14/examen/)
 15. [Pipelining](tema-15/) · [exam](tema-15/examen/)
 16. [Pipeline hazards](tema-16/) · [exam](tema-16/examen/)
+
+## Memory
+
+17. [Types of memory and the hierarchy](tema-17/) · [exam](tema-17/examen/)

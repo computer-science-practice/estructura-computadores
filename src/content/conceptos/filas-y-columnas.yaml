@@ -1,0 +1,6 @@
+nombre: { es: "Filas y columnas de la DRAM", en: "Rows and columns of DRAM" }
+tipo: regla
+definicion:
+  es: "Primero se abre una fila entera y después se elige la columna. Seguir en la misma fila es mucho más rápido."
+  en: "First a whole row is opened and then the column is chosen. Staying in the same row is much faster."
+relacionados: [dram, localidad-espacial]

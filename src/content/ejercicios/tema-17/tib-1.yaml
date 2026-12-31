@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- kb-y-kib
+enunciado:
+  es: Un disco se vende como de 2 TB. ¿Cuántos GiB son?
+  en: A disk is sold as 2 TB. How many GiB is that?
+casillas:
+- respuesta: 1862.64514923
+pistas:
+- es: Divide los bytes entre 2³⁰.
+  en: Divide the bytes by 2³⁰.
+explicacion:
+  es: 2 · 10¹² / 2³⁰ ≈ 1863. Ver [[kb-y-kib]].
+  en: 2 · 10¹² / 2³⁰ ≈ 1863. See [[kb-y-kib]].

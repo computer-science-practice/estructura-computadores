@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- poca-localidad
+- bloques-entre-niveles
+enunciado:
+  es: Un vector de `int` muy grande no cabe en la caché. Leer un elemento de cada 16 tarda casi lo mismo
+    que leerlos todos. ¿Por qué?
+  en: A very large `int` array does not fit in the cache. Reading one element out of every 16 takes almost
+    as long as reading them all. Why?
+opciones:
+- texto:
+    es: La caché guarda solo un elemento por bloque
+    en: The cache keeps only one element per block
+  porque:
+    es: Guarda el bloque entero.
+    en: It keeps the whole block.
+- texto:
+    es: El procesador lee siempre todos los elementos
+    en: The processor always reads every element
+  porque:
+    es: Solo ejecuta las lecturas pedidas.
+    en: It only runs the reads requested.
+- texto:
+    es: Se traen los mismos bloques de la memoria
+    en: The same blocks are brought from memory
+  correcta: true
+  porque:
+    es: Un bloque de 64 bytes son 16 `int`.
+    en: A 64-byte block is 16 `int` values.
+- texto:
+    es: Multiplicar el índice por 16 cuesta mucho
+    en: Multiplying the index by 16 costs a lot
+  porque:
+    es: Es un desplazamiento, un ciclo.
+    en: It is a shift, one cycle.
+pistas:
+- es: ¿Qué cuesta más, leer de la caché o traer un bloque?
+  en: What costs more, reading from the cache or bringing a block?
+explicacion:
+  es: Ver [[poca-localidad]].
+  en: See [[poca-localidad]].

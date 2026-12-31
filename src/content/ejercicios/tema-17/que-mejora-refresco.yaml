@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- refresco
+- dram
+- sram
+enunciado:
+  es: Se cambia toda la memoria principal por SRAM. ¿Qué afirmación es cierta?
+  en: All of main memory is replaced with SRAM. Which statement is true?
+opciones:
+- texto:
+    es: Hay que refrescarla más a menudo
+    en: It has to be refreshed more often
+  porque:
+    es: La SRAM no se refresca.
+    en: SRAM is not refreshed.
+- texto:
+    es: Desaparece el refresco, pero cuesta mucho más
+    en: The refresh goes away, but it costs far more
+  correcta: true
+  porque:
+    es: Seis transistores por bit en vez de uno.
+    en: Six transistors per bit instead of one.
+- texto:
+    es: El juego sigue en memoria después de apagar
+    en: The game stays in memory after switching off
+  porque:
+    es: La SRAM también es volátil.
+    en: SRAM is volatile too.
+- texto:
+    es: Ocupa menos sitio y es igual de rápida
+    en: It takes up less room and is just as fast
+  porque:
+    es: Ocupa más y es más rápida.
+    en: It takes up more and is faster.
+pistas:
+- es: Repasa qué guarda el bit en cada una.
+  en: Go over what holds the bit in each one.
+explicacion:
+  es: Ver [[sram]] y [[dram]].
+  en: See [[sram]] and [[dram]].

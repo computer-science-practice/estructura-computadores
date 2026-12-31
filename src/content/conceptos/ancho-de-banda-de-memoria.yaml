@@ -1,0 +1,12 @@
+nombre: { es: "Ancho de banda de la memoria", en: "Memory bandwidth" }
+tipo: regla
+definicion:
+  es: "Transferencias por segundo por bytes de cada una. La DDR hace dos transferencias por ciclo."
+  en: "Transfers per second times bytes in each one. DDR makes two transfers per cycle."
+ejemplo:
+  es: "DDR5-4800 con 64 bits: 38,4 GB/s."
+  en: "DDR5-4800 with 64 bits: 38.4 GB/s."
+relacionados: [latencia-y-productividad]
+errores:
+  - es: "Confundirlo con el tiempo de acceso."
+    en: "Mistaking it for the access time."

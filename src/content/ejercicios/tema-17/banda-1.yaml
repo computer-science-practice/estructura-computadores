@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ancho-de-banda-de-memoria
+enunciado:
+  es: Una memoria DDR hace 3200 millones de transferencias por segundo por un bus de 64 bits. ¿Cuál es
+    su ancho de banda, en GB/s?
+  en: A DDR memory makes 3200 million transfers per second over a 64-bit bus. What is its bandwidth, in
+    GB/s?
+casillas:
+- respuesta: 25.6
+pistas:
+- es: Cada transferencia lleva 8 bytes.
+  en: Each transfer carries 8 bytes.
+explicacion:
+  es: 3200 · 10⁶ · 8 = 25,6 · 10⁹ bytes. Ver [[ancho-de-banda-de-memoria]].
+  en: 3200 · 10⁶ · 8 = 25.6 · 10⁹ bytes. See [[ancho-de-banda-de-memoria]].

@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- disco-magnetico
+- localidad-espacial
+enunciado:
+  es: Un disco tiene una búsqueda media de 6 ms, gira a 12000 vueltas por minuto y transfiere 200 MB/s.
+    Hay que leer 1000 trozos de 8 kB. ¿Cuántos milisegundos se tarda si están repartidos al azar y si
+    están seguidos?
+  en: A disk has an average seek of 6 ms, spins at 12000 turns per minute and transfers 200 MB/s. 1000
+    pieces of 8 kB have to be read. How many milliseconds does it take if they are scattered at random
+    and if they are consecutive?
+casillas:
+- nombre:
+    es: Al azar
+    en: At random
+  respuesta: 8540
+- nombre:
+    es: Seguidos
+    en: Consecutive
+  respuesta: 48.5
+pistas:
+- es: Si están seguidos, la búsqueda y la media vuelta se pagan una vez.
+  en: If they are consecutive, the seek and the half turn are paid once.
+explicacion:
+  es: 1000 · (8,5 + 0,04) frente a 8,5 + 1000 · 0,04. Ver [[disco-magnetico]].
+  en: 1000 · (8.5 + 0.04) against 8.5 + 1000 · 0.04. See [[disco-magnetico]].

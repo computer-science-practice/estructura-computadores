@@ -1,0 +1,6 @@
+nombre: { es: "Capacidad, tiempo de acceso y coste", en: "Capacity, access time and cost" }
+tipo: regla
+definicion:
+  es: "Las tres medidas de una memoria. Las rápidas son caras y pequeñas; las grandes y baratas, lentas."
+  en: "The three measures of a memory. Fast ones are expensive and small; large, cheap ones are slow."
+relacionados: [jerarquia-de-memoria]

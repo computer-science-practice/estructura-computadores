@@ -59,7 +59,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Memory
 
-17. Types of memory and the hierarchy
+17. [Types of memory and the hierarchy](temario/tema-17/) · [summary](resumen/tema-17/) · [exercises](ejercicios/tema-17/) · [exam](ejercicios/tema-17/examen/)
 18. The cache: where each block is stored
 19. The cache: replacement, writing and performance
 20. Virtual memory

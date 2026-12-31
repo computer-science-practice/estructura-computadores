@@ -1,0 +1,6 @@
+nombre: { es: "Memoria volátil", en: "Volatile memory" }
+tipo: definicion
+definicion:
+  es: "La que pierde lo guardado al quitarle la corriente: registros, caché y memoria principal."
+  en: "One that loses what it holds when the power goes: registers, cache and main memory."
+relacionados: [dram, memoria-flash]

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- jerarquia-de-memoria
+enunciado:
+  es: Numera estas memorias de la más rápida (1) a la más lenta (5).
+  en: Number these memories from the fastest (1) to the slowest (5).
+columnas:
+- es: Memoria
+  en: Memory
+- es: Puesto
+  en: Position
+filas:
+- - es: Memoria principal
+    en: Main memory
+  - ?3
+- - es: Disco duro
+    en: Hard disk
+  - ?5
+- - es: Registros
+    en: Registers
+  - ?1
+- - SSD
+  - ?4
+- - es: Caché L1
+    en: L1 cache
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cuanto más cerca del procesador, más rápida.
+  en: The closer to the processor, the faster.
+explicacion:
+  es: Menos de 1 ns, 1 ns, 100 ns, 100 µs y 10 ms. Ver [[jerarquia-de-memoria]].
+  en: Less than 1 ns, 1 ns, 100 ns, 100 µs and 10 ms. See [[jerarquia-de-memoria]].

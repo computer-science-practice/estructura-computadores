@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- jerarquia-de-memoria
+enunciado:
+  es: De cada 1000 accesos, 950 están en la caché L1 (1 ns), 40 en la L2 (5 ns en total) y 10 hay que
+    traerlos de la memoria principal (100 ns en total). ¿Cuántos nanosegundos dura de media un acceso?
+    ¿Y qué porcentaje del tiempo se va en los 10 más lentos?
+  en: Out of every 1000 accesses, 950 are in the L1 cache (1 ns), 40 in L2 (5 ns in total) and 10 have
+    to be brought from main memory (100 ns in total). How many nanoseconds does an access last on average?
+    And what percentage of the time goes on the 10 slowest?
+casillas:
+- nombre:
+    es: Media (ns)
+    en: Average (ns)
+  respuesta: 2.15
+- nombre:
+    es: Porcentaje
+    en: Percentage
+  respuesta: 46.51162791
+pistas:
+- es: Suma el tiempo de los mil accesos.
+  en: Add up the time of the thousand accesses.
+explicacion:
+  es: '950 + 200 + 1000 = 2150 ns en total: el 1 % de los accesos se lleva casi la mitad del tiempo. Ver
+    [[jerarquia-de-memoria]].'
+  en: '950 + 200 + 1000 = 2150 ns in total: 1% of the accesses take almost half the time. See [[jerarquia-de-memoria]].'

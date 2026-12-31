@@ -1,0 +1,250 @@
+---
+title: 'Tema 17. Tipos de memoria y jerarquía'
+description: 'De qué están hechas las memorias, cuánto tardan, cuánto cuestan y por qué un computador usa varias a la vez, ordenadas por niveles.'
+sidebar:
+  label: '17. Tipos de memoria y jerarquía'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un programa querría una memoria enorme, instantánea y barata. No existe. Lo que hay son varias memorias, cada una buena en una cosa, y una forma de combinarlas que engaña bastante bien.
+
+## Comparar memorias
+
+<Explica concepto="capacidad-tiempo-y-coste">
+
+
+Una memoria se compara por tres cosas:
+
+- **Capacidad**: cuánto cabe.
+- **Tiempo de acceso**: lo que pasa desde que se pide un dato hasta que se tiene.
+- **Coste por byte**.
+
+Van en contra unas de otras: las rápidas son caras y pequeñas; las grandes y baratas, lentas.
+
+
+</Explica>
+
+<Explica concepto="volatil-o-no">
+
+
+Una memoria es **volátil** si pierde lo guardado al quitarle la corriente. Los registros, la caché y la memoria principal lo son. Los discos y la memoria flash, no.
+
+Por eso el juego de la consola se carga cada vez que se enciende, y las partidas hay que guardarlas.
+
+
+</Explica>
+
+<Explica concepto="kb-y-kib">
+
+
+Hay dos familias de prefijos:
+
+| | De mil en mil | De 1024 en 1024 |
+|---|---|---|
+| Mil | 1 kB = 10³ bytes | 1 KiB = 2¹⁰ bytes |
+| Millón | 1 MB = 10⁶ bytes | 1 MiB = 2²⁰ bytes |
+| Mil millones | 1 GB = 10⁹ bytes | 1 GiB = 2³⁰ bytes |
+
+La memoria principal y las cachés se miden en potencias de dos. Los discos, los buses y las redes, en potencias de diez.
+
+**Ejemplo.** Un disco de 1 TB tiene 10¹² bytes, que son unos 931 GiB. No falta nada: es la misma cantidad con otra unidad.
+
+
+</Explica>
+
+## Las memorias con corriente
+
+<Explica concepto="sram">
+
+
+En la **SRAM**, memoria estática, cada bit es un circuito de seis transistores que se sujetan entre sí. Es rápida y no hay que hacer nada para que recuerde, mientras tenga corriente. Pero ocupa mucho sitio.
+
+Con ella se hacen las **cachés**.
+
+
+</Explica>
+
+<Explica concepto="dram">
+
+
+En la **DRAM**, memoria dinámica, cada bit es un transistor y un **condensador**, que guarda un poco de carga. Ocupa muchísimo menos, así que caben muchos más bits por el mismo dinero.
+
+Con ella se hace la **memoria principal**.
+
+Leerla tiene un inconveniente: la carga se gasta al mirarla, y hay que volver a escribirla. Lo hace el propio chip.
+
+
+</Explica>
+
+<Explica concepto="refresco">
+
+
+El condensador se va descargando solo. Cada poco tiempo, unos **64 ms**, hay que leer y reescribir toda la memoria: es el **refresco**, y de ahí el nombre de dinámica. Mientras una parte se refresca, no se puede usar.
+
+**Ejemplo.** Si hay 8192 refrescos que repartir en 64 ms, toca uno cada 64 000 / 8192 ≈ 7,8 µs.
+
+
+</Explica>
+
+<Explica concepto="filas-y-columnas">
+
+
+Dentro del chip, los bits de la DRAM forman una tabla. Para leer un dato:
+
+1. se **abre la fila** entera, que pasa a un registro del chip;
+2. se elige la **columna**.
+
+Si el dato siguiente está en la misma fila, el paso 1 ya está hecho. Por eso leer posiciones seguidas es mucho más rápido que saltar de un sitio a otro.
+
+**Ejemplo.** Abrir una fila cuesta 30 ns y cada columna 5 ns. Ocho datos de una misma fila: 30 + 8 · 5 = **70** ns. Ocho datos de ocho filas: 8 · 35 = **280** ns.
+
+
+</Explica>
+
+<Explica concepto="chips-de-memoria">
+
+
+Un chip se describe por **posiciones × bits por posición**. Uno de 1 Gi × 8 tiene 2³⁰ posiciones de 8 bits: 1 GiB.
+
+Para llenar un bus de datos ancho se ponen varios **en paralelo**: todos reciben la misma dirección y cada uno da una parte de los bits.
+
+**Ejemplo.** Un bus de 64 bits con chips de 1 Gi × 8 necesita 64 / 8 = 8 chips. Entre todos hay 8 GiB.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-banda-de-memoria">
+
+
+El **ancho de banda** es cuántos bytes por segundo se pueden traer: transferencias por segundo por bytes de cada una.
+
+La memoria **DDR** (*double data rate*) hace dos transferencias por ciclo de reloj. El número de su nombre son los millones de transferencias por segundo.
+
+**Ejemplo.** DDR5-4800 con un bus de 64 bits: 4800 · 10⁶ · 8 bytes = **38,4 GB/s**, con un reloj de 2400 MHz.
+
+Es un máximo, y no dice nada del tiempo de acceso: puede llegar mucho por segundo y tardar en empezar.
+
+
+</Explica>
+
+## Las memorias que no se borran
+
+<Explica concepto="memoria-rom">
+
+
+Una **ROM** es una memoria de solo lectura: conserva su contenido sin corriente y el programa no la cambia al usarla. Guarda lo primero que se ejecuta al encender, cuando la memoria principal aún está vacía.
+
+Hoy ese papel lo hace casi siempre una memoria flash, que sí se puede actualizar.
+
+
+</Explica>
+
+<Explica concepto="memoria-flash">
+
+
+La **memoria flash** guarda los bits como carga encerrada en cada transistor. Es la de los SSD, las tarjetas y las memorias USB. No tiene piezas que se muevan, pero tiene sus reglas:
+
+- se lee y se escribe por **páginas**, de varios KiB;
+- antes de volver a escribir hay que **borrar**, y se borra por **bloques** de muchas páginas;
+- cada bloque aguanta un número **limitado** de borrados.
+
+El propio SSD reparte las escrituras entre todos los bloques para que se gasten por igual.
+
+
+</Explica>
+
+<Explica concepto="disco-magnetico">
+
+
+Un **disco duro** guarda los bits en platos que giran. Para leer hay que esperar tres cosas:
+
+1. que el brazo llegue a la pista: la **búsqueda**;
+2. que el dato pase por debajo: de media, **media vuelta**;
+3. que se lea: la **transferencia**.
+
+**Ejemplo.** A 7200 vueltas por minuto, una vuelta dura 60 000 / 7200 ≈ 8,33 ms, y media, 4,17. Con una búsqueda de 8 ms, se tarda más de **12 ms** antes de leer el primer byte.
+
+
+</Explica>
+
+## Los niveles
+
+<Explica concepto="jerarquia-de-memoria">
+
+
+La **jerarquía de memoria** coloca varias memorias en niveles, de la más rápida y pequeña a la más lenta y grande. Las cifras son aproximadas, de un ordenador actual:
+
+| Nivel | Tecnología | Capacidad | Tiempo de acceso |
+|---|---|---|---|
+| Registros | dentro del procesador | cientos de bytes | menos de 1 ns |
+| Caché L1 | SRAM | decenas de KiB | 1 ns |
+| Caché L2 | SRAM | de cientos de KiB a pocos MiB | 4 ns |
+| Caché L3 | SRAM | decenas de MiB | de 10 a 20 ns |
+| Memoria principal | DRAM | decenas de GiB | unos 100 ns |
+| SSD | flash | de cientos de GB a varios TB | unos 100 µs |
+| Disco duro | magnética | varios TB | unos 10 ms |
+
+De la caché L1 al disco duro hay un factor de **diez millones**. Si la caché tardase un segundo, el disco tardaría casi cuatro meses.
+
+
+</Explica>
+
+<Explica concepto="quien-mueve-los-datos">
+
+
+Cada nivel guarda una **copia** de lo que se usa del siguiente. ¿Quién decide qué se copia?
+
+- entre la memoria y los **registros**, el programa: con `mov` o `lw`;
+- entre la memoria y la **caché**, el propio procesador, sin que el programa se entere;
+- entre el disco y la **memoria principal**, el sistema operativo, con ayuda del procesador (tema 20).
+
+
+</Explica>
+
+## Por qué funciona
+
+<Explica concepto="localidad-temporal">
+
+
+**Localidad temporal**: lo que se acaba de usar se volverá a usar pronto.
+
+**Ejemplo.** En un bucle, las instrucciones del cuerpo se repiten en cada vuelta, y el contador y la suma también. Si se guardan cerca la primera vez, las demás salen rápidas.
+
+
+</Explica>
+
+<Explica concepto="localidad-espacial">
+
+
+**Localidad espacial**: tras usar una posición, se suelen usar las de al lado.
+
+**Ejemplo.** Las instrucciones se ejecutan casi siempre una detrás de otra, y un vector se recorre elemento a elemento.
+
+
+</Explica>
+
+<Explica concepto="bloques-entre-niveles">
+
+
+Para aprovechar la localidad espacial, no se trae solo el dato que falta, sino el **bloque** entero en el que está. Entre la memoria y la caché suele ser de **64 bytes**.
+
+**Ejemplo.** Un vector de `int` que empieza al principio de un bloque: el primero se trae de la memoria y los 15 siguientes llegan con él. De cada 16 accesos, solo **uno** es lento.
+
+
+</Explica>
+
+<Explica concepto="poca-localidad">
+
+
+No todos los programas tienen localidad. Los que saltan por la memoria (listas enlazadas, tablas *hash*, árboles) traen un bloque entero para usar unos pocos bytes. Por eso un vector suele ganar a una lista enlazada aunque hagan las mismas operaciones.
+
+**Ejemplo.** Leer un `int` de cada 64 bytes trae los mismos bloques que leerlos todos, y aprovecha 4 bytes de cada 64: el **6,25 %**.
+
+
+</Explica>
+
+## Para practicar
+
+Busca las características de tu ordenador: cuánta caché tiene, qué memoria DDR lleva y si el disco es SSD. Calcula el ancho de banda de esa memoria.

@@ -1,0 +1,6 @@
+nombre: { es: "Localidad temporal", en: "Temporal locality" }
+tipo: definicion
+definicion:
+  es: "Lo que se acaba de usar se volverá a usar pronto."
+  en: "What has just been used will be used again soon."
+relacionados: [localidad-espacial]

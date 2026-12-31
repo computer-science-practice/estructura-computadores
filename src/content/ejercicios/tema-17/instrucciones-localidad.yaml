@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- localidad-temporal
+- localidad-espacial
+enunciado:
+  es: Un bucle de 6 instrucciones da 1000 vueltas. ¿Qué localidad tienen **sus instrucciones**?
+  en: A 6-instruction loop runs 1000 times. Which locality do **its instructions** have?
+opciones:
+- texto:
+    es: 'Solo espacial: están una detrás de otra'
+    en: 'Only spatial: they are one after another'
+  porque:
+    es: Además se repiten mil veces.
+    en: They are also repeated a thousand times.
+- texto:
+    es: 'Las dos: van seguidas y se repiten'
+    en: 'Both: they are consecutive and repeat'
+  correcta: true
+  porque:
+    es: Por eso la caché de instrucciones casi siempre acierta.
+    en: That is why the instruction cache almost always hits.
+- texto:
+    es: 'Ninguna: la localidad es de los datos'
+    en: 'None: locality belongs to data'
+  porque:
+    es: Las instrucciones también están en memoria.
+    en: Instructions are in memory too.
+- texto:
+    es: 'Solo temporal: cada vuelta las repite'
+    en: 'Only temporal: each pass repeats them'
+  porque:
+    es: Además están una al lado de otra.
+    en: They are also next to each other.
+pistas:
+- es: Las instrucciones también se leen de la memoria.
+  en: Instructions are read from memory too.
+explicacion:
+  es: Ver [[localidad-temporal]].
+  en: See [[localidad-temporal]].

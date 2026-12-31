@@ -1,0 +1,6 @@
+nombre: { es: "Programas con poca localidad", en: "Programs with little locality" }
+tipo: regla
+definicion:
+  es: "Los que saltan por la memoria traen bloques enteros para usar unos pocos bytes."
+  en: "Those that jump around memory bring whole blocks to use a few bytes."
+relacionados: [localidad-espacial, bloques-entre-niveles]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- quien-mueve-los-datos
+enunciado:
+  es: ¿Quién decide qué se copia en la caché?
+  en: Who decides what is copied into the cache?
+opciones:
+- texto:
+    es: El sistema operativo
+    en: The operating system
+  porque:
+    es: Se ocupa de lo que va del disco a la memoria.
+    en: It deals with what goes from disk to memory.
+- texto:
+    es: El programa, con `mov`
+    en: The program, with `mov`
+  porque:
+    es: Eso lleva datos a los registros.
+    en: That takes data to the registers.
+- texto:
+    es: El propio procesador
+    en: The processor itself
+  correcta: true
+  porque:
+    es: Sin que el programa haga nada.
+    en: Without the program doing anything.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: Elige qué va a los registros.
+    en: It chooses what goes to the registers.
+pistas:
+- es: ¿Has escrito alguna vez una instrucción para copiar algo en la caché?
+  en: Have you ever written an instruction to copy something into the cache?
+explicacion:
+  es: Ver [[quien-mueve-los-datos]].
+  en: See [[quien-mueve-los-datos]].

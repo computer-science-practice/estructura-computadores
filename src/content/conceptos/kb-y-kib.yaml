@@ -1,0 +1,9 @@
+nombre: { es: "Prefijos decimales y binarios", en: "Decimal and binary prefixes" }
+tipo: definicion
+definicion:
+  es: "kB, MB y GB van de mil en mil; KiB, MiB y GiB, de 1024 en 1024."
+  en: "kB, MB and GB go in thousands; KiB, MiB and GiB, in steps of 1024."
+ejemplo:
+  es: "1 TB son unos 931 GiB."
+  en: "1 TB is about 931 GiB."
+relacionados: [espacio-de-direcciones]

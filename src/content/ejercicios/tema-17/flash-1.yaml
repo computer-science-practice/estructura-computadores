@@ -1,0 +1,28 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- memoria-flash
+enunciado:
+  es: 'En una memoria flash, leer una página tarda 50 µs, escribirla, 500 µs, y borrar un bloque de 128
+    páginas, 3 ms. Hay que cambiar **una** página de un bloque lleno sin tener otro libre: se lee entero
+    el bloque, se borra y se escribe entero otra vez. ¿Cuántos milisegundos se tarda? ¿Cuántas veces más
+    que escribir solo la página?'
+  en: 'In a flash memory, reading a page takes 50 µs, writing it, 500 µs, and erasing a 128-page block,
+    3 ms. **One** page of a full block has to be changed with no other block free: the whole block is
+    read, erased and written again. How many milliseconds does it take? How many times longer than writing
+    just the page?'
+casillas:
+- nombre:
+    es: Milisegundos
+    en: Milliseconds
+  respuesta: 73.4
+- nombre:
+    es: Veces
+    en: Times
+  respuesta: 146.8
+pistas:
+- es: Suma 128 lecturas, un borrado y 128 escrituras.
+  en: Add 128 reads, one erasure and 128 writes.
+explicacion:
+  es: 6,4 + 3 + 64 = 73,4 ms, frente a 0,5. Ver [[memoria-flash]].
+  en: 6.4 + 3 + 64 = 73.4 ms, against 0.5. See [[memoria-flash]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sram
+enunciado:
+  es: ¿Con qué tipo de memoria se hacen las cachés?
+  en: What type of memory are caches made with?
+opciones:
+- texto:
+    es: DRAM
+    en: DRAM
+  porque:
+    es: Es la de la memoria principal.
+    en: It is the one in main memory.
+- texto:
+    es: SRAM
+    en: SRAM
+  correcta: true
+  porque:
+    es: Es la más rápida.
+    en: It is the fastest.
+- texto:
+    es: ROM
+    en: ROM
+  porque:
+    es: En la caché hay que escribir.
+    en: The cache has to be written.
+- texto:
+    es: Flash
+    en: Flash
+  porque:
+    es: Es la de los SSD.
+    en: It is the one in SSDs.
+pistas:
+- es: Seis transistores por bit.
+  en: Six transistors per bit.
+explicacion:
+  es: Ver [[sram]].
+  en: See [[sram]].

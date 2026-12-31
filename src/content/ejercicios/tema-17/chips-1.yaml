@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- chips-de-memoria
+enunciado:
+  es: ¿Cuántos chips de 512 Mi × 16 hacen falta en paralelo para un bus de datos de 64 bits?
+  en: How many 512 Mi × 16 chips are needed in parallel for a 64-bit data bus?
+base: 10
+solucion: '4'
+pistas:
+- es: Cada chip da 16 bits.
+  en: Each chip gives 16 bits.
+explicacion:
+  es: 64 / 16 = 4. Ver [[chips-de-memoria]].
+  en: 64 / 16 = 4. See [[chips-de-memoria]].

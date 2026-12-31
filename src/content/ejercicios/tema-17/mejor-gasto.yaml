@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capacidad-tiempo-y-coste
+- jerarquia-de-memoria
+- localidad-temporal
+enunciado:
+  es: Un programa usa una y otra vez 200 KiB de datos, y la caché es de 64 KiB. ¿Qué cambio lo acelera
+    más?
+  en: A program uses the same 200 KiB of data over and over, and the cache is 64 KiB. Which change speeds
+    it up most?
+opciones:
+- texto:
+    es: Una caché de 256 KiB algo más lenta
+    en: A slightly slower 256 KiB cache
+  correcta: true
+  porque:
+    es: Los datos cabrían enteros.
+    en: The data would fit in full.
+- texto:
+    es: El doble de memoria principal
+    en: Twice as much main memory
+  porque:
+    es: Los datos ya cabían en ella.
+    en: The data already fitted in it.
+- texto:
+    es: Un disco duro con más capacidad
+    en: A hard disk with more capacity
+  porque:
+    es: El programa no espera al disco.
+    en: The program does not wait for the disk.
+- texto:
+    es: Una caché de 32 KiB algo más rápida
+    en: A slightly faster 32 KiB cache
+  porque:
+    es: Cabría aún menos.
+    en: Even less would fit.
+pistas:
+- es: ¿Dónde se pierde el tiempo ahora?
+  en: Where is time being lost now?
+explicacion:
+  es: Ver [[jerarquia-de-memoria]].
+  en: See [[jerarquia-de-memoria]].

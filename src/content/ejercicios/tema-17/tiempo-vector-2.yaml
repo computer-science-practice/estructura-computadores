@@ -1,0 +1,27 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- bloques-entre-niveles
+- jerarquia-de-memoria
+enunciado:
+  es: Leer un dato que está en la caché cuesta 2 ns; si no está, 90 ns en total, y llega su bloque entero
+    de 64 bytes. Se leen los 800 elementos de 8 bytes de un vector que empieza en un bloque nuevo, con
+    la caché vacía. ¿Cuántos nanosegundos se tarda en total y por acceso?
+  en: Reading data that is in the cache costs 2 ns; if it is not, 90 ns in total, and its whole 64-byte
+    block arrives. The 800 elements of 8 bytes of an array starting at a new block are read, with the
+    cache empty. How many nanoseconds does it take in total and per access?
+casillas:
+- nombre:
+    es: En total
+    en: In total
+  respuesta: 10400
+- nombre:
+    es: Por acceso
+    en: Per access
+  respuesta: 13
+pistas:
+- es: ¿Cuántos accesos traen un bloque?
+  en: How many accesses bring a block?
+explicacion:
+  es: '100 accesos lentos y 700 rápidos: 100 · 90 + 700 · 2 = 10400. Ver [[bloques-entre-niveles]].'
+  en: '100 slow accesses and 700 fast ones: 100 · 90 + 700 · 2 = 10400. See [[bloques-entre-niveles]].'

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- jerarquia-de-memoria
+enunciado:
+  es: Un acceso a la caché dura 1 ns; a la memoria principal, 100 ns; a un SSD, 100 µs. ¿Cuántas instrucciones
+    ejecuta mientras espera un procesador a 4 GHz que hace dos por ciclo?
+  en: An access to the cache lasts 1 ns; to main memory, 100 ns; to an SSD, 100 µs. How many instructions
+    would a 4 GHz processor doing two per cycle run while it waits?
+columnas:
+- es: Espera
+  en: Wait
+- es: Instrucciones
+  en: Instructions
+filas:
+- - es: Caché
+    en: Cache
+  - ?8
+- - es: Memoria principal
+    en: Main memory
+  - ?800
+- - SSD
+  - ?800000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 4 GHz son 4 ciclos por nanosegundo.
+  en: 4 GHz is 4 cycles per nanosecond.
+explicacion:
+  es: 8 instrucciones por nanosegundo. Ver [[jerarquia-de-memoria]].
+  en: 8 instructions per nanosecond. See [[jerarquia-de-memoria]].

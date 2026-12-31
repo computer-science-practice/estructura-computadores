@@ -1,0 +1,6 @@
+nombre: { es: "Bloque", en: "Block" }
+tipo: definicion
+definicion:
+  es: "Lo que se copia de una vez entre dos niveles: el dato pedido y sus vecinos. Hacia la caché suele ser de 64 bytes."
+  en: "What is copied at once between two levels: the requested data and its neighbours. Towards the cache it is usually 64 bytes."
+relacionados: [localidad-espacial]

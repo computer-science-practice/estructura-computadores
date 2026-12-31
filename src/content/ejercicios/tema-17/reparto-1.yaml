@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- filas-y-columnas
+- comparar-tiempos
+enunciado:
+  es: Abrir una fila de una DRAM cuesta 30 ns y cada columna, 15. Un programa lee 64 datos y cambia de
+    fila en cada uno. Al reordenarlo, lee 8 datos seguidos de cada fila antes de cambiar. ¿Cuántas veces
+    más rápido es?
+  en: Opening a DRAM row costs 30 ns and each column, 15. A program reads 64 pieces of data and changes
+    row on each one. Once reordered, it reads 8 consecutive pieces from each row before changing. How
+    many times faster is it?
+casillas:
+- respuesta: 2.4
+pistas:
+- es: Calcula los dos tiempos.
+  en: Work out both times.
+explicacion:
+  es: 2880 ns frente a 1200 ns. Ver [[filas-y-columnas]].
+  en: 2880 ns against 1200 ns. See [[filas-y-columnas]].

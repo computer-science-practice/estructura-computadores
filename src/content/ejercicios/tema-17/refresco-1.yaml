@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- refresco
+enunciado:
+  es: Una DRAM reparte 8192 refrescos en 64 ms, y cada uno la deja ocupada 390 ns. ¿Qué porcentaje del
+    tiempo no se puede usar?
+  en: A DRAM spreads 8192 refreshes over 64 ms, and each one keeps it busy for 390 ns. What percentage
+    of the time is it unusable?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Tiempo refrescando, ms
+    en: Time refreshing, ms
+  - es: ?3,19
+    en: ?3.19
+- - es: Porcentaje
+    en: Percentage
+  - es: ?4,99
+    en: ?4.99
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Multiplica y compara con 64 ms.
+  en: Multiply and compare with 64 ms.
+explicacion:
+  es: 8192 · 390 ns ≈ 3,19 ms de cada 64. Ver [[refresco]].
+  en: 8192 · 390 ns ≈ 3.19 ms out of every 64. See [[refresco]].

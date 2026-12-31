@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- disco-magnetico
+enunciado:
+  es: Un disco gira a 10000 vueltas por minuto. ¿Cuántos milisegundos se espera de media a que el dato
+    pase por debajo?
+  en: A disk spins at 10000 turns per minute. How many milliseconds is the average wait for the data to
+    pass underneath?
+casillas:
+- respuesta: 3
+pistas:
+- es: Es media vuelta. Un minuto son 60 000 ms.
+  en: It is half a turn. One minute is 60,000 ms.
+explicacion:
+  es: Una vuelta, 60 000 / 10000 ≈ 6 ms; media, 3. Ver [[disco-magnetico]].
+  en: One turn, 60,000 / 10000 ≈ 6 ms; half, 3. See [[disco-magnetico]].

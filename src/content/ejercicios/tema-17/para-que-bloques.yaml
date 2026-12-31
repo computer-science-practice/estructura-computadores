@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloques-entre-niveles
+enunciado:
+  es: ¿Para qué se trae un bloque entero y no solo el byte pedido?
+  en: Why is a whole block brought and not just the requested byte?
+opciones:
+- texto:
+    es: Porque el programa lo pide así
+    en: Because the program asks for it
+  porque:
+    es: El programa pide un dato.
+    en: The program asks for one piece of data.
+- texto:
+    es: Porque así la memoria principal gasta menos espacio
+    en: Because that way main memory uses less room
+  porque:
+    es: Sigue guardando lo mismo.
+    en: It still holds the same.
+- texto:
+    es: Porque es probable que se usen los vecinos
+    en: Because its neighbours are likely to be used
+  correcta: true
+  porque:
+    es: Es la localidad espacial.
+    en: That is spatial locality.
+- texto:
+    es: Porque la caché no puede guardar menos de 64 KiB
+    en: Because the cache cannot store less than 64 KiB
+  porque:
+    es: El bloque suele ser de 64 bytes.
+    en: The block is usually 64 bytes.
+pistas:
+- es: ¿Qué se suele leer después de `v[0]`?
+  en: What is usually read after `v[0]`?
+explicacion:
+  es: Ver [[bloques-entre-niveles]].
+  en: See [[bloques-entre-niveles]].

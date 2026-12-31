@@ -34,3 +34,7 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 14. [Multiplicar, dividir y calcular con decimales](tema-14/) · [examen](tema-14/examen/)
 15. [Segmentación](tema-15/) · [examen](tema-15/examen/)
 16. [Los riesgos de la segmentación](tema-16/) · [examen](tema-16/examen/)
+
+## La memoria
+
+17. [Tipos de memoria y jerarquía](tema-17/) · [examen](tema-17/examen/)

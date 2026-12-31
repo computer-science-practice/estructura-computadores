@@ -1,0 +1,6 @@
+nombre: { es: "Quién copia entre niveles", en: "Who copies between levels" }
+tipo: regla
+definicion:
+  es: "A los registros, el programa; a la caché, el procesador; del disco a la memoria principal, el sistema operativo."
+  en: "To the registers, the program; to the cache, the processor; from the disk to main memory, the operating system."
+relacionados: [jerarquia-de-memoria]

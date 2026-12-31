@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- ancho-de-banda-de-memoria
+enunciado:
+  es: Una memoria tiene el doble de ancho de banda que otra y el mismo tiempo de acceso. ¿Qué programa
+    **no** mejora casi nada?
+  en: A memory has twice the bandwidth of another and the same access time. Which program hardly improves
+    **at all**?
+opciones:
+- texto:
+    es: Uno que pone a cero una matriz enorme de una vez
+    en: One that sets a huge matrix to zero in one go
+  porque:
+    es: También son bytes seguidos.
+    en: Those are consecutive bytes too.
+- texto:
+    es: Uno que lee datos sueltos, cada uno según el anterior
+    en: One that reads scattered data, each depending on the last
+  correcta: true
+  porque:
+    es: Espera el tiempo de acceso cada vez.
+    en: It waits for the access time each time.
+- texto:
+    es: Uno que suma todos los elementos de un vector grande
+    en: One that adds up all the elements of a large array
+  porque:
+    es: Se leen todos en orden.
+    en: They are all read in order.
+- texto:
+    es: Uno que copia un vídeo entero de un sitio a otro
+    en: One that copies a whole video from one place to another
+  porque:
+    es: Son muchos bytes seguidos.
+    en: Those are many consecutive bytes.
+pistas:
+- es: ¿Cuál no puede pedir el dato siguiente hasta tener el anterior?
+  en: Which one cannot ask for the next piece of data until it has the previous one?
+explicacion:
+  es: Ver [[ancho-de-banda-de-memoria]].
+  en: See [[ancho-de-banda-de-memoria]].

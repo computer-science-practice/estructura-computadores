@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- chips-de-memoria
+enunciado:
+  es: ¿Cuántos chips de cada clase hacen falta para llenar un bus de datos de 32 bits?
+  en: How many chips of each kind are needed to fill a 32-bit data bus?
+columnas:
+- Chip
+- es: Cuántos
+  en: How many
+filas:
+- - 1 Gi × 4
+  - ?8
+- - 512 Mi × 8
+  - ?4
+- - 256 Mi × 16
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira solo los bits de cada chip.
+  en: Look only at the bits of each chip.
+explicacion:
+  es: 32 bits entre los de cada chip. Ver [[chips-de-memoria]].
+  en: 32 bits divided by those of each chip. See [[chips-de-memoria]].

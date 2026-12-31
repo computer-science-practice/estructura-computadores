@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- chips-de-memoria
+enunciado:
+  es: Un chip es de 256 Mi × 8. ¿Cuántos mebibytes guarda?
+  en: A chip is 256 Mi × 8. How many mebibytes does it hold?
+base: 10
+solucion: '256'
+pistas:
+- es: 8 bits son un byte.
+  en: 8 bits are one byte.
+explicacion:
+  es: 256 Mi posiciones de un byte. Ver [[chips-de-memoria]].
+  en: 256 Mi positions of one byte. See [[chips-de-memoria]].

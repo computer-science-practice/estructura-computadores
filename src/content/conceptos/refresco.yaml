@@ -1,0 +1,6 @@
+nombre: { es: "Refresco", en: "Refresh" }
+tipo: definicion
+definicion:
+  es: "Leer y reescribir la DRAM cada poco tiempo, unos 64 ms, porque sus condensadores se descargan."
+  en: "Reading and rewriting DRAM every so often, about 64 ms, because its capacitors discharge."
+relacionados: [dram]

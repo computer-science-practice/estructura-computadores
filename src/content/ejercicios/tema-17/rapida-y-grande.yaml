@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- capacidad-tiempo-y-coste
+enunciado:
+  es: Una memoria es el doble de rápida que otra, hecha en la misma época. ¿Qué es lo normal?
+  en: A memory is twice as fast as another one, made at the same time. What is usual?
+opciones:
+- texto:
+    es: Que cueste más por byte
+    en: That it costs more per byte
+  correcta: true
+  porque:
+    es: La velocidad se paga.
+    en: Speed is paid for.
+- texto:
+    es: Que no pierda los datos al apagar
+    en: That it does not lose data when switched off
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: Que cueste menos por byte
+    en: That it costs less per byte
+  porque:
+    es: Sería la única que se compraría.
+    en: It would be the only one anybody bought.
+- texto:
+    es: Que tenga más capacidad
+    en: That it has more capacity
+  porque:
+    es: Las rápidas son pequeñas.
+    en: Fast ones are small.
+pistas:
+- es: Piensa en la caché y en la memoria principal.
+  en: Think of the cache and main memory.
+explicacion:
+  es: Ver [[capacidad-tiempo-y-coste]].
+  en: See [[capacidad-tiempo-y-coste]].

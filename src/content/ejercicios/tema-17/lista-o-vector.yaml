@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- poca-localidad
+- localidad-espacial
+enunciado:
+  es: Se suman un millón de enteros guardados en un vector y en una lista enlazada con los nodos repartidos
+    por la memoria. ¿Por qué gana el vector?
+  en: A million integers stored in an array and in a linked list with its nodes spread around memory are
+    added up. Why does the array win?
+opciones:
+- texto:
+    es: El vector hace la mitad de sumas que la lista
+    en: The array does half as many additions as the list
+  porque:
+    es: Hacen las mismas.
+    en: They do the same ones.
+- texto:
+    es: Los enteros de la lista ocupan más bytes cada uno
+    en: The integers in the list take more bytes each
+  porque:
+    es: El entero mide lo mismo.
+    en: The integer has the same size.
+- texto:
+    es: La lista no se puede guardar en la caché
+    en: The list cannot be stored in the cache
+  porque:
+    es: Se guarda igual que todo.
+    en: It is stored like everything else.
+- texto:
+    es: Cada bloque que se trae contiene varios enteros útiles
+    en: Each block brought holds several useful integers
+  correcta: true
+  porque:
+    es: En la lista, uno por bloque.
+    en: In the list, one per block.
+pistas:
+- es: ¿Qué llega junto con cada dato?
+  en: What arrives together with each piece of data?
+explicacion:
+  es: Ver [[poca-localidad]].
+  en: See [[poca-localidad]].

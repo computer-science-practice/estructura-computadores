@@ -1,0 +1,6 @@
+nombre: { es: "DRAM, memoria dinámica", en: "DRAM, dynamic memory" }
+tipo: definicion
+definicion:
+  es: "Un transistor y un condensador por bit. Densa y barata, pero más lenta y con refresco. Es la memoria principal."
+  en: "One transistor and one capacitor per bit. Dense and cheap, but slower and with refresh. It is main memory."
+relacionados: [sram, refresco, filas-y-columnas]

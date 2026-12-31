@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- kb-y-kib
+enunciado:
+  es: ¿Cuántos bytes son 32 KiB?
+  en: How many bytes are 32 KiB?
+casillas:
+- respuesta: 32768
+pistas:
+- es: 1 KiB son 2¹⁰ bytes.
+  en: 1 KiB is 2¹⁰ bytes.
+explicacion:
+  es: 32 · 1024 = 32 768. Ver [[kb-y-kib]].
+  en: 32 · 1024 = 32,768. See [[kb-y-kib]].

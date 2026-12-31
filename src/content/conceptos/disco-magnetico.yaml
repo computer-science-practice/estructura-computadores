@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo de acceso a un disco duro", en: "Access time of a hard disk" }
+tipo: regla
+definicion:
+  es: "Búsqueda de la pista, media vuelta de espera y transferencia."
+  en: "Track seek, half a turn of waiting and transfer."
+relacionados: [memoria-flash, jerarquia-de-memoria]

@@ -1,0 +1,6 @@
+nombre: { es: "Chips de memoria en paralelo", en: "Memory chips in parallel" }
+tipo: regla
+definicion:
+  es: "Un chip tiene posiciones por bits. Para un bus ancho se ponen varios con la misma dirección, y cada uno da una parte."
+  en: "A chip has positions times bits. For a wide bus several are placed with the same address, and each gives a part."
+relacionados: [ancho-de-palabra, espacio-de-direcciones]

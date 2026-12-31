@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- poca-localidad
+- bloques-entre-niveles
+enunciado:
+  es: Cada ficha del juego es una estructura de 32 bytes con un campo `color` de 4. Se leen los colores
+    de 1024 fichas, que empiezan en un bloque nuevo de 64 bytes. Compara el vector de estructuras con
+    un vector aparte solo de colores.
+  en: Each tile in the game is a 32-byte structure with a 4-byte `color` field. The colours of 1024 tiles,
+    which start at a new 64-byte block, are read. Compare the array of structures with a separate array
+    holding only colours.
+columnas:
+- es: Qué
+  en: What
+- es: Estructuras
+  en: Structures
+- es: Solo colores
+  en: Colours only
+filas:
+- - es: Bloques traídos
+    en: Blocks brought
+  - ?512
+  - ?64
+- - es: '% de bytes usados'
+    en: '% of bytes used'
+  - es: ?12,5
+    en: ?12.5
+  - ?100
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: ¿Cuántas estructuras caben en un bloque?
+  en: How many structures fit in a block?
+explicacion:
+  es: En cada bloque hay 2 estructuras o 16 colores. Ver [[poca-localidad]].
+  en: Each block holds 2 structures or 16 colours. See [[poca-localidad]].

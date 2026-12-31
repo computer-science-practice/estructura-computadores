@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-flash
+enunciado:
+  es: ¿Cómo se borra la memoria flash de un SSD?
+  en: How is the flash memory of an SSD erased?
+opciones:
+- texto:
+    es: Quitándole la corriente
+    en: By cutting off its power
+  porque:
+    es: No es volátil.
+    en: It is not volatile.
+- texto:
+    es: No se puede borrar
+    en: It cannot be erased
+  porque:
+    es: Eso es una ROM.
+    en: That is a ROM.
+- texto:
+    es: Por bloques de muchas páginas
+    en: By blocks of many pages
+  correcta: true
+  porque:
+    es: No se puede borrar una sola página.
+    en: A single page cannot be erased.
+- texto:
+    es: Byte a byte
+    en: Byte by byte
+  porque:
+    es: Ni siquiera se escribe así.
+    en: It is not even written that way.
+pistas:
+- es: Se escribe de una forma y se borra de otra.
+  en: It is written one way and erased another.
+explicacion:
+  es: Ver [[memoria-flash]].
+  en: See [[memoria-flash]].

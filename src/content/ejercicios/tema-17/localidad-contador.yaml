@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- localidad-temporal
+enunciado:
+  es: Un bucle suma en la misma variable en cada vuelta. ¿Qué localidad es?
+  en: A loop adds to the same variable on every pass. Which locality is it?
+opciones:
+- texto:
+    es: Temporal
+    en: Temporal
+  correcta: true
+  porque:
+    es: Se vuelve a usar lo mismo.
+    en: The same thing is used again.
+- texto:
+    es: De control
+    en: Control
+  porque:
+    es: Eso es una clase de riesgo.
+    en: That is a kind of hazard.
+- texto:
+    es: Espacial
+    en: Spatial
+  porque:
+    es: Sería usar lo de al lado.
+    en: That would be using what is next to it.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Hay repetición.
+    en: There is repetition.
+pistas:
+- es: ¿Se repite el dato o se pasa al vecino?
+  en: Is the data repeated, or is it the neighbour's turn?
+explicacion:
+  es: Ver [[localidad-temporal]].
+  en: See [[localidad-temporal]].

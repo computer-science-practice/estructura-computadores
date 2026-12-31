@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dram
+enunciado:
+  es: ¿Por qué la memoria principal es DRAM y no SRAM?
+  en: Why is main memory DRAM and not SRAM?
+opciones:
+- texto:
+    es: Porque caben muchos más bits por el mismo dinero
+    en: Because many more bits fit for the same money
+  correcta: true
+  porque:
+    es: Un transistor y un condensador por bit.
+    en: One transistor and one capacitor per bit.
+- texto:
+    es: Porque es más rápida que la SRAM
+    en: Because it is faster than SRAM
+  porque:
+    es: Es más lenta.
+    en: It is slower.
+- texto:
+    es: Porque conserva los datos al apagar el ordenador
+    en: Because it keeps the data when the computer is off
+  porque:
+    es: Es volátil.
+    en: It is volatile.
+- texto:
+    es: Porque no necesita refresco
+    en: Because it needs no refresh
+  porque:
+    es: Es la que lo necesita.
+    en: It is the one that needs it.
+pistas:
+- es: ¿Cuánto ocupa un bit en cada una?
+  en: How much room does a bit take in each one?
+explicacion:
+  es: Ver [[dram]].
+  en: See [[dram]].

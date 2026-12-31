@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- chips-de-memoria
+enunciado:
+  es: Una memoria de 16 GiB se conecta a un bus de datos de 64 bits con chips de 1 Gi × 8. Completa.
+  en: A 16 GiB memory is connected to a 64-bit data bus with 1 Gi × 8 chips. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Chips que responden a la vez
+    en: Chips answering at once
+  - ?8
+- - es: GiB de ese grupo
+    en: GiB in that group
+  - ?8
+- - es: Grupos
+    en: Groups
+  - ?2
+- - es: Chips en total
+    en: Chips in total
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Un grupo llena el bus.
+  en: One group fills the bus.
+explicacion:
+  es: Cada grupo de 8 chips tiene 8 GiB; hacen falta 2. Ver [[chips-de-memoria]].
+  en: Each group of 8 chips holds 8 GiB; 2 are needed. See [[chips-de-memoria]].

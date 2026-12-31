@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- refresco
+enunciado:
+  es: ¿Por qué hay que refrescar la DRAM?
+  en: Why does DRAM have to be refreshed?
+opciones:
+- texto:
+    es: Porque el programa cambia los datos
+    en: Because the program changes the data
+  porque:
+    es: Se refresca aunque nadie la use.
+    en: It is refreshed even if nobody uses it.
+- texto:
+    es: Porque se apaga al leerla
+    en: Because it switches off when read
+  porque:
+    es: Leerla gasta la carga, pero eso se repone en el momento.
+    en: Reading it uses up the charge, but that is restored at once.
+- texto:
+    es: Porque se calienta al usarla
+    en: Because it heats up when used
+  porque:
+    es: No es una forma de enfriarla.
+    en: It is not a way of cooling it.
+- texto:
+    es: Porque sus condensadores se descargan solos
+    en: Because its capacitors discharge by themselves
+  correcta: true
+  porque:
+    es: En unos milisegundos se perdería el dato.
+    en: The data would be lost within milliseconds.
+pistas:
+- es: ¿Qué guarda cada bit?
+  en: What holds each bit?
+explicacion:
+  es: Ver [[refresco]].
+  en: See [[refresco]].

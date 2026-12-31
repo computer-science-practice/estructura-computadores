@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- disco-magnetico
+enunciado:
+  es: Un disco tarda 9 ms de media en la búsqueda, gira a 7200 vueltas por minuto y transfiere 200 MB/s.
+    ¿Cuántos milisegundos tarda en leer 100 kB seguidos, en un sitio cualquiera?
+  en: A disk takes 9 ms on average to seek, spins at 7200 turns per minute and transfers 200 MB/s. How
+    many milliseconds does it take to read 100 consecutive kB, anywhere?
+casillas:
+- respuesta: 13.66666667
+pistas:
+- es: Búsqueda, media vuelta y transferencia.
+  en: Seek, half a turn and transfer.
+explicacion:
+  es: 9 + 4,17 + 0,5 ≈ 13,67 ms. Ver [[disco-magnetico]].
+  en: 9 + 4.17 + 0.5 ≈ 13.67 ms. See [[disco-magnetico]].

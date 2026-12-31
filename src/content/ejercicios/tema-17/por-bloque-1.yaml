@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- bloques-entre-niveles
+enunciado:
+  es: Los bloques son de 64 bytes. ¿Cuántos `long` de C, de 8 bytes, caben en uno?
+  en: Blocks are 64 bytes. How many C `long` values, of 8 bytes, fit in one?
+base: 10
+solucion: '8'
+pistas:
+- es: 64 entre 8.
+  en: 64 divided by 8.
+explicacion:
+  es: 64 / 8 = 8. Ver [[bloques-entre-niveles]].
+  en: 64 / 8 = 8. See [[bloques-entre-niveles]].

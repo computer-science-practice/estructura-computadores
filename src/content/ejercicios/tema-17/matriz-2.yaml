@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- bloques-entre-niveles
+- localidad-espacial
+- matriz-por-filas
+enunciado:
+  es: Una matriz de 100 × 32 elementos de 8 bytes está guardada por filas, desde el principio de un bloque
+    de 64 bytes. En un procesador muy sencillo solo se conserva **el último bloque** traído. ¿Cuántos
+    bloques se traen al recorrerla entera?
+  en: A 100 × 32 matrix of 8-byte elements is stored by rows, from the beginning of a 64-byte block. A
+    very simple processor keeps only **the last block** brought. How many blocks are brought when going
+    through all of it?
+columnas:
+- es: Recorrido
+  en: Traversal
+- es: Bloques
+  en: Blocks
+filas:
+- - es: Fila a fila
+    en: Row by row
+  - ?400
+- - es: Columna a columna
+    en: Column by column
+  - ?3200
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántos bytes separan dos accesos seguidos en cada recorrido?
+  en: How many bytes separate two consecutive accesses in each traversal?
+explicacion:
+  es: Por filas, un bloque sirve para 8 accesos. Por columnas se avanza 256 bytes cada vez. Ver [[bloques-entre-niveles]].
+  en: By rows, one block serves 8 accesses. By columns, each step moves 256 bytes. See [[bloques-entre-niveles]].

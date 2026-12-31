@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- volatil-o-no
+enunciado:
+  es: ¿Cuál de estas memorias es volátil?
+  en: Which of these memories is volatile?
+opciones:
+- texto:
+    es: Un SSD
+    en: An SSD
+  porque:
+    es: Es memoria flash.
+    en: It is flash memory.
+- texto:
+    es: La memoria principal
+    en: Main memory
+  correcta: true
+  porque:
+    es: Se vacía al apagar.
+    en: It is emptied on switching off.
+- texto:
+    es: Una tarjeta de memoria
+    en: A memory card
+  porque:
+    es: También es flash.
+    en: It is flash too.
+- texto:
+    es: Un disco duro
+    en: A hard disk
+  porque:
+    es: Es magnético.
+    en: It is magnetic.
+pistas:
+- es: ¿Cuál se queda sin nada al apagar?
+  en: Which one is left with nothing on switching off?
+explicacion:
+  es: Ver [[volatil-o-no]].
+  en: See [[volatil-o-no]].

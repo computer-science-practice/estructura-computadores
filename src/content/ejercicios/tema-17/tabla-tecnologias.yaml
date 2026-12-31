@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sram
+- dram
+- memoria-flash
+enunciado:
+  es: Marca con 1 lo que cumple cada memoria y con 0 lo que no.
+  en: Mark with 1 what each memory meets and with 0 what it does not.
+columnas:
+- es: Memoria
+  en: Memory
+- es: Volátil
+  en: Volatile
+- es: Necesita refresco
+  en: Needs refresh
+- es: Se borra por bloques
+  en: Erased by blocks
+filas:
+- - SRAM
+  - ?1
+  - ?0
+  - ?0
+- - DRAM
+  - ?1
+  - ?1
+  - ?0
+- - Flash
+  - ?0
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Solo una lleva condensadores que se descargan.
+  en: Only one has capacitors that discharge.
+explicacion:
+  es: La SRAM recuerda sin ayuda, pero solo con corriente. Ver [[dram]].
+  en: SRAM remembers without help, but only with power. See [[dram]].

@@ -1,0 +1,6 @@
+nombre: { es: "Localidad espacial", en: "Spatial locality" }
+tipo: definicion
+definicion:
+  es: "Tras usar una posición, se suelen usar las de al lado."
+  en: "After using a position, the ones next to it are usually used."
+relacionados: [bloques-entre-niveles, localidad-temporal]

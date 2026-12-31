@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- chips-de-memoria
+- espacio-de-direcciones
+enunciado:
+  es: Una memoria de 32 GiB tiene un bus de datos de 64 bits y chips de 2 Gi × 4. Completa.
+  en: A 32 GiB memory has a 64-bit data bus and 2 Gi × 4 chips. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Chips por grupo
+    en: Chips per group
+  - ?16
+- - es: GiB por grupo
+    en: GiB per group
+  - ?16
+- - es: Chips en total
+    en: Chips in total
+  - ?32
+- - es: Bits para elegir la posición en un chip
+    en: Bits to choose the position in a chip
+  - ?31
+- - es: Bits para elegir el grupo
+    en: Bits to choose the group
+  - ?1
+- - es: Bits para elegir el byte dentro de los 64 bits
+    en: Bits to choose the byte within the 64 bits
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Los tres últimos suman los bits de una dirección de 32 GiB.
+  en: The last three add up to the bits of a 32 GiB address.
+explicacion:
+  es: 31 + 1 + 3 = 35 bits, y 2³⁵ bytes son 32 GiB. Ver [[chips-de-memoria]].
+  en: 31 + 1 + 3 = 35 bits, and 2³⁵ bytes are 32 GiB. See [[chips-de-memoria]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- kb-y-kib
+enunciado:
+  es: Un disco se vende como de 4 TB. ¿Cuántos GiB son?
+  en: A disk is sold as 4 TB. How many GiB is that?
+casillas:
+- respuesta: 3725.29029846
+pistas:
+- es: Divide los bytes entre 2³⁰.
+  en: Divide the bytes by 2³⁰.
+explicacion:
+  es: 4 · 10¹² / 2³⁰ ≈ 3725. Ver [[kb-y-kib]].
+  en: 4 · 10¹² / 2³⁰ ≈ 3725. See [[kb-y-kib]].

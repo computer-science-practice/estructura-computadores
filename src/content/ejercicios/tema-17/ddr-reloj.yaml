@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ancho-de-banda-de-memoria
+enunciado:
+  es: Una memoria se vende como DDR4-3200, para un bus de 64 bits. ¿Qué es cierto?
+  en: A memory is sold as DDR4-3200, for a 64-bit bus. What is true?
+opciones:
+- texto:
+    es: Su reloj va a 1600 MHz y da 12,8 GB/s
+    en: Its clock runs at 1600 MHz and it gives 12.8 GB/s
+  porque:
+    es: Eso sería con una por ciclo.
+    en: That would be with one per cycle.
+- texto:
+    es: Su reloj va a 3200 MHz y da 51,2 GB/s
+    en: Its clock runs at 3200 MHz and it gives 51.2 GB/s
+  porque:
+    es: El 3200 ya cuenta las dos.
+    en: The 3200 already counts both.
+- texto:
+    es: Su reloj va a 3200 MHz y da 25,6 GB/s
+    en: Its clock runs at 3200 MHz and it gives 25.6 GB/s
+  porque:
+    es: Hace dos transferencias por ciclo.
+    en: It makes two transfers per cycle.
+- texto:
+    es: Su reloj va a 1600 MHz y da 25,6 GB/s
+    en: Its clock runs at 1600 MHz and it gives 25.6 GB/s
+  correcta: true
+  porque:
+    es: 3200 millones de transferencias de 8 bytes.
+    en: 3200 million transfers of 8 bytes.
+pistas:
+- es: ¿Qué significa el número del nombre?
+  en: What does the number in the name mean?
+explicacion:
+  es: Ver [[ancho-de-banda-de-memoria]].
+  en: See [[ancho-de-banda-de-memoria]].

@@ -1,0 +1,6 @@
+nombre: { es: "Jerarquía de memoria", en: "Memory hierarchy" }
+tipo: definicion
+definicion:
+  es: "Varias memorias por niveles, de la más rápida y pequeña a la más lenta y grande: registros, cachés, memoria principal y disco."
+  en: "Several memories in levels, from the fastest and smallest to the slowest and largest: registers, caches, main memory and disk."
+relacionados: [quien-mueve-los-datos, localidad-temporal, localidad-espacial]

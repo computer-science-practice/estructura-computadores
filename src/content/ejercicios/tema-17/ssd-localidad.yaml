@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- memoria-flash
+- disco-magnetico
+- localidad-espacial
+enunciado:
+  es: ¿Por qué un SSD gana tanto a un disco duro al leer muchos archivos pequeños y repartidos?
+  en: Why does an SSD beat a hard disk by so much when reading many small, scattered files?
+opciones:
+- texto:
+    es: No tiene que mover un brazo ni esperar un giro
+    en: It has no arm to move and no turn to wait for
+  correcta: true
+  porque:
+    es: Ese tiempo es casi todo en lecturas pequeñas.
+    en: That time is almost everything in small reads.
+- texto:
+    es: No tiene que leer páginas enteras de datos
+    en: It does not have to read whole pages of data
+  porque:
+    es: 'Sí: lee por páginas.'
+    en: 'It does: it reads by pages.'
+- texto:
+    es: Guarda los archivos en la memoria principal
+    en: It keeps the files in main memory
+  porque:
+    es: Los guarda en flash.
+    en: It keeps them in flash.
+- texto:
+    es: Sus archivos ocupan menos bytes que en un disco
+    en: Its files take fewer bytes than on a disk
+  porque:
+    es: Ocupan lo mismo.
+    en: They take the same.
+pistas:
+- es: ¿Qué tres esperas tiene el disco?
+  en: Which three waits does the disk have?
+explicacion:
+  es: Ver [[disco-magnetico]].
+  en: See [[disco-magnetico]].

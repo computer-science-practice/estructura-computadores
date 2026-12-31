@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- chips-de-memoria
+- espacio-de-direcciones
+enunciado:
+  es: Un chip es de 64 Mi × 16. ¿Cuántos bits hacen falta para elegir una posición? ¿Y cuántos MiB guarda?
+  en: A chip is 64 Mi × 16. How many bits are needed to choose a position? And how many MiB does it hold?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Bits de dirección
+    en: Address bits
+  - ?26
+- - MiB
+  - ?128
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 64 Mi = 2⁶ · 2²⁰.
+  en: 64 Mi = 2⁶ · 2²⁰.
+explicacion:
+  es: 6 + 20 = 26 bits. Cada posición tiene 2 bytes. Ver [[chips-de-memoria]].
+  en: 6 + 20 = 26 bits. Each position holds 2 bytes. See [[chips-de-memoria]].

@@ -1,0 +1,6 @@
+nombre: { es: "ROM", en: "ROM" }
+tipo: definicion
+definicion:
+  es: "Memoria de solo lectura que no se borra sin corriente. Guarda lo primero que se ejecuta al encender."
+  en: "Read-only memory that is not erased without power. It holds the first thing that runs on switching on."
+relacionados: [memoria-flash, volatil-o-no]

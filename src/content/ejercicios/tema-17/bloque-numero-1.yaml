@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- bloques-entre-niveles
+- alineacion
+enunciado:
+  es: Los bloques son de 64 bytes y el primero empieza en la dirección 0. Un vector de 40 `int` empieza
+    en la dirección 0x1030. ¿Cuántos bloques ocupa? ¿Y cuántos si empezase en 0x1040?
+  en: Blocks are 64 bytes and the first one starts at address 0. An array of 40 `int` values starts at
+    address 0x1030. How many blocks does it take up? And how many if it started at 0x1040?
+columnas:
+- es: Empieza en
+  en: Starts at
+- es: Bloques
+  en: Blocks
+filas:
+- - '0x1030'
+  - ?4
+- - '0x1040'
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 0x1030 está 48 bytes después del principio de un bloque.
+  en: 0x1030 is 48 bytes after the start of a block.
+explicacion:
+  es: En 0x1030 caben 16 bytes en el primer bloque y quedan 144. Ver [[bloques-entre-niveles]].
+  en: At 0x1030, 16 bytes fit in the first block and 144 are left. See [[bloques-entre-niveles]].

@@ -1,0 +1,250 @@
+---
+title: 'Topic 17. Types of memory and the hierarchy'
+description: 'What memories are made of, how long they take, what they cost and why a computer uses several at once, arranged in levels.'
+sidebar:
+  label: '17. Types of memory and the hierarchy'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A program would like a memory that is huge, instant and cheap. It does not exist. What there is are several memories, each good at one thing, and a way of combining them that is quite a convincing trick.
+
+## Comparing memories
+
+<Explica concepto="capacidad-tiempo-y-coste">
+
+
+A memory is compared by three things:
+
+- **Capacity**: how much fits.
+- **Access time**: what goes by from asking for a piece of data until having it.
+- **Cost per byte**.
+
+They pull against each other: fast ones are expensive and small; large, cheap ones are slow.
+
+
+</Explica>
+
+<Explica concepto="volatil-o-no">
+
+
+A memory is **volatile** if it loses what it holds when the power goes. Registers, the cache and main memory are. Disks and flash memory are not.
+
+That is why the console's game is loaded each time it is switched on, and saved games have to be stored.
+
+
+</Explica>
+
+<Explica concepto="kb-y-kib">
+
+
+There are two families of prefixes:
+
+| | In thousands | In steps of 1024 |
+|---|---|---|
+| Thousand | 1 kB = 10³ bytes | 1 KiB = 2¹⁰ bytes |
+| Million | 1 MB = 10⁶ bytes | 1 MiB = 2²⁰ bytes |
+| Thousand million | 1 GB = 10⁹ bytes | 1 GiB = 2³⁰ bytes |
+
+Main memory and caches are measured in powers of two. Disks, buses and networks, in powers of ten.
+
+**Example.** A 1 TB disk has 10¹² bytes, which is about 931 GiB. Nothing is missing: it is the same amount in another unit.
+
+
+</Explica>
+
+## Memories that need power
+
+<Explica concepto="sram">
+
+
+In **SRAM**, static memory, each bit is a circuit of six transistors that hold each other up. It is fast and nothing has to be done for it to remember, as long as it has power. But it takes up a lot of room.
+
+**Caches** are made with it.
+
+
+</Explica>
+
+<Explica concepto="dram">
+
+
+In **DRAM**, dynamic memory, each bit is a transistor and a **capacitor**, which holds a little charge. It takes up far less room, so many more bits fit for the same money.
+
+**Main memory** is made with it.
+
+Reading it has a drawback: the charge is used up by looking at it, and it has to be written again. The chip itself does that.
+
+
+</Explica>
+
+<Explica concepto="refresco">
+
+
+The capacitor slowly discharges by itself. Every so often, about **64 ms**, the whole memory has to be read and rewritten: this is the **refresh**, and hence the name dynamic. While a part is being refreshed, it cannot be used.
+
+**Example.** If there are 8192 refreshes to share out over 64 ms, there is one every 64,000 / 8192 ≈ 7.8 µs.
+
+
+</Explica>
+
+<Explica concepto="filas-y-columnas">
+
+
+Inside the chip, the bits of DRAM form a table. To read a piece of data:
+
+1. the whole **row is opened**, and goes to a register in the chip;
+2. the **column** is chosen.
+
+If the next piece of data is in the same row, step 1 is already done. That is why reading consecutive positions is much faster than jumping from one place to another.
+
+**Example.** Opening a row costs 30 ns and each column 5 ns. Eight pieces of data from the same row: 30 + 8 · 5 = **70** ns. Eight from eight rows: 8 · 35 = **280** ns.
+
+
+</Explica>
+
+<Explica concepto="chips-de-memoria">
+
+
+A chip is described by **positions × bits per position**. A 1 Gi × 8 one has 2³⁰ positions of 8 bits: 1 GiB.
+
+To fill a wide data bus, several are placed **in parallel**: they all receive the same address and each gives part of the bits.
+
+**Example.** A 64-bit bus with 1 Gi × 8 chips needs 64 / 8 = 8 chips. Together they hold 8 GiB.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-banda-de-memoria">
+
+
+The **bandwidth** is how many bytes per second can be brought: transfers per second times bytes in each one.
+
+**DDR** memory (*double data rate*) makes two transfers per clock cycle. The number in its name is the millions of transfers per second.
+
+**Example.** DDR5-4800 with a 64-bit bus: 4800 · 10⁶ · 8 bytes = **38.4 GB/s**, with a 2400 MHz clock.
+
+It is a maximum, and it says nothing about the access time: a lot can arrive per second and still take a while to start.
+
+
+</Explica>
+
+## Memories that keep their contents
+
+<Explica concepto="memoria-rom">
+
+
+A **ROM** is a read-only memory: it keeps its contents without power and the program does not change it when using it. It holds the first thing that runs on switching on, when main memory is still empty.
+
+Today that role is almost always played by a flash memory, which can be updated.
+
+
+</Explica>
+
+<Explica concepto="memoria-flash">
+
+
+**Flash memory** stores the bits as charge trapped in each transistor. It is the one in SSDs, cards and USB sticks. It has no moving parts, but it has its rules:
+
+- it is read and written by **pages**, of several KiB;
+- before writing again it has to be **erased**, and it is erased by **blocks** of many pages;
+- each block withstands a **limited** number of erasures.
+
+The SSD itself spreads the writes over all the blocks so that they wear out evenly.
+
+
+</Explica>
+
+<Explica concepto="disco-magnetico">
+
+
+A **hard disk** stores the bits on spinning platters. To read, there are three waits:
+
+1. for the arm to reach the track: the **seek**;
+2. for the data to pass underneath: on average, **half a turn**;
+3. for it to be read: the **transfer**.
+
+**Example.** At 7200 turns per minute, one turn lasts 60,000 / 7200 ≈ 8.33 ms, and half, 4.17. With an 8 ms seek, it takes more than **12 ms** before the first byte is read.
+
+
+</Explica>
+
+## The levels
+
+<Explica concepto="jerarquia-de-memoria">
+
+
+The **memory hierarchy** arranges several memories in levels, from the fastest and smallest to the slowest and largest. The figures are approximate, for a current computer:
+
+| Level | Technology | Capacity | Access time |
+|---|---|---|---|
+| Registers | inside the processor | hundreds of bytes | less than 1 ns |
+| L1 cache | SRAM | tens of KiB | 1 ns |
+| L2 cache | SRAM | from hundreds of KiB to a few MiB | 4 ns |
+| L3 cache | SRAM | tens of MiB | 10 to 20 ns |
+| Main memory | DRAM | tens of GiB | about 100 ns |
+| SSD | flash | from hundreds of GB to several TB | about 100 µs |
+| Hard disk | magnetic | several TB | about 10 ms |
+
+From the L1 cache to the hard disk there is a factor of **ten million**. If the cache took one second, the disk would take almost four months.
+
+
+</Explica>
+
+<Explica concepto="quien-mueve-los-datos">
+
+
+Each level keeps a **copy** of what is being used from the next one. Who decides what is copied?
+
+- between memory and the **registers**, the program: with `mov` or `lw`;
+- between memory and the **cache**, the processor itself, without the program noticing;
+- between the disk and **main memory**, the operating system, with help from the processor (topic 20).
+
+
+</Explica>
+
+## Why it works
+
+<Explica concepto="localidad-temporal">
+
+
+**Temporal locality**: what has just been used will be used again soon.
+
+**Example.** In a loop, the instructions of the body are repeated on every pass, and so are the counter and the sum. If they are kept nearby the first time, the rest are fast.
+
+
+</Explica>
+
+<Explica concepto="localidad-espacial">
+
+
+**Spatial locality**: after using a position, the ones next to it are usually used.
+
+**Example.** Instructions almost always run one after another, and an array is gone through element by element.
+
+
+</Explica>
+
+<Explica concepto="bloques-entre-niveles">
+
+
+To take advantage of spatial locality, not just the missing data is brought, but the whole **block** it is in. Between memory and the cache it is usually **64 bytes**.
+
+**Example.** An array of `int` that starts at the beginning of a block: the first one is brought from memory and the next 15 arrive with it. Out of every 16 accesses, only **one** is slow.
+
+
+</Explica>
+
+<Explica concepto="poca-localidad">
+
+
+Not all programs have locality. Those that jump around memory (linked lists, hash tables, trees) bring a whole block to use a few bytes. That is why an array usually beats a linked list even if they do the same operations.
+
+**Example.** Reading one `int` out of every 64 bytes brings the same blocks as reading them all, and makes use of 4 bytes out of every 64: **6.25%**.
+
+
+</Explica>
+
+## To practise
+
+Look up the specifications of your computer: how much cache it has, which DDR memory it carries and whether the disk is an SSD. Work out the bandwidth of that memory.

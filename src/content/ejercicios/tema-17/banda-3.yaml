@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- ancho-de-banda-de-memoria
+enunciado:
+  es: La pantalla de la consola tiene 1280 × 720 puntos de 4 bytes y se redibuja 60 veces por segundo
+    leyéndola entera de la memoria. ¿Cuántos MB/s consume? Si la memoria da 6400 MB/s, ¿qué porcentaje
+    es?
+  en: The console's screen has 1280 × 720 dots of 4 bytes and is redrawn 60 times per second, reading
+    it in full from memory. How many MB/s does it use? If memory provides 6400 MB/s, what percentage is
+    that?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - MB/s
+  - es: ?221,18
+    en: ?221.18
+- - '%'
+  - es: ?3,46
+    en: ?3.46
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Bytes por imagen, por 60.
+  en: Bytes per frame, times 60.
+explicacion:
+  es: 1280 · 720 · 4 · 60 bytes por segundo. Ver [[ancho-de-banda-de-memoria]].
+  en: 1280 · 720 · 4 · 60 bytes per second. See [[ancho-de-banda-de-memoria]].

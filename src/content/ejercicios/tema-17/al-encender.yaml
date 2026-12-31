@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- memoria-rom
+- volatil-o-no
+enunciado:
+  es: Al encender un ordenador, ¿de dónde se leen las primeras instrucciones?
+  en: When a computer is switched on, where are the first instructions read from?
+opciones:
+- texto:
+    es: De la memoria principal
+    en: From main memory
+  porque:
+    es: Aún está vacía.
+    en: It is still empty.
+- texto:
+    es: De la caché
+    en: From the cache
+  porque:
+    es: También se vació al apagar.
+    en: It was emptied on switching off too.
+- texto:
+    es: De una memoria no volátil
+    en: From a non-volatile memory
+  correcta: true
+  porque:
+    es: Una ROM o una flash.
+    en: A ROM or a flash memory.
+- texto:
+    es: De los registros
+    en: From the registers
+  porque:
+    es: No guardan nada sin corriente.
+    en: They hold nothing without power.
+pistas:
+- es: ¿Qué memorias tienen algo en ese momento?
+  en: Which memories hold something at that point?
+explicacion:
+  es: Ver [[memoria-rom]].
+  en: See [[memoria-rom]].

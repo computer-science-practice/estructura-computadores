@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- filas-y-columnas
+enunciado:
+  es: En una DRAM, abrir una fila cuesta 28 ns y leer una columna, 14. La fila queda abierta hasta que
+    se abre otra. Se leen 12 datos repartidos por igual en 3 filas. ¿Cuántos nanosegundos se tarda?
+  en: In a DRAM, opening a row costs 28 ns and reading a column, 14. The row stays open until another
+    one is opened. 12 pieces of data, spread evenly over 3 rows, are read. How many nanoseconds does it
+    take?
+columnas:
+- es: Orden
+  en: Order
+- ns
+filas:
+- - es: Primero todos los de una fila, luego la siguiente
+    en: First all those in one row, then the next
+  - ?252
+- - es: Uno de cada fila, por turnos
+    en: One from each row, in turns
+  - ?504
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántas veces hay que abrir una fila en cada caso?
+  en: How many times does a row have to be opened in each case?
+explicacion:
+  es: '3 aperturas frente a 12: 3 · 28 + 12 · 14 y 12 · 42. Ver [[filas-y-columnas]].'
+  en: '3 openings against 12: 3 · 28 + 12 · 14 and 12 · 42. See [[filas-y-columnas]].'

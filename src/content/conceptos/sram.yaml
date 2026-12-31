@@ -1,0 +1,6 @@
+nombre: { es: "SRAM, memoria estática", en: "SRAM, static memory" }
+tipo: definicion
+definicion:
+  es: "Seis transistores por bit. Rápida y sin refresco, pero ocupa mucho. Se usa en las cachés."
+  en: "Six transistors per bit. Fast and with no refresh, but it takes up a lot of room. Used in caches."
+relacionados: [dram, jerarquia-de-memoria]
