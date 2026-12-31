@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: Con `vidas` definida en `.data`, ¿qué deja en `rsi` la instrucción `mov rsi, vidas`?
+  en: With `vidas` defined in `.data`, what does `mov rsi, vidas` leave in `rsi`?
+opciones:
+- texto:
+    es: 'Nada: no se puede escribir'
+    en: 'Nothing: it cannot be written'
+  porque:
+    es: Se puede, y es útil para tener un puntero.
+    en: It can, and it is useful for having a pointer.
+- texto:
+    es: Cero
+    en: Zero
+  porque:
+    es: Es la dirección, que no es cero.
+    en: It is the address, which is not zero.
+- texto:
+    es: La dirección de `vidas`
+    en: The address of `vidas`
+  correcta: true
+  porque:
+    es: Sin corchetes es la dirección.
+    en: Without brackets it is the address.
+- texto:
+    es: El valor de `vidas`
+    en: The value of `vidas`
+  porque:
+    es: Para eso hacen falta corchetes.
+    en: That needs brackets.
+pistas:
+- es: ¿Hay corchetes?
+  en: Are there brackets?
+explicacion:
+  es: Es como `&vidas` en C. Ver [[leer-y-escribir-variables]].
+  en: It is like `&vidas` in C. See [[leer-y-escribir-variables]].

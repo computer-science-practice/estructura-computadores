@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- orden-de-los-bytes
+- tamano-del-operando
+enunciado:
+  es: Los ocho bytes de `v` empiezan a cero. Completa cómo quedan, en hexadecimal.
+  en: The eight bytes of `v` start at zero. Complete what they become, in hexadecimal.
+figura:
+  codigo:
+    es: "v:  times 8 db 0\nw   equ v + 4\n\n    mov dword [v], 0xAABB\n    mov dword [w], 0xABCD\n   \
+      \ mov word [v], 0xBBEE"
+    en: "v:  times 8 db 0\nw   equ v + 4\n\n    mov dword [v], 0xAABB\n    mov dword [w], 0xABCD\n   \
+      \ mov word [v], 0xBBEE"
+columnas:
+- '+0'
+- '+1'
+- '+2'
+- '+3'
+- '+4'
+- '+5'
+- '+6'
+- '+7'
+filas:
+- - ?EE
+  - ?BB
+  - ?00
+  - ?00
+  - ?CD
+  - ?AB
+  - ?00
+  - ?00
+casillas: hex
+pistas:
+- es: '`w equ v + 4` es la dirección cuatro bytes más allá.'
+  en: '`w equ v + 4` is the address four bytes further on.'
+explicacion:
+  es: 0xAABB pone BB AA y, después, el `word` 0xBBEE lo cambia por EE BB. Ver [[orden-de-los-bytes]].
+  en: 0xAABB puts BB AA and then the `word` 0xBBEE changes it to EE BB. See [[orden-de-los-bytes]].

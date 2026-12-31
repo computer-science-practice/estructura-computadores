@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: '`dd 0x0A1B2C3D` se guarda a partir de la dirección 0x402000. Completa cada byte, en hexadecimal.'
+  en: '`dd 0x0A1B2C3D` is stored from address 0x402000 on. Complete each byte, in hexadecimal.'
+columnas:
+- es: Dirección
+  en: Address
+- '0x402000'
+- '0x402001'
+- '0x402002'
+- '0x402003'
+filas:
+- - es: Byte
+    en: Byte
+  - ?3D
+  - ?2C
+  - ?1B
+  - ?0A
+casillas: hex
+titulos: true
+pistas:
+- es: El menos significativo, primero.
+  en: The least significant one first.
+explicacion:
+  es: El número es 0x0A1B2C3D; se guarda empezando por 3D. Ver [[orden-de-los-bytes]].
+  en: The number is 0x0A1B2C3D; it is stored starting with 3D. See [[orden-de-los-bytes]].

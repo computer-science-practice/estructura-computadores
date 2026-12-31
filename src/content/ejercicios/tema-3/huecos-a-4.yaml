@@ -1,0 +1,20 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: Completa para formar en `ax` el número 0x4F4B, byte a byte.
+  en: Complete it to form the number 0x4F4B in `ax`, byte by byte.
+codigo: 'mov <<al>>, 0x4B
+
+  mov <<ah>>, 0x4F'
+casos:
+- espera:
+    registros:
+      ax: 20299
+pistas:
+- es: ¿Cuál es el byte menos significativo?
+  en: Which is the least significant byte?
+explicacion:
+  es: '`ah` es el byte alto de `ax` y `al`, el bajo. Ver [[partes-de-un-registro]].'
+  en: '`ah` is the high byte of `ax` and `al`, the low one. See [[partes-de-un-registro]].'

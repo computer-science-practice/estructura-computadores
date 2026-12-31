@@ -14,3 +14,7 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 
 1. [How a computer is organised](tema-1/) · [exam](tema-1/examen/)
 2. [Measuring performance](tema-2/) · [exam](tema-2/examen/)
+
+## Programming in assembly
+
+3. [Registers, memory and the first program](tema-3/) · [exam](tema-3/examen/)

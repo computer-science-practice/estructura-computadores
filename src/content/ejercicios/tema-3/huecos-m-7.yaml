@@ -1,0 +1,23 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- escribir-un-mensaje
+- constante-equ
+enunciado:
+  es: Completa el programa para que escriba el texto entero.
+  en: Complete the program so that it writes the whole text.
+codigo: "section .data\ntexto:  db \"Nivel superado\", 10\nlargo   equ <<$ - texto>>\nsection .text\n\
+  global _start\n_start:\n        mov eax, 1\n        mov edi, 1\n        mov rsi, <<texto>>\n       \
+  \ mov edx, <<largo>>\n        <<syscall>>\n        mov eax, 60\n        mov edi, 0\n        syscall"
+casos:
+- espera:
+    salida: 'Nivel superado
+
+      '
+    codigo: 0
+pistas:
+- es: Ninguno de los huecos lleva corchetes.
+  en: None of the gaps has brackets.
+explicacion:
+  es: 'La dirección y la longitud son números: van sin corchetes. Ver [[escribir-un-mensaje]].'
+  en: 'The address and the length are numbers: they go without brackets. See [[escribir-un-mensaje]].'

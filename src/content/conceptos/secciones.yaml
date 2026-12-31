@@ -1,0 +1,6 @@
+nombre: { es: "Secciones de un programa", en: "Sections of a program" }
+tipo: definicion
+definicion:
+  es: "Las partes de un programa: .text (instrucciones), .data (datos con valor), .bss (datos sin valor inicial) y .rodata (datos de solo lectura)."
+  en: "The parts of a program: .text (instructions), .data (data with a value), .bss (data without an initial value) and .rodata (read-only data)."
+relacionados: [reservar-datos]

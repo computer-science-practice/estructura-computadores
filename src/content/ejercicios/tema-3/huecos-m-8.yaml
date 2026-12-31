@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: Escribe los cuatro bytes, en hexadecimal, para que `mov eax, [x]` lea 0x11223344.
+  en: Write the four bytes, in hexadecimal, so that `mov eax, [x]` reads 0x11223344.
+codigo: "section .data\nx: db <<0x44>>, <<0x33>>, <<0x22>>, <<0x11>>\nsection .text\n        mov eax,\
+  \ [x]"
+casos:
+- espera:
+    registros:
+      eax: 287454020
+pistas:
+- es: Primero, el menos significativo.
+  en: First, the least significant one.
+explicacion:
+  es: '44 33 22 11: el orden inverso al que se lee. Ver [[orden-de-los-bytes]].'
+  en: '44 33 22 11: the reverse of the order in which it is read. See [[orden-de-los-bytes]].'

@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: ¿Qué número queda en `ax` al final? En decimal, con signo.
+  en: What number is left in `ax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: db 1, 2, 3, 4\nsection .text\n        mov ax, [v]\n        add ax, ax"
+    en: "section .data\nv: db 1, 2, 3, 4\nsection .text\n        mov ax, [v]\n        add ax, ax"
+base: 10
+solucion: '1026'
+pistas:
+- es: Los dos primeros bytes, dados la vuelta.
+  en: The first two bytes, turned around.
+explicacion:
+  es: '`ax` = 0x0201 = 513, y el doble, 1026. Ver [[orden-de-los-bytes]].'
+  en: '`ax` = 0x0201 = 513, and twice that, 1026. See [[orden-de-los-bytes]].'

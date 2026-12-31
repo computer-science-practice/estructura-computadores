@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-de-x86-64
+enunciado:
+  es: ¿Cuál de estos registros **no** debes usar todavía para guardar un dato cualquiera?
+  en: Which of these registers should you **not** use yet to hold any old data?
+opciones:
+- texto:
+    es: '`r12`'
+    en: '`r12`'
+  porque:
+    es: Los numerados sirven para cualquier dato.
+    en: The numbered ones can hold any data.
+- texto:
+    es: '`rcx`'
+    en: '`rcx`'
+  porque:
+    es: Sirve para cualquier dato.
+    en: It can hold any data.
+- texto:
+    es: '`rsp`'
+    en: '`rsp`'
+  correcta: true
+  porque:
+    es: 'Señala la pila: si cambia, el programa deja de funcionar.'
+    en: 'It points to the stack: if it changes, the program stops working.'
+- texto:
+    es: '`rbx`'
+    en: '`rbx`'
+  porque:
+    es: Sirve para cualquier dato.
+    en: It can hold any data.
+pistas:
+- es: La S es de *stack*.
+  en: The S stands for *stack*.
+explicacion:
+  es: Hay dieciséis registros y uno, `rsp`, está ocupado. Ver [[registros-de-x86-64]].
+  en: There are sixteen registers and one, `rsp`, is taken. See [[registros-de-x86-64]].

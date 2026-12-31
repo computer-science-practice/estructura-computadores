@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: ¿Qué número queda en `a` al final? En decimal, con signo.
+  en: What number is left in `a` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\na: dq 6\nb: dq 10\nsection .text\n        mov rax, [a]\n        add [b], rax\n\
+      \        mov rax, [b]\n        add [a], rax"
+    en: "section .data\na: dq 6\nb: dq 10\nsection .text\n        mov rax, [a]\n        add [b], rax\n\
+      \        mov rax, [b]\n        add [a], rax"
+base: 10
+solucion: '22'
+pistas:
+- es: Con el destino en memoria, cambia la variable.
+  en: With the destination in memory, the variable changes.
+explicacion:
+  es: '`b` = 10 + 6 = 16 y `a` = 6 + 16 = 22. Ver [[leer-y-escribir-variables]].'
+  en: '`b` = 10 + 6 = 16 and `a` = 6 + 16 = 22. See [[leer-y-escribir-variables]].'

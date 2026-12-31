@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: El programa tiene que sumar 1 a `puntos`, pero al acabar vale 4202497 en vez de 10. ¿Qué línea está
+    mal?
+  en: The program should add 1 to `puntos`, but it ends up as 4202497 instead of 10. Which line is wrong?
+figura:
+  codigo:
+    es: '1  mov rax, puntos      ; puntos: dq 9
+
+      2  add rax, 1
+
+      3  mov [puntos], rax'
+    en: '1  mov rax, puntos      ; puntos: dq 9
+
+      2  add rax, 1
+
+      3  mov [puntos], rax'
+opciones:
+- texto:
+    es: 'La 2: tendría que ser `inc`'
+    en: 'Line 2: it should be `inc`'
+  porque:
+    es: '`add rax, 1` hace lo mismo.'
+    en: '`add rax, 1` does the same.'
+- texto:
+    es: 'La 1: carga la dirección'
+    en: 'Line 1: it loads the address'
+  correcta: true
+  porque:
+    es: 'Faltan los corchetes: suma 1 a la dirección.'
+    en: 'The brackets are missing: it adds 1 to the address.'
+- texto:
+    es: 'Ninguna: falta el tamaño, `qword`'
+    en: 'None: the size, `qword`, is missing'
+  porque:
+    es: '`rax` ya dice el tamaño.'
+    en: '`rax` already gives the size.'
+- texto:
+    es: 'La 3: sobran los corchetes'
+    en: 'Line 3: the brackets should go'
+  porque:
+    es: Hacen falta para escribir en la variable.
+    en: They are needed to write to the variable.
+pistas:
+- es: 4202497 es 0x402001. ¿A qué se parece?
+  en: 4202497 is 0x402001. What does it look like?
+explicacion:
+  es: Un número grande e inesperado suele ser una dirección. Ver [[leer-y-escribir-variables]].
+  en: A large unexpected number is usually an address. See [[leer-y-escribir-variables]].

@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: Completa para sumar 5 a la variable `vidas`, pasando por `rax`.
+  en: Complete it to add 5 to the variable `vidas`, going through `rax`.
+codigo: "section .data\nvidas: dq 3\nsection .text\n        mov rax, <<[vidas]|qword [vidas]>>\n     \
+  \   add rax, <<5>>\n        mov <<[vidas]|qword [vidas]>>, rax"
+c: vidas = vidas + 5;
+casos:
+- espera:
+    datos:
+      vidas: 8
+- datos:
+    vidas: 20
+  espera:
+    datos:
+      vidas: 25
+pistas:
+- es: ¿Quieres la dirección o lo que hay en ella?
+  en: Do you want the address or what is in it?
+explicacion:
+  es: Con corchetes se lee y se escribe el contenido. Ver [[leer-y-escribir-variables]].
+  en: With brackets the contents are read and written. See [[leer-y-escribir-variables]].

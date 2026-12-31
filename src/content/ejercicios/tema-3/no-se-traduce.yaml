@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-del-operando
+enunciado:
+  es: ¿Cuál de estas instrucciones **no** se puede ensamblar?
+  en: Which of these instructions **cannot** be assembled?
+opciones:
+- texto:
+    es: '`mov r8, rcx`'
+    en: '`mov r8, rcx`'
+  porque:
+    es: Los dos son de 64.
+    en: Both are 64-bit.
+- texto:
+    es: '`mov al, cl`'
+    en: '`mov al, cl`'
+  porque:
+    es: Los dos son de 8.
+    en: Both are 8-bit.
+- texto:
+    es: '`mov eax, ecx`'
+    en: '`mov eax, ecx`'
+  porque:
+    es: Los dos son de 32.
+    en: Both are 32-bit.
+- texto:
+    es: '`mov rax, ecx`'
+    en: '`mov rax, ecx`'
+  correcta: true
+  porque:
+    es: Un operando de 64 bits y otro de 32.
+    en: One 64-bit operand and one 32-bit.
+pistas:
+- es: Compara los tamaños.
+  en: Compare the sizes.
+explicacion:
+  es: Los dos operandos tienen que ser del mismo tamaño. Ver [[tamano-del-operando]].
+  en: Both operands must be the same size. See [[tamano-del-operando]].

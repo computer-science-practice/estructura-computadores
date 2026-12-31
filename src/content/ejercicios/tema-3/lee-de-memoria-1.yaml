@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: 'A partir de una dirección hay estos cuatro bytes, en hexadecimal: 10 27 00 00. ¿Qué número lee
+    `mov eax, [x]`? En decimal.'
+  en: 'From an address on there are these four bytes, in hexadecimal: 10 27 00 00. What number does `mov
+    eax, [x]` read? In decimal.'
+base: 10
+solucion: '10000'
+pistas:
+- es: 'Dales la vuelta: el último es el más significativo.'
+  en: 'Turn them around: the last one is the most significant.'
+explicacion:
+  es: Es 0x00002710 = 10000. Ver [[orden-de-los-bytes]].
+  en: It is 0x00002710 = 10000. See [[orden-de-los-bytes]].

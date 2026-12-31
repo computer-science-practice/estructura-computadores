@@ -1,0 +1,69 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Deja en `rax` lo que había en `rbx`, y en `rbx`, lo que había en `rax` **cambiado de signo**. Solo
+    con `add` y `sub`, y sin ningún otro registro.
+  en: Leave in `rax` what was in `rbx`, and in `rbx`, what was in `rax` **with the opposite sign**. Only
+    with `add` and `sub`, and without any other register.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'add rax, rbx        ; a + b
+
+    sub rbx, rax        ; b - (a + b) = -a
+
+    add rax, rbx        ; (a + b) - a = b
+
+    '
+  en: 'add rax, rbx        ; a + b
+
+    sub rbx, rax        ; b - (a + b) = -a
+
+    add rax, rbx        ; (a + b) - a = b
+
+    '
+casos:
+- registros:
+    rax: 3
+    rbx: 8
+    rcx: 1
+    rdx: 2
+  espera:
+    registros:
+      rax: 8
+      rbx: -3
+      rcx: 1
+      rdx: 2
+- registros:
+    rax: -20
+    rbx: 6
+    rcx: 1
+    rdx: 2
+  espera:
+    registros:
+      rax: 6
+      rbx: 20
+      rcx: 1
+      rdx: 2
+sin:
+- mov
+- neg
+- xchg
+- push
+- pop
+- lea
+pistas:
+- es: Guarda la suma en `rax`.
+  en: Keep the sum in `rax`.
+- es: b − (a + b) = −a.
+  en: b − (a + b) = −a.
+explicacion:
+  es: Con la suma y uno de los dos números se recupera el otro. Ver [[sumar-y-restar-en-registros]].
+  en: With the sum and one of the two numbers, the other can be recovered. See [[sumar-y-restar-en-registros]].

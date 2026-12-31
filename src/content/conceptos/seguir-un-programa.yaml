@@ -1,0 +1,6 @@
+nombre: { es: "Seguir un programa", en: "Following a program" }
+tipo: metodo
+definicion:
+  es: "Apuntar qué cambia cada instrucción, línea a línea. Un registro sin valor inicial tiene cualquier cosa, no cero."
+  en: "Writing down what each instruction changes, line by line. A register without an initial value holds anything, not zero."
+relacionados: [instruccion-mov]

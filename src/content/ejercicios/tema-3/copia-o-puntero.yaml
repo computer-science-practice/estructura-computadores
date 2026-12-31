@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: ¿Qué línea equivale a `p = &nivel;`, con `p` en `rbx`?
+  en: Which line is equivalent to `p = &nivel;`, with `p` in `rbx`?
+opciones:
+- texto:
+    es: '`mov [rbx], nivel`'
+    en: '`mov [rbx], nivel`'
+  porque:
+    es: Escribe en memoria, no en `rbx`.
+    en: It writes to memory, not to `rbx`.
+- texto:
+    es: '`mov [nivel], rbx`'
+    en: '`mov [nivel], rbx`'
+  porque:
+    es: Eso cambia la variable.
+    en: That changes the variable.
+- texto:
+    es: '`mov rbx, [nivel]`'
+    en: '`mov rbx, [nivel]`'
+  porque:
+    es: Eso es `p = nivel`.
+    en: That is `p = nivel`.
+- texto:
+    es: '`mov rbx, nivel`'
+    en: '`mov rbx, nivel`'
+  correcta: true
+  porque:
+    es: Sin corchetes, la dirección.
+    en: Without brackets, the address.
+pistas:
+- es: '`&` es "la dirección de".'
+  en: '`&` is "the address of".'
+explicacion:
+  es: Ver [[leer-y-escribir-variables]].
+  en: See [[leer-y-escribir-variables]].

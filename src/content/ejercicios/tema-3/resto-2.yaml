@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- escribir-en-32-bits
+enunciado:
+  es: ¿Qué número queda en `rcx` al final? En decimal, con signo.
+  en: What number is left in `rcx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rcx, 0x5000
+
+      mov cl, 0x22'
+    en: 'mov rcx, 0x5000
+
+      mov cl, 0x22'
+base: 10
+solucion: '20514'
+pistas:
+- es: Mira si se escribe en la parte de 32 bits o en una menor.
+  en: See whether the 32-bit part or a smaller one is written.
+explicacion:
+  es: 'Escribir en `cl` no toca lo demás: 0x5022, que es 20514. Ver [[escribir-en-32-bits]].'
+  en: 'Writing to `cl` does not touch the rest: 0x5022, which is 20514. See [[escribir-en-32-bits]].'

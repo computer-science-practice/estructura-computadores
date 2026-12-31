@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- una-memoria-por-instruccion
+enunciado:
+  es: ¿Verdadero o falso? `mov [b], [a]` copia la variable `a` en la variable `b`.
+  en: True or false? `mov [b], [a]` copies variable `a` into variable `b`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Cuenta los operandos en memoria.
+  en: Count the memory operands.
+explicacion:
+  es: 'No existe con dos operandos en memoria: hay que pasar por un registro. Ver [[una-memoria-por-instruccion]].'
+  en: 'It does not exist with two memory operands: you have to go through a register. See [[una-memoria-por-instruccion]].'

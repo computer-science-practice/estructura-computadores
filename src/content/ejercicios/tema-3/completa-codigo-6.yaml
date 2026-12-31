@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- una-memoria-por-instruccion
+enunciado:
+  es: Completa la copia de `origen` en `copia`.
+  en: Complete the copy of `origen` into `copia`.
+codigo: "section .data\norigen: dq 77\ncopia:  dq 0\nsection .text\n        mov <<rax>>, [origen]\n  \
+  \      mov [copia], <<rax>>"
+c: copia = origen;
+casos:
+- espera:
+    datos:
+      copia: 77
+- datos:
+    origen: -5
+  espera:
+    datos:
+      copia: -5
+pistas:
+- es: Hace falta un registro de 8 bytes por medio.
+  en: An 8-byte register is needed in between.
+explicacion:
+  es: Vale cualquier registro de 64 bits libre, el mismo en las dos líneas. Ver [[una-memoria-por-instruccion]].
+  en: Any free 64-bit register will do, the same one in both lines. See [[una-memoria-por-instruccion]].

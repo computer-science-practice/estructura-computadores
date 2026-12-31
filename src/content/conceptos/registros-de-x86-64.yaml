@@ -1,0 +1,6 @@
+nombre: { es: "Registros de x86-64", en: "x86-64 registers" }
+tipo: definicion
+definicion:
+  es: "Dieciséis registros de 64 bits: rax, rbx, rcx, rdx, rsi, rdi, rbp, rsp y de r8 a r15. rsp es de la pila, y rip, el contador de programa."
+  en: "Sixteen registers of 64 bits: rax, rbx, rcx, rdx, rsi, rdi, rbp, rsp and r8 to r15. rsp belongs to the stack, and rip is the program counter."
+relacionados: [partes-de-un-registro]

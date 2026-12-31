@@ -1,0 +1,6 @@
+nombre: { es: "Ensamblar y enlazar", en: "Assembling and linking" }
+tipo: metodo
+definicion:
+  es: "nasm -f elf64 crea el archivo objeto y ld, el ejecutable. echo $? enseña el código de salida."
+  en: "nasm -f elf64 creates the object file and ld, the executable. echo $? shows the exit code."
+relacionados: [del-c-al-ejecutable, acabar-el-programa]

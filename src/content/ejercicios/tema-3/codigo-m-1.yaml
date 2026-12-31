@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .text\nglobal _start\n_start:\n        mov rdi, 20\n        mov rbx, 6\n        sub rdi,\
+      \ rbx\n        sub rdi, rbx\n        mov eax, 60\n        syscall"
+    en: "section .text\nglobal _start\n_start:\n        mov rdi, 20\n        mov rbx, 6\n        sub rdi,\
+      \ rbx\n        sub rdi, rbx\n        mov eax, 60\n        syscall"
+base: 10
+solucion: '8'
+pistas:
+- es: El código de salida es lo que hay en `rdi` al llegar a `syscall`.
+  en: The exit code is what `rdi` holds on reaching `syscall`.
+explicacion:
+  es: 20 − 6 − 6 = 8. Ver [[acabar-el-programa]].
+  en: 20 − 6 − 6 = 8. See [[acabar-el-programa]].

@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: ¿Qué número queda en `rdx` al final? En decimal, con signo.
+  en: What number is left in `rdx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rcx, 30
+
+      mov rdx, rcx
+
+      sub rcx, 12
+
+      inc rdx'
+    en: 'mov rcx, 30
+
+      mov rdx, rcx
+
+      sub rcx, 12
+
+      inc rdx'
+base: 10
+solucion: '31'
+pistas:
+- es: '`mov` copia: después, cada registro va por su lado.'
+  en: '`mov` copies: afterwards each register goes its own way.'
+explicacion:
+  es: '`rdx` se quedó con 30, y sumarle 1 da 31. El `sub` es de `rcx`. Ver [[instruccion-mov]].'
+  en: '`rdx` kept 30, and adding 1 gives 31. The `sub` is on `rcx`. See [[instruccion-mov]].'

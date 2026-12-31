@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- constante-equ
+enunciado:
+  es: Completa para que `largo` sea la longitud del texto y quede en `rdx`.
+  en: Complete it so that `largo` is the length of the text and ends up in `rdx`.
+codigo: "section .data\ntexto:  db \"Turno\", 10\nlargo   <<equ>> <<$>> - texto\nsection .text\n     \
+  \   mov rdx, <<largo>>"
+casos:
+- espera:
+    registros:
+      rdx: 6
+pistas:
+- es: Desde aquí, menos donde empieza.
+  en: From here, minus where it starts.
+explicacion:
+  es: '`$` es la dirección de la línea; `largo` es un número, sin corchetes. Ver [[constante-equ]].'
+  en: '`$` is the address of the line; `largo` is a number, without brackets. See [[constante-equ]].'

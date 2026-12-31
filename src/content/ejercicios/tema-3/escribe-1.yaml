@@ -1,0 +1,36 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- instruccion-mov
+enunciado:
+  es: Escribe las instrucciones que dejan 100 en `rax` y 7 en `rbx`.
+  en: Write the instructions that leave 100 in `rax` and 7 in `rbx`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, 100
+
+    mov rbx, 7
+
+    '
+  en: 'mov rax, 100
+
+    mov rbx, 7
+
+    '
+casos:
+- espera:
+    registros:
+      rax: 100
+      rbx: 7
+pistas:
+- es: Una instrucción por registro.
+  en: One instruction per register.
+explicacion:
+  es: Dos `mov` con un número. Ver [[instruccion-mov]].
+  en: Two `mov` with a number. See [[instruccion-mov]].

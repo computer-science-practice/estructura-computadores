@@ -1,0 +1,9 @@
+nombre: { es: "Reservar datos: db, dw, dd, dq", en: "Reserving data: db, dw, dd, dq" }
+tipo: definicion
+definicion:
+  es: "Definen elementos de 1, 2, 4 y 8 bytes con su valor; resb, resw, resd y resq reservan sitio sin valor en .bss."
+  en: "They define elements of 1, 2, 4 and 8 bytes with their value; resb, resw, resd and resq reserve space without a value in .bss."
+ejemplo:
+  es: "fichas: dd 4, 8, 15 ocupa 12 bytes."
+  en: "fichas: dd 4, 8, 15 takes 12 bytes."
+relacionados: [secciones, constante-equ]

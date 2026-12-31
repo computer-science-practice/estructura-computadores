@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: media
+conceptos:
+- reservar-datos
+enunciado:
+  es: La sección empieza en 0x402000. ¿En qué dirección está `puntos`? En hexadecimal.
+  en: The section starts at 0x402000. At which address is `puntos`? In hexadecimal.
+figura:
+  codigo:
+    es: 'section .data
+
+      nombre: db "Jugador 1", 0
+
+      vidas:  db 3
+
+      puntos: dq 0'
+    en: 'section .data
+
+      nombre: db "Jugador 1", 0
+
+      vidas:  db 3
+
+      puntos: dq 0'
+base: 16
+solucion: 40200B
+pistas:
+- es: Cuenta también el 0 y el byte de `vidas`.
+  en: Count the 0 and the byte of `vidas` as well.
+explicacion:
+  es: '"Jugador 1" son 9 bytes, más el 0 y el de `vidas`: 11, que es 0xB. Ver [[reservar-datos]].'
+  en: '"Jugador 1" is 9 bytes, plus the 0 and the one of `vidas`: 11, which is 0xB. See [[reservar-datos]].'

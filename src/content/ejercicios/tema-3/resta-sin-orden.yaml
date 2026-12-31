@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Se quiere `rbx = rax − rbx`. ¿Vale `sub rbx, rax`?
+  en: We want `rbx = rax − rbx`. Is `sub rbx, rax` right?
+opciones:
+- texto:
+    es: 'Sí: el resultado cae en `rbx`'
+    en: 'Yes: the result lands on `rbx`'
+  porque:
+    es: Cae en `rbx`, pero la resta está al revés.
+    en: It does, but the subtraction is reversed.
+- texto:
+    es: Sí, si los dos son positivos
+    en: Yes, if both are positive
+  porque:
+    es: El signo cambia igual.
+    en: The sign is still reversed.
+- texto:
+    es: 'No: cambia `rax`'
+    en: 'No: it changes `rax`'
+  porque:
+    es: Solo cambia `rbx`.
+    en: It only changes `rbx`.
+- texto:
+    es: 'No: hace `rbx − rax`'
+    en: 'No: it does `rbx − rax`'
+  correcta: true
+  porque:
+    es: El primero es el minuendo y el destino.
+    en: The first is what is subtracted from, and the destination.
+pistas:
+- es: Prueba con 10 y 3.
+  en: Try it with 10 and 3.
+explicacion:
+  es: 'En una resta importa el orden: hay que copiar `rax` antes. Ver [[sumar-y-restar-en-registros]].'
+  en: 'Order matters in a subtraction: `rax` has to be copied first. See [[sumar-y-restar-en-registros]].'

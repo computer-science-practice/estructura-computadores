@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- leer-y-escribir-variables
+- tamano-del-operando
+enunciado:
+  es: Las variables son `int`. Completa la suma.
+  en: The variables are `int`. Complete the sum.
+codigo: "section .data\na: dd 15\nb: dd 27\nc: dd 0\nsection .text\n        mov <<eax>>, [a]\n       \
+  \ add <<eax>>, [b]\n        mov [c], <<eax>>"
+c: 'int a = 15, b = 27, c;
+
+  c = a + b;'
+casos:
+- espera:
+    datos:
+      c: 42
+- datos:
+    a: -3
+    b: 1
+  espera:
+    datos:
+      c: -2
+pistas:
+- es: Un `int` ocupa 4 bytes.
+  en: An `int` takes 4 bytes.
+explicacion:
+  es: 'Con `rax` se leerían 8 bytes: dos variables a la vez. Ver [[tamano-del-operando]].'
+  en: 'With `rax`, 8 bytes would be read: two variables at once. See [[tamano-del-operando]].'

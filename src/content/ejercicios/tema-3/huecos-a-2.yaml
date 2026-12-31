@@ -1,0 +1,23 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- una-memoria-por-instruccion
+- tamano-del-operando
+enunciado:
+  es: La estructura del jugador son tres variables seguidas. Completa los tamaños.
+  en: The player data are three variables in a row. Complete the sizes.
+codigo: "section .bss\npuntos: resq 1\nnivel:  resw 1\nvidas:  resb 1\nsection .text\n        mov <<qword>>\
+  \ [puntos], 0\n        mov <<word>> [nivel], 1\n        mov <<byte>> [vidas], 5\n        mov rax, 250\n\
+  \        add [puntos], <<rax>>"
+casos:
+- espera:
+    datos:
+      puntos: 250
+      nivel: 1
+      vidas: 5
+pistas:
+- es: Mira la última letra de cada `res`.
+  en: Look at the last letter of each `res`.
+explicacion:
+  es: Un tamaño mayor pisaría la variable siguiente. Ver [[tamano-del-operando]].
+  en: A larger size would overwrite the next variable. See [[tamano-del-operando]].

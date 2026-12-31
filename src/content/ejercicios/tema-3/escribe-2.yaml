@@ -1,0 +1,46 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Deja en `rax` la suma de `rax`, `rbx` y `rcx`.
+  en: Leave in `rax` the sum of `rax`, `rbx` and `rcx`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'add rax, rbx
+
+    add rax, rcx
+
+    '
+  en: 'add rax, rbx
+
+    add rax, rcx
+
+    '
+casos:
+- registros:
+    rax: 1
+    rbx: 2
+    rcx: 3
+  espera:
+    registros:
+      rax: 6
+- registros:
+    rax: 50
+    rbx: -8
+    rcx: 100
+  espera:
+    registros:
+      rax: 142
+pistas:
+- es: Con dos sumas basta.
+  en: Two additions are enough.
+explicacion:
+  es: El resultado se va acumulando en `rax`. Ver [[sumar-y-restar-en-registros]].
+  en: The result accumulates in `rax`. See [[sumar-y-restar-en-registros]].

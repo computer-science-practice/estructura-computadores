@@ -1,0 +1,30 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- acabar-el-programa
+- leer-y-escribir-variables
+enunciado:
+  es: Escribe un programa que acabe con `a + b` como código de salida.
+  en: Write a program that ends with `a + b` as its exit code.
+inicio:
+  es: "section .data\na: dq 11\nb: dq 31\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n"
+  en: "section .data\na: dq 11\nb: dq 31\nsection .text\nglobal _start\n_start:\n        ; write here\n"
+solucion:
+  es: "section .data\na: dq 11\nb: dq 31\nsection .text\nglobal _start\n_start:\n        mov rdi, [a]\n\
+    \        add rdi, [b]\n        mov eax, 60\n        syscall\n"
+  en: "section .data\na: dq 11\nb: dq 31\nsection .text\nglobal _start\n_start:\n        mov rdi, [a]\n\
+    \        add rdi, [b]\n        mov eax, 60\n        syscall\n"
+casos:
+- espera:
+    codigo: 42
+- datos:
+    a: 3
+    b: 4
+  espera:
+    codigo: 7
+pistas:
+- es: Haz la suma directamente en `rdi`.
+  en: Do the sum directly in `rdi`.
+explicacion:
+  es: El código de salida se toma de `rdi`. Ver [[acabar-el-programa]].
+  en: The exit code is taken from `rdi`. See [[acabar-el-programa]].

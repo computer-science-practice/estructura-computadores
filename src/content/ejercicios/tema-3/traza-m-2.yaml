@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: Al empezar, `rax` = 5, `rbx` = 12. Completa lo que hay después de cada instrucción, en decimal con
+    signo.
+  en: At the start, `rax` = 5, `rbx` = 12. Complete what is there after each instruction, in signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+filas:
+- - 1. `sub rax, rbx`
+  - ?-7
+  - ?12
+- - 2. `add rbx, rax`
+  - ?-7
+  - ?5
+- - 3. `sub rax, rbx`
+  - ?-12
+  - ?5
+- - 4. `dec rbx`
+  - ?-12
+  - ?4
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Vigila los signos.
+  en: Mind the signs.
+explicacion:
+  es: Los negativos se restan y se suman igual que en matemáticas. Ver [[sumar-y-restar-en-registros]].
+  en: Negatives are added and subtracted just as in mathematics. See [[sumar-y-restar-en-registros]].

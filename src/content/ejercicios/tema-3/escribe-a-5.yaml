@@ -1,0 +1,32 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- escribir-un-mensaje
+- constante-equ
+enunciado:
+  es: Escribe un programa que ponga "Fin" y un salto de línea, y que acabe con el código 0.
+  en: Write a program that prints "Fin" and a newline, and ends with code 0.
+inicio:
+  es: "section .data\n; el texto\nsection .text\nglobal _start\n_start:\n        ; escribe aquí\n"
+  en: "section .data\n; the text\nsection .text\nglobal _start\n_start:\n        ; write here\n"
+solucion:
+  es: "section .data\ntexto:  db \"Fin\", 10\nlargo   equ $ - texto\nsection .text\nglobal _start\n_start:\n\
+    \        mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        mov edx, largo\n        syscall\n\
+    \        mov eax, 60\n        mov edi, 0\n        syscall\n"
+  en: "section .data\ntexto:  db \"Fin\", 10\nlargo   equ $ - texto\nsection .text\nglobal _start\n_start:\n\
+    \        mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        mov edx, largo\n        syscall\n\
+    \        mov eax, 60\n        mov edi, 0\n        syscall\n"
+casos:
+- espera:
+    salida: 'Fin
+
+      '
+    codigo: 0
+pistas:
+- es: El salto de línea es el byte 10.
+  en: The newline is byte 10.
+- es: 'Son dos llamadas: escribir y acabar.'
+  en: 'There are two calls: write and exit.'
+explicacion:
+  es: Las dos recetas del tema, una detrás de otra. Ver [[escribir-un-mensaje]].
+  en: The two recipes of the topic, one after the other. See [[escribir-un-mensaje]].

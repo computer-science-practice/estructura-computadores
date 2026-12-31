@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- reservar-datos
+enunciado:
+  es: '¿Cuántos bytes ocupa `filas: times 12 dw 0`?'
+  en: 'How many bytes does `filas: times 12 dw 0` take?'
+base: 10
+solucion: '24'
+pistas:
+- es: Tamaño de cada elemento por cuántos hay.
+  en: Size of each element times how many there are.
+explicacion:
+  es: Doce elementos de 2 bytes. Ver [[reservar-datos]].
+  en: Twelve elements of 2 bytes. See [[reservar-datos]].

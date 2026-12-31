@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: '`dd 300` se guarda a partir de la dirección 0x402010. Completa cada byte, en hexadecimal.'
+  en: '`dd 300` is stored from address 0x402010 on. Complete each byte, in hexadecimal.'
+columnas:
+- es: Dirección
+  en: Address
+- '0x402010'
+- '0x402011'
+- '0x402012'
+- '0x402013'
+filas:
+- - es: Byte
+    en: Byte
+  - ?2C
+  - ?01
+  - ?00
+  - ?00
+casillas: hex
+titulos: true
+pistas:
+- es: El menos significativo, primero.
+  en: The least significant one first.
+explicacion:
+  es: El número es 0x0000012C; se guarda empezando por 2C. Ver [[orden-de-los-bytes]].
+  en: The number is 0x0000012C; it is stored starting with 2C. See [[orden-de-los-bytes]].

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- reservar-datos
+enunciado:
+  es: '¿Cuántos bytes ocupa `nombre: db "Marea", 0`?'
+  en: 'How many bytes does `nombre: db "Marea", 0` take?'
+base: 10
+solucion: '6'
+pistas:
+- es: Tamaño de cada elemento por cuántos hay.
+  en: Size of each element times how many there are.
+explicacion:
+  es: Cinco letras y el 0 del final. Ver [[reservar-datos]].
+  en: Five letters and the final 0. See [[reservar-datos]].

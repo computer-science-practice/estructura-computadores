@@ -1,0 +1,30 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: Guarda en la variable `total` el valor de `rbx`.
+  en: Store the value of `rbx` in the variable `total`.
+inicio:
+  es: "section .data\ntotal: dq 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\ntotal: dq 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\ntotal: dq 0\nsection .text\n        mov [total], rbx\n"
+  en: "section .data\ntotal: dq 0\nsection .text\n        mov [total], rbx\n"
+casos:
+- registros:
+    rbx: 9
+  espera:
+    datos:
+      total: 9
+- registros:
+    rbx: -120
+  espera:
+    datos:
+      total: -120
+pistas:
+- es: El destino es la variable, con corchetes.
+  en: The destination is the variable, with brackets.
+explicacion:
+  es: '`mov [total], rbx`. Ver [[leer-y-escribir-variables]].'
+  en: '`mov [total], rbx`. See [[leer-y-escribir-variables]].'

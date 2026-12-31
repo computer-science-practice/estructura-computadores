@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .data\na: dq 9\nb: dq 4\nsection .text\nglobal _start\n_start:\n        mov rax, [a]\n\
+      \        mov rbx, [b]\n        mov [a], rbx\n        mov [b], rax\n        mov rdi, [b]\n      \
+      \  add rdi, rdi\n        sub rdi, [a]\n        mov eax, 60\n        syscall"
+    en: "section .data\na: dq 9\nb: dq 4\nsection .text\nglobal _start\n_start:\n        mov rax, [a]\n\
+      \        mov rbx, [b]\n        mov [a], rbx\n        mov [b], rax\n        mov rdi, [b]\n      \
+      \  add rdi, rdi\n        sub rdi, [a]\n        mov eax, 60\n        syscall"
+base: 10
+solucion: '14'
+pistas:
+- es: Las cuatro primeras intercambian las variables.
+  en: The first four swap the variables.
+explicacion:
+  es: '`b` = 9 y `a` = 4: 9 + 9 − 4 = 14. Ver [[seguir-un-programa]].'
+  en: '`b` = 9 and `a` = 4: 9 + 9 − 4 = 14. See [[seguir-un-programa]].'

@@ -1,0 +1,18 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: Completa el programa para que acabe con el código de salida 7.
+  en: Complete the program so that it ends with exit code 7.
+codigo: "section .text\nglobal <<_start>>\n_start:\n        mov eax, <<60>>\n        mov <<edi|rdi>>,\
+  \ 7\n        <<syscall>>"
+casos:
+- espera:
+    codigo: 7
+pistas:
+- es: Es la receta de acabar.
+  en: It is the recipe for ending.
+explicacion:
+  es: 60 en `rax`, el código en `rdi` y `syscall`. Ver [[acabar-el-programa]].
+  en: 60 in `rax`, the code in `rdi` and `syscall`. See [[acabar-el-programa]].

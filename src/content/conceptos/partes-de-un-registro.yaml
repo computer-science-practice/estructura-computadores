@@ -1,0 +1,12 @@
+nombre: { es: "Partes de un registro", en: "Parts of a register" }
+tipo: definicion
+definicion:
+  es: "Nombres de la parte baja de un registro: rax (64 bits), eax (32), ax (16) y al (8). Son el mismo registro."
+  en: "Names of the low part of a register: rax (64 bits), eax (32), ax (16) and al (8). They are the same register."
+ejemplo:
+  es: "Con ax = 0x7788, ah = 0x77 y al = 0x88."
+  en: "With ax = 0x7788, ah = 0x77 and al = 0x88."
+relacionados: [escribir-en-32-bits, registros-de-x86-64]
+errores:
+  - es: "Creer que al y rax son dos registros independientes."
+    en: "Thinking that al and rax are two independent registers."

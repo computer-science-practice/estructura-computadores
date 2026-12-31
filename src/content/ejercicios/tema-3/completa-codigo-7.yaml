@@ -1,0 +1,15 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- secciones
+enunciado:
+  es: Escribe la sección de cada parte.
+  en: Write the section of each part.
+codigo: "section <<.data>>\nvidas:   db 3\nsection <<.bss>>\ntablero: resb 64\nsection <<.text>>\nglobal\
+  \ _start\n_start:\n        mov al, [vidas]"
+pistas:
+- es: ¿Tiene valor inicial? ¿Es una instrucción?
+  en: Does it have an initial value? Is it an instruction?
+explicacion:
+  es: Con valor, `.data`; sin él, `.bss`; las instrucciones, `.text`. Ver [[secciones]].
+  en: With a value, `.data`; without it, `.bss`; instructions, `.text`. See [[secciones]].

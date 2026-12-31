@@ -1,0 +1,302 @@
+---
+title: 'Tema 3. Registros, memoria y el primer programa'
+description: 'El primer programa en ensamblador x86-64: registros y sus partes, mov, secciones de datos, cómo se guardan los números en memoria y cómo acaba un programa.'
+sidebar:
+  label: '3. Registros, memoria y el primer programa'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A partir de aquí se programa el procesador directamente, con el ensamblador **NASM** para **x86-64** en Linux. Todos los programas de estos temas se pueden copiar en el [simulador](../../simulador/) y ejecutar paso a paso.
+
+## Los registros
+
+<Explica concepto="registros-de-x86-64">
+
+
+El programa dispone de **16 registros de 64 bits**. Ocho conservan nombres antiguos y los otros ocho van numerados:
+
+`rax` `rbx` `rcx` `rdx` `rsi` `rdi` `rbp` `rsp` `r8` `r9` `r10` `r11` `r12` `r13` `r14` `r15`
+
+Casi todos sirven para cualquier dato. La excepción es **`rsp`**, que señala la pila y no se toca hasta saber usarla. Hay otro, **`rip`**, que es el contador de programa: no se escribe con `mov`, lo cambian los saltos.
+
+
+</Explica>
+
+<Explica concepto="partes-de-un-registro">
+
+
+La parte baja de cada registro tiene nombre propio, para trabajar con datos más pequeños:
+
+| 64 bits | 32 bits | 16 bits | 8 bits |
+|---|---|---|---|
+| `rax` | `eax` | `ax` | `al` |
+| `rbx`, `rcx`, `rdx` | `ebx`, `ecx`, `edx` | `bx`, `cx`, `dx` | `bl`, `cl`, `dl` |
+| `rsi`, `rdi` | `esi`, `edi` | `si`, `di` | `sil`, `dil` |
+| `r8` | `r8d` | `r8w` | `r8b` |
+
+No son registros distintos: `al` **es** el último byte de `rax`. Si cambia uno, cambia el otro. En `rax`, `rbx`, `rcx` y `rdx`, el segundo byte también tiene nombre: `ah`, `bh`, `ch` y `dh`.
+
+**Ejemplo.** Si `rax` = 0x1122334455667788, entonces `eax` = 0x55667788, `ax` = 0x7788, `ah` = 0x77 y `al` = 0x88.
+
+
+</Explica>
+
+<Explica concepto="escribir-en-32-bits">
+
+
+Al escribir en una parte del registro, ¿qué pasa con el resto? Depende del tamaño:
+
+- Escribir en los **32 bits** bajos (`eax`) pone a **cero** los 32 altos.
+- Escribir en **16 u 8 bits** (`ax`, `al`, `ah`) **no toca** lo demás.
+
+```asm
+mov rax, -1       ; rax = 0xFFFFFFFFFFFFFFFF
+mov al, 0         ; rax = 0xFFFFFFFFFFFFFF00
+mov eax, 5        ; rax = 0x0000000000000005
+```
+
+
+</Explica>
+
+## Mover y sumar
+
+<Explica concepto="instruccion-mov">
+
+
+**`mov destino, origen`** copia el origen en el destino. El destino va **primero**, como en `x = y`. El origen no cambia, así que es una copia, no un traslado.
+
+```asm
+mov rax, 25       ; un número
+mov rbx, rax      ; otro registro
+mov ecx, 0x1F     ; en hexadecimal
+mov dl, 'A'       ; una letra: su código, 65
+```
+
+
+</Explica>
+
+<Explica concepto="sumar-y-restar-en-registros">
+
+
+**`add a, b`** hace `a = a + b`, y **`sub a, b`** hace `a = a - b`. El resultado cae sobre el primer operando, y lo que había se pierde. Para `c = a + b` se copia antes:
+
+```asm
+mov rcx, rax      ; c = a
+add rcx, rbx      ; c = c + b
+```
+
+**`inc a`** suma 1 y **`dec a`** resta 1.
+
+
+</Explica>
+
+<Explica concepto="tamano-del-operando">
+
+
+Los dos operandos tienen que ser **del mismo tamaño**: `mov rax, ebx` no se puede escribir. Cada tamaño se corresponde con un tipo de C en Linux:
+
+| Bytes | Nombre en NASM | Tipo de C |
+|---|---|---|
+| 1 | `byte` | `char` |
+| 2 | `word` | `short` |
+| 4 | `dword` | `int` |
+| 8 | `qword` | `long`, punteros |
+
+
+</Explica>
+
+## Los datos en la memoria
+
+<Explica concepto="secciones">
+
+
+Un programa se divide en **secciones**:
+
+- **`.text`**: las instrucciones.
+- **`.data`**: variables con un valor inicial.
+- **`.bss`**: variables sin valor inicial; empiezan a cero y no ocupan sitio en el archivo.
+- **`.rodata`**: datos que no se pueden cambiar.
+
+
+</Explica>
+
+<Explica concepto="reservar-datos">
+
+
+En `.data` se escribe una **etiqueta**, el tamaño de cada elemento y los valores. En `.bss`, cuántos elementos se reservan:
+
+```asm
+section .data
+puntos: dq 0              ; un long con un 0
+vidas:  db 3              ; un byte
+fichas: dd 4, 8, 15       ; tres int seguidos
+nombre: db "Ana", 0       ; cuatro bytes: tres letras y un 0
+ceros:  times 5 dw 0      ; cinco short a cero
+
+section .bss
+tablero: resb 64          ; 64 bytes sin inicializar
+```
+
+`db`, `dw`, `dd` y `dq` definen elementos de 1, 2, 4 y 8 bytes; `resb`, `resw`, `resd` y `resq`, lo mismo sin valor. La etiqueta es la **dirección** del primer byte.
+
+
+</Explica>
+
+<Explica concepto="orden-de-los-bytes">
+
+
+La memoria numera los bytes, y un número de 4 u 8 bytes ocupa varios seguidos. x86-64 guarda **primero el byte menos significativo**: es *little-endian*.
+
+**Ejemplo.** `dd 0x12345678` en la dirección 0x402000 queda así:
+
+| Dirección | 0x402000 | 0x402001 | 0x402002 | 0x402003 |
+|---|---|---|---|---|
+| Byte | 78 | 56 | 34 | 12 |
+
+Al leer los 4 bytes juntos sale otra vez 0x12345678: el orden solo se nota si se miran de uno en uno. En un texto no hay nada que dar la vuelta, porque cada letra es un byte.
+
+
+</Explica>
+
+<Explica concepto="leer-y-escribir-variables">
+
+
+Los **corchetes** significan "lo que hay en esa dirección":
+
+```asm
+mov rax, [puntos]     ; rax = puntos          (leer)
+add rax, 10
+mov [puntos], rax     ; puntos = rax          (escribir)
+mov rbx, puntos       ; rbx = &puntos         (la dirección)
+```
+
+Olvidar los corchetes es el error más común: `mov rbx, puntos` no da ningún aviso, pero deja en `rbx` la **dirección**, no el valor.
+
+
+</Explica>
+
+<Explica concepto="una-memoria-por-instruccion">
+
+
+Dos reglas al usar la memoria:
+
+- **No puede haber dos operandos en memoria** en la misma instrucción. Para copiar una variable en otra hace falta un registro por medio.
+- Si no hay ningún registro que diga el tamaño, hay que escribirlo: `mov [vidas], 3` no se traduce; **`mov byte [vidas], 3`**, sí.
+
+```asm
+mov rax, [a]          ; b = a, en dos pasos
+mov [b], rax
+```
+
+
+</Explica>
+
+<Explica concepto="constante-equ">
+
+
+**`equ`** da nombre a un número. No ocupa memoria: el ensamblador lo sustituye. El símbolo **`$`** es la dirección de la línea actual, y sirve para calcular la longitud de unos datos sin contarlos a mano:
+
+```asm
+section .data
+texto:  db "Hola", 10     ; 10 es el salto de línea
+largo   equ $ - texto     ; 5
+section .text
+        mov rdx, largo    ; un número: va sin corchetes
+```
+
+
+</Explica>
+
+## El programa entero
+
+<Explica concepto="acabar-el-programa">
+
+
+La ejecución empieza en la etiqueta **`_start`**, que se declara con `global` para que el enlazador la vea. El procesador sigue con la instrucción de debajo hasta que se le dice otra cosa, así que hay que **pedir al sistema que acabe**:
+
+```asm
+section .data
+puntos: dq 120
+
+section .text
+global _start
+_start:
+        mov rax, [puntos]
+        add rax, 50
+        mov [puntos], rax
+
+        mov eax, 60       ; 60 es "acabar"
+        mov edi, 0        ; código de salida: 0, todo bien
+        syscall           ; se lo pide al sistema
+```
+
+De momento las tres últimas líneas son una receta; en el tema 9 se explica `syscall`. Sin ellas, el procesador seguiría leyendo lo que haya detrás y el programa fallaría.
+
+
+</Explica>
+
+<Explica concepto="escribir-un-mensaje">
+
+
+Para escribir en la pantalla, otra receta: `rax` = 1, `rdi` = 1, `rsi` = la dirección del texto y `rdx` = cuántos bytes.
+
+```asm
+section .data
+texto:  db "Empieza la partida", 10
+largo   equ $ - texto
+
+section .text
+global _start
+_start:
+        mov eax, 1        ; escribir
+        mov edi, 1        ; en la pantalla
+        mov rsi, texto    ; desde dónde
+        mov edx, largo    ; cuántos bytes
+        syscall
+        mov eax, 60
+        mov edi, 0
+        syscall
+```
+
+
+</Explica>
+
+<Explica concepto="ensamblar-y-enlazar">
+
+
+En un ordenador con Linux, el programa se construye en dos pasos:
+
+```c
+nasm -f elf64 juego.asm     // crea juego.o
+ld juego.o -o juego         // crea el ejecutable
+./juego
+echo $?                     // enseña el código de salida
+```
+
+En Windows y en Mac se puede hacer dentro de Docker, como en los proyectos de la asignatura.
+
+
+</Explica>
+
+<Explica concepto="seguir-un-programa">
+
+
+Para entender un programa, o encontrar por qué falla, se **sigue instrucción a instrucción** apuntando qué cambia. Cada línea cambia una cosa:
+
+| Instrucción | `rax` | `rbx` |
+|---|---|---|
+| `mov rax, 7` | 7 | ? |
+| `mov rbx, rax` | 7 | 7 |
+| `add rax, rbx` | 14 | 7 |
+| `sub rbx, 2` | 14 | 5 |
+
+El signo ? recuerda que un registro sin valor inicial tiene **cualquier cosa**, no cero.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 3](../../ejercicios/tema-3/) lees programas, los completas y escribes los primeros. En los de escribir, el código se ejecuta en la propia página. Si no lleva `_start`, son unas líneas sueltas: se ejecutan de la primera a la última y no hace falta la receta de acabar.

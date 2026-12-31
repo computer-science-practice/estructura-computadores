@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: '`rax` vale 0. ¿Qué instrucción lo deja en 256?'
+  en: '`rax` is 0. Which instruction leaves it at 256?'
+opciones:
+- texto:
+    es: '`mov al, 1`'
+    en: '`mov al, 1`'
+  porque:
+    es: Queda 1.
+    en: It leaves 1.
+- texto:
+    es: '`mov ah, 256`'
+    en: '`mov ah, 256`'
+  porque:
+    es: 256 no cabe en un byte.
+    en: 256 does not fit in one byte.
+- texto:
+    es: '`mov ah, 1`'
+    en: '`mov ah, 1`'
+  correcta: true
+  porque:
+    es: '`ah` es el segundo byte: vale 256 veces más.'
+    en: '`ah` is the second byte: it is worth 256 times more.'
+- texto:
+    es: '`mov ax, 1`'
+    en: '`mov ax, 1`'
+  porque:
+    es: 'Queda 1: escribe los dos bytes, 00 01.'
+    en: 'It leaves 1: it writes both bytes, 00 01.'
+pistas:
+- es: ¿Qué peso tiene el bit 8?
+  en: What is the weight of bit 8?
+explicacion:
+  es: 0x0100 = 256. Ver [[partes-de-un-registro]].
+  en: 0x0100 = 256. See [[partes-de-un-registro]].

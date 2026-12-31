@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- reservar-datos
+enunciado:
+  es: La sección empieza en 0x402000. ¿En qué dirección está `c`? En hexadecimal.
+  en: The section starts at 0x402000. At which address is `c`? In hexadecimal.
+figura:
+  codigo:
+    es: 'section .data
+
+      a:  dw 5
+
+      b:  dd 1, 2, 3, 4
+
+      c:  dq 9'
+    en: 'section .data
+
+      a:  dw 5
+
+      b:  dd 1, 2, 3, 4
+
+      c:  dq 9'
+base: 16
+solucion: '402012'
+pistas:
+- es: Suma lo que ocupan los de antes.
+  en: Add up what the previous ones take.
+explicacion:
+  es: '`a` ocupa 2 bytes y `b`, 16: 0x402000 + 18 = 0x402012. Ver [[reservar-datos]].'
+  en: '`a` takes 2 bytes and `b`, 16: 0x402000 + 18 = 0x402012. See [[reservar-datos]].'

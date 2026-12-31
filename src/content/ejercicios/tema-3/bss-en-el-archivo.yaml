@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- secciones
+enunciado:
+  es: 'Se cambia `tablero: resb 1000000` en `.bss` por `tablero: times 1000000 db 0` en `.data`. ¿Qué
+    cambia?'
+  en: '`tablero: resb 1000000` in `.bss` is changed to `tablero: times 1000000 db 0` in `.data`. What
+    changes?'
+opciones:
+- texto:
+    es: La memoria que usa el programa al ejecutarse
+    en: The memory the program uses when running
+  porque:
+    es: El tablero mide lo mismo.
+    en: The board is the same size.
+- texto:
+    es: El valor inicial de los bytes
+    en: The initial value of the bytes
+  porque:
+    es: En los dos casos empiezan a cero.
+    en: They start at zero in both cases.
+- texto:
+    es: El ejecutable ocupa un millón de bytes más
+    en: The executable is a million bytes larger
+  correcta: true
+  porque:
+    es: Los de `.data` se guardan en el archivo; los de `.bss`, no.
+    en: Those in `.data` are saved in the file; those in `.bss` are not.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Mira el tamaño del archivo.
+    en: Look at the size of the file.
+pistas:
+- es: ¿Qué hay que guardar en el disco en cada caso?
+  en: What has to be saved on disk in each case?
+explicacion:
+  es: Para reservar mucho sitio vacío, `.bss`. Ver [[secciones]].
+  en: To reserve a lot of empty space, `.bss`. See [[secciones]].

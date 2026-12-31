@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tamano-del-operando
+enunciado:
+  es: Una variable `int` de C se guarda en ensamblador como…
+  en: An `int` variable in C is stored in assembly as…
+opciones:
+- texto:
+    es: '`dword`, 4 bytes'
+    en: '`dword`, 4 bytes'
+  correcta: true
+  porque:
+    es: En Linux un `int` tiene 32 bits.
+    en: On Linux an `int` has 32 bits.
+- texto:
+    es: '`byte`, 1 byte'
+    en: '`byte`, 1 byte'
+  porque:
+    es: Eso es un `char`.
+    en: That is a `char`.
+- texto:
+    es: '`qword`, 8 bytes'
+    en: '`qword`, 8 bytes'
+  porque:
+    es: Eso es un `long` o un puntero.
+    en: That is a `long` or a pointer.
+- texto:
+    es: '`word`, 2 bytes'
+    en: '`word`, 2 bytes'
+  porque:
+    es: Eso es un `short`.
+    en: That is a `short`.
+pistas:
+- es: 32 bits son…
+  en: 32 bits are…
+explicacion:
+  es: Ver [[tamano-del-operando]].
+  en: See [[tamano-del-operando]].

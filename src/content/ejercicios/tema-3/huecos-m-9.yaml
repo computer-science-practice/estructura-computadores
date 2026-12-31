@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- acabar-el-programa
+- leer-y-escribir-variables
+enunciado:
+  es: El programa acaba con el número de vidas como código de salida. Complétalo.
+  en: The program ends with the number of lives as its exit code. Complete it.
+codigo: "section .data\nvidas: dq 4\nsection .text\nglobal _start\n_start:\n        mov <<rdi>>, <<[vidas]>>\n\
+  \        mov eax, <<60>>\n        syscall"
+casos:
+- espera:
+    codigo: 4
+pistas:
+- es: El código va en `rdi`, y es el valor, no la dirección.
+  en: The code goes in `rdi`, and it is the value, not the address.
+explicacion:
+  es: '`rdi` = lo que hay en `vidas`. Ver [[acabar-el-programa]].'
+  en: '`rdi` = what is in `vidas`. See [[acabar-el-programa]].'

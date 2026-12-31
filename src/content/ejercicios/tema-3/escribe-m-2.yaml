@@ -1,0 +1,58 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: 'Rota los tres registros: `rax` pasa a `rbx`, `rbx` a `rcx` y `rcx` a `rax`.'
+  en: 'Rotate the three registers: `rax` goes to `rbx`, `rbx` to `rcx` and `rcx` to `rax`.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rdx, rcx
+
+    mov rcx, rbx
+
+    mov rbx, rax
+
+    mov rax, rdx
+
+    '
+  en: 'mov rdx, rcx
+
+    mov rcx, rbx
+
+    mov rbx, rax
+
+    mov rax, rdx
+
+    '
+casos:
+- registros:
+    rax: 1
+    rbx: 2
+    rcx: 3
+  espera:
+    registros:
+      rax: 3
+      rbx: 1
+      rcx: 2
+- registros:
+    rax: -7
+    rbx: 0
+    rcx: 50
+  espera:
+    registros:
+      rax: 50
+      rbx: -7
+      rcx: 0
+pistas:
+- es: Guarda uno en un cuarto registro.
+  en: Save one in a fourth register.
+explicacion:
+  es: Con uno guardado, cada copia pisa un valor que ya está a salvo. Ver [[instruccion-mov]].
+  en: With one saved, each copy overwrites a value that is already safe. See [[instruccion-mov]].

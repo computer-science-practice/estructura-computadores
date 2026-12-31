@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- escribir-un-mensaje
+enunciado:
+  es: ¿Qué escribe en la pantalla?
+  en: What does it write on the screen?
+figura:
+  codigo:
+    es: "section .data\ntexto:  db \"mesa\"\nsection .text\nglobal _start\n_start:\n        mov byte [texto],\
+      \ 'p'\n        mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        inc rsi\n       \
+      \ mov edx, 3\n        syscall\n        mov eax, 60\n        mov edi, 0\n        syscall"
+    en: "section .data\ntexto:  db \"mesa\"\nsection .text\nglobal _start\n_start:\n        mov byte [texto],\
+      \ 'p'\n        mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        inc rsi\n       \
+      \ mov edx, 3\n        syscall\n        mov eax, 60\n        mov edi, 0\n        syscall"
+respuestas:
+  es:
+  - esa
+  en:
+  - esa
+pistas:
+- es: ¿Desde qué letra se empieza a escribir?
+  en: Which letter does the writing start from?
+explicacion:
+  es: '`inc rsi` salta la primera letra: da igual que se haya cambiado. Salen 3 bytes: "esa". Ver [[escribir-un-mensaje]].'
+  en: '`inc rsi` skips the first letter: it does not matter that it was changed. 3 bytes come out: "esa".
+    See [[escribir-un-mensaje]].'

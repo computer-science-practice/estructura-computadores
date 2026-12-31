@@ -1,0 +1,20 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- escribir-un-mensaje
+enunciado:
+  es: Completa para escribir "Listo" en la pantalla.
+  en: Complete it to write "Listo" on the screen.
+codigo: "section .data\ntexto:  db \"Listo\"\nsection .text\nglobal _start\n_start:\n        mov eax,\
+  \ <<1>>\n        mov edi, 1\n        mov <<rsi>>, texto\n        mov edx, <<5>>\n        syscall\n \
+  \       mov eax, 60\n        mov edi, 0\n        syscall"
+casos:
+- espera:
+    salida: Listo
+    codigo: 0
+pistas:
+- es: Dirección en un registro y longitud en otro.
+  en: Address in one register and length in another.
+explicacion:
+  es: 1 en `rax`, la dirección en `rsi` y 5 bytes en `rdx`. Ver [[escribir-un-mensaje]].
+  en: 1 in `rax`, the address in `rsi` and 5 bytes in `rdx`. See [[escribir-un-mensaje]].

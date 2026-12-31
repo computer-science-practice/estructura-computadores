@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: ¿Por qué instrucción empieza el programa?
+  en: Which instruction does the program start with?
+opciones:
+- texto:
+    es: La primera del archivo
+    en: The first one in the file
+  porque:
+    es: El orden en el archivo no decide.
+    en: The order in the file does not decide.
+- texto:
+    es: La que sigue a `main`
+    en: The one after `main`
+  porque:
+    es: Eso es en C, y lo prepara su biblioteca.
+    en: That is in C, and its library sets it up.
+- texto:
+    es: La que sigue a `_start`
+    en: The one after `_start`
+  correcta: true
+  porque:
+    es: Es la que busca el enlazador.
+    en: It is the one the linker looks for.
+- texto:
+    es: La primera de `.data`
+    en: The first one in `.data`
+  porque:
+    es: Ahí hay datos, no instrucciones.
+    en: There is data there, not instructions.
+pistas:
+- es: Se declara con `global`.
+  en: It is declared with `global`.
+explicacion:
+  es: Ver [[acabar-el-programa]].
+  en: See [[acabar-el-programa]].

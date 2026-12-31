@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-del-operando
+- orden-de-los-bytes
+enunciado:
+  es: '`v: dd 1, 2` y después `mov rax, [v]`. ¿Qué queda en `rax`?'
+  en: '`v: dd 1, 2` and then `mov rax, [v]`. What is left in `rax`?'
+opciones:
+- texto:
+    es: '0x0000000100000002'
+    en: '0x0000000100000002'
+  porque:
+    es: El de la dirección más baja va a la parte baja.
+    en: The one at the lowest address goes to the low part.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Con `eax` sí; `rax` lee 8 bytes.
+    en: With `eax` it would; `rax` reads 8 bytes.
+- texto:
+    es: '0x0000000200000001'
+    en: '0x0000000200000001'
+  correcta: true
+  porque:
+    es: 'Lee 8 bytes: los dos `int`, el segundo en la parte alta.'
+    en: 'It reads 8 bytes: both `int`, the second one in the high part.'
+- texto:
+    es: 'No se traduce: los tamaños no coinciden'
+    en: 'It is not translated: the sizes do not match'
+  porque:
+    es: '`v` solo es una dirección; el tamaño lo pone `rax`.'
+    en: '`v` is just an address; the size is set by `rax`.'
+pistas:
+- es: ¿Cuántos bytes lee `rax`?
+  en: How many bytes does `rax` read?
+explicacion:
+  es: El ensamblador no recuerda con qué directiva se definió `v`. Ver [[tamano-del-operando]].
+  en: The assembler does not remember which directive defined `v`. See [[tamano-del-operando]].

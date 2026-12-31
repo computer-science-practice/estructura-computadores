@@ -1,0 +1,6 @@
+nombre: { es: "Escribir en la pantalla", en: "Writing on the screen" }
+tipo: metodo
+definicion:
+  es: "Con rax = 1, rdi = 1, rsi = dirección del texto, rdx = número de bytes y syscall."
+  en: "With rax = 1, rdi = 1, rsi = address of the text, rdx = number of bytes and syscall."
+relacionados: [acabar-el-programa, constante-equ]

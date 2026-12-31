@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ensamblar-y-enlazar
+enunciado:
+  es: ¿Qué orden enseña el código con el que acabó el último programa?
+  en: Which command shows the code the last program ended with?
+opciones:
+- texto:
+    es: '`echo $?`'
+    en: '`echo $?`'
+  correcta: true
+  porque:
+    es: '`$?` guarda el último código de salida.'
+    en: '`$?` holds the last exit code.'
+- texto:
+    es: '`ld juego.o -o juego`'
+    en: '`ld juego.o -o juego`'
+  porque:
+    es: Es la que enlaza.
+    en: That is the one that links.
+- texto:
+    es: '`nasm -f elf64 juego.asm`'
+    en: '`nasm -f elf64 juego.asm`'
+  porque:
+    es: Es la que ensambla.
+    en: That is the one that assembles.
+- texto:
+    es: '`./juego`'
+    en: '`./juego`'
+  porque:
+    es: Es la que lo ejecuta.
+    en: That is the one that runs it.
+pistas:
+- es: No es ninguna de las que construyen el programa.
+  en: It is none of those that build the program.
+explicacion:
+  es: Ver [[ensamblar-y-enlazar]].
+  en: See [[ensamblar-y-enlazar]].

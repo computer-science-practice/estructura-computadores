@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: Si `rax` = 0x99AABBCC10203040, ¿qué hay en `eax`? En hexadecimal, con 8 cifras.
+  en: If `rax` = 0x99AABBCC10203040, what is in `eax`? In hexadecimal, with 8 digits.
+base: 16
+solucion: '10203040'
+cifras: 8
+pistas:
+- es: Cada byte son dos cifras hexadecimales.
+  en: Each byte is two hexadecimal digits.
+explicacion:
+  es: 'Son los 32 bits bajos: 10203040. Ver [[partes-de-un-registro]].'
+  en: 'They are the low 32 bits: 10203040. See [[partes-de-un-registro]].'

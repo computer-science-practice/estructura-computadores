@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: Al empezar, `rax` = 4, `rbx` = -9, `rcx` = 2. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 4, `rbx` = -9, `rcx` = 2. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+- '`rcx`'
+filas:
+- - 1. `add rax, rbx`
+  - ?-5
+  - ?-9
+  - ?2
+- - 2. `sub rbx, rax`
+  - ?-5
+  - ?-4
+  - ?2
+- - 3. `add rbx, rcx`
+  - ?-5
+  - ?-2
+  - ?2
+- - 4. `sub rcx, rbx`
+  - ?-5
+  - ?-2
+  - ?4
+- - 5. `add rax, rcx`
+  - ?-1
+  - ?-2
+  - ?4
+- - 6. `inc rbx`
+  - ?-1
+  - ?-1
+  - ?4
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Vigila los signos y copia lo que no cambia.
+  en: Mind the signs and copy what does not change.
+explicacion:
+  es: Cada fila sale solo de la anterior. Ver [[seguir-un-programa]].
+  en: Each row comes only from the previous one. See [[seguir-un-programa]].

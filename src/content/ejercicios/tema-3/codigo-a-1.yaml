@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .data\nx: dq 300\nsection .text\nglobal _start\n_start:\n        mov eax, 0\n       \
+      \ mov al, [x]\n        mov rdi, rax\n        mov eax, 60\n        syscall"
+    en: "section .data\nx: dq 300\nsection .text\nglobal _start\n_start:\n        mov eax, 0\n       \
+      \ mov al, [x]\n        mov rdi, rax\n        mov eax, 60\n        syscall"
+base: 10
+solucion: '44'
+pistas:
+- es: 300 = 0x012C. ¿Qué byte se lee?
+  en: 300 = 0x012C. Which byte is read?
+explicacion:
+  es: Se lee solo el byte menos significativo, 0x2C = 44. Ver [[orden-de-los-bytes]].
+  en: Only the least significant byte is read, 0x2C = 44. See [[orden-de-los-bytes]].

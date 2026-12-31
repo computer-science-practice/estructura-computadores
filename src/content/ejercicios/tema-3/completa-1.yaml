@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- sumar-y-restar-en-registros
+- seguir-un-programa
+enunciado:
+  es: Al empezar, `rax` = 0, `rbx` = 0. Completa lo que hay después de cada instrucción, en decimal con
+    signo.
+  en: At the start, `rax` = 0, `rbx` = 0. Complete what is there after each instruction, in signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+filas:
+- - 1. `mov rax, 9`
+  - ?9
+  - ?0
+- - 2. `mov rbx, 4`
+  - ?9
+  - ?4
+- - 3. `sub rax, rbx`
+  - ?5
+  - ?4
+- - 4. `add rbx, rax`
+  - ?5
+  - ?9
+- - 5. `dec rax`
+  - ?4
+  - ?9
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Cada instrucción cambia solo su primer operando.
+  en: Each instruction only changes its first operand.
+explicacion:
+  es: El resultado cae siempre en el primer operando. Ver [[sumar-y-restar-en-registros]].
+  en: The result always lands on the first operand. See [[sumar-y-restar-en-registros]].

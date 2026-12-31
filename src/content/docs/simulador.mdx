@@ -1,0 +1,51 @@
+---
+title: Simulador
+description: Escribe programas en ensamblador x86-64 y míralos ejecutarse instrucción a instrucción, con sus registros, su memoria y su pila.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+import X86 from '@computer-science-practice/toolkit/digital/components/X86.astro';
+
+Elige un ejemplo o escribe tu programa en ensamblador **x86-64**, y ejecútalo entero o instrucción a instrucción. Lo que escribas no se guarda ni sale de tu navegador.
+
+<X86 entrada ejemplos={[
+  {
+    "nombre": "Sumar puntos",
+    "codigo": "section .data\npuntos: dq 120            ; long puntos = 120;\n\nsection .text\nglobal _start\n_start:\n        mov rax, [puntos] ; leer\n        add rax, 50\n        mov [puntos], rax ; escribir\n\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "Escribir un mensaje",
+    "codigo": "section .data\ntexto:  db \"Empieza la partida\", 10\nlargo   equ $ - texto\n\nsection .text\nglobal _start\n_start:\n        mov eax, 1        ; escribir\n        mov edi, 1        ; en la pantalla\n        mov rsi, texto\n        mov edx, largo\n        syscall\n\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "La ficha más alta",
+    "codigo": "section .data\nfichas: dd 4, 15, 8, 23, 16\nn       equ ($ - fichas) / 4\nmayor:  dd 0\n\nsection .text\nglobal _start\n_start:\n        mov eax, [fichas]           ; la primera, de momento\n        mov ecx, 1                  ; i = 1\notra:   cmp ecx, n\n        jge fin                     ; i >= n: se acabó\n        cmp [fichas + rcx*4], eax\n        jle sigue\n        mov eax, [fichas + rcx*4]\nsigue:  inc ecx\n        jmp otra\nfin:    mov [mayor], eax\n\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "Un tablero de 3 × 4",
+    "codigo": "filas   equ 3\ncols    equ 4\nsection .data\ntablero: times filas * cols db '.'\n        db 10\n\nsection .text\nglobal _start\n_start:\n        mov eax, 2                  ; fila 2\n        mov ecx, 1                  ; columna 1\n        imul eax, cols\n        add eax, ecx                ; 2 * 4 + 1\n        mov byte [tablero + rax], '#'\n\n        mov eax, 1\n        mov edi, 1\n        mov rsi, tablero            ; las tres filas, seguidas\n        mov edx, filas * cols + 1\n        syscall\n\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "Factorial con una subrutina",
+    "codigo": "section .data\nres:    dq 0\n\nsection .text\nglobal _start\n_start:\n        mov edi, 5\n        call factorial\n        mov [res], rax\n\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n\n; long factorial(long n)\nfactorial:\n        cmp rdi, 1\n        jg sigue\n        mov eax, 1                  ; factorial(1) = 1\n        ret\nsigue:  push rdi                    ; guarda n\n        dec rdi\n        call factorial              ; factorial(n - 1)\n        pop rdi\n        imul rax, rdi\n        ret\n"
+  },
+  {
+    "nombre": "Pasar a mayúsculas lo que escribas",
+    "codigo": "section .bss\nletra:  resb 1\n\nsection .text\nglobal _start\n_start:\notra:   mov eax, 0                  ; leer\n        mov edi, 0                  ; del teclado\n        mov rsi, letra\n        mov edx, 1\n        syscall\n        cmp rax, 1\n        jne fin                     ; no queda nada\n        cmp byte [letra], 'a'\n        jb pinta\n        cmp byte [letra], 'z'\n        ja pinta\n        sub byte [letra], 32\npinta:  mov eax, 1\n        mov edi, 1\n        mov rsi, letra\n        mov edx, 1\n        syscall\n        jmp otra\nfin:\n        mov eax, 60       ; acabar\n        mov edi, 0\n        syscall\n"
+  }
+]} />
+
+## Cómo se escribe
+
+- La sintaxis es la de **NASM**: destino primero, corchetes para la memoria y `;` para los comentarios.
+- Si hay una etiqueta `_start`, es un programa: acaba con la llamada 60. Si no la hay, son líneas sueltas y se ejecutan hasta la última.
+- Los registros que nadie ha tocado se enseñan a 0, pero en un ordenador de verdad pueden tener cualquier cosa.
+- La entrada es lo que "se teclea": se escribe antes de ejecutar.
+
+## Qué no hace
+
+Es un procesador reducido, para estudiar. Tiene las instrucciones enteras de la lista y las llamadas al sistema de leer, escribir y
+acabar. No tiene instrucciones de coma flotante ni vectoriales. Para lo demás, `nasm` y `ld` en un Linux, como en el
+[tema 3](../temario/tema-3/).

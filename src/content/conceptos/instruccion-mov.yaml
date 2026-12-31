@@ -1,0 +1,9 @@
+nombre: { es: "mov", en: "mov" }
+tipo: definicion
+definicion:
+  es: "mov destino, origen: copia el origen en el destino. El origen no cambia."
+  en: "mov destination, source: copies the source into the destination. The source does not change."
+relacionados: [leer-y-escribir-variables, tamano-del-operando]
+errores:
+  - es: "Escribir los operandos al revés."
+    en: "Writing the operands the wrong way round."

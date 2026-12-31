@@ -1,0 +1,6 @@
+nombre: { es: "add, sub, inc y dec", en: "add, sub, inc and dec" }
+tipo: definicion
+definicion:
+  es: "add a, b hace a = a + b y sub a, b hace a = a − b; inc suma 1 y dec resta 1. El valor anterior de a se pierde."
+  en: "add a, b does a = a + b and sub a, b does a = a − b; inc adds 1 and dec subtracts 1. The previous value of a is lost."
+relacionados: [instruccion-mov]

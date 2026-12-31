@@ -1,0 +1,52 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Calcula `rax = 2 · rbx − rcx`, sin cambiar `rbx` ni `rcx`.
+  en: Work out `rax = 2 · rbx − rcx`, without changing `rbx` or `rcx`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rbx
+
+    add rax, rbx
+
+    sub rax, rcx
+
+    '
+  en: 'mov rax, rbx
+
+    add rax, rbx
+
+    sub rax, rcx
+
+    '
+casos:
+- registros:
+    rbx: 10
+    rcx: 3
+  espera:
+    registros:
+      rax: 17
+      rbx: 10
+      rcx: 3
+- registros:
+    rbx: -4
+    rcx: 9
+  espera:
+    registros:
+      rax: -17
+      rbx: -4
+      rcx: 9
+pistas:
+- es: Sumar dos veces `rbx` es multiplicar por 2.
+  en: Adding `rbx` twice is multiplying by 2.
+explicacion:
+  es: Copia, suma y resta. Ver [[sumar-y-restar-en-registros]].
+  en: Copy, add and subtract. See [[sumar-y-restar-en-registros]].

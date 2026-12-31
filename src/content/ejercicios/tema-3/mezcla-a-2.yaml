@@ -1,0 +1,32 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: ¿Qué queda en `eax` al final? En hexadecimal, con 4 cifras.
+  en: What is left in `eax` at the end? In hexadecimal, with 4 digits.
+figura:
+  codigo:
+    es: 'mov eax, 0
+
+      mov al, 0x12
+
+      mov ah, al
+
+      add al, 1'
+    en: 'mov eax, 0
+
+      mov al, 0x12
+
+      mov ah, al
+
+      add al, 1'
+base: 16
+solucion: '1213'
+cifras: 4
+pistas:
+- es: '`ah` es el segundo byte.'
+  en: '`ah` is the second byte.'
+explicacion:
+  es: 'Queda 0x1213: `ah` = 0x12 y `al` = 0x13. Ver [[partes-de-un-registro]].'
+  en: '0x1213 is left: `ah` = 0x12 and `al` = 0x13. See [[partes-de-un-registro]].'

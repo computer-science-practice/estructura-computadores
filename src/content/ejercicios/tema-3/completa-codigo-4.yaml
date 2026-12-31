@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- reservar-datos
+enunciado:
+  es: 'Escribe la directiva de cada dato: un `long`, un `int`, un `short` y un `char`.'
+  en: 'Write the directive for each piece of data: a `long`, an `int`, a `short` and a `char`.'
+codigo: 'section .data
+
+  puntos:  <<dq>> 0
+
+  color:   <<dd>> 0xFF8800
+
+  ancho:   <<dw>> 320
+
+  vidas:   <<db>> 3'
+c: 'long  puntos = 0;
+
+  int   color  = 0xFF8800;
+
+  short ancho  = 320;
+
+  char  vidas  = 3;'
+pistas:
+- es: 'La segunda letra dice el tamaño: b, w, d, q.'
+  en: 'The second letter tells the size: b, w, d, q.'
+explicacion:
+  es: 8, 4, 2 y 1 bytes. Ver [[reservar-datos]].
+  en: 8, 4, 2 and 1 bytes. See [[reservar-datos]].

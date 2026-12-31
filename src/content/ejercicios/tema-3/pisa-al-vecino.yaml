@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-del-operando
+enunciado:
+  es: '`vidas: db 3` y, justo detrás, `nivel: db 7`. Se ejecuta `mov qword [vidas], 5`. ¿Qué le pasa a
+    `nivel`?'
+  en: '`vidas: db 3` and, right after it, `nivel: db 7`. `mov qword [vidas], 5` is executed. What happens
+    to `nivel`?'
+opciones:
+- texto:
+    es: El programa falla
+    en: The program crashes
+  porque:
+    es: No avisa de nada, y por eso es peligroso.
+    en: It gives no warning, which is why it is dangerous.
+- texto:
+    es: Queda a 0
+    en: It becomes 0
+  correcta: true
+  porque:
+    es: 'Se escriben 8 bytes: un 5 y siete ceros.'
+    en: '8 bytes are written: a 5 and seven zeros.'
+- texto:
+    es: Queda a 5
+    en: It becomes 5
+  porque:
+    es: El 5 está solo en el byte menos significativo.
+    en: The 5 is only in the least significant byte.
+- texto:
+    es: Sigue en 7
+    en: It is still 7
+  porque:
+    es: La escritura no se para en el primer byte.
+    en: The write does not stop at the first byte.
+pistas:
+- es: Escribe los 8 bytes del número 5, en orden.
+  en: Write the 8 bytes of the number 5, in order.
+explicacion:
+  es: Un tamaño equivocado pisa las variables vecinas. Ver [[tamano-del-operando]].
+  en: A wrong size overwrites the neighbouring variables. See [[tamano-del-operando]].

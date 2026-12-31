@@ -1,0 +1,33 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- tamano-del-operando
+enunciado:
+  es: Intercambia las variables `x` e `y`, de tipo `int`.
+  en: Swap the variables `x` and `y`, of type `int`.
+inicio:
+  es: "section .data\nx: dd 1\ny: dd 2\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nx: dd 1\ny: dd 2\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nx: dd 1\ny: dd 2\nsection .text\n        mov eax, [x]\n        mov ecx, [y]\n  \
+    \      mov [x], ecx\n        mov [y], eax\n"
+  en: "section .data\nx: dd 1\ny: dd 2\nsection .text\n        mov eax, [x]\n        mov ecx, [y]\n  \
+    \      mov [x], ecx\n        mov [y], eax\n"
+casos:
+- espera:
+    datos:
+      x: 2
+      y: 1
+- datos:
+    x: -8
+    y: 500
+  espera:
+    datos:
+      x: 500
+      y: -8
+pistas:
+- es: Lee las dos antes de escribir ninguna.
+  en: Read both before writing either.
+explicacion:
+  es: Con registros de 32 bits, que es lo que mide un `int`. Ver [[tamano-del-operando]].
+  en: With 32-bit registers, which is the size of an `int`. See [[tamano-del-operando]].

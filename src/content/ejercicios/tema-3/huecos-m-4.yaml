@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: Completa el intercambio de `rax` y `rbx`, con `rcx` de ayuda.
+  en: Complete the swap of `rax` and `rbx`, with `rcx` as a helper.
+codigo: 'mov rcx, <<rax>>
+
+  mov <<rax>>, <<rbx>>
+
+  mov rbx, <<rcx>>'
+c: 't = a;
+
+  a = b;
+
+  b = t;'
+casos:
+- registros:
+    rax: 3
+    rbx: 8
+  espera:
+    registros:
+      rax: 8
+      rbx: 3
+- registros:
+    rax: -1
+    rbx: 70
+  espera:
+    registros:
+      rax: 70
+      rbx: -1
+pistas:
+- es: Guarda uno antes de pisarlo.
+  en: Save one before overwriting it.
+explicacion:
+  es: Como en C, hace falta un tercer sitio. Ver [[instruccion-mov]].
+  en: As in C, a third place is needed. See [[instruccion-mov]].

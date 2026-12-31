@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- escribir-en-32-bits
+enunciado:
+  es: '`n` es un `int` positivo y hay que usarlo como `long`. Completa con una sola lectura.'
+  en: '`n` is a positive `int` and it has to be used as a `long`. Complete it with a single read.'
+codigo: "section .data\nn:     dd 40\nm:     dd 99\ntotal: dq 1000\nsection .text\n        mov <<eax>>,\
+  \ [n]\n        add [total], <<rax>>"
+c: total = total + n;
+casos:
+- espera:
+    datos:
+      total: 1040
+- datos:
+    n: 5
+    total: 1
+  espera:
+    datos:
+      total: 6
+pistas:
+- es: Leer 4 bytes también pone algo en los otros 4.
+  en: Reading 4 bytes also puts something in the other 4.
+explicacion:
+  es: 'Al escribir en `eax`, la mitad alta de `rax` queda a cero: ya es un `long`. Ver [[escribir-en-32-bits]].'
+  en: 'When writing to `eax`, the high half of `rax` becomes zero: it is already a `long`. See [[escribir-en-32-bits]].'

@@ -1,0 +1,9 @@
+nombre: { es: "Tamaño de los operandos", en: "Operand size" }
+tipo: regla
+definicion:
+  es: "Los dos operandos tienen el mismo tamaño: byte (1), word (2), dword (4) o qword (8 bytes)."
+  en: "Both operands have the same size: byte (1), word (2), dword (4) or qword (8 bytes)."
+ejemplo:
+  es: "int es dword; long y los punteros, qword."
+  en: "int is dword; long and pointers, qword."
+relacionados: [reservar-datos, una-memoria-por-instruccion]

@@ -1,0 +1,30 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: Completa `a = a + b; b = a − b;` y observa que no hace falta leer dos veces `a`.
+  en: Complete `a = a + b; b = a − b;` and notice that `a` does not have to be read twice.
+codigo: "section .data\na: dq 7\nb: dq 5\nsection .text\n        mov rax, [a]\n        add rax, <<[b]>>\n\
+  \        mov <<[a]>>, rax\n        <<sub>> rax, [b]\n        mov <<[b]>>, rax"
+c: 'a = a + b;
+
+  b = a - b;'
+casos:
+- espera:
+    datos:
+      a: 12
+      b: 7
+- datos:
+    a: -1
+    b: 30
+  espera:
+    datos:
+      a: 29
+      b: -1
+pistas:
+- es: Tras el tercer paso, `rax` sigue teniendo `a`.
+  en: After the third step, `rax` still holds `a`.
+explicacion:
+  es: Guardar en memoria no borra el registro. Ver [[leer-y-escribir-variables]].
+  en: Storing in memory does not erase the register. See [[leer-y-escribir-variables]].

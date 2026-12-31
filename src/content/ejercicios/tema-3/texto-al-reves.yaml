@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-los-bytes
+enunciado:
+  es: En memoria, ¿cómo queda `db "Sol"`?
+  en: How does `db "Sol"` look in memory?
+opciones:
+- texto:
+    es: l, o, S, porque es little-endian
+    en: l, o, S, because it is little-endian
+  porque:
+    es: El orden afecta a los bytes de un mismo número.
+    en: The order affects the bytes of a single number.
+- texto:
+    es: S, o, l, en ese orden
+    en: S, o, l, in that order
+  correcta: true
+  porque:
+    es: 'Cada letra es un byte: no hay nada que ordenar dentro.'
+    en: 'Each letter is one byte: there is nothing to reorder inside.'
+- texto:
+    es: Depende del procesador
+    en: It depends on the processor
+  porque:
+    es: Con elementos de un byte, no.
+    en: With one-byte elements it does not.
+- texto:
+    es: S, l, o
+    en: S, l, o
+  porque:
+    es: Van seguidas, como se escriben.
+    en: They go in a row, as written.
+pistas:
+- es: ¿Cuántos bytes tiene cada elemento de `db`?
+  en: How many bytes does each `db` element have?
+explicacion:
+  es: Ver [[orden-de-los-bytes]].
+  en: See [[orden-de-los-bytes]].

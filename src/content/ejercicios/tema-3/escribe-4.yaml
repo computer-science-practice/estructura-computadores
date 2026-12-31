@@ -1,0 +1,22 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: Escribe un programa que solo acabe, con el código de salida 3.
+  en: Write a program that just ends, with exit code 3.
+inicio:
+  es: "section .text\nglobal _start\n_start:\n        ; escribe aquí\n"
+  en: "section .text\nglobal _start\n_start:\n        ; write here\n"
+solucion:
+  es: "section .text\nglobal _start\n_start:\n        mov eax, 60\n        mov edi, 3\n        syscall\n"
+  en: "section .text\nglobal _start\n_start:\n        mov eax, 60\n        mov edi, 3\n        syscall\n"
+casos:
+- espera:
+    codigo: 3
+pistas:
+- es: Tres instrucciones.
+  en: Three instructions.
+explicacion:
+  es: 60 es "acabar" y el código va en `rdi`. Ver [[acabar-el-programa]].
+  en: 60 is "exit" and the code goes in `rdi`. See [[acabar-el-programa]].

@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: La letra está en `letra`, de un byte. Completa para pasarla a la siguiente.
+  en: The letter is in `letra`, one byte long. Complete it to move on to the next letter.
+codigo: "section .data\nletra: <<db>> 'A'\nsection .text\n        mov <<al>>, [letra]\n        add al,\
+  \ <<1>>\n        mov [letra], <<al>>"
+c: letra = letra + 1;
+casos:
+- espera:
+    datos:
+      letra: 66
+- datos:
+    letra: 77
+  espera:
+    datos:
+      letra: 78
+pistas:
+- es: Un byte se mueve con un registro de un byte.
+  en: A byte is moved with a one-byte register.
+explicacion:
+  es: '`al` es la parte de 8 bits de `rax`. Ver [[partes-de-un-registro]].'
+  en: '`al` is the 8-bit part of `rax`. See [[partes-de-un-registro]].'

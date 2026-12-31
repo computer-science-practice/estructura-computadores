@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: Si `rax` = 0x3A7F, ¿qué hay en `al`? En hexadecimal, con 2 cifras.
+  en: If `rax` = 0x3A7F, what is in `al`? In hexadecimal, with 2 digits.
+base: 16
+solucion: 7F
+cifras: 2
+pistas:
+- es: Cada byte son dos cifras hexadecimales.
+  en: Each byte is two hexadecimal digits.
+explicacion:
+  es: 'Son los 8 bits bajos: 7F. Ver [[partes-de-un-registro]].'
+  en: 'They are the low 8 bits: 7F. See [[partes-de-un-registro]].'

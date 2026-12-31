@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Completa para que `rbx` quede con `rax − rbx`, sin usar otro registro y sin importar cómo quede
+    `rax`.
+  en: Complete it so that `rbx` ends up with `rax − rbx`, without using any other register and whatever
+    happens to `rax`.
+codigo: 'sub <<rax>>, <<rbx>>
+
+  mov <<rbx>>, <<rax>>'
+c: b = a - b;
+casos:
+- registros:
+    rax: 10
+    rbx: 3
+  espera:
+    registros:
+      rbx: 7
+- registros:
+    rax: 4
+    rbx: 20
+  espera:
+    registros:
+      rbx: -16
+pistas:
+- es: Haz la resta donde salga en el orden bueno.
+  en: Do the subtraction where it comes out in the right order.
+explicacion:
+  es: La resta se hace en `rax` y se copia. Ver [[sumar-y-restar-en-registros]].
+  en: The subtraction is done in `rax` and then copied. See [[sumar-y-restar-en-registros]].

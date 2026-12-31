@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instruccion-mov
+enunciado:
+  es: ¿Qué hace `mov rcx, rdx`?
+  en: What does `mov rcx, rdx` do?
+opciones:
+- texto:
+    es: Pasa `rdx` a `rcx` y deja `rdx` a cero
+    en: It moves `rdx` to `rcx` and leaves `rdx` at zero
+  porque:
+    es: El origen no se toca.
+    en: The source is not touched.
+- texto:
+    es: Copia `rdx` en `rcx`, y `rdx` no cambia
+    en: It copies `rdx` into `rcx`, and `rdx` does not change
+  correcta: true
+  porque:
+    es: El destino va primero, y es una copia.
+    en: The destination goes first, and it is a copy.
+- texto:
+    es: Intercambia los dos registros
+    en: It swaps both registers
+  porque:
+    es: Solo cambia uno.
+    en: Only one changes.
+- texto:
+    es: Copia `rcx` en `rdx`, y `rcx` no cambia
+    en: It copies `rcx` into `rdx`, and `rcx` does not change
+  porque:
+    es: 'Es al revés: el destino es el primero.'
+    en: 'It is the other way round: the destination is the first one.'
+pistas:
+- es: Léelo como `rcx = rdx`.
+  en: Read it as `rcx = rdx`.
+explicacion:
+  es: Destino, origen. Ver [[instruccion-mov]].
+  en: Destination, source. See [[instruccion-mov]].

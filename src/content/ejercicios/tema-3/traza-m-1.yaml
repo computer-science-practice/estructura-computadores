@@ -1,0 +1,48 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- seguir-un-programa
+enunciado:
+  es: Al empezar, `rax` = 8, `rbx` = 20, `rcx` = 0. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 8, `rbx` = 20, `rcx` = 0. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+- '`rcx`'
+filas:
+- - 1. `mov rcx, rax`
+  - ?8
+  - ?20
+  - ?8
+- - 2. `add rcx, rbx`
+  - ?8
+  - ?20
+  - ?28
+- - 3. `sub rbx, rax`
+  - ?8
+  - ?12
+  - ?28
+- - 4. `mov rax, rbx`
+  - ?12
+  - ?12
+  - ?28
+- - 5. `inc rcx`
+  - ?12
+  - ?12
+  - ?29
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Copia lo que no cambia y calcula lo que sí.
+  en: Copy what does not change and work out what does.
+explicacion:
+  es: Una sola casilla cambia en cada fila. Ver [[seguir-un-programa]].
+  en: Only one cell changes in each row. See [[seguir-un-programa]].

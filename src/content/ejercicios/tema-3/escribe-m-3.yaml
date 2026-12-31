@@ -1,0 +1,32 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: Calcula `total = a + b + c`. Las cuatro son `long`.
+  en: Work out `total = a + b + c`. All four are `long`.
+inicio:
+  es: "section .data\na: dq 5\nb: dq 6\nc: dq 7\ntotal: dq 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\na: dq 5\nb: dq 6\nc: dq 7\ntotal: dq 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\na: dq 5\nb: dq 6\nc: dq 7\ntotal: dq 0\nsection .text\n        mov rax, [a]\n  \
+    \      add rax, [b]\n        add rax, [c]\n        mov [total], rax\n"
+  en: "section .data\na: dq 5\nb: dq 6\nc: dq 7\ntotal: dq 0\nsection .text\n        mov rax, [a]\n  \
+    \      add rax, [b]\n        add rax, [c]\n        mov [total], rax\n"
+casos:
+- espera:
+    datos:
+      total: 18
+- datos:
+    a: -5
+    b: 100
+    c: 1
+  espera:
+    datos:
+      total: 96
+pistas:
+- es: Acumula en un registro y guarda al final.
+  en: Accumulate in a register and store at the end.
+explicacion:
+  es: '`add` también puede leer de memoria. Ver [[leer-y-escribir-variables]].'
+  en: '`add` can read from memory as well. See [[leer-y-escribir-variables]].'

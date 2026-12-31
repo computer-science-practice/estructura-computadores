@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- escribir-en-32-bits
+enunciado:
+  es: '`rcx` tiene basura en la parte alta. Con una instrucción de 32 bits, deja en `rcx` solo su parte
+    baja.'
+  en: '`rcx` has garbage in its high part. With one 32-bit instruction, leave only its low part in `rcx`.'
+codigo: mov <<ecx>>, <<ecx>>
+casos:
+- registros:
+    rcx: 30064771077
+  espera:
+    registros:
+      rcx: 5
+- registros:
+    rcx: -1
+  espera:
+    registros:
+      rcx: 4294967295
+pistas:
+- es: Escribir en 32 bits pone a cero los otros.
+  en: Writing 32 bits sets the others to zero.
+explicacion:
+  es: '`mov ecx, ecx` parece no hacer nada, pero borra la mitad alta. Ver [[escribir-en-32-bits]].'
+  en: '`mov ecx, ecx` seems to do nothing, but it clears the high half. See [[escribir-en-32-bits]].'

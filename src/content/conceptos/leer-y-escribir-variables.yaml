@@ -1,0 +1,9 @@
+nombre: { es: "Leer y escribir variables", en: "Reading and writing variables" }
+tipo: metodo
+definicion:
+  es: "Los corchetes son \"lo que hay en esa dirección\": mov rax, [x] lee, mov [x], rax escribe y mov rax, x da la dirección."
+  en: "Brackets are \"what is at that address\": mov rax, [x] reads, mov [x], rax writes and mov rax, x gives the address."
+relacionados: [instruccion-mov, una-memoria-por-instruccion]
+errores:
+  - es: "Olvidar los corchetes: no da error, pero queda la dirección en lugar del valor."
+    en: "Forgetting the brackets: there is no error, but the address is left instead of the value."

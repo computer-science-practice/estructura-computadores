@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- constante-equ
+- sumar-y-restar-en-registros
+enunciado:
+  es: Cada bono vale `bono` puntos. Completa para sumar dos bonos a `puntos`.
+  en: Each bonus is worth `bono` points. Complete it to add two bonuses to `puntos`.
+codigo: "bono    <<equ>> 250\nsection .data\npuntos: dq 100\nsection .text\n        mov rax, <<[puntos]>>\n\
+  \        add rax, <<bono>>\n        add rax, <<bono>>\n        mov [puntos], rax"
+casos:
+- espera:
+    datos:
+      puntos: 600
+- datos:
+    puntos: 0
+  espera:
+    datos:
+      puntos: 500
+pistas:
+- es: La variable, con corchetes; la constante, sin ellos.
+  en: The variable with brackets; the constant without them.
+explicacion:
+  es: '`bono` es un número que pone el ensamblador. Ver [[constante-equ]].'
+  en: '`bono` is a number that the assembler puts in. See [[constante-equ]].'

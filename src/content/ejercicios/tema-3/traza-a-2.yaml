@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- partes-de-un-registro
+- escribir-en-32-bits
+enunciado:
+  es: Al empezar, `rax` = 0xAAA0B0C y `rcx` = 0x7FFFFFFFF. Completa lo que hay después de cada instrucción,
+    en hexadecimal.
+  en: At the start, `rax` = 0xAAA0B0C and `rcx` = 0x7FFFFFFFF. Complete what is there after each instruction,
+    in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rcx`'
+filas:
+- - 1. `mov al, 0x10`
+  - ?0xAAA0B10
+  - ?0x7FFFFFFFF
+- - 2. `add ah, al`
+  - ?0xAAA1B10
+  - ?0x7FFFFFFFF
+- - 3. `mov ecx, eax`
+  - ?0xAAA1B10
+  - ?0xAAA1B10
+- - 4. `mov cx, 0`
+  - ?0xAAA1B10
+  - ?0xAAA0000
+- - 5. `add ecx, 0xFF`
+  - ?0xAAA1B10
+  - ?0xAAA00FF
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Con 32 bits se borra la mitad alta; con 16 y 8, no.
+  en: With 32 bits the high half is cleared; with 16 and 8, it is not.
+explicacion:
+  es: '`mov cx, 0` conserva los 16 bits de encima. Ver [[escribir-en-32-bits]].'
+  en: '`mov cx, 0` keeps the 16 bits above. See [[escribir-en-32-bits]].'

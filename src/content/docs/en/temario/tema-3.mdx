@@ -1,0 +1,302 @@
+---
+title: 'Topic 3. Registers, memory and the first program'
+description: 'The first program in x86-64 assembly: registers and their parts, mov, data sections, how numbers are stored in memory and how a program ends.'
+sidebar:
+  label: '3. Registers, memory and the first program'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+From here on we program the processor directly, with the **NASM** assembler for **x86-64** on Linux. Every program in these topics can be copied into the [simulator](../../simulador/) and run step by step.
+
+## The registers
+
+<Explica concepto="registros-de-x86-64">
+
+
+The program has **16 registers of 64 bits**. Eight keep old names and the other eight are numbered:
+
+`rax` `rbx` `rcx` `rdx` `rsi` `rdi` `rbp` `rsp` `r8` `r9` `r10` `r11` `r12` `r13` `r14` `r15`
+
+Almost all of them can hold any data. The exception is **`rsp`**, which points to the stack and is left alone until we know how to use it. There is another one, **`rip`**, which is the program counter: it is not written with `mov`; jumps change it.
+
+
+</Explica>
+
+<Explica concepto="partes-de-un-registro">
+
+
+The low part of each register has its own name, to work with smaller data:
+
+| 64 bits | 32 bits | 16 bits | 8 bits |
+|---|---|---|---|
+| `rax` | `eax` | `ax` | `al` |
+| `rbx`, `rcx`, `rdx` | `ebx`, `ecx`, `edx` | `bx`, `cx`, `dx` | `bl`, `cl`, `dl` |
+| `rsi`, `rdi` | `esi`, `edi` | `si`, `di` | `sil`, `dil` |
+| `r8` | `r8d` | `r8w` | `r8b` |
+
+They are not different registers: `al` **is** the last byte of `rax`. If one changes, so does the other. In `rax`, `rbx`, `rcx` and `rdx`, the second byte also has a name: `ah`, `bh`, `ch` and `dh`.
+
+**Example.** If `rax` = 0x1122334455667788, then `eax` = 0x55667788, `ax` = 0x7788, `ah` = 0x77 and `al` = 0x88.
+
+
+</Explica>
+
+<Explica concepto="escribir-en-32-bits">
+
+
+When writing to part of a register, what happens to the rest? It depends on the size:
+
+- Writing the low **32 bits** (`eax`) sets the high 32 to **zero**.
+- Writing **16 or 8 bits** (`ax`, `al`, `ah`) **does not touch** the rest.
+
+```asm
+mov rax, -1       ; rax = 0xFFFFFFFFFFFFFFFF
+mov al, 0         ; rax = 0xFFFFFFFFFFFFFF00
+mov eax, 5        ; rax = 0x0000000000000005
+```
+
+
+</Explica>
+
+## Moving and adding
+
+<Explica concepto="instruccion-mov">
+
+
+**`mov destination, source`** copies the source into the destination. The destination goes **first**, as in `x = y`. The source does not change, so despite the name it is a copy.
+
+```asm
+mov rax, 25       ; a number
+mov rbx, rax      ; another register
+mov ecx, 0x1F     ; in hexadecimal
+mov dl, 'A'       ; a letter: its code, 65
+```
+
+
+</Explica>
+
+<Explica concepto="sumar-y-restar-en-registros">
+
+
+**`add a, b`** does `a = a + b`, and **`sub a, b`** does `a = a - b`. The result lands on the first operand, and what was there is lost. For `c = a + b`, copy first:
+
+```asm
+mov rcx, rax      ; c = a
+add rcx, rbx      ; c = c + b
+```
+
+**`inc a`** adds 1 and **`dec a`** subtracts 1.
+
+
+</Explica>
+
+<Explica concepto="tamano-del-operando">
+
+
+Both operands must be **the same size**: `mov rax, ebx` cannot be written. Each size matches a C type on Linux:
+
+| Bytes | Name in NASM | C type |
+|---|---|---|
+| 1 | `byte` | `char` |
+| 2 | `word` | `short` |
+| 4 | `dword` | `int` |
+| 8 | `qword` | `long`, pointers |
+
+
+</Explica>
+
+## Data in memory
+
+<Explica concepto="secciones">
+
+
+A program is divided into **sections**:
+
+- **`.text`**: the instructions.
+- **`.data`**: variables with an initial value.
+- **`.bss`**: variables without an initial value; they start at zero and take no space in the file.
+- **`.rodata`**: data that cannot be changed.
+
+
+</Explica>
+
+<Explica concepto="reservar-datos">
+
+
+In `.data` you write a **label**, the size of each element and the values. In `.bss`, how many elements are reserved:
+
+```asm
+section .data
+puntos: dq 0              ; a long with a 0
+vidas:  db 3              ; one byte
+fichas: dd 4, 8, 15       ; three ints in a row
+nombre: db "Ana", 0       ; four bytes: three letters and a 0
+ceros:  times 5 dw 0      ; five shorts set to zero
+
+section .bss
+tablero: resb 64          ; 64 uninitialised bytes
+```
+
+`db`, `dw`, `dd` and `dq` define elements of 1, 2, 4 and 8 bytes; `resb`, `resw`, `resd` and `resq`, the same without a value. The label is the **address** of the first byte.
+
+
+</Explica>
+
+<Explica concepto="orden-de-los-bytes">
+
+
+Memory numbers bytes, and a number of 4 or 8 bytes takes several in a row. x86-64 stores **the least significant byte first**: it is *little-endian*.
+
+**Example.** `dd 0x12345678` at address 0x402000 looks like this:
+
+| Address | 0x402000 | 0x402001 | 0x402002 | 0x402003 |
+|---|---|---|---|---|
+| Byte | 78 | 56 | 34 | 12 |
+
+Reading the 4 bytes together gives 0x12345678 again: the order only shows when they are looked at one by one. In a text there is nothing to turn around, because each letter is one byte.
+
+
+</Explica>
+
+<Explica concepto="leer-y-escribir-variables">
+
+
+**Brackets** mean "what is at that address":
+
+```asm
+mov rax, [puntos]     ; (read)
+add rax, 10
+mov [puntos], rax     ; (write)
+mov rbx, puntos       ; (the address)
+```
+
+Forgetting the brackets is the most common mistake: `mov rbx, puntos` gives no warning, but it leaves the **address** in `rbx`, not the value.
+
+
+</Explica>
+
+<Explica concepto="una-memoria-por-instruccion">
+
+
+Two rules when using memory:
+
+- **There cannot be two memory operands** in the same instruction. To copy one variable into another, a register is needed in between.
+- If no register tells the size, it has to be written: `mov [vidas], 3` is not translated; **`mov byte [vidas], 3`** is.
+
+```asm
+mov rax, [a]          ; b = a, in two steps
+mov [b], rax
+```
+
+
+</Explica>
+
+<Explica concepto="constante-equ">
+
+
+**`equ`** gives a name to a number. It takes no memory: the assembler replaces it. The symbol **`$`** is the address of the current line, and it is useful for working out the length of some data without counting by hand:
+
+```asm
+section .data
+texto:  db "Hola", 10     ; 10 is the newline
+largo   equ $ - texto     ; 5
+section .text
+        mov rdx, largo    ; a number: no brackets
+```
+
+
+</Explica>
+
+## The whole program
+
+<Explica concepto="acabar-el-programa">
+
+
+Execution starts at the label **`_start`**, which is declared with `global` so that the linker can see it. The processor carries on with the instruction below until told otherwise, so we have to **ask the system to finish**:
+
+```asm
+section .data
+puntos: dq 120
+
+section .text
+global _start
+_start:
+        mov rax, [puntos]
+        add rax, 50
+        mov [puntos], rax
+
+        mov eax, 60       ; 60 is "exit"
+        mov edi, 0        ; exit code: 0, all well
+        syscall           ; asks the system
+```
+
+For now the last three lines are a recipe; topic 9 explains `syscall`. Without them, the processor would keep reading whatever comes after and the program would crash.
+
+
+</Explica>
+
+<Explica concepto="escribir-un-mensaje">
+
+
+To write on the screen, another recipe: `rax` = 1, `rdi` = 1, `rsi` = the address of the text and `rdx` = how many bytes.
+
+```asm
+section .data
+texto:  db "Empieza la partida", 10
+largo   equ $ - texto
+
+section .text
+global _start
+_start:
+        mov eax, 1        ; write
+        mov edi, 1        ; to the screen
+        mov rsi, texto    ; from where
+        mov edx, largo    ; how many bytes
+        syscall
+        mov eax, 60
+        mov edi, 0
+        syscall
+```
+
+
+</Explica>
+
+<Explica concepto="ensamblar-y-enlazar">
+
+
+On a Linux computer, the program is built in two steps:
+
+```c
+nasm -f elf64 juego.asm     // creates juego.o
+ld juego.o -o juego         // creates the executable
+./juego
+echo $?                     // shows the exit code
+```
+
+On Windows and Mac it can be done inside Docker, as in the projects of the subject.
+
+
+</Explica>
+
+<Explica concepto="seguir-un-programa">
+
+
+To understand a program, or find out why it fails, we **follow it instruction by instruction** noting what changes. Each line changes one thing:
+
+| Instruction | `rax` | `rbx` |
+|---|---|---|
+| `mov rax, 7` | 7 | ? |
+| `mov rbx, rax` | 7 | 7 |
+| `add rax, rbx` | 14 | 7 |
+| `sub rbx, 2` | 14 | 5 |
+
+The ? is a reminder that a register without an initial value holds **anything**, not zero.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 3 exercises](../../ejercicios/tema-3/) you read programs, complete them and write your first ones. In the writing ones, the code runs on the page itself. If there is no `_start`, they are a few loose lines: they run from the first to the last and the exit recipe is not needed.

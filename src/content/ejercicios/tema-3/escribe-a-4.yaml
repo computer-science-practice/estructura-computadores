@@ -1,0 +1,42 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- leer-y-escribir-variables
+- tamano-del-operando
+enunciado:
+  es: 'La partida acaba: pasa `puntos` a `record`, pon `puntos` a 0 y quita una vida a `vidas`, que es
+    un `char`.'
+  en: 'The game ends: copy `puntos` to `record`, set `puntos` to 0 and take one life from `vidas`, which
+    is a `char`.'
+inicio:
+  es: "section .data\npuntos: dq 850\nrecord: dq 0\nvidas:  db 3\nnivel:  db 9\nsection .text\n      \
+    \  ; escribe aquí\n"
+  en: "section .data\npuntos: dq 850\nrecord: dq 0\nvidas:  db 3\nnivel:  db 9\nsection .text\n      \
+    \  ; write here\n"
+solucion:
+  es: "section .data\npuntos: dq 850\nrecord: dq 0\nvidas:  db 3\nnivel:  db 9\nsection .text\n      \
+    \  mov rax, [puntos]\n        mov [record], rax\n        mov qword [puntos], 0\n        dec byte [vidas]\n"
+  en: "section .data\npuntos: dq 850\nrecord: dq 0\nvidas:  db 3\nnivel:  db 9\nsection .text\n      \
+    \  mov rax, [puntos]\n        mov [record], rax\n        mov qword [puntos], 0\n        dec byte [vidas]\n"
+casos:
+- espera:
+    datos:
+      puntos: 0
+      record: 850
+      vidas: 2
+      nivel: 9
+- datos:
+    puntos: 5
+    vidas: 1
+  espera:
+    datos:
+      puntos: 0
+      record: 5
+      vidas: 0
+      nivel: 9
+pistas:
+- es: 'Cuidado con el tamaño: `nivel` está detrás de `vidas`.'
+  en: 'Mind the size: `nivel` is right after `vidas`.'
+explicacion:
+  es: '`dec` también funciona sobre la memoria si se dice el tamaño. Ver [[tamano-del-operando]].'
+  en: '`dec` also works on memory if the size is given. See [[tamano-del-operando]].'

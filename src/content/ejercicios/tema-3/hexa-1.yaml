@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- escribir-en-32-bits
+- partes-de-un-registro
+enunciado:
+  es: Completa `rax` después de cada instrucción, en hexadecimal (por ejemplo, 0x1F).
+  en: Complete `rax` after each instruction, in hexadecimal (for example, 0x1F).
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+filas:
+- - 1. `mov rax, 0x12345678`
+  - ?0x12345678
+- - 2. `mov al, 0xFF`
+  - ?0x123456FF
+- - 3. `mov ax, 0x1`
+  - ?0x12340001
+- - 4. `mov eax, 0x2`
+  - ?0x2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cambia solo las cifras de la parte escrita, salvo con 32 bits.
+  en: Change only the digits of the part written, except with 32 bits.
+explicacion:
+  es: 8 y 16 bits conservan el resto; 32, no. Ver [[escribir-en-32-bits]].
+  en: 8 and 16 bits keep the rest; 32 does not. See [[escribir-en-32-bits]].

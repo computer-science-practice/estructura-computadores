@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: ¿Cómo se llama la parte de 32 bits de `r9`?
+  en: What is the 32-bit part of `r9` called?
+respuestas:
+  es:
+  - r9d
+  en:
+  - r9d
+pistas:
+- es: La letra es la de *dword*.
+  en: The letter is the one of *dword*.
+explicacion:
+  es: '`r9`, `r9d`, `r9w` y `r9b`: 64, 32, 16 y 8 bits. Ver [[partes-de-un-registro]].'
+  en: '`r9`, `r9d`, `r9w` and `r9b`: 64, 32, 16 and 8 bits. See [[partes-de-un-registro]].'

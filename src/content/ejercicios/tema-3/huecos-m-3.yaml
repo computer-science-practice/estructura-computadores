@@ -1,0 +1,23 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- una-memoria-por-instruccion
+enunciado:
+  es: Pon las variables a su valor inicial. `vidas` es un `char` y `puntos`, un `long`.
+  en: Set the variables to their initial value. `vidas` is a `char` and `puntos`, a `long`.
+codigo: "section .bss\nvidas:  resb 1\npuntos: resq 1\nsection .text\n        mov <<byte>> [vidas], 3\n\
+  \        mov <<qword>> [puntos], 1000"
+c: 'vidas = 3;
+
+  puntos = 1000;'
+casos:
+- espera:
+    datos:
+      vidas: 3
+      puntos: 1000
+pistas:
+- es: Ningún registro dice el tamaño.
+  en: No register tells the size.
+explicacion:
+  es: Un `char` es `byte` y un `long`, `qword`. Ver [[una-memoria-por-instruccion]].
+  en: A `char` is `byte` and a `long`, `qword`. See [[una-memoria-por-instruccion]].

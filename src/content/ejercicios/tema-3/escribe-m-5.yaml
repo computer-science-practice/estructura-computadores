@@ -1,0 +1,25 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- reservar-datos
+enunciado:
+  es: Define la variable `nivel`, un `short` que vale 12, y deja su valor en `ax`.
+  en: Define the variable `nivel`, a `short` that is 12, and leave its value in `ax`.
+inicio:
+  es: "section .data\n; define nivel\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\n; define nivel\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nnivel: dw 12\nsection .text\n        mov ax, [nivel]\n"
+  en: "section .data\nnivel: dw 12\nsection .text\n        mov ax, [nivel]\n"
+casos:
+- espera:
+    registros:
+      ax: 12
+    datos:
+      nivel: 12
+pistas:
+- es: Un `short` son 2 bytes.
+  en: A `short` is 2 bytes.
+explicacion:
+  es: '`dw` define 2 bytes, y `ax` es de 2 bytes. Ver [[reservar-datos]].'
+  en: '`dw` defines 2 bytes, and `ax` is 2 bytes long. See [[reservar-datos]].'

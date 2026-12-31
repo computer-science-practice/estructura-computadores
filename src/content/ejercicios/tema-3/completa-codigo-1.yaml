@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Completa para que `rcx` acabe con la suma de `rax` y `rbx`.
+  en: Complete it so that `rcx` ends up with the sum of `rax` and `rbx`.
+codigo: 'mov rcx, <<rax>>
+
+  <<add>> rcx, rbx'
+c: 'c = a;
+
+  c = c + b;'
+casos:
+- registros:
+    rax: 3
+    rbx: 4
+  espera:
+    registros:
+      rcx: 7
+- registros:
+    rax: 100
+    rbx: -30
+  espera:
+    registros:
+      rcx: 70
+pistas:
+- es: Primero la copia y después la suma.
+  en: First the copy and then the sum.
+explicacion:
+  es: Se copia uno y se le suma el otro. Ver [[sumar-y-restar-en-registros]].
+  en: One is copied and the other is added to it. See [[sumar-y-restar-en-registros]].

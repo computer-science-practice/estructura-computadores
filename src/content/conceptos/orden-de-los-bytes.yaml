@@ -1,0 +1,13 @@
+nombre: { es: "Orden de los bytes (little-endian)", en: "Byte order (little-endian)" }
+tipo: regla
+definicion:
+  es: "En x86-64, un número de varios bytes se guarda con el menos significativo en la dirección más baja."
+  en: "In x86-64, a number of several bytes is stored with the least significant one at the lowest address."
+ejemplo:
+  es: "0x12345678 se guarda 78 56 34 12."
+  en: "0x12345678 is stored as 78 56 34 12."
+alias: { es: ["little-endian", "big-endian"], en: ["endianness", "big-endian"] }
+relacionados: [reservar-datos]
+errores:
+  - es: "Dar la vuelta también a las letras de un texto."
+    en: "Also reversing the letters of a text."

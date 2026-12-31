@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- orden-de-los-bytes
+- reservar-datos
+enunciado:
+  es: Completa los ocho bytes que quedan en memoria a partir de `a`, en hexadecimal.
+  en: Complete the eight bytes left in memory from `a` on, in hexadecimal.
+figura:
+  codigo:
+    es: 'a:  dw 0x1234
+
+      b:  db 10, ''A''
+
+      c:  dd -2'
+    en: 'a:  dw 0x1234
+
+      b:  db 10, ''A''
+
+      c:  dd -2'
+columnas:
+- '`a`+0'
+- '+1'
+- '+2'
+- '+3'
+- '+4'
+- '+5'
+- '+6'
+- '+7'
+filas:
+- - ?34
+  - ?12
+  - ?0A
+  - ?41
+  - ?FE
+  - ?FF
+  - ?FF
+  - ?FF
+casillas: hex
+pistas:
+- es: −2 en 4 bytes es 0xFFFFFFFE.
+  en: −2 in 4 bytes is 0xFFFFFFFE.
+- es: '''A'' es 0x41.'
+  en: '''A'' is 0x41.'
+explicacion:
+  es: 34 12, después 0A y 41 y, por último, FE FF FF FF. Ver [[orden-de-los-bytes]].
+  en: 34 12, then 0A and 41 and, last, FE FF FF FF. See [[orden-de-los-bytes]].

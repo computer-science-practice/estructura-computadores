@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- escribir-un-mensaje
+enunciado:
+  es: ¿Qué escribe en la pantalla?
+  en: What does it write on the screen?
+figura:
+  codigo:
+    es: "section .data\ntexto:  db \"Partida ganada\"\nsection .text\nglobal _start\n_start:\n       \
+      \ mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        mov edx, 7\n        syscall\n\
+      \        mov eax, 60\n        mov edi, 0\n        syscall"
+    en: "section .data\ntexto:  db \"Partida ganada\"\nsection .text\nglobal _start\n_start:\n       \
+      \ mov eax, 1\n        mov edi, 1\n        mov rsi, texto\n        mov edx, 7\n        syscall\n\
+      \        mov eax, 60\n        mov edi, 0\n        syscall"
+respuestas:
+  es:
+  - Partida
+  en:
+  - Partida
+pistas:
+- es: ¿Cuántos bytes se piden?
+  en: How many bytes are requested?
+explicacion:
+  es: 'Se escriben 7 bytes: "Partida". La longitud la manda `rdx`, no el texto. Ver [[escribir-un-mensaje]].'
+  en: '7 bytes are written: "Partida". The length is set by `rdx`, not by the text. See [[escribir-un-mensaje]].'

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- reservar-datos
+enunciado:
+  es: '¿Cuántos bytes ocupa `fichas: dd 4, 8, 15, 16`?'
+  en: 'How many bytes does `fichas: dd 4, 8, 15, 16` take?'
+base: 10
+solucion: '16'
+pistas:
+- es: Tamaño de cada elemento por cuántos hay.
+  en: Size of each element times how many there are.
+explicacion:
+  es: Cuatro elementos de 4 bytes. Ver [[reservar-datos]].
+  en: Four elements of 4 bytes. See [[reservar-datos]].

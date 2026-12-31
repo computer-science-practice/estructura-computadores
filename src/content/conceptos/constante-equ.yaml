@@ -1,0 +1,9 @@
+nombre: { es: "Constantes con equ", en: "Constants with equ" }
+tipo: definicion
+definicion:
+  es: "Da nombre a un número sin ocupar memoria. Con $, la dirección actual, calcula longitudes: largo equ $ - texto."
+  en: "It names a number without taking memory. With $, the current address, it works out lengths: largo equ $ - texto."
+relacionados: [reservar-datos, escribir-un-mensaje]
+errores:
+  - es: "Usar una constante con corchetes, como si fuera una variable."
+    en: "Using a constant with brackets, as if it were a variable."

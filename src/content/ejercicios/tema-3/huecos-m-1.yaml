@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Completa la traducción. `x` está en `rdi`, `y` en `rsi` y `r` en `rax`.
+  en: Complete the translation. `x` is in `rdi`, `y` in `rsi` and `r` in `rax`.
+codigo: 'mov rax, <<rdi>>
+
+  <<sub>> rax, rsi
+
+  <<inc rax|add rax, 1>>'
+c: r = x - y + 1;
+casos:
+- registros:
+    rdi: 10
+    rsi: 3
+  espera:
+    registros:
+      rax: 8
+- registros:
+    rdi: 2
+    rsi: 9
+  espera:
+    registros:
+      rax: -6
+pistas:
+- es: Paso a paso, de izquierda a derecha.
+  en: Step by step, from left to right.
+explicacion:
+  es: Copia, resta y suma 1. Ver [[sumar-y-restar-en-registros]].
+  en: Copy, subtract and add 1. See [[sumar-y-restar-en-registros]].

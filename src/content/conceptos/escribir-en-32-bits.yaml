@@ -1,0 +1,6 @@
+nombre: { es: "Escribir en 32 bits", en: "Writing 32 bits" }
+tipo: regla
+definicion:
+  es: "Escribir en la parte de 32 bits de un registro pone a cero los 32 altos; en la de 16 u 8 bits, no cambia lo demás."
+  en: "Writing the 32-bit part of a register sets the high 32 to zero; writing the 16 or 8-bit part does not change the rest."
+relacionados: [partes-de-un-registro]

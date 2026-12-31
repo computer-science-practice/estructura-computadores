@@ -1,0 +1,20 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- escribir-un-mensaje
+enunciado:
+  es: El programa cambia la primera letra de "mapa" y escribe "capa". Complétalo.
+  en: The program changes the first letter of "mapa" and writes "capa". Complete it.
+codigo: "section .data\ntexto:  db \"mapa\"\nsection .text\nglobal _start\n_start:\n        mov <<byte>>\
+  \ [texto], <<'c'|99|0x63>>\n        mov eax, 1\n        mov edi, 1\n        mov rsi, <<texto>>\n   \
+  \     mov edx, <<4>>\n        syscall\n        mov eax, 60\n        mov edi, 0\n        syscall"
+casos:
+- espera:
+    salida: capa
+    codigo: 0
+pistas:
+- es: Una letra es un byte.
+  en: A letter is one byte.
+explicacion:
+  es: Con `dword` se borrarían las otras tres letras. Ver [[escribir-un-mensaje]].
+  en: With `dword` the other three letters would be erased. See [[escribir-un-mensaje]].

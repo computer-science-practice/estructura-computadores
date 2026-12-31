@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- constante-equ
+enunciado:
+  es: Completa para que `n` sea el **número de elementos** de `v`.
+  en: Complete it so that `n` is the **number of elements** of `v`.
+codigo: "section .data\nv:  dd 10, 20, 30, 40, 50, 60\nn   equ (<<$>> - <<v>>) / <<4>>\nsection .text\n\
+  \        mov rcx, <<n>>"
+casos:
+- espera:
+    registros:
+      rcx: 6
+pistas:
+- es: Bytes en total entre bytes por elemento.
+  en: Total bytes over bytes per element.
+explicacion:
+  es: 24 bytes entre 4 son 6 elementos. Ver [[constante-equ]].
+  en: 24 bytes over 4 are 6 elements. See [[constante-equ]].

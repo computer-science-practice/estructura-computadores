@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- acabar-el-programa
+enunciado:
+  es: Un programa suma dos números y ahí se acaba el archivo, sin nada más. ¿Qué pasa al ejecutarlo?
+  en: A program adds two numbers and the file ends there, with nothing else. What happens when it runs?
+opciones:
+- texto:
+    es: El ensamblador lo avisa y no lo traduce
+    en: The assembler warns and does not translate it
+  porque:
+    es: Para el ensamblador es correcto.
+    en: For the assembler it is correct.
+- texto:
+    es: El procesador sigue con lo que haya detrás
+    en: The processor carries on with whatever comes next
+  correcta: true
+  porque:
+    es: Nadie le ha dicho que pare, y acabará fallando.
+    en: Nobody told it to stop, and it will end up crashing.
+- texto:
+    es: Vuelve a empezar desde `_start`
+    en: It starts again from `_start`
+  porque:
+    es: No hay ningún salto que lo haga.
+    en: There is no jump to do it.
+- texto:
+    es: Acaba bien, con el código de salida 0
+    en: It ends well, with exit code 0
+  porque:
+    es: Hay que pedirlo.
+    en: That has to be requested.
+pistas:
+- es: El contador de programa no sabe que el archivo se ha acabado.
+  en: The program counter does not know the file has ended.
+explicacion:
+  es: Hay que pedir al sistema que acabe. Ver [[acabar-el-programa]].
+  en: You have to ask the system to finish. See [[acabar-el-programa]].

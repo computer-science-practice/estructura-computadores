@@ -39,7 +39,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Programar en ensamblador
 
-3. Registros, memoria y el primer programa
+3. [Registros, memoria y el primer programa](temario/tema-3/) · [resumen](resumen/tema-3/) · [ejercicios](ejercicios/tema-3/) · [examen](ejercicios/tema-3/examen/)
 4. Mover datos: los modos de direccionamiento
 5. Operaciones aritméticas y con bits
 6. Decisiones y bucles

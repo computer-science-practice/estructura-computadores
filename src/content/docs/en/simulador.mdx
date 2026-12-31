@@ -1,0 +1,51 @@
+---
+title: Simulator
+description: Write programs in x86-64 assembly and watch them run instruction by instruction, with their registers, their memory and their stack.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+import X86 from '@computer-science-practice/toolkit/digital/components/X86.astro';
+
+Choose an example or write your own program in **x86-64** assembly, and run it whole or instruction by instruction. What you write is not stored and does not leave your browser.
+
+<X86 entrada ejemplos={[
+  {
+    "nombre": "Adding points",
+    "codigo": "section .data\npuntos: dq 120            ; long puntos = 120;\n\nsection .text\nglobal _start\n_start:\n        mov rax, [puntos] ; read\n        add rax, 50\n        mov [puntos], rax ; write\n\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "Writing a message",
+    "codigo": "section .data\ntexto:  db \"Empieza la partida\", 10\nlargo   equ $ - texto\n\nsection .text\nglobal _start\n_start:\n        mov eax, 1        ; write\n        mov edi, 1        ; to the screen\n        mov rsi, texto\n        mov edx, largo\n        syscall\n\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "The highest tile",
+    "codigo": "section .data\nfichas: dd 4, 15, 8, 23, 16\nn       equ ($ - fichas) / 4\nmayor:  dd 0\n\nsection .text\nglobal _start\n_start:\n        mov eax, [fichas]           ; the first one, for now\n        mov ecx, 1                  ; i = 1\notra:   cmp ecx, n\n        jge fin                     ; i >= n: done\n        cmp [fichas + rcx*4], eax\n        jle sigue\n        mov eax, [fichas + rcx*4]\nsigue:  inc ecx\n        jmp otra\nfin:    mov [mayor], eax\n\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "A 3 × 4 board",
+    "codigo": "filas   equ 3\ncols    equ 4\nsection .data\ntablero: times filas * cols db '.'\n        db 10\n\nsection .text\nglobal _start\n_start:\n        mov eax, 2                  ; row 2\n        mov ecx, 1                  ; column 1\n        imul eax, cols\n        add eax, ecx                ; 2 * 4 + 1\n        mov byte [tablero + rax], '#'\n\n        mov eax, 1\n        mov edi, 1\n        mov rsi, tablero            ; the three rows, in a line\n        mov edx, filas * cols + 1\n        syscall\n\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n"
+  },
+  {
+    "nombre": "Factorial with a subroutine",
+    "codigo": "section .data\nres:    dq 0\n\nsection .text\nglobal _start\n_start:\n        mov edi, 5\n        call factorial\n        mov [res], rax\n\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n\n; long factorial(long n)\nfactorial:\n        cmp rdi, 1\n        jg sigue\n        mov eax, 1                  ; factorial(1) = 1\n        ret\nsigue:  push rdi                    ; save n\n        dec rdi\n        call factorial              ; factorial(n - 1)\n        pop rdi\n        imul rax, rdi\n        ret\n"
+  },
+  {
+    "nombre": "Turning what you type into capitals",
+    "codigo": "section .bss\nletra:  resb 1\n\nsection .text\nglobal _start\n_start:\notra:   mov eax, 0                  ; read\n        mov edi, 0                  ; from the keyboard\n        mov rsi, letra\n        mov edx, 1\n        syscall\n        cmp rax, 1\n        jne fin                     ; nothing left\n        cmp byte [letra], 'a'\n        jb pinta\n        cmp byte [letra], 'z'\n        ja pinta\n        sub byte [letra], 32\npinta:  mov eax, 1\n        mov edi, 1\n        mov rsi, letra\n        mov edx, 1\n        syscall\n        jmp otra\nfin:\n        mov eax, 60       ; exit\n        mov edi, 0\n        syscall\n"
+  }
+]} />
+
+## How to write it
+
+- The syntax is that of **NASM**: destination first, brackets for memory and `;` for comments.
+- If there is a label `_start`, it is a program: it ends with call 60. If there is none, they are loose lines and they run down to the last one.
+- Registers that nobody has touched are shown as 0, but on a real computer they can hold anything.
+- The input is what "is typed": it is written before running.
+
+## What it does not do
+
+It is a reduced processor, for studying. It has the integer instructions of the list and the system calls to read, write and
+exit. It has no floating-point or vector instructions. For everything else, `nasm` and `ld` on Linux, as in
+[topic 3](../temario/tema-3/).

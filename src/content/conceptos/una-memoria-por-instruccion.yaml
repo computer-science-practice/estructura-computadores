@@ -1,0 +1,6 @@
+nombre: { es: "Un solo operando en memoria", en: "A single memory operand" }
+tipo: regla
+definicion:
+  es: "Una instrucción no puede tener dos operandos en memoria. Y si ninguno dice el tamaño, se escribe: mov byte [x], 3."
+  en: "An instruction cannot have two memory operands. And if none tells the size, it is written: mov byte [x], 3."
+relacionados: [leer-y-escribir-variables, tamano-del-operando]

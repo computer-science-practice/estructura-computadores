@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- constante-equ
+enunciado:
+  es: Con `maximo equ 100`, alguien escribe `mov rax, [maximo]`. ¿Qué ocurre?
+  en: With `maximo equ 100`, someone writes `mov rax, [maximo]`. What happens?
+opciones:
+- texto:
+    es: Deja en `rax` la dirección de `maximo`
+    en: It leaves the address of `maximo` in `rax`
+  porque:
+    es: 'No tiene dirección: no ocupa memoria.'
+    en: 'It has no address: it takes no memory.'
+- texto:
+    es: Deja 100 en `rax`
+    en: It leaves 100 in `rax`
+  porque:
+    es: Eso es `mov rax, maximo`.
+    en: That is `mov rax, maximo`.
+- texto:
+    es: No se traduce
+    en: It is not translated
+  porque:
+    es: 'Sí: es una dirección escrita como número.'
+    en: 'It is: it is an address written as a number.'
+- texto:
+    es: Lee en la dirección 100 y falla
+    en: It reads at address 100 and crashes
+  correcta: true
+  porque:
+    es: 'Es un número: con corchetes se usa como dirección.'
+    en: 'It is a number: with brackets it is used as an address.'
+pistas:
+- es: El ensamblador pone 100 donde ve `maximo`.
+  en: The assembler puts 100 where it sees `maximo`.
+explicacion:
+  es: Las constantes van sin corchetes. Ver [[constante-equ]].
+  en: Constants go without brackets. See [[constante-equ]].

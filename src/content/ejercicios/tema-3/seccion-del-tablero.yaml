@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- secciones
+enunciado:
+  es: Un juego necesita 4096 bytes para el tablero, sin ningún valor al empezar. ¿Dónde van?
+  en: A game needs 4096 bytes for the board, with no value at the start. Where do they go?
+opciones:
+- texto:
+    es: En `.data`
+    en: In `.data`
+  porque:
+    es: Funcionaría, pero el archivo cargaría con 4096 ceros.
+    en: It would work, but the file would carry 4096 zeros.
+- texto:
+    es: En `.bss`
+    en: In `.bss`
+  correcta: true
+  porque:
+    es: Se reservan sin ocupar sitio en el archivo.
+    en: They are reserved without taking space in the file.
+- texto:
+    es: En `.text`
+    en: In `.text`
+  porque:
+    es: Ahí van las instrucciones, y no se puede escribir.
+    en: Instructions go there, and it cannot be written.
+- texto:
+    es: En `.rodata`
+    en: In `.rodata`
+  porque:
+    es: 'Es de solo lectura: el tablero no podría cambiar.'
+    en: 'It is read-only: the board could not change.'
+pistas:
+- es: ¿Hace falta guardar algo en el archivo?
+  en: Does anything need saving in the file?
+explicacion:
+  es: Los datos sin valor inicial van en `.bss`. Ver [[secciones]].
+  en: Data without an initial value goes in `.bss`. See [[secciones]].

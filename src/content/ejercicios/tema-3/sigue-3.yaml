@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- leer-y-escribir-variables
+enunciado:
+  es: ¿Qué número queda en `monedas` al final? En decimal, con signo.
+  en: What number is left in `monedas` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nmonedas: dq 40\nsection .text\n        mov rax, [monedas]\n        add rax, 25\n\
+      \        mov [monedas], rax"
+    en: "section .data\nmonedas: dq 40\nsection .text\n        mov rax, [monedas]\n        add rax, 25\n\
+      \        mov [monedas], rax"
+base: 10
+solucion: '65'
+pistas:
+- es: Leer, sumar y guardar.
+  en: Read, add and store.
+explicacion:
+  es: 40 + 25 = 65, y se guarda en la variable. Ver [[leer-y-escribir-variables]].
+  en: 40 + 25 = 65, and it is stored in the variable. See [[leer-y-escribir-variables]].

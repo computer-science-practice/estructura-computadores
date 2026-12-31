@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- tamano-del-operando
+- orden-de-los-bytes
+enunciado:
+  es: ¿Qué queda en `eax` al final? En hexadecimal, con 8 cifras.
+  en: What is left in `eax` at the end? In hexadecimal, with 8 digits.
+figura:
+  codigo:
+    es: "section .data\nx: dd 0x01020304\nsection .text\n        mov byte [x], 0xFF\n        mov eax,\
+      \ [x]"
+    en: "section .data\nx: dd 0x01020304\nsection .text\n        mov byte [x], 0xFF\n        mov eax,\
+      \ [x]"
+base: 16
+solucion: 010203FF
+cifras: 8
+pistas:
+- es: ¿Qué byte está en la dirección de `x`?
+  en: Which byte is at the address of `x`?
+explicacion:
+  es: 'En la dirección de `x` está el menos significativo, 04: queda 0x010203FF. Ver [[orden-de-los-bytes]].'
+  en: 'The least significant one, 04, is at the address of `x`: 0x010203FF is left. See [[orden-de-los-bytes]].'

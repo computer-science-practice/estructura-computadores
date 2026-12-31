@@ -1,0 +1,42 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- partes-de-un-registro
+enunciado:
+  es: 'Deja en `dx` los dos bytes de `ax` intercambiados: con `ax` = 0x1234, `dx` = 0x3412.'
+  en: 'Leave in `dx` the two bytes of `ax` swapped: with `ax` = 0x1234, `dx` = 0x3412.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov dl, ah
+
+    mov dh, al
+
+    '
+  en: 'mov dl, ah
+
+    mov dh, al
+
+    '
+casos:
+- registros:
+    rax: 4660
+  espera:
+    registros:
+      dx: 13330
+- registros:
+    rax: 171
+  espera:
+    registros:
+      dx: 43776
+pistas:
+- es: Cada byte tiene su nombre.
+  en: Each byte has its name.
+explicacion:
+  es: El alto de uno es el bajo del otro. Ver [[partes-de-un-registro]].
+  en: The high one of one is the low one of the other. See [[partes-de-un-registro]].

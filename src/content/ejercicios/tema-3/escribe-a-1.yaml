@@ -1,0 +1,58 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- sumar-y-restar-en-registros
+enunciado:
+  es: Calcula `rax = 5 · rbx` solo con `mov` y `add`, en **cuatro** instrucciones como mucho.
+  en: Work out `rax = 5 · rbx` using only `mov` and `add`, in **four** instructions at most.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rbx
+
+    add rax, rax
+
+    add rax, rax
+
+    add rax, rbx
+
+    '
+  en: 'mov rax, rbx
+
+    add rax, rax
+
+    add rax, rax
+
+    add rax, rbx
+
+    '
+casos:
+- registros:
+    rbx: 3
+  espera:
+    registros:
+      rax: 15
+- registros:
+    rbx: -11
+  espera:
+    registros:
+      rax: -55
+maximo: 4
+sin:
+- imul
+- mul
+- lea
+- shl
+pistas:
+- es: Sumar un registro consigo mismo lo dobla.
+  en: Adding a register to itself doubles it.
+- es: 5 = 4 + 1.
+  en: 5 = 4 + 1.
+explicacion:
+  es: Dos veces el doble es 4 · `rbx`; falta sumarlo una vez más. Ver [[sumar-y-restar-en-registros]].
+  en: Doubling twice is 4 · `rbx`; add it once more. See [[sumar-y-restar-en-registros]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- una-memoria-por-instruccion
+enunciado:
+  es: ¿Por qué `mov [vidas], 3` no se traduce y `mov [vidas], al` sí?
+  en: Why is `mov [vidas], 3` not translated while `mov [vidas], al` is?
+opciones:
+- texto:
+    es: Porque `vidas` ya tiene un valor y no se puede cambiar
+    en: Because `vidas` already has a value and it cannot be changed
+  porque:
+    es: Las de `.data` se pueden cambiar.
+    en: Those in `.data` can be changed.
+- texto:
+    es: 'Porque el 3 tendría que escribirse en hexadecimal: `0x3`'
+    en: 'Because the 3 should be written in hexadecimal: `0x3`'
+  porque:
+    es: Da igual la base.
+    en: The base does not matter.
+- texto:
+    es: '`al` dice que es un byte; el 3 no dice cuántos bytes escribir'
+    en: '`al` says it is one byte; the 3 does not say how many bytes to write'
+  correcta: true
+  porque:
+    es: Hay que poner `byte`, `word`, `dword` o `qword`.
+    en: You have to write `byte`, `word`, `dword` or `qword`.
+- texto:
+    es: Porque no se puede guardar un número en memoria sin pasar por un registro
+    en: Because a number cannot be stored in memory without going through a register
+  porque:
+    es: Se puede, diciendo el tamaño.
+    en: It can, by stating the size.
+pistas:
+- es: ¿Un 3 cabe en un byte, en dos, en cuatro…?
+  en: Does a 3 fit in one byte, two, four…?
+explicacion:
+  es: Si ningún registro da el tamaño, se escribe. Ver [[una-memoria-por-instruccion]].
+  en: If no register gives the size, it is written. See [[una-memoria-por-instruccion]].

@@ -1,0 +1,9 @@
+nombre: { es: "Empezar y acabar un programa", en: "Starting and ending a program" }
+tipo: metodo
+definicion:
+  es: "Empieza en _start y acaba pidiéndolo al sistema: 60 en rax, el código de salida en rdi y syscall."
+  en: "It starts at _start and ends by asking the system: 60 in rax, the exit code in rdi and syscall."
+relacionados: [escribir-un-mensaje, ensamblar-y-enlazar]
+errores:
+  - es: "No acabar el programa: el procesador sigue ejecutando lo que haya detrás."
+    en: "Not ending the program: the processor goes on executing whatever comes after."
