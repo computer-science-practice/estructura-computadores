@@ -1,0 +1,12 @@
+nombre: { es: "Dirección efectiva", en: "Effective address" }
+tipo: definicion
+definicion:
+  es: "La dirección que sale de los corchetes: base + índice × escala + desplazamiento, con escala 1, 2, 4 u 8."
+  en: "The address that results from the brackets: base + index × scale + displacement, with scale 1, 2, 4 or 8."
+ejemplo:
+  es: "Con rbx = 0x1000 y rcx = 3, [rbx + rcx*4 + 8] es 0x1014."
+  en: "With rbx = 0x1000 and rcx = 3, [rbx + rcx*4 + 8] is 0x1014."
+relacionados: [modo-indexado, instruccion-lea]
+errores:
+  - es: "Usar una escala de 3 o de 16."
+    en: "Using a scale of 3 or 16."

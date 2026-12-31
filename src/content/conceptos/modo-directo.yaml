@@ -1,0 +1,6 @@
+nombre: { es: "Direccionamiento directo", en: "Direct addressing" }
+tipo: definicion
+definicion:
+  es: "La dirección es una etiqueta, quizá más un número: [puntos] o [puntos + 8]."
+  en: "The address is a label, perhaps plus a number: [puntos] or [puntos + 8]."
+relacionados: [modo-indirecto, leer-y-escribir-variables]

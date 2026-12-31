@@ -1,0 +1,40 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- modo-indexado
+enunciado:
+  es: Calcula `v[i] = v[i] + v[i + 1]` con un vector de `long`. `i` está en `rcx`.
+  en: Work out `v[i] = v[i] + v[i + 1]` with an array of `long`. `i` is in `rcx`.
+inicio:
+  es: "section .data\nv: dq 1, 10, 100, 1000\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dq 1, 10, 100, 1000\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dq 1, 10, 100, 1000\nsection .text\n        mov rax, [v + rcx*8 + 8]\n      \
+    \  add [v + rcx*8], rax\n"
+  en: "section .data\nv: dq 1, 10, 100, 1000\nsection .text\n        mov rax, [v + rcx*8 + 8]\n      \
+    \  add [v + rcx*8], rax\n"
+casos:
+- registros:
+    rcx: 0
+  espera:
+    datos:
+      v:
+      - 11
+      - 10
+      - 100
+      - 1000
+- registros:
+    rcx: 2
+  espera:
+    datos:
+      v:
+      - 1
+      - 10
+      - 1100
+      - 1000
+pistas:
+- es: El siguiente está a 8 bytes.
+  en: The next one is 8 bytes away.
+explicacion:
+  es: Se lee uno y se suma sobre el otro. Ver [[modo-indexado]].
+  en: One is read and added onto the other. See [[modo-indexado]].

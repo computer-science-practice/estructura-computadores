@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Completa `rax = 45 · rbx`.
+  en: Complete `rax = 45 · rbx`.
+codigo: 'lea rax, [rbx + rbx*<<8>>]
+
+  lea rax, [rax + rax*<<4>>]'
+c: a = 45 * b;
+casos:
+- registros:
+    rbx: 2
+  espera:
+    registros:
+      rax: 90
+- registros:
+    rbx: -3
+  espera:
+    registros:
+      rax: -135
+pistas:
+- es: 45 = 9 · 5.
+  en: 45 = 9 · 5.
+explicacion:
+  es: × 9 y × 5, en cualquier orden. Ver [[cuentas-con-lea]].
+  en: × 9 and × 5, in either order. See [[cuentas-con-lea]].

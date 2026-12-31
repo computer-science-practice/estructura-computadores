@@ -1,0 +1,31 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- modo-indirecto
+enunciado:
+  es: '`cabeza` guarda la dirección de un nodo: un `long` con el valor y, detrás, la dirección del siguiente.
+    Deja en `rax` el valor del **tercer** nodo.'
+  en: '`cabeza` holds the address of a node: a `long` with the value and, after it, the address of the
+    next one. Leave in `rax` the value of the **third** node.'
+inicio:
+  es: "section .data\nn1: dq 10, n2\nn2: dq 20, n3\nn3: dq 30, 0\ncabeza: dq n1\nsection .text\n     \
+    \   ; escribe aquí\n"
+  en: "section .data\nn1: dq 10, n2\nn2: dq 20, n3\nn3: dq 30, 0\ncabeza: dq n1\nsection .text\n     \
+    \   ; write here\n"
+solucion:
+  es: "section .data\nn1: dq 10, n2\nn2: dq 20, n3\nn3: dq 30, 0\ncabeza: dq n1\nsection .text\n     \
+    \   mov rbx, [cabeza]\n        mov rbx, [rbx + 8]\n        mov rbx, [rbx + 8]\n        mov rax, [rbx]\n"
+  en: "section .data\nn1: dq 10, n2\nn2: dq 20, n3\nn3: dq 30, 0\ncabeza: dq n1\nsection .text\n     \
+    \   mov rbx, [cabeza]\n        mov rbx, [rbx + 8]\n        mov rbx, [rbx + 8]\n        mov rax, [rbx]\n"
+casos:
+- espera:
+    registros:
+      rax: 30
+pistas:
+- es: El siguiente está 8 bytes después del valor.
+  en: The next one is 8 bytes after the value.
+- es: '`mov rbx, [rbx + 8]` es `p = p->sig;`.'
+  en: '`mov rbx, [rbx + 8]` is `p = p->next;`.'
+explicacion:
+  es: 'Es una lista enlazada: se avanza dos veces y se lee el valor. Ver [[modo-base-y-desplazamiento]].'
+  en: 'It is a linked list: move on twice and read the value. See [[modo-base-y-desplazamiento]].'

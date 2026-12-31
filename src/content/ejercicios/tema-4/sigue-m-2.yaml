@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- modo-indexado
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dw 3, 1, 4, 1, 5\nsection .text\n        mov rcx, 2\n        movzx eax, word\
+      \ [v + rcx*2]\n        movzx ecx, word [v + rax*2]\n        add eax, ecx"
+    en: "section .data\nv: dw 3, 1, 4, 1, 5\nsection .text\n        mov rcx, 2\n        movzx eax, word\
+      \ [v + rcx*2]\n        movzx ecx, word [v + rax*2]\n        add eax, ecx"
+base: 10
+solucion: '9'
+pistas:
+- es: El segundo acceso usa como índice lo que se acaba de leer.
+  en: The second access uses as its index what has just been read.
+explicacion:
+  es: '`v[2]` = 4 y `v[4]` = 5: suman 9. Ver [[modo-indexado]].'
+  en: '`v[2]` = 4 and `v[4]` = 5: they add up to 9. See [[modo-indexado]].'

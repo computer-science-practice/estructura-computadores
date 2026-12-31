@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-accesos
+enunciado:
+  es: '`rdi` = `p` (`short *`), `rsi` = `i`. Completa `p[i] = p[i] − p[0];`.'
+  en: '`rdi` = `p` (`short *`), `rsi` = `i`. Complete `p[i] = p[i] − p[0];`.'
+codigo: "section .data\nv: dw 3, 30, 300\nsection .text\n        mov rdi, v\n        mov <<ax>>, [rdi]\n\
+  \        <<sub>> [rdi + rsi*<<2>>], <<ax>>"
+c: p[i] = p[i] - p[0];
+casos:
+- registros:
+    rsi: 1
+  espera:
+    datos:
+      v:
+      - 3
+      - 27
+      - 300
+- registros:
+    rsi: 2
+  espera:
+    datos:
+      v:
+      - 3
+      - 30
+      - 297
+pistas:
+- es: Se puede restar directamente en memoria.
+  en: You can subtract directly in memory.
+explicacion:
+  es: Con el destino en memoria basta con leer `p[0]`. Ver [[traducir-accesos]].
+  en: With the destination in memory, reading `p[0]` is enough. See [[traducir-accesos]].

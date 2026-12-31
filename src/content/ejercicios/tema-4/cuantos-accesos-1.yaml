@@ -1,0 +1,33 @@
+tipo: numero
+dificultad: media
+conceptos:
+- instruccion-lea
+enunciado:
+  es: ¿Cuántas veces se **lee o escribe** la memoria de datos en este código?
+  en: How many times is data memory **read or written** in this code?
+figura:
+  codigo:
+    es: 'lea rbx, [v + 8]
+
+      mov rax, [rbx]
+
+      lea rcx, [rax + rax*2]
+
+      add [rbx], rcx'
+    en: 'lea rbx, [v + 8]
+
+      mov rax, [rbx]
+
+      lea rcx, [rax + rax*2]
+
+      add [rbx], rcx'
+base: 10
+solucion: '3'
+pistas:
+- es: '`lea` no cuenta.'
+  en: '`lea` does not count.'
+explicacion:
+  es: Un `mov` que lee y un `add` en memoria, que lee y escribe. Son tres accesos; los dos `lea` no van
+    a la memoria. Ver [[instruccion-lea]].
+  en: One `mov` that reads and one `add` in memory, which reads and writes. That is three accesses; the
+    two `lea` do not go to memory. See [[instruccion-lea]].

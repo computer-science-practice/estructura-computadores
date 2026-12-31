@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- intercambiar-con-xchg
+enunciado:
+  es: Completa el intercambio de `rax` y `rbx` con una instrucción.
+  en: Complete the swap of `rax` and `rbx` with one instruction.
+codigo: <<xchg>> rax, rbx
+casos:
+- registros:
+    rax: 1
+    rbx: 2
+  espera:
+    registros:
+      rax: 2
+      rbx: 1
+- registros:
+    rax: -6
+    rbx: 40
+  espera:
+    registros:
+      rax: 40
+      rbx: -6
+pistas:
+- es: Empieza por x.
+  en: It starts with x.
+explicacion:
+  es: No hace falta un tercer registro. Ver [[intercambiar-con-xchg]].
+  en: No third register is needed. See [[intercambiar-con-xchg]].

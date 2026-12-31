@@ -1,0 +1,41 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Calcula `rax = rbx + 4 · rcx + 10` con **una** instrucción.
+  en: Work out `rax = rbx + 4 · rcx + 10` with **one** instruction.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'lea rax, [rbx + rcx*4 + 10]
+
+    '
+  en: 'lea rax, [rbx + rcx*4 + 10]
+
+    '
+casos:
+- registros:
+    rbx: 1
+    rcx: 2
+  espera:
+    registros:
+      rax: 19
+- registros:
+    rbx: 100
+    rcx: -30
+  espera:
+    registros:
+      rax: -10
+maximo: 1
+pistas:
+- es: Tiene la forma de una dirección.
+  en: It has the shape of an address.
+explicacion:
+  es: Base, índice, escala y desplazamiento. Ver [[cuentas-con-lea]].
+  en: Base, index, scale and displacement. See [[cuentas-con-lea]].

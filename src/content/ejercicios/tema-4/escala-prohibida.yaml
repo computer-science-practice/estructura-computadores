@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: ¿Cuál de estas direcciones **no** existe en x86-64?
+  en: Which of these addresses does **not** exist in x86-64?
+opciones:
+- texto:
+    es: '`[rbx + rcx*6]`'
+    en: '`[rbx + rcx*6]`'
+  correcta: true
+  porque:
+    es: La escala solo puede ser 1, 2, 4 u 8.
+    en: The scale can only be 1, 2, 4 or 8.
+- texto:
+    es: '`[rbx + rcx*2]`'
+    en: '`[rbx + rcx*2]`'
+  porque:
+    es: Escala 2, de `short`.
+    en: Scale 2, for `short`.
+- texto:
+    es: '`[rbx + rcx]`'
+    en: '`[rbx + rcx]`'
+  porque:
+    es: Escala 1, de `char`.
+    en: Scale 1, for `char`.
+- texto:
+    es: '`[rcx*8 + 40]`'
+    en: '`[rcx*8 + 40]`'
+  porque:
+    es: Se puede quitar la base.
+    en: The base can be left out.
+pistas:
+- es: Las escalas son los tamaños de los datos.
+  en: The scales are the sizes of data.
+explicacion:
+  es: Ver [[direccion-efectiva]].
+  en: See [[direccion-efectiva]].

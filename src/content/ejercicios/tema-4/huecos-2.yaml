@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- modo-indexado
+enunciado:
+  es: Completa `a = v[i];`. El vector es de `int`, `i` está en `rcx` y `a`, en `eax`.
+  en: Complete `a = v[i];`. The array holds `int`, `i` is in `rcx` and `a`, in `eax`.
+codigo: "section .data\nv: dd 5, 10, 15, 20\nsection .text\n        mov eax, [v + <<rcx>>*<<4>>]"
+c: a = v[i];
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      eax: 5
+- registros:
+    rcx: 2
+  espera:
+    registros:
+      eax: 15
+- registros:
+    rcx: 3
+  espera:
+    registros:
+      eax: 20
+pistas:
+- es: Índice por tamaño del elemento.
+  en: Index times element size.
+explicacion:
+  es: 'Un `int` ocupa 4 bytes: escala 4. Ver [[modo-indexado]].'
+  en: 'An `int` takes 4 bytes: scale 4. See [[modo-indexado]].'

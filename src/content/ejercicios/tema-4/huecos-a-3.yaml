@@ -1,0 +1,51 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- ampliar-con-signo
+- indice-de-64-bits
+enunciado:
+  es: La ficha está en la casilla `pos` y se mueve `paso` casillas, que puede ser negativo. Completa.
+  en: The tile is on square `pos` and moves `paso` squares, which can be negative. Complete it.
+codigo: "section .data\ntablero: db '..........'\npos:  dd 4\npaso: db -3\nsection .text\n        <<movsx>>\
+  \ eax, byte [paso]\n        add <<eax>>, [pos]\n        mov [pos], eax\n        <<movsxd>> rax, eax\n\
+  \        mov <<byte>> [tablero + rax], '#'"
+c: 'pos = pos + paso;
+
+  tablero[pos] = ''#'';'
+casos:
+- espera:
+    datos:
+      pos: 1
+      tablero:
+      - 46
+      - 35
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+- datos:
+    paso: 5
+  espera:
+    datos:
+      pos: 9
+      tablero:
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 46
+      - 35
+pistas:
+- es: Todos los datos tienen signo.
+  en: All the data are signed.
+explicacion:
+  es: Un −3 mal ampliado daría la casilla 257. Ver [[ampliar-con-signo]].
+  en: A badly extended −3 would give square 257. See [[ampliar-con-signo]].

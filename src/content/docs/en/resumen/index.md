@@ -16,7 +16,7 @@ A condensed version of each topic, for revision.
 ## Programming in assembly
 
 3. [Registers, memory and the first program](tema-3/)
-4. Moving data: addressing modes
+4. [Moving data: addressing modes](tema-4/)
 5. Arithmetic and bitwise operations
 6. Decisions and loops
 7. Arrays, matrices and structures

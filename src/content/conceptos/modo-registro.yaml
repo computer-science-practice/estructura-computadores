@@ -1,0 +1,9 @@
+nombre: { es: "Direccionamiento de registro", en: "Register addressing" }
+tipo: definicion
+definicion:
+  es: "El operando está en un registro: no hay que ir a la memoria."
+  en: "The operand is in a register: there is no need to go to memory."
+ejemplo:
+  es: "mov rax, rbx."
+  en: "mov rax, rbx."
+relacionados: [modo-inmediato]

@@ -1,0 +1,28 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- ampliar-con-signo
+enunciado:
+  es: '`t` es un `short` con signo. Déjalo en `rax`, ampliado a 64 bits.'
+  en: '`t` is a signed `short`. Leave it in `rax`, extended to 64 bits.'
+inicio:
+  es: "section .data\nt: dw -40\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt: dw -40\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt: dw -40\nsection .text\n        movsx rax, word [t]\n"
+  en: "section .data\nt: dw -40\nsection .text\n        movsx rax, word [t]\n"
+casos:
+- espera:
+    registros:
+      rax: -40
+- datos:
+    t: 1200
+  espera:
+    registros:
+      rax: 1200
+pistas:
+- es: Di el tamaño del origen.
+  en: Give the size of the source.
+explicacion:
+  es: Se repite el bit de signo. Ver [[ampliar-con-signo]].
+  en: The sign bit is repeated. See [[ampliar-con-signo]].

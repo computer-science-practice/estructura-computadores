@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- modo-indirecto
+enunciado:
+  es: Completa el intercambio de lo que señalan `p` (`rdi`) y `q` (`rsi`), dos `int *`.
+  en: Complete the swap of what `p` (`rdi`) and `q` (`rsi`) point to, two `int *`.
+codigo: "section .data\na: dd 7\nb: dd 8\nsection .text\n        mov rdi, a\n        mov rsi, b\n    \
+  \    mov eax, <<[rdi]>>\n        mov ecx, <<[rsi]>>\n        mov [rdi], <<ecx>>\n        mov [rsi],\
+  \ <<eax>>"
+c: 't = *p;
+
+  *p = *q;
+
+  *q = t;'
+casos:
+- datos:
+    a: 7
+    b: 8
+  espera:
+    datos:
+      a: 8
+      b: 7
+- datos:
+    a: -1
+    b: 90
+  espera:
+    datos:
+      a: 90
+      b: -1
+pistas:
+- es: Lee los dos antes de escribir.
+  en: Read both before writing.
+explicacion:
+  es: Se cruzan los registros al escribir. Ver [[modo-indirecto]].
+  en: The registers are crossed when writing. See [[modo-indirecto]].

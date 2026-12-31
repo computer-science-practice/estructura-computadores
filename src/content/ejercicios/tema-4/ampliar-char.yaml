@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ampliar-sin-signo
+enunciado:
+  es: En `vidas` hay un `unsigned char`. ¿Cómo se lee en `eax`?
+  en: '`vidas` holds an `unsigned char`. How is it read into `eax`?'
+opciones:
+- texto:
+    es: '`mov eax, byte [vidas]`'
+    en: '`mov eax, byte [vidas]`'
+  porque:
+    es: 'Los tamaños no coinciden: no se traduce.'
+    en: 'The sizes do not match: it is not translated.'
+- texto:
+    es: '`movzx eax, byte [vidas]`'
+    en: '`movzx eax, byte [vidas]`'
+  correcta: true
+  porque:
+    es: Lee un byte y rellena con ceros.
+    en: It reads one byte and fills with zeros.
+- texto:
+    es: '`mov eax, [vidas]`'
+    en: '`mov eax, [vidas]`'
+  porque:
+    es: 'Lee 4 bytes: el dato y tres vecinos.'
+    en: 'It reads 4 bytes: the data and three neighbours.'
+- texto:
+    es: '`movsx eax, byte [vidas]`'
+    en: '`movsx eax, byte [vidas]`'
+  porque:
+    es: 'Repetiría el signo: 200 pasaría a ser −56.'
+    en: 'It would repeat the sign: 200 would become −56.'
+pistas:
+- es: Hay que pasar de 8 a 32 bits sin signo.
+  en: You have to go from 8 to 32 bits, unsigned.
+explicacion:
+  es: La Z es de *zero*. Ver [[ampliar-sin-signo]].
+  en: The Z stands for *zero*. See [[ampliar-sin-signo]].

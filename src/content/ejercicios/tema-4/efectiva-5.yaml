@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rbx` = 0x402010 y `rsi` = 7, ¿qué dirección es `[rbx + rsi*2 + 6]`? En hexadecimal.
+  en: With `rbx` = 0x402010 and `rsi` = 7, which address is `[rbx + rsi*2 + 6]`? In hexadecimal.
+base: 16
+solucion: '402024'
+pistas:
+- es: Calcula en decimal lo que se suma y pásalo a hexadecimal.
+  en: Work out in decimal what is added and convert it to hexadecimal.
+explicacion:
+  es: 'Se suma 14 + 6 = 20 = 0x14: queda 0x402024. Ver [[direccion-efectiva]].'
+  en: '14 + 6 = 20 = 0x14 is added: 0x402024 is left. See [[direccion-efectiva]].'

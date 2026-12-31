@@ -18,3 +18,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 ## Programming in assembly
 
 3. [Registers, memory and the first program](tema-3/) · [exam](tema-3/examen/)
+4. [Moving data: addressing modes](tema-4/) · [exam](tema-4/examen/)

@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- modo-indirecto
+enunciado:
+  es: Completa `a = *p;`, con `p` en `rbx` y `a` en `rax`. Los datos son `long`.
+  en: Complete `a = *p;`, with `p` in `rbx` and `a` in `rax`. The data are `long`.
+codigo: "section .data\nx: dq 64\nsection .text\n        mov rbx, <<x>>\n        mov rax, <<[rbx]|qword\
+  \ [rbx]>>"
+c: 'p = &x;
+
+  a = *p;'
+casos:
+- espera:
+    registros:
+      rax: 64
+- datos:
+    x: -9
+  espera:
+    registros:
+      rax: -9
+pistas:
+- es: La dirección, sin corchetes; el contenido, con ellos.
+  en: The address without brackets; the contents with them.
+explicacion:
+  es: '`&x` es `x` sin corchetes, y `*p`, `[rbx]`. Ver [[modo-indirecto]].'
+  en: '`&x` is `x` without brackets, and `*p`, `[rbx]`. See [[modo-indirecto]].'

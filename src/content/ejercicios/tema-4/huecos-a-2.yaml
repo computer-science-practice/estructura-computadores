@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+- instruccion-lea
+enunciado:
+  es: '`v` es de `long` e `i` está en `rcx`. Completa `a = &v[2 * i + 1];`, doblando antes el índice (la
+    escala máxima es 8).'
+  en: '`v` holds `long` and `i` is in `rcx`. Complete `a = &v[2 * i + 1];`, doubling the index first (the
+    maximum scale is 8).'
+codigo: "section .data\nv: dq 0, 11, 22, 33, 44, 55\nsection .text\n        lea rcx, [rcx + <<rcx>>]\n\
+  \        <<lea>> rax, [v + rcx*<<8>> + <<8>>]\n        mov rax, [rax]"
+c: 'a = &v[2 * i + 1];
+
+  a = *a;'
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      rax: 11
+- registros:
+    rcx: 2
+  espera:
+    registros:
+      rax: 55
+pistas:
+- es: El "+ 1" son 8 bytes.
+  en: The "+ 1" is 8 bytes.
+explicacion:
+  es: Con escala 16 sería una sola instrucción, pero no existe. Ver [[direccion-efectiva]].
+  en: With scale 16 it would be a single instruction, but it does not exist. See [[direccion-efectiva]].

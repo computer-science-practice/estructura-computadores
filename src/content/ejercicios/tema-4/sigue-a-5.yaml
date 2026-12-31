@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- indice-de-64-bits
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 5, 6, 7, 8\nsection .text\n        mov rcx, 0xF00000002\n        mov ecx,\
+      \ ecx\n        mov eax, [v + rcx*4]\n        lea rcx, [rcx + rax]\n        mov eax, [v + rcx*4 -\
+      \ 32]"
+    en: "section .data\nv: dd 5, 6, 7, 8\nsection .text\n        mov rcx, 0xF00000002\n        mov ecx,\
+      \ ecx\n        mov eax, [v + rcx*4]\n        lea rcx, [rcx + rax]\n        mov eax, [v + rcx*4 -\
+      \ 32]"
+base: 10
+solucion: '6'
+pistas:
+- es: ¿Qué deja `mov ecx, ecx` en la mitad alta?
+  en: What does `mov ecx, ecx` leave in the high half?
+explicacion:
+  es: '`rcx` = 2, `eax` = 7, y el índice 9 menos 8 elementos es `v[1]` = 6. Ver [[indice-de-64-bits]].'
+  en: '`rcx` = 2, `eax` = 7, and index 9 minus 8 elements is `v[1]` = 6. See [[indice-de-64-bits]].'

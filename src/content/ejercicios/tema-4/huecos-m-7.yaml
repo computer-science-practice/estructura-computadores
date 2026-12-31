@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- modo-relativo
+enunciado:
+  es: Completa el acceso relativo al contador de programa.
+  en: Complete the program-counter-relative access.
+codigo: "section .data\nnivel: dq 6\nsection .text\n        mov rax, [<<rel>> nivel]\n        lea rbx,\
+  \ [rel <<nivel>>]\n        add [<<rbx>>], rax"
+casos:
+- datos:
+    nivel: 6
+  espera:
+    datos:
+      nivel: 12
+- datos:
+    nivel: 11
+  espera:
+    datos:
+      nivel: 22
+pistas:
+- es: La palabra es la abreviatura de "relativo".
+  en: The word is short for "relative".
+explicacion:
+  es: '`lea` con `rel` es la forma habitual de tomar una dirección. Ver [[modo-relativo]].'
+  en: '`lea` with `rel` is the usual way of taking an address. See [[modo-relativo]].'

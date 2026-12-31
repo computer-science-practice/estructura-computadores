@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-accesos
+enunciado:
+  es: '`p` es un `long *` en `rbx`. Completa el desplazamiento de cada acceso, en decimal.'
+  en: '`p` is a `long *` in `rbx`. Complete the displacement of each access, in decimal.'
+columnas:
+- es: En C
+  en: In C
+- '`[rbx + …]`'
+filas:
+- - '`p[1]`'
+  - ?8
+- - '`p[4]`'
+  - ?32
+- - '`*(p + 6)`'
+  - ?48
+- - '`p[-1]`'
+  - ?-8
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`*(p + 6)` es lo mismo que `p[6]`.'
+  en: '`*(p + 6)` is the same as `p[6]`.'
+explicacion:
+  es: Índice por 8 bytes, también si es negativo. Ver [[traducir-accesos]].
+  en: Index times 8 bytes, even when negative. See [[traducir-accesos]].

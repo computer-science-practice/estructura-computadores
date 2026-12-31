@@ -1,0 +1,34 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- indice-de-64-bits
+enunciado:
+  es: Deja en `eax` el valor de `v[v[0]]`. `v` es un vector de `int`.
+  en: Leave in `eax` the value of `v[v[0]]`. `v` is an array of `int`.
+inicio:
+  es: "section .data\nv: dd 2, 40, 60, 80\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 2, 40, 60, 80\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 2, 40, 60, 80\nsection .text\n        movsxd rcx, dword [v]\n        mov eax,\
+    \ [v + rcx*4]\n"
+  en: "section .data\nv: dd 2, 40, 60, 80\nsection .text\n        movsxd rcx, dword [v]\n        mov eax,\
+    \ [v + rcx*4]\n"
+casos:
+- espera:
+    registros:
+      eax: 60
+- datos:
+    v:
+    - 3
+    - 1
+    - 1
+    - 8
+  espera:
+    registros:
+      eax: 8
+pistas:
+- es: Lee el índice, amplíalo y úsalo.
+  en: Read the index, extend it and use it.
+explicacion:
+  es: '`movsxd` puede leer directamente de memoria. Ver [[indice-de-64-bits]].'
+  en: '`movsxd` can read directly from memory. See [[indice-de-64-bits]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-indexado
+enunciado:
+  es: ¿Con qué modo se da el **origen** de `mov edx, [rbx + rsi*4]`?
+  en: Which mode gives the **source** of `mov edx, [rbx + rsi*4]`?
+opciones:
+- texto:
+    es: Directo
+    en: Direct
+  porque:
+    es: Sería una etiqueta entre corchetes.
+    en: It would be a label between brackets.
+- texto:
+    es: Inmediato
+    en: Immediate
+  porque:
+    es: Sería un número escrito en la instrucción.
+    en: It would be a number written in the instruction.
+- texto:
+    es: Registro
+    en: Register
+  porque:
+    es: Sería un registro sin corchetes.
+    en: It would be a register without brackets.
+- texto:
+    es: Indexado
+    en: Indexed
+  correcta: true
+  porque:
+    es: Es justo lo que se ve en el segundo operando.
+    en: It is exactly what the second operand shows.
+pistas:
+- es: Mira solo el operando de la derecha.
+  en: Look only at the operand on the right.
+explicacion:
+  es: Ver [[modo-indexado]].
+  en: See [[modo-indexado]].

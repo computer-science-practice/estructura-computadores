@@ -1,0 +1,9 @@
+nombre: { es: "Direccionamiento inmediato", en: "Immediate addressing" }
+tipo: definicion
+definicion:
+  es: "El operando es un número escrito en la propia instrucción, de 32 bits con signo como mucho (64 solo en mov a un registro)."
+  en: "The operand is a number written in the instruction itself, of at most 32 bits with sign (64 only in mov to a register)."
+ejemplo:
+  es: "mov rax, 25."
+  en: "mov rax, 25."
+relacionados: [modo-registro, direccion-efectiva]

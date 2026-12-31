@@ -1,0 +1,40 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- modo-indirecto
+- avanzar-un-puntero
+enunciado:
+  es: '`p` está en una variable de memoria. Completa `*p = *p + 1; p++;` (es un `int *`).'
+  en: '`p` is in a memory variable. Complete `*p = *p + 1; p++;` (it is an `int *`).'
+codigo: "section .data\nv: dd 50, 60\np: dq v\nsection .text\n        mov rbx, <<[p]>>\n        add <<dword>>\
+  \ [rbx], 1\n        add <<qword>> [p], <<4>>\n        mov rbx, [p]\n        mov eax, [rbx]"
+c: '*p = *p + 1;
+
+  p++;
+
+  a = *p;'
+casos:
+- espera:
+    datos:
+      v:
+      - 51
+      - 60
+    registros:
+      eax: 60
+- datos:
+    v:
+    - -1
+    - 8
+  espera:
+    datos:
+      v:
+      - 0
+      - 8
+    registros:
+      eax: 8
+pistas:
+- es: El `int` ocupa 4 bytes, pero el puntero, 8.
+  en: The `int` takes 4 bytes, but the pointer, 8.
+explicacion:
+  es: Un puntero es un dato de 8 bytes, y avanza 4. Ver [[avanzar-un-puntero]].
+  en: A pointer is 8 bytes of data, and it moves on by 4. See [[avanzar-un-puntero]].

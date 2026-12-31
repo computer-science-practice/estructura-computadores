@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- modo-inmediato
+enunciado:
+  es: Completa la suma de un número que no cabe en 32 bits.
+  en: Complete the addition of a number that does not fit in 32 bits.
+codigo: 'mov <<rcx>>, 10000000000
+
+  add rax, <<rcx>>'
+c: a = a + 10000000000;
+casos:
+- registros:
+    rax: 5
+  espera:
+    registros:
+      rax: 10000000005
+- registros:
+    rax: -1
+  espera:
+    registros:
+      rax: 9999999999
+pistas:
+- es: Pasa por un registro de 64 bits.
+  en: Go through a 64-bit register.
+explicacion:
+  es: Solo `mov` a un registro admite 64 bits. Ver [[modo-inmediato]].
+  en: Only `mov` to a register accepts 64 bits. See [[modo-inmediato]].

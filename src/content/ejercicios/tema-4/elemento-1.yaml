@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- modo-indexado
+enunciado:
+  es: Un vector de `long` empieza en 0x402040. ¿Qué índice tiene el elemento de la dirección 0x4020B8?
+  en: An array of `long` starts at 0x402040. What is the index of the element at address 0x4020B8?
+base: 10
+solucion: '15'
+pistas:
+- es: Resta el principio y divide.
+  en: Subtract the start and divide.
+explicacion:
+  es: 0x78 = 120 bytes; 120 ÷ 8 = 15. Ver [[modo-indexado]].
+  en: 0x78 = 120 bytes; 120 ÷ 8 = 15. See [[modo-indexado]].

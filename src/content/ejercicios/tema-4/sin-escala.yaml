@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-indexado
+enunciado:
+  es: Con `v` de `int` y `rcx` = 1, alguien escribe `mov eax, [v + rcx]`. ¿Qué lee?
+  en: With `v` holding `int` and `rcx` = 1, someone writes `mov eax, [v + rcx]`. What does it read?
+opciones:
+- texto:
+    es: Bytes de `v[0]` y de `v[1]`
+    en: Bytes of `v[0]` and `v[1]`
+  correcta: true
+  porque:
+    es: 'Tres de uno y uno de otro: empieza un byte más allá.'
+    en: 'Three of one and one of the other: it starts one byte further on.'
+- texto:
+    es: '`v[0]`, el primer elemento'
+    en: '`v[0]`, the first element'
+  porque:
+    es: Eso es `[v]`.
+    en: That is `[v]`.
+- texto:
+    es: '`v[1]`, el segundo elemento'
+    en: '`v[1]`, the second element'
+  porque:
+    es: Para eso falta la escala, 4.
+    en: That needs the scale, 4.
+- texto:
+    es: 'Nada: no se traduce'
+    en: 'Nothing: it is not translated'
+  porque:
+    es: Es una dirección correcta, con escala 1.
+    en: It is a correct address, with scale 1.
+pistas:
+- es: El índice está sumando bytes.
+  en: The index is adding bytes.
+explicacion:
+  es: 'El ensamblador no sabe de qué es `v`: la escala la pones tú. Ver [[modo-indexado]].'
+  en: 'The assembler does not know what `v` holds: you provide the scale. See [[modo-indexado]].'

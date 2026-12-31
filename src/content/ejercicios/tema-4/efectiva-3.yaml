@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rbx` = 0x3000 y `rcx` = 5, ¿qué dirección es `[rbx + rcx*4 + 4]`? En hexadecimal.
+  en: With `rbx` = 0x3000 and `rcx` = 5, which address is `[rbx + rcx*4 + 4]`? In hexadecimal.
+base: 16
+solucion: '3018'
+pistas:
+- es: 'Haz la cuenta de los corchetes: la multiplicación primero.'
+  en: 'Do the sum in the brackets: the multiplication first.'
+explicacion:
+  es: Sale 0x3018. Ver [[direccion-efectiva]].
+  en: It gives 0x3018. See [[direccion-efectiva]].

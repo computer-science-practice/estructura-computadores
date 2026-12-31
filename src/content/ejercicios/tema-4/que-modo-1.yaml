@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-indirecto
+enunciado:
+  es: ¿Con qué modo se da el **origen** de `mov rax, [rbx]`?
+  en: Which mode gives the **source** of `mov rax, [rbx]`?
+opciones:
+- texto:
+    es: Directo
+    en: Direct
+  porque:
+    es: Sería una etiqueta entre corchetes.
+    en: It would be a label between brackets.
+- texto:
+    es: Inmediato
+    en: Immediate
+  porque:
+    es: Sería un número escrito en la instrucción.
+    en: It would be a number written in the instruction.
+- texto:
+    es: Indexado
+    en: Indexed
+  porque:
+    es: Tendría un índice con su escala.
+    en: It would have an index with its scale.
+- texto:
+    es: Indirecto
+    en: Indirect
+  correcta: true
+  porque:
+    es: Es justo lo que se ve en el segundo operando.
+    en: It is exactly what the second operand shows.
+pistas:
+- es: Mira solo el operando de la derecha.
+  en: Look only at the operand on the right.
+explicacion:
+  es: Ver [[modo-indirecto]].
+  en: See [[modo-indirecto]].

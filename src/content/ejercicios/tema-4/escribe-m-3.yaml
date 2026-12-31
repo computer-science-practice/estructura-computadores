@@ -1,0 +1,31 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- ampliar-con-signo
+enunciado:
+  es: Suma a `total`, que es un `long`, la temperatura `t`, que es un `signed char`.
+  en: Add to `total`, which is a `long`, the temperature `t`, which is a `signed char`.
+inicio:
+  es: "section .data\nt:     db -7\ntotal: dq 100\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt:     db -7\ntotal: dq 100\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt:     db -7\ntotal: dq 100\nsection .text\n        movsx rax, byte [t]\n      \
+    \  add [total], rax\n"
+  en: "section .data\nt:     db -7\ntotal: dq 100\nsection .text\n        movsx rax, byte [t]\n      \
+    \  add [total], rax\n"
+casos:
+- espera:
+    datos:
+      total: 93
+- datos:
+    t: 30
+    total: -50
+  espera:
+    datos:
+      total: -20
+pistas:
+- es: Primero amplía y después suma.
+  en: Extend first and then add.
+explicacion:
+  es: Sin repetir el signo se sumarían 249. Ver [[ampliar-con-signo]].
+  en: Without repeating the sign, 249 would be added. See [[ampliar-con-signo]].

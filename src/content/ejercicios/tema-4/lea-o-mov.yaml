@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- instruccion-lea
+enunciado:
+  es: Con `rbx` señalando un vector de `int`, ¿qué diferencia hay entre `lea rax, [rbx + 12]` y `mov eax,
+    [rbx + 12]`?
+  en: With `rbx` pointing to an array of `int`, what is the difference between `lea rax, [rbx + 12]` and
+    `mov eax, [rbx + 12]`?
+opciones:
+- texto:
+    es: Ninguna, salvo el tamaño del registro
+    en: None, except the size of the register
+  porque:
+    es: '`lea` no lee la memoria.'
+    en: '`lea` does not read memory.'
+- texto:
+    es: La primera da `v[12]` y la segunda, `v[3]`
+    en: The first gives `v[12]` and the second, `v[3]`
+  porque:
+    es: 12 son bytes en las dos.
+    en: 12 is bytes in both.
+- texto:
+    es: La primera da `&v[3]` y la segunda, `v[3]`
+    en: The first gives `&v[3]` and the second, `v[3]`
+  correcta: true
+  porque:
+    es: Una calcula la dirección y la otra lee en ella.
+    en: One works out the address and the other reads at it.
+- texto:
+    es: La primera da `v[3]` y la segunda, `&v[3]`
+    en: The first gives `v[3]` and the second, `&v[3]`
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Cuál de las dos va a la memoria?
+  en: Which of the two goes to memory?
+explicacion:
+  es: Ver [[instruccion-lea]].
+  en: See [[instruccion-lea]].

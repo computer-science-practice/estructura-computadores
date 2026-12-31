@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-registro
+enunciado:
+  es: Un bucle usa un millón de veces la variable `paso`, que no cambia. ¿Qué conviene?
+  en: A loop uses the variable `paso`, which does not change, a million times. What is best?
+opciones:
+- texto:
+    es: Leerla de la memoria en cada vuelta
+    en: Reading it from memory each time round
+  porque:
+    es: Son un millón de lecturas de más.
+    en: That is a million unnecessary reads.
+- texto:
+    es: Copiarla en otra variable
+    en: Copying it into another variable
+  porque:
+    es: Las dos están en memoria.
+    en: Both are in memory.
+- texto:
+    es: Leerla una vez y tenerla en un registro
+    en: Reading it once and keeping it in a register
+  correcta: true
+  porque:
+    es: Un registro no necesita ir a la memoria.
+    en: A register does not need to go to memory.
+- texto:
+    es: Tener su dirección en un registro
+    en: Keeping its address in a register
+  porque:
+    es: Seguiría leyendo la memoria en cada vuelta.
+    en: It would still read memory each time round.
+pistas:
+- es: ¿Qué operandos no pasan por la memoria?
+  en: Which operands do not go through memory?
+explicacion:
+  es: Ver [[modo-registro]].
+  en: See [[modo-registro]].

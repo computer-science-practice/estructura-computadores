@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- ampliar-sin-signo
+- ampliar-con-signo
+enunciado:
+  es: Todos los registros empiezan a 0. Completa lo que hay después de cada instrucción, en hexadecimal.
+  en: All registers start at 0. Complete what is there after each instruction, in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rcx`'
+- '`rdx`'
+filas:
+- - 1. `mov bl, 0x9C`
+  - ?0x0
+  - ?0x0
+  - ?0x0
+- - 2. `movzx eax, bl`
+  - ?0x9C
+  - ?0x0
+  - ?0x0
+- - 3. `movsx ecx, bl`
+  - ?0x9C
+  - ?0xFFFFFF9C
+  - ?0x0
+- - 4. `movsxd rdx, ecx`
+  - ?0x9C
+  - ?0xFFFFFF9C
+  - ?0xFFFFFFFFFFFFFF9C
+- - 5. `mov ebx, ecx`
+  - ?0x9C
+  - ?0xFFFFFF9C
+  - ?0xFFFFFFFFFFFFFF9C
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: 0x9C empieza por 1 en binario.
+  en: 0x9C starts with 1 in binary.
+explicacion:
+  es: Escribir en `ecx` borra la mitad alta de `rcx`; `movsxd` la rellena con el signo. Ver [[ampliar-con-signo]].
+  en: Writing to `ecx` clears the high half of `rcx`; `movsxd` fills it with the sign. See [[ampliar-con-signo]].

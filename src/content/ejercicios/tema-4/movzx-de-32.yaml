@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ampliar-sin-signo
+enunciado:
+  es: ¿Cómo se amplía sin signo de `ecx` a `rax`?
+  en: How do you extend `ecx` to `rax` as unsigned?
+opciones:
+- texto:
+    es: '`movsxd rax, ecx`'
+    en: '`movsxd rax, ecx`'
+  porque:
+    es: 'Repite el signo: valdría solo si es positivo.'
+    en: 'It repeats the sign: it would only do if positive.'
+- texto:
+    es: '`movzx rax, ecx`'
+    en: '`movzx rax, ecx`'
+  porque:
+    es: 'No existe: `movzx` es para 8 y 16 bits.'
+    en: 'It does not exist: `movzx` is for 8 and 16 bits.'
+- texto:
+    es: '`mov rax, ecx`'
+    en: '`mov rax, ecx`'
+  porque:
+    es: Los tamaños no coinciden.
+    en: The sizes do not match.
+- texto:
+    es: '`mov eax, ecx`'
+    en: '`mov eax, ecx`'
+  correcta: true
+  porque:
+    es: Escribir en 32 bits ya pone a cero los altos.
+    en: Writing 32 bits already sets the high ones to zero.
+pistas:
+- es: Recuerda qué pasa al escribir en `eax`.
+  en: Remember what happens when writing to `eax`.
+explicacion:
+  es: Ver [[ampliar-sin-signo]].
+  en: See [[ampliar-sin-signo]].

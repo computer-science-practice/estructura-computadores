@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- modo-indirecto
+enunciado:
+  es: ¿Qué número queda en `b` al final? En decimal, con signo.
+  en: What number is left in `b` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\na: dq 4\nb: dq 9\nsection .text\n        mov rbx, a\n        mov rcx, b\n    \
+      \    mov rax, [rbx]\n        add [rcx], rax\n        mov rbx, rcx\n        add qword [rbx], 1"
+    en: "section .data\na: dq 4\nb: dq 9\nsection .text\n        mov rbx, a\n        mov rcx, b\n    \
+      \    mov rax, [rbx]\n        add [rcx], rax\n        mov rbx, rcx\n        add qword [rbx], 1"
+base: 10
+solucion: '14'
+pistas:
+- es: Apunta a qué variable señala cada registro.
+  en: Write down which variable each register points to.
+explicacion:
+  es: '`rcx` señala `b`: 9 + 4 = 13. Después `rbx` también, y queda 14. Ver [[modo-indirecto]].'
+  en: '`rcx` points to `b`: 9 + 4 = 13. Then so does `rbx`, and 14 is left. See [[modo-indirecto]].'

@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instruccion-lea
+enunciado:
+  es: ¿Verdadero o falso? `lea rax, [rbx]` lee la memoria en la dirección que hay en `rbx`.
+  en: True or false? `lea rax, [rbx]` reads memory at the address in `rbx`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué guarda `lea`?
+  en: What does `lea` store?
+explicacion:
+  es: 'Solo calcula la dirección: aquí es lo mismo que `mov rax, rbx`. Ver [[instruccion-lea]].'
+  en: 'It only works out the address: here it is the same as `mov rax, rbx`. See [[instruccion-lea]].'

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- modo-indexado
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 7, 14, 21, 28\nsection .text\n        mov rcx, 3\n        mov eax, [v +\
+      \ rcx*4]"
+    en: "section .data\nv: dd 7, 14, 21, 28\nsection .text\n        mov rcx, 3\n        mov eax, [v +\
+      \ rcx*4]"
+base: 10
+solucion: '28'
+pistas:
+- es: El primero es el elemento 0.
+  en: The first one is element 0.
+explicacion:
+  es: '`v[3]` = 28. Ver [[modo-indexado]].'
+  en: '`v[3]` = 28. See [[modo-indexado]].'

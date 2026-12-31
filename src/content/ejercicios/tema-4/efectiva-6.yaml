@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rax` = 0x5000 y `rdx` = −2, ¿qué dirección es `[rax + rdx*4]`? En hexadecimal.
+  en: With `rax` = 0x5000 and `rdx` = −2, which address is `[rax + rdx*4]`? In hexadecimal.
+base: 16
+solucion: 4FF8
+pistas:
+- es: Calcula en decimal lo que se suma y pásalo a hexadecimal.
+  en: Work out in decimal what is added and convert it to hexadecimal.
+explicacion:
+  es: 'Se suma −8: queda 0x4FF8. Ver [[direccion-efectiva]].'
+  en: '−8 is added: 0x4FF8 is left. See [[direccion-efectiva]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modo-inmediato
+enunciado:
+  es: ¿Por qué no existe `mov 5, rax`?
+  en: Why does `mov 5, rax` not exist?
+opciones:
+- texto:
+    es: Porque 5 es de otro tamaño
+    en: Because 5 has another size
+  porque:
+    es: Un 5 cabe en cualquier tamaño.
+    en: A 5 fits in any size.
+- texto:
+    es: Un número no es un sitio donde guardar
+    en: A number is not a place to store things
+  correcta: true
+  porque:
+    es: El destino tiene que ser un registro o la memoria.
+    en: The destination must be a register or memory.
+- texto:
+    es: Porque se escribe `mov [5], rax`
+    en: Because it is written `mov [5], rax`
+  porque:
+    es: Eso guarda en la dirección 5, que es otra cosa.
+    en: That stores at address 5, which is another thing.
+- texto:
+    es: Porque falta escribir `qword`
+    en: Because `qword` is missing
+  porque:
+    es: El tamaño lo da `rax`.
+    en: The size is given by `rax`.
+pistas:
+- es: ¿Tendría sentido `5 = a;` en C?
+  en: Would `5 = a;` make sense in C?
+explicacion:
+  es: Ver [[modo-inmediato]].
+  en: See [[modo-inmediato]].

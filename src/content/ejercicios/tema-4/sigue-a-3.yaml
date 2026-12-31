@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: ¿Qué queda en `ax` al final? En hexadecimal, con 4 cifras.
+  en: What is left in `ax` at the end? In hexadecimal, with 4 digits.
+figura:
+  codigo:
+    es: "section .data\nv: db 1, 2, 3, 4, 5, 6, 7, 8\nsection .text\n        mov rbx, v\n        mov rcx,\
+      \ 1\n        mov ax, [rbx + rcx*4 + 1]"
+    en: "section .data\nv: db 1, 2, 3, 4, 5, 6, 7, 8\nsection .text\n        mov rbx, v\n        mov rcx,\
+      \ 1\n        mov ax, [rbx + rcx*4 + 1]"
+base: 16
+solucion: '0706'
+cifras: 4
+pistas:
+- es: ¿Desde qué byte se lee, y cuántos?
+  en: From which byte does it read, and how many?
+explicacion:
+  es: 'Los bytes 5 y 6 del vector, que valen 06 y 07: se leen como 0x0706. Ver [[orden-de-los-bytes]].'
+  en: 'Bytes 5 and 6 of the array, which hold 06 and 07: they are read as 0x0706. See [[orden-de-los-bytes]].'

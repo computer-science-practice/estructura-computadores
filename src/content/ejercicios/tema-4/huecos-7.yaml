@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Completa con una sola instrucción `rax = 9 · rbx`.
+  en: Complete `rax = 9 · rbx` with a single instruction.
+codigo: lea rax, [rbx + <<rbx>>*<<8>>]
+c: a = 9 * b;
+casos:
+- registros:
+    rbx: 3
+  espera:
+    registros:
+      rax: 27
+- registros:
+    rbx: -7
+  espera:
+    registros:
+      rax: -63
+pistas:
+- es: 9 = 1 + 8.
+  en: 9 = 1 + 8.
+explicacion:
+  es: Base más ocho veces ella misma. Ver [[cuentas-con-lea]].
+  en: Base plus eight times itself. See [[cuentas-con-lea]].

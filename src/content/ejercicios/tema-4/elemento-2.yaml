@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- modo-indexado
+enunciado:
+  es: '`&v[3]` = 0x7F0C y `&v[11]` = 0x7F2C. ¿Cuántos bytes ocupa cada elemento?'
+  en: '`&v[3]` = 0x7F0C and `&v[11]` = 0x7F2C. How many bytes does each element take?'
+base: 10
+solucion: '4'
+pistas:
+- es: Hay ocho elementos entre las dos direcciones.
+  en: There are eight elements between the two addresses.
+explicacion:
+  es: '0x20 = 32 bytes entre 8 elementos: 4. Ver [[modo-indexado]].'
+  en: '0x20 = 32 bytes over 8 elements: 4. See [[modo-indexado]].'

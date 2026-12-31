@@ -1,0 +1,37 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- ampliar-sin-signo
+- ampliar-con-signo
+enunciado:
+  es: 'Calcula `total = a + b + c`: `a` es un `unsigned char`, `b` un `signed short`, `c` un `int` y `total`
+    un `long`.'
+  en: 'Work out `total = a + b + c`: `a` is an `unsigned char`, `b` a `signed short`, `c` an `int` and
+    `total` a `long`.'
+inicio:
+  es: "section .data\na: db 250\nb: dw -300\nc: dd -7\ntotal: dq 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\na: db 250\nb: dw -300\nc: dd -7\ntotal: dq 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\na: db 250\nb: dw -300\nc: dd -7\ntotal: dq 0\nsection .text\n        movzx eax,\
+    \ byte [a]\n        movsx rcx, word [b]\n        add rax, rcx\n        movsxd rcx, dword [c]\n   \
+    \     add rax, rcx\n        mov [total], rax\n"
+  en: "section .data\na: db 250\nb: dw -300\nc: dd -7\ntotal: dq 0\nsection .text\n        movzx eax,\
+    \ byte [a]\n        movsx rcx, word [b]\n        add rax, rcx\n        movsxd rcx, dword [c]\n   \
+    \     add rax, rcx\n        mov [total], rax\n"
+casos:
+- espera:
+    datos:
+      total: -57
+- datos:
+    a: 5
+    b: 600
+    c: 2000000000
+  espera:
+    datos:
+      total: 2000000605
+pistas:
+- es: Cada tipo tiene su forma de ampliarse.
+  en: Each type has its own way of being extended.
+explicacion:
+  es: '`movzx` para `a`, `movsx` para `b` y `movsxd` para `c`. Ver [[ampliar-con-signo]].'
+  en: '`movzx` for `a`, `movsx` for `b` and `movsxd` for `c`. See [[ampliar-con-signo]].'

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- modo-base-y-desplazamiento
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nj: dd 3, 120, 2, 90\nsection .text\n        mov rbx, j\n        mov eax, [rbx\
+      \ + 4]\n        add rbx, 8\n        sub eax, [rbx + 4]"
+    en: "section .data\nj: dd 3, 120, 2, 90\nsection .text\n        mov rbx, j\n        mov eax, [rbx\
+      \ + 4]\n        add rbx, 8\n        sub eax, [rbx + 4]"
+base: 10
+solucion: '30'
+pistas:
+- es: El segundo desplazamiento cuenta desde el nuevo `rbx`.
+  en: The second displacement counts from the new `rbx`.
+explicacion:
+  es: 'El segundo `int` menos el cuarto: 120 − 90 = 30. Ver [[modo-base-y-desplazamiento]].'
+  en: 'The second `int` minus the fourth: 120 − 90 = 30. See [[modo-base-y-desplazamiento]].'

@@ -1,0 +1,9 @@
+nombre: { es: "Direccionamiento indirecto", en: "Indirect addressing" }
+tipo: definicion
+definicion:
+  es: "La dirección está en un registro, que hace de puntero: [rbx] es *p."
+  en: "The address is in a register, which acts as a pointer: [rbx] is *p."
+relacionados: [modo-base-y-desplazamiento, avanzar-un-puntero]
+errores:
+  - es: "Usar como puntero un registro que no contiene una dirección."
+    en: "Using as a pointer a register that does not hold an address."

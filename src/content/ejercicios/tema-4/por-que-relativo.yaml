@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-relativo
+enunciado:
+  es: ¿Qué se gana con `[rel puntos]` en lugar de la dirección completa?
+  en: What is gained with `[rel puntos]` instead of the full address?
+opciones:
+- texto:
+    es: Se puede leer un dato de otro programa
+    en: Data from another program can be read
+  porque:
+    es: Cada programa sigue teniendo su memoria.
+    en: Each program still has its own memory.
+- texto:
+    es: El programa funciona se cargue donde se cargue
+    en: The program works wherever it is loaded
+  correcta: true
+  porque:
+    es: La distancia entre la instrucción y el dato no cambia.
+    en: The distance between the instruction and the data does not change.
+- texto:
+    es: El dato no ocupa memoria
+    en: The data takes no memory
+  porque:
+    es: Ocupa lo mismo.
+    en: It takes the same.
+- texto:
+    es: Se lee el dato más deprisa
+    en: The data is read faster
+  porque:
+    es: La memoria tarda lo mismo.
+    en: Memory takes the same time.
+pistas:
+- es: Lo que se guarda es una distancia.
+  en: What is stored is a distance.
+explicacion:
+  es: Ver [[modo-relativo]].
+  en: See [[modo-relativo]].

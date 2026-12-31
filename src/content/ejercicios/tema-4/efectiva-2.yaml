@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rbx` = 0x1000 y `rcx` = 4, ¿qué dirección es `[rbx + rcx*8]`? En hexadecimal.
+  en: With `rbx` = 0x1000 and `rcx` = 4, which address is `[rbx + rcx*8]`? In hexadecimal.
+base: 16
+solucion: '1020'
+pistas:
+- es: 'Haz la cuenta de los corchetes: la multiplicación primero.'
+  en: 'Do the sum in the brackets: the multiplication first.'
+explicacion:
+  es: Sale 0x1020. Ver [[direccion-efectiva]].
+  en: It gives 0x1020. See [[direccion-efectiva]].

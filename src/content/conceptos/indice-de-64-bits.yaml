@@ -1,0 +1,6 @@
+nombre: { es: "Índices de 64 bits", en: "64-bit indices" }
+tipo: regla
+definicion:
+  es: "Las direcciones se calculan con registros de 64 bits: un índice int se amplía antes con movsxd."
+  en: "Addresses are worked out with 64-bit registers: an int index is extended first with movsxd."
+relacionados: [modo-indexado, ampliar-con-signo]

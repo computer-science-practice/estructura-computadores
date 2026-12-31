@@ -1,0 +1,9 @@
+nombre: { es: "Hacer cuentas con lea", en: "Doing arithmetic with lea" }
+tipo: metodo
+definicion:
+  es: "Sumar y multiplicar por 2, 3, 4, 5, 8 o 9 en una instrucción, con el resultado en otro registro."
+  en: "Adding and multiplying by 2, 3, 4, 5, 8 or 9 in one instruction, with the result in another register."
+ejemplo:
+  es: "lea rax, [rbx + rbx*4] hace rax = 5 · rbx."
+  en: "lea rax, [rbx + rbx*4] does rax = 5 · rbx."
+relacionados: [instruccion-lea]

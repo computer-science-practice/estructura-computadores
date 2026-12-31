@@ -1,0 +1,249 @@
+---
+title: 'Topic 4. Moving data: addressing modes'
+description: 'Where each operand comes from: x86-64 addressing modes, effective address, pointers, lea and size conversions with movzx and movsx.'
+sidebar:
+  label: '4. Moving data: addressing modes'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+An **addressing mode** is a way of saying where an operand is. A few of them are enough to reach everything we write in C: a variable, what a pointer points to or an element of an array.
+
+## Operands without memory
+
+<Explica concepto="modo-inmediato">
+
+
+The data is written **inside the instruction**: `mov rax, 25`. It is a constant, so it can never be the destination.
+
+Almost all instructions accept at most **32 bits with sign**; only `mov` to a 64-bit register accepts a 64-bit number. To add a larger number, put it in a register first.
+
+
+</Explica>
+
+<Explica concepto="modo-registro">
+
+
+The data is **in a register**: `mov rax, rbx`. It is the fastest, because there is no need to go to memory. That is why the most used variables are kept in registers while they are needed.
+
+
+</Explica>
+
+## Operands in memory
+
+<Explica concepto="direccion-efectiva">
+
+
+What goes between brackets is a sum that gives an address: the **effective address**. The processor works it out and then reads or writes there. In x86-64 it can have up to four parts:
+
+`[base + index × scale + displacement]`
+
+- **Base** and **index**: 64-bit registers (the index cannot be `rsp`).
+- **Scale**: 1, 2, 4 or 8.
+- **Displacement**: a signed 32-bit number, or a label.
+
+Any of them can be left out, and that gives the following modes.
+
+**Example.** With `rbx` = 0x1000 and `rcx` = 3, `[rbx + rcx*4 + 8]` is 0x1000 + 12 + 8 = 0x1014.
+
+
+</Explica>
+
+<Explica concepto="modo-directo">
+
+
+Just a **label**: `mov rax, [puntos]`. It is used for global variables. With a number after it we reach the neighbours: `[puntos + 8]` is 8 bytes further on.
+
+
+</Explica>
+
+<Explica concepto="modo-indirecto">
+
+
+Just a **register** that contains the address: `mov rax, [rbx]`. It is `*p` in C:
+
+```asm
+mov rbx, puntos       ; p = &puntos;
+mov rax, [rbx]        ; rax = *p;
+add rax, 10
+mov [rbx], rax        ; *p = rax;
+```
+
+The register is a **pointer**. If it does not hold a valid address, the program crashes.
+
+
+</Explica>
+
+<Explica concepto="modo-base-y-desplazamiento">
+
+
+A register plus a number: `[rbx + 8]`. The number is fixed and the register says where everything starts. It is the natural choice when several pieces of data go in a row and we have the address of the first one.
+
+**Example.** If `rbx` points to two `long` in a row, `[rbx]` is the first and `[rbx + 8]`, the second.
+
+
+</Explica>
+
+<Explica concepto="modo-indexado">
+
+
+An index multiplied by the size of the element. It is `v[i]`:
+
+```asm
+section .data
+fichas: dd 4, 8, 15, 16        ; int fichas[4]
+section .text
+        mov rcx, 2             ; i = 2
+        mov eax, [fichas + rcx*4]
+```
+
+Element `i` is at `fichas + i × 4`, because an `int` takes 4 bytes. The index counts **elements** and the address, **bytes**: the scale does the conversion. It also works with the address in a register: `[rbx + rcx*4]`.
+
+
+</Explica>
+
+<Explica concepto="modo-relativo">
+
+
+The addresses of a program can be counted **from the next instruction**, using the program counter: `[rel puntos]`. The instruction does not store the address but the distance, so the program works even if it is loaded somewhere else in memory. The processor writes it as `[rip + distance]`.
+
+In jumps this is the usual thing: almost all of them store how far they jump. For data, compilers use it almost always.
+
+
+</Explica>
+
+## Pointers and addresses
+
+<Explica concepto="instruccion-lea">
+
+
+**`lea destination, [sum]`** works out the effective address and **stores it without going to memory**. It is `&` in C:
+
+```asm
+lea rax, [rbx + rcx*4]     ; rax = &v[i]
+mov eax, [rbx + rcx*4]     ; eax = v[i]
+```
+
+With `lea`, the brackets do not read anything: they just enclose the sum.
+
+
+</Explica>
+
+<Explica concepto="cuentas-con-lea">
+
+
+As `lea` only does arithmetic, it is also useful for adding and multiplying by small numbers in a single instruction, and the result can go to another register:
+
+```asm
+lea rax, [rbx + rcx]       ; rax = b + c
+lea rax, [rbx + rbx*4]     ; rax = 5 * b
+lea rax, [rbx*8 - 3]       ; rax = 8 * b - 3
+```
+
+Compilers do this often, even if there is no address involved.
+
+
+</Explica>
+
+<Explica concepto="avanzar-un-puntero">
+
+
+In C, `p++` moves on by one **element**; in assembly we have to add the **bytes** it takes:
+
+| Pointer | `p++` is |
+|---|---|
+| `char *` | `add rbx, 1` |
+| `short *` | `add rbx, 2` |
+| `int *` | `add rbx, 4` |
+| `long *` | `add rbx, 8` |
+
+
+</Explica>
+
+## Changing size
+
+<Explica concepto="ampliar-sin-signo">
+
+
+To use an `unsigned char` in a 32-bit calculation it has to be extended. If it is unsigned, it is filled **with zeros**: **`movzx destination, source`**.
+
+```asm
+movzx eax, byte [vidas]    ; eax = vidas
+movzx ecx, ax              ; from 16 to 32 bits
+```
+
+From 32 to 64 bits it is not needed: `mov eax, ebx` already sets the high half of `rax` to zero.
+
+
+</Explica>
+
+<Explica concepto="ampliar-con-signo">
+
+
+If it is signed, the **sign bit is repeated**: **`movsx`**, and from 32 to 64 bits, **`movsxd`**.
+
+**Example.** Byte 0xFB is −5 when signed and 251 when unsigned:
+
+```asm
+mov bl, 0xFB
+movzx eax, bl              ; eax = 0x000000FB = 251
+movsx eax, bl              ; eax = 0xFFFFFFFB = -5
+```
+
+The other way round, making it smaller, needs nothing: use the low part of the register. If the value does not fit, the top is lost, as in C.
+
+
+</Explica>
+
+<Explica concepto="indice-de-64-bits">
+
+
+An index of type `int` is in 32 bits, and addresses are worked out with **64-bit** registers. Before using it, extend it:
+
+```asm
+movsxd rcx, ecx            ; i becomes 64 bits
+mov eax, [rbx + rcx*4]     ; v[i]
+```
+
+Without that, the high 32 bits may hold leftovers from another calculation and the address comes out wrong.
+
+
+</Explica>
+
+<Explica concepto="intercambiar-con-xchg">
+
+
+**`xchg a, b`** swaps the two operands with no third one in sight. One of them can be in memory:
+
+```asm
+mov eax, [rbx]             ; *p and *q
+xchg eax, [rcx]
+mov [rbx], eax
+```
+
+
+</Explica>
+
+## From C to assembly
+
+<Explica concepto="traducir-accesos">
+
+
+| In C | In assembly | Where it is |
+|---|---|---|
+| `x = 5;` (global) | `mov dword [x], 5` | `x: dd 0` |
+| `a = *p;` | `mov eax, [rbx]` | `p` in `rbx` |
+| `a = p[3];` | `mov eax, [rbx + 12]` | 3 × 4 bytes |
+| `a = p[i];` | `mov eax, [rbx + rcx*4]` | `i` in `rcx` |
+| `q = &p[i];` | `lea rax, [rbx + rcx*4]` | without reading |
+| `p++;` | `add rbx, 4` | one `int` further on |
+
+In all of them, `p` is an `int *`. With another type, the register size, the scale and the displacements change.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 4 exercises](../../ejercicios/tema-4/) you work out effective addresses, follow pointers and translate C accesses.

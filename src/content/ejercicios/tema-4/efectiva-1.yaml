@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rbx` = 0x2000, ¿qué dirección es `[rbx + 16]`? En hexadecimal.
+  en: With `rbx` = 0x2000, which address is `[rbx + 16]`? In hexadecimal.
+base: 16
+solucion: '2010'
+pistas:
+- es: 'Haz la cuenta de los corchetes: la multiplicación primero.'
+  en: 'Do the sum in the brackets: the multiplication first.'
+explicacion:
+  es: Sale 0x2010. Ver [[direccion-efectiva]].
+  en: It gives 0x2010. See [[direccion-efectiva]].

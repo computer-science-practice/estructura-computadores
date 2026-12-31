@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ampliar-sin-signo
+enunciado:
+  es: ¿Qué número queda en `ecx` al final? En decimal, con signo.
+  en: What number is left in `ecx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov ax, 0x1FF
+
+      movzx ecx, al
+
+      movzx edx, ah
+
+      add ecx, edx'
+    en: 'mov ax, 0x1FF
+
+      movzx ecx, al
+
+      movzx edx, ah
+
+      add ecx, edx'
+base: 10
+solucion: '256'
+pistas:
+- es: Separa los dos bytes de `ax`.
+  en: Split the two bytes of `ax`.
+explicacion:
+  es: 255 + 1 = 256. Ver [[ampliar-sin-signo]].
+  en: 255 + 1 = 256. See [[ampliar-sin-signo]].

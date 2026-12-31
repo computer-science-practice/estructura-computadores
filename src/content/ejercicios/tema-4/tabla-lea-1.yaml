@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Completa la escala y el desplazamiento para hacer cada cuenta con `lea rax, [rbx + rbx*e + d]`.
+  en: Complete the scale and the displacement to do each calculation with `lea rax, [rbx + rbx*s + d]`.
+columnas:
+- es: Cuenta
+  en: Calculation
+- es: Escala
+  en: Scale
+- es: Desplazamiento
+  en: Displacement
+filas:
+- - 3 · `rbx` + 1
+  - ?2
+  - ?1
+- - 9 · `rbx` − 9
+  - ?8
+  - ?-9
+- - 5 · `rbx`
+  - ?4
+  - ?0
+- - 2 · `rbx` + 64
+  - ?1
+  - ?64
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: La base ya cuenta una vez.
+  en: The base already counts once.
+explicacion:
+  es: La escala es el multiplicador menos uno. Ver [[cuentas-con-lea]].
+  en: The scale is the multiplier minus one. See [[cuentas-con-lea]].

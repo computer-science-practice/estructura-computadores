@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ampliar-con-signo
+- ampliar-sin-signo
+enunciado:
+  es: Al empezar, `rax` = 0x180, `rcx` = 0x0, `rdx` = 0x0. Completa lo que hay después de cada instrucción,
+    en hexadecimal.
+  en: At the start, `rax` = 0x180, `rcx` = 0x0, `rdx` = 0x0. Complete what is there after each instruction,
+    in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rcx`'
+- '`rdx`'
+filas:
+- - 1. `movsx cx, al`
+  - ?0x180
+  - ?0xFF80
+  - ?0x0
+- - 2. `movzx edx, cx`
+  - ?0x180
+  - ?0xFF80
+  - ?0xFF80
+- - 3. `movsx rcx, dl`
+  - ?0x180
+  - ?0xFFFFFFFFFFFFFF80
+  - ?0xFF80
+- - 4. `movsxd rdx, edx`
+  - ?0x180
+  - ?0xFFFFFFFFFFFFFF80
+  - ?0xFF80
+- - 5. `mov al, 0`
+  - ?0x100
+  - ?0xFFFFFFFFFFFFFF80
+  - ?0xFF80
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: ¿El bit más alto de lo que se amplía es 1?
+  en: Is the top bit of what is extended a 1?
+- es: '`edx` = 0xFF80 es positivo en 32 bits.'
+  en: '`edx` = 0xFF80 is positive in 32 bits.'
+explicacion:
+  es: El signo depende del tamaño del origen. Ver [[ampliar-con-signo]].
+  en: The sign depends on the size of the source. See [[ampliar-con-signo]].

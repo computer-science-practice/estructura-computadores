@@ -1,0 +1,40 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-accesos
+enunciado:
+  es: '`cont` es un vector de `int` y `ficha`, un `unsigned char` con el número de una ficha. Suma 1 a
+    `cont[ficha]`.'
+  en: '`cont` is an array of `int` and `ficha`, an `unsigned char` with the number of a tile. Add 1 to
+    `cont[ficha]`.'
+inicio:
+  es: "section .data\ncont:  dd 0, 5, 0, 2\nficha: db 3\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\ncont:  dd 0, 5, 0, 2\nficha: db 3\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\ncont:  dd 0, 5, 0, 2\nficha: db 3\nsection .text\n        movzx eax, byte [ficha]\n\
+    \        inc dword [cont + rax*4]\n"
+  en: "section .data\ncont:  dd 0, 5, 0, 2\nficha: db 3\nsection .text\n        movzx eax, byte [ficha]\n\
+    \        inc dword [cont + rax*4]\n"
+casos:
+- espera:
+    datos:
+      cont:
+      - 0
+      - 5
+      - 0
+      - 3
+- datos:
+    ficha: 1
+  espera:
+    datos:
+      cont:
+      - 0
+      - 6
+      - 0
+      - 2
+pistas:
+- es: Amplía la ficha y úsala como índice.
+  en: Extend the tile and use it as an index.
+explicacion:
+  es: 'Es `cont[ficha]++;`: un índice que sale de otra variable. Ver [[traducir-accesos]].'
+  en: 'It is `cont[ficha]++;`: an index that comes from another variable. See [[traducir-accesos]].'

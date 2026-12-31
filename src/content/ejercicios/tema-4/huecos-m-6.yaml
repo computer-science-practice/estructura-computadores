@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- ampliar-sin-signo
+enunciado:
+  es: Los puntos de cada ficha están en una tabla de `unsigned char`. Completa la suma de la ficha `i`
+    (en `rcx`) a `total`, un `int`.
+  en: The points of each tile are in a table of `unsigned char`. Complete the addition of tile `i` (in
+    `rcx`) to `total`, an `int`.
+codigo: "section .data\nvalor: db 5, 10, 200, 250\ntotal: dd 1000\nsection .text\n        <<movzx>> eax,\
+  \ <<byte>> [valor + <<rcx>>]\n        add [total], <<eax>>"
+c: total += valor[i];
+casos:
+- registros:
+    rcx: 1
+  espera:
+    datos:
+      total: 1010
+- registros:
+    rcx: 3
+  espera:
+    datos:
+      total: 1250
+pistas:
+- es: De 1 byte sin signo a 4.
+  en: From 1 unsigned byte to 4.
+explicacion:
+  es: Con `movsx`, 250 se sumaría como −6. Ver [[ampliar-sin-signo]].
+  en: With `movsx`, 250 would be added as −6. See [[ampliar-sin-signo]].

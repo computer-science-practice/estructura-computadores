@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- modo-indirecto
+- traducir-accesos
+enunciado:
+  es: '`v` es un vector de cuatro `int`. Completa cómo queda después de cada línea.'
+  en: '`v` is an array of four `int`. Complete how it looks after each line.'
+figura:
+  codigo:
+    es: ; v = {1, 2, 3, 4}   rbx = v   ecx = 10
+    en: ; v = {1, 2, 3, 4}   rbx = v   ecx = 10
+columnas:
+- es: Instrucción
+  en: Instruction
+- v[0]
+- v[1]
+- v[2]
+- v[3]
+filas:
+- - '`mov dword [rbx], 9`'
+  - ?9
+  - ?2
+  - ?3
+  - ?4
+- - '`add rbx, 4`'
+  - ?9
+  - ?2
+  - ?3
+  - ?4
+- - '`mov dword [rbx + 4], 7`'
+  - ?9
+  - ?2
+  - ?7
+  - ?4
+- - '`add [rbx + 8], ecx`'
+  - ?9
+  - ?2
+  - ?7
+  - ?14
+casillas:
+- texto
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Al empezar, `v` = {1, 2, 3, 4}, `rbx` = `v` y `ecx` = 10.
+  en: At the start, `v` = {1, 2, 3, 4}, `rbx` = `v` and `ecx` = 10.
+explicacion:
+  es: Tras el `add`, `[rbx]` es `v[1]`, y todo se cuenta desde ahí. Ver [[avanzar-un-puntero]].
+  en: After the `add`, `[rbx]` is `v[1]`, and everything is counted from there. See [[avanzar-un-puntero]].

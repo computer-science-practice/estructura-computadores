@@ -16,7 +16,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## Programar en ensamblador
 
 3. [Registros, memoria y el primer programa](tema-3/)
-4. Mover datos: los modos de direccionamiento
+4. [Mover datos: los modos de direccionamiento](tema-4/)
 5. Operaciones aritméticas y con bits
 6. Decisiones y bucles
 7. Vectores, matrices y estructuras

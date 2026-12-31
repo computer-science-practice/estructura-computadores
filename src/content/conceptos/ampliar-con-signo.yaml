@@ -1,0 +1,12 @@
+nombre: { es: "movsx y movsxd: ampliar con signo", en: "movsx and movsxd: extending signed values" }
+tipo: definicion
+definicion:
+  es: "Copian un dato en un registro mayor y repiten el bit de signo. movsxd pasa de 32 a 64 bits."
+  en: "They copy data into a larger register and repeat the sign bit. movsxd goes from 32 to 64 bits."
+ejemplo:
+  es: "0xFB (−5) pasa a 0xFFFFFFFB."
+  en: "0xFB (−5) becomes 0xFFFFFFFB."
+relacionados: [ampliar-sin-signo, indice-de-64-bits]
+errores:
+  - es: "Ampliar con ceros un número negativo."
+    en: "Extending a negative number with zeros."

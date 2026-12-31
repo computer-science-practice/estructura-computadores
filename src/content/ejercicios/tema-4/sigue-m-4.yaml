@@ -1,0 +1,27 @@
+tipo: numero
+dificultad: media
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Al empezar, `rbx` = 3. ¿Qué número queda en `rcx` al final? En decimal, con signo.
+  en: At the start, `rbx` = 3. What number is left in `rcx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'lea rax, [rbx + rbx*4]
+
+      lea rax, [rax*4]
+
+      lea rcx, [rax + rax*4]'
+    en: 'lea rax, [rbx + rbx*4]
+
+      lea rax, [rax*4]
+
+      lea rcx, [rax + rax*4]'
+base: 10
+solucion: '300'
+pistas:
+- es: Multiplica paso a paso.
+  en: Multiply step by step.
+explicacion:
+  es: '5 · 4 · 5 = 100 veces `rbx`: 300. Ver [[cuentas-con-lea]].'
+  en: '5 · 4 · 5 = 100 times `rbx`: 300. See [[cuentas-con-lea]].'

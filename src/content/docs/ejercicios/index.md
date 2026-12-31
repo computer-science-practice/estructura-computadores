@@ -18,3 +18,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 ## Programar en ensamblador
 
 3. [Registros, memoria y el primer programa](tema-3/) · [examen](tema-3/examen/)
+4. [Mover datos: los modos de direccionamiento](tema-4/) · [examen](tema-4/examen/)

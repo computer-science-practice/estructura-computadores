@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ampliar-sin-signo
+enunciado:
+  es: Un juego guarda la velocidad en un `signed char` y la suma con `movzx`. Funciona al ir a la derecha
+    y falla al ir a la izquierda. ¿Por qué?
+  en: A game stores the speed in a `signed char` and adds it with `movzx`. It works when moving right
+    and fails when moving left. Why?
+opciones:
+- texto:
+    es: Faltaría restar en vez de sumar
+    en: It should subtract instead of adding
+  porque:
+    es: Sumar un negativo está bien.
+    en: Adding a negative is fine.
+- texto:
+    es: '`movzx` no puede leer números negativos'
+    en: '`movzx` cannot read negative numbers'
+  porque:
+    es: Lee cualquier byte.
+    en: It reads any byte.
+- texto:
+    es: Un −1 se amplía como 0
+    en: A −1 is extended as 0
+  porque:
+    es: Los ocho bits bajos se conservan.
+    en: The low eight bits are kept.
+- texto:
+    es: Un −1 se amplía como 255
+    en: A −1 is extended as 255
+  correcta: true
+  porque:
+    es: '`movzx` rellena con ceros y pierde el signo.'
+    en: '`movzx` fills with zeros and loses the sign.'
+pistas:
+- es: ¿Cómo se guarda −1 en un byte?
+  en: How is −1 stored in a byte?
+explicacion:
+  es: 'Los positivos salen iguales con los dos: el fallo solo se ve con negativos. Ver [[ampliar-con-signo]].'
+  en: 'Positives come out the same with both: the bug only shows with negatives. See [[ampliar-con-signo]].'

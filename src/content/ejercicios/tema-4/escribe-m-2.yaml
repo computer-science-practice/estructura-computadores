@@ -1,0 +1,46 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Calcula `rax = 7 · rbx` sin `imul`, en **dos** instrucciones como mucho.
+  en: Work out `rax = 7 · rbx` without `imul`, in **two** instructions at most.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'lea rax, [rbx*8]
+
+    sub rax, rbx
+
+    '
+  en: 'lea rax, [rbx*8]
+
+    sub rax, rbx
+
+    '
+casos:
+- registros:
+    rbx: 6
+  espera:
+    registros:
+      rax: 42
+- registros:
+    rbx: -11
+  espera:
+    registros:
+      rax: -77
+maximo: 2
+sin:
+- imul
+- mul
+pistas:
+- es: 7 = 8 − 1.
+  en: 7 = 8 − 1.
+explicacion:
+  es: Ocho veces menos una. Ver [[cuentas-con-lea]].
+  en: Eight times minus once. See [[cuentas-con-lea]].

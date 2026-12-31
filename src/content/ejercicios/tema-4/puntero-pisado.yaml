@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modo-indirecto
+enunciado:
+  es: '`mov rbx, [rbx]` se ejecuta con `rbx` señalando un `long` que vale 5. Después, `mov rax, [rbx]`.
+    ¿Qué pasa?'
+  en: '`mov rbx, [rbx]` runs with `rbx` pointing to a `long` whose value is 5. Then, `mov rax, [rbx]`.
+    What happens?'
+opciones:
+- texto:
+    es: 'No se traduce: destino y origen son el mismo'
+    en: 'It is not translated: destination and source are the same'
+  porque:
+    es: Se puede, y es útil para seguir punteros a punteros.
+    en: It can be, and it is useful for following pointers to pointers.
+- texto:
+    es: '`rax` = 0'
+    en: '`rax` = 0'
+  porque:
+    es: Las direcciones bajas no se pueden leer.
+    en: Low addresses cannot be read.
+- texto:
+    es: 'El programa falla: 5 no es una dirección válida'
+    en: 'The program crashes: 5 is not a valid address'
+  correcta: true
+  porque:
+    es: El primer `mov` ha perdido el puntero.
+    en: The first `mov` has lost the pointer.
+- texto:
+    es: '`rax` = 5'
+    en: '`rax` = 5'
+  porque:
+    es: Lo sería si el puntero siguiera en `rbx`.
+    en: It would be if the pointer were still in `rbx`.
+pistas:
+- es: ¿Qué hay en `rbx` tras la primera?
+  en: What is in `rbx` after the first one?
+explicacion:
+  es: 'Es `p = *p;`: solo vale si lo leído es otra dirección. Ver [[modo-indirecto]].'
+  en: 'It is `p = *p;`: it is only right if what is read is another address. See [[modo-indirecto]].'

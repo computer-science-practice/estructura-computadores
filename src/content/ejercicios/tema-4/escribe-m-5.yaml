@@ -1,0 +1,33 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- avanzar-un-puntero
+enunciado:
+  es: '`rbx` señala tres `int` seguidos. Deja su suma en `eax`.'
+  en: '`rbx` points to three `int` in a row. Leave their sum in `eax`.'
+inicio:
+  es: "section .data\nv: dd 5, 6, 7\nsection .text\n        mov rbx, v\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 5, 6, 7\nsection .text\n        mov rbx, v\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 5, 6, 7\nsection .text\n        mov rbx, v\n        mov eax, [rbx]\n     \
+    \   add eax, [rbx + 4]\n        add eax, [rbx + 8]\n"
+  en: "section .data\nv: dd 5, 6, 7\nsection .text\n        mov rbx, v\n        mov eax, [rbx]\n     \
+    \   add eax, [rbx + 4]\n        add eax, [rbx + 8]\n"
+casos:
+- espera:
+    registros:
+      eax: 18
+- datos:
+    v:
+    - -1
+    - 50
+    - 3
+  espera:
+    registros:
+      eax: 52
+pistas:
+- es: Avanza el puntero o usa desplazamientos.
+  en: Move the pointer or use displacements.
+explicacion:
+  es: Con 0, 4 y 8 no hace falta mover el puntero. Ver [[modo-base-y-desplazamiento]].
+  en: With 0, 4 and 8 the pointer does not have to move. See [[modo-base-y-desplazamiento]].

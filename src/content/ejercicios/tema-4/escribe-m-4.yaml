@@ -1,0 +1,43 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- modo-indirecto
+- instruccion-lea
+enunciado:
+  es: Deja en `rax` la dirección del elemento `i` de `v` (vector de `int`, `i` en `rcx`) y pon ese elemento
+    a 0 usando `rax`.
+  en: Leave in `rax` the address of element `i` of `v` (array of `int`, `i` in `rcx`) and set that element
+    to 0 using `rax`.
+inicio:
+  es: "section .data\nv: dd 9, 9, 9\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 9, 9, 9\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 9, 9, 9\nsection .text\n        lea rax, [v + rcx*4]\n        mov dword [rax],\
+    \ 0\n"
+  en: "section .data\nv: dd 9, 9, 9\nsection .text\n        lea rax, [v + rcx*4]\n        mov dword [rax],\
+    \ 0\n"
+casos:
+- registros:
+    rcx: 1
+  espera:
+    datos:
+      v:
+      - 9
+      - 0
+      - 9
+- registros:
+    rcx: 2
+  espera:
+    datos:
+      v:
+      - 9
+      - 9
+      - 0
+con:
+- lea
+pistas:
+- es: Un `lea` y un `mov`.
+  en: A `lea` and a `mov`.
+explicacion:
+  es: 'Falta `dword`: el puntero no dice el tamaño. Ver [[instruccion-lea]].'
+  en: '`dword` is needed: the pointer does not give the size. See [[instruccion-lea]].'

@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+- ampliar-con-signo
+enunciado:
+  es: ¿Qué número queda en `rax` al final? En decimal, con signo.
+  en: What number is left in `rax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nt: db 200\nsection .text\n        movsx eax, byte [t]\n        lea eax, [rax +\
+      \ rax*2]\n        movsxd rax, eax"
+    en: "section .data\nt: db 200\nsection .text\n        movsx eax, byte [t]\n        lea eax, [rax +\
+      \ rax*2]\n        movsxd rax, eax"
+base: 10
+solucion: '-168'
+pistas:
+- es: 200 leído con signo es negativo.
+  en: 200 read as signed is negative.
+explicacion:
+  es: 200 − 256 = −56, y el triple, -168. Ver [[ampliar-con-signo]].
+  en: 200 − 256 = −56, and three times that, -168. See [[ampliar-con-signo]].

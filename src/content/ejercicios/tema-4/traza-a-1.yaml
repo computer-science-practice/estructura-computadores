@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- instruccion-lea
+- avanzar-un-puntero
+enunciado:
+  es: Al empezar, `rax` = 2, `rbx` = 5000 y `rcx` = 0. Completa los registros, en decimal.
+  en: At the start, `rax` = 2, `rbx` = 5000 and `rcx` = 0. Complete the registers, in decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rcx`'
+filas:
+- - 1. `lea rcx, [rbx + rax*8]`
+  - ?2
+  - ?5016
+- - 2. `add rcx, 8`
+  - ?2
+  - ?5024
+- - 3. `sub rcx, rbx`
+  - ?2
+  - ?24
+- - 4. `lea rax, [rcx + rcx*2]`
+  - ?72
+  - ?24
+- - 5. `xchg rax, rcx`
+  - ?24
+  - ?72
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Aquí `rbx` hace de dirección del principio.
+  en: Here `rbx` acts as the starting address.
+explicacion:
+  es: Al restar el principio queda la distancia en bytes. Ver [[instruccion-lea]].
+  en: Subtracting the start leaves the distance in bytes. See [[instruccion-lea]].

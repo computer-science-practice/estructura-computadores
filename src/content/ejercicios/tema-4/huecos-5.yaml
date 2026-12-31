@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- avanzar-un-puntero
+enunciado:
+  es: 'Completa: se lee un `int`, se avanza el puntero y se lee el siguiente.'
+  en: 'Complete it: an `int` is read, the pointer moves on and the next one is read.'
+codigo: "section .data\nv: dd 11, 22\nsection .text\n        mov rbx, v\n        mov eax, [rbx]\n    \
+  \    add <<rbx>>, <<4>>\n        mov ecx, <<[rbx]>>"
+c: 'a = *p;
+
+  p++;
+
+  c = *p;'
+casos:
+- espera:
+    registros:
+      eax: 11
+      ecx: 22
+pistas:
+- es: Cuenta los bytes de un `int`.
+  en: Count the bytes of an `int`.
+explicacion:
+  es: '`p++` suma 4 a la dirección. Ver [[avanzar-un-puntero]].'
+  en: '`p++` adds 4 to the address. See [[avanzar-un-puntero]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: ¿Qué acceso de C cabe en **un solo** operando de memoria, con los punteros y los índices ya en registros
+    de 64 bits?
+  en: Which C access fits in **a single** memory operand, with the pointers and indices already in 64-bit
+    registers?
+opciones:
+- texto:
+    es: '`p[i + j]`, con `int *p`'
+    en: '`p[i + j]`, with `int *p`'
+  porque:
+    es: 'Hay un solo índice con escala: antes se suman.'
+    en: 'There is only one scaled index: they are added first.'
+- texto:
+    es: '`p[i * 3]`, con `int *p`'
+    en: '`p[i * 3]`, with `int *p`'
+  porque:
+    es: Haría falta escala 12.
+    en: It would need scale 12.
+- texto:
+    es: '`p[i + 3]`, con `int *p`'
+    en: '`p[i + 3]`, with `int *p`'
+  correcta: true
+  porque:
+    es: '`[p + i*4 + 12]`: base, índice y desplazamiento.'
+    en: '`[p + i*4 + 12]`: base, index and displacement.'
+- texto:
+    es: '`*p[i]`, con `int **p`'
+    en: '`*p[i]`, with `int **p`'
+  porque:
+    es: 'Son dos lecturas: primero el puntero.'
+    en: 'It takes two reads: the pointer first.'
+pistas:
+- es: Intenta escribir cada una con base + índice × escala + número.
+  en: Try to write each one as base + index × scale + number.
+explicacion:
+  es: Ver [[direccion-efectiva]].
+  en: See [[direccion-efectiva]].

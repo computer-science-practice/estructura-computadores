@@ -1,0 +1,6 @@
+nombre: { es: "Traducir los accesos a memoria de C", en: "Translating memory accesses from C" }
+tipo: metodo
+definicion:
+  es: "Con p en rbx, de tipo int *: *p es [rbx], p[3] es [rbx + 12], p[i] es [rbx + rcx*4] y &p[i] se calcula con lea."
+  en: "With p in rbx, of type int *: *p is [rbx], p[3] is [rbx + 12], p[i] is [rbx + rcx*4] and &p[i] is worked out with lea."
+relacionados: [modo-indexado, instruccion-lea, avanzar-un-puntero]

@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-accesos
+- modo-indirecto
+enunciado:
+  es: '`p` es un `int **` en `rbx`: un vector de punteros. Completa `a = *p[i];`, con `i` en `rcx`.'
+  en: '`p` is an `int **` in `rbx`: an array of pointers. Complete `a = *p[i];`, with `i` in `rcx`.'
+codigo: "section .data\nx: dd 12\ny: dd 34\nt: dq x, y\nsection .text\n        mov rbx, t\n        mov\
+  \ <<rdx>>, [rbx + rcx*<<8>>]\n        mov eax, <<[rdx]>>"
+c: a = *p[i];
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      eax: 12
+- registros:
+    rcx: 1
+  espera:
+    registros:
+      eax: 34
+pistas:
+- es: Primero se lee el puntero, que ocupa 8 bytes.
+  en: First the pointer is read, which takes 8 bytes.
+explicacion:
+  es: 'Dos lecturas: el puntero y lo que señala. Ver [[modo-indirecto]].'
+  en: 'Two reads: the pointer and what it points to. See [[modo-indirecto]].'

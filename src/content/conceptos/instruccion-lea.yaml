@@ -1,0 +1,9 @@
+nombre: { es: "lea", en: "lea" }
+tipo: definicion
+definicion:
+  es: "lea destino, [cuenta]: calcula la dirección y la guarda, sin leer la memoria. Es el & de C."
+  en: "lea destination, [sum]: works out the address and stores it, without reading memory. It is & in C."
+relacionados: [direccion-efectiva, cuentas-con-lea]
+errores:
+  - es: "Creer que los corchetes de lea leen de la memoria."
+    en: "Thinking that the brackets of lea read from memory."

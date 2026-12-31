@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- modo-relativo
+enunciado:
+  es: La instrucción `mov rax, [rel puntos]` ocupa 7 bytes y está en 0x401010; `puntos` está en 0x402008.
+    ¿Qué distancia guarda la instrucción? En hexadecimal.
+  en: The instruction `mov rax, [rel puntos]` takes 7 bytes and is at 0x401010; `puntos` is at 0x402008.
+    What distance does the instruction store? In hexadecimal.
+base: 16
+solucion: FF1
+pistas:
+- es: Se cuenta desde la instrucción **siguiente**.
+  en: It is counted from the **next** instruction.
+explicacion:
+  es: 0x402008 − 0x401017 = 0xFF1. Ver [[modo-relativo]].
+  en: 0x402008 − 0x401017 = 0xFF1. See [[modo-relativo]].

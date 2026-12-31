@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: ¿Qué hace `lea rax, [rax + rax*2 - 1]` si `rax` vale 10?
+  en: What does `lea rax, [rax + rax*2 - 1]` do if `rax` is 10?
+opciones:
+- texto:
+    es: 'Falla: 29 no es una dirección válida'
+    en: 'It crashes: 29 is not a valid address'
+  porque:
+    es: 'No importa: no se usa para leer.'
+    en: 'It does not matter: it is not used to read.'
+- texto:
+    es: Deja 29 en `rax`
+    en: It leaves 29 in `rax`
+  correcta: true
+  porque:
+    es: 10 + 20 − 1.
+    en: 10 + 20 − 1.
+- texto:
+    es: Deja 19 en `rax`
+    en: It leaves 19 in `rax`
+  porque:
+    es: 'Falta una vez `rax`: base e índice suman.'
+    en: 'One `rax` is missing: base and index add up.'
+- texto:
+    es: Lee la memoria en la dirección 29
+    en: It reads memory at address 29
+  porque:
+    es: '`lea` nunca lee.'
+    en: '`lea` never reads.'
+pistas:
+- es: Haz la cuenta de los corchetes y ya está.
+  en: Do the sum in the brackets and that is all.
+explicacion:
+  es: El origen se lee antes de escribir el destino. Ver [[cuentas-con-lea]].
+  en: The source is read before the destination is written. See [[cuentas-con-lea]].

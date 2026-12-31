@@ -1,0 +1,41 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- traducir-accesos
+enunciado:
+  es: Completa. `p` es un `int *` y está en `rbx`; `i`, en `rcx`.
+  en: Complete it. `p` is an `int *` and is in `rbx`; `i`, in `rcx`.
+codigo: "section .data\nv: dd 1, 2, 3, 4, 5, 6\nsection .text\n        mov rbx, v\n        mov eax, [rbx\
+  \ + rcx*<<4>>]\n        add eax, [rbx + rcx*4 + <<4>>]\n        mov [rbx], <<eax>>"
+c: 'p = v;
+
+  p[0] = p[i] + p[i + 1];'
+casos:
+- registros:
+    rcx: 1
+  espera:
+    datos:
+      v:
+      - 5
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+- registros:
+    rcx: 4
+  espera:
+    datos:
+      v:
+      - 11
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+pistas:
+- es: El siguiente elemento está 4 bytes más allá.
+  en: The next element is 4 bytes further on.
+explicacion:
+  es: El desplazamiento añade el "+ 1". Ver [[traducir-accesos]].
+  en: The displacement adds the "+ 1". See [[traducir-accesos]].

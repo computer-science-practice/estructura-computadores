@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- instruccion-lea
+enunciado:
+  es: '`rax` tiene la dirección de un elemento de `v` (de `long`) y se quiere la del **anterior** en `rcx`
+    y la del **siguiente** en `rdx`. Completa sin cambiar `rax`.'
+  en: '`rax` holds the address of an element of `v` (of `long`) and we want that of the **previous** one
+    in `rcx` and that of the **next** one in `rdx`. Complete it without changing `rax`.'
+codigo: "section .data\nv: dq 4, 5, 6\nsection .text\n        lea rax, [v + 8]\n        lea rcx, [rax\
+  \ - <<8>>]\n        <<lea>> rdx, [rax + <<8>>]\n        mov rcx, [rcx]\n        mov rdx, [rdx]"
+c: 'c = p - 1;
+
+  d = p + 1;'
+casos:
+- espera:
+    registros:
+      rcx: 4
+      rdx: 6
+pistas:
+- es: '`lea` deja el resultado en otro registro.'
+  en: '`lea` leaves the result in another register.'
+explicacion:
+  es: Con `add` y `sub` habría que copiar antes `rax`. Ver [[instruccion-lea]].
+  en: With `add` and `sub`, `rax` would have to be copied first. See [[instruccion-lea]].

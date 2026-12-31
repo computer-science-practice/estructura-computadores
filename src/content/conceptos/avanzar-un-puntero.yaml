@@ -1,0 +1,9 @@
+nombre: { es: "Avanzar un puntero", en: "Moving a pointer on" }
+tipo: regla
+definicion:
+  es: "p++ suma los bytes que ocupa un elemento: 1, 2, 4 u 8."
+  en: "p++ adds the bytes an element takes: 1, 2, 4 or 8."
+relacionados: [modo-indirecto]
+errores:
+  - es: "Sumar 1 a un puntero a int."
+    en: "Adding 1 to a pointer to int."

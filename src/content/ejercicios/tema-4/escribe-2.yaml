@@ -1,0 +1,30 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- modo-indirecto
+enunciado:
+  es: '`rbx` tiene la dirección de un `long`. Súmale 10 a ese `long`.'
+  en: '`rbx` holds the address of a `long`. Add 10 to that `long`.'
+inicio:
+  es: "section .data\nx: dq 5\nsection .text\n        mov rbx, x\n        ; escribe aquí\n"
+  en: "section .data\nx: dq 5\nsection .text\n        mov rbx, x\n        ; write here\n"
+solucion:
+  es: "section .data\nx: dq 5\nsection .text\n        mov rbx, x\n        add qword [rbx], 10\n"
+  en: "section .data\nx: dq 5\nsection .text\n        mov rbx, x\n        add qword [rbx], 10\n"
+casos:
+- datos:
+    x: 5
+  espera:
+    datos:
+      x: 15
+- datos:
+    x: -30
+  espera:
+    datos:
+      x: -20
+pistas:
+- es: Puedes sumar directamente en memoria si dices el tamaño.
+  en: You can add directly in memory if you give the size.
+explicacion:
+  es: Es `*p = *p + 10;`. Ver [[modo-indirecto]].
+  en: It is `*p = *p + 10;`. See [[modo-indirecto]].

@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: Al empezar, `rax` = 0, `rbx` = 2, `rcx` = 6. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 0, `rbx` = 2, `rcx` = 6. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+- '`rcx`'
+filas:
+- - 1. `lea rax, [rbx + rcx*2]`
+  - ?14
+  - ?2
+  - ?6
+- - 2. `lea rcx, [rax - 5]`
+  - ?14
+  - ?2
+  - ?9
+- - 3. `lea rbx, [rbx + rbx*8]`
+  - ?14
+  - ?18
+  - ?9
+- - 4. `xchg rax, rbx`
+  - ?18
+  - ?14
+  - ?9
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`lea` no toca la memoria: haz las cuentas.'
+  en: '`lea` does not touch memory: do the sums.'
+explicacion:
+  es: Cada `lea` es una suma con una multiplicación pequeña. Ver [[cuentas-con-lea]].
+  en: Each `lea` is a sum with a small multiplication. See [[cuentas-con-lea]].

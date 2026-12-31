@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- modo-base-y-desplazamiento
+enunciado:
+  es: '`rbx` señala un vector de `short`. ¿Qué número va en `[rbx + …]` para leer `v[6]`?'
+  en: '`rbx` points to an array of `short`. Which number goes in `[rbx + …]` to read `v[6]`?'
+base: 10
+solucion: '12'
+pistas:
+- es: Un `short` ocupa 2 bytes.
+  en: A `short` takes 2 bytes.
+explicacion:
+  es: 6 · 2 = 12 bytes. Ver [[modo-base-y-desplazamiento]].
+  en: 6 · 2 = 12 bytes. See [[modo-base-y-desplazamiento]].

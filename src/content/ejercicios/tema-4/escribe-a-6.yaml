@@ -1,0 +1,37 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- modo-inmediato
+- modo-registro
+enunciado:
+  es: Deja en `rbx` el número 0x123456789ABC y en `ecx`, su mitad baja más 1.
+  en: Leave the number 0x123456789ABC in `rbx`, and its low half plus 1 in `ecx`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rbx, 0x123456789ABC
+
+    lea ecx, [rbx + 1]
+
+    '
+  en: 'mov rbx, 0x123456789ABC
+
+    lea ecx, [rbx + 1]
+
+    '
+casos:
+- espera:
+    registros:
+      rbx: 20015998343868
+      ecx: 1450744509
+pistas:
+- es: La mitad baja de `rbx` es `ebx`.
+  en: The low half of `rbx` is `ebx`.
+explicacion:
+  es: Solo `mov` admite un número de 64 bits. También vale `mov ecx, ebx` y `inc ecx`. Ver [[modo-inmediato]].
+  en: Only `mov` accepts a 64-bit number. `mov ecx, ebx` and `inc ecx` also works. See [[modo-inmediato]].

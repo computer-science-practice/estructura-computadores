@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- traducir-accesos
+enunciado:
+  es: '`p` es un `int *` en `rbx` e `i` está en `rcx`. ¿Cuál es `p[i + 2]`?'
+  en: '`p` is a `int *` in `rbx` and `i` is in `rcx`. Which one is `p[i + 2]`?'
+opciones:
+- texto:
+    es: '`[rbx + rcx*4 + 2]`'
+    en: '`[rbx + rcx*4 + 2]`'
+  porque:
+    es: Avanza 2 bytes, no 2 elementos.
+    en: It moves on 2 bytes, not 2 elements.
+- texto:
+    es: '`[rbx*4 + rcx + 2]`'
+    en: '`[rbx*4 + rcx + 2]`'
+  porque:
+    es: Lo que se multiplica es el índice, no la dirección.
+    en: What is multiplied is the index, not the address.
+- texto:
+    es: '`[rbx + rcx + 8]`'
+    en: '`[rbx + rcx + 8]`'
+  porque:
+    es: Falta la escala del índice.
+    en: The scale of the index is missing.
+- texto:
+    es: '`[rbx + rcx*4 + 8]`'
+    en: '`[rbx + rcx*4 + 8]`'
+  correcta: true
+  porque:
+    es: El 2 también se cuenta en elementos.
+    en: The 2 is also counted in elements.
+pistas:
+- es: Todo lo que está en elementos se multiplica por el tamaño.
+  en: Everything in elements is multiplied by the size.
+explicacion:
+  es: p + i · 4 + 2 · 4. Ver [[traducir-accesos]].
+  en: p + i · 4 + 2 · 4. See [[traducir-accesos]].

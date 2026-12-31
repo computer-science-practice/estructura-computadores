@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- intercambiar-con-xchg
+enunciado:
+  es: Lo mismo con `xchg`. Complétalo.
+  en: The same with `xchg`. Complete it.
+codigo: "section .data\na: dd 7\nb: dd 8\nsection .text\n        mov rdi, a\n        mov rsi, b\n    \
+  \    mov eax, [rdi]\n        <<xchg>> eax, <<[rsi]>>\n        mov <<[rdi]>>, eax"
+c: 't = *p;
+
+  *p = *q;
+
+  *q = t;'
+casos:
+- datos:
+    a: 7
+    b: 8
+  espera:
+    datos:
+      a: 8
+      b: 7
+- datos:
+    a: -1
+    b: 90
+  espera:
+    datos:
+      a: 90
+      b: -1
+pistas:
+- es: Tras el `xchg`, `eax` tiene `*q`.
+  en: After `xchg`, `eax` holds `*q`.
+explicacion:
+  es: '`xchg` deja el viejo `*p` en su sitio nuevo. Ver [[intercambiar-con-xchg]].'
+  en: '`xchg` leaves the old `*p` in its new place. See [[intercambiar-con-xchg]].'

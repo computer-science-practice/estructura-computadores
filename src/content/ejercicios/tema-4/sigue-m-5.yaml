@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ampliar-con-signo
+- ampliar-sin-signo
+enunciado:
+  es: ¿Qué número queda en `ecx` al final? En decimal, con signo.
+  en: What number is left in `ecx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nx: db 0xF0\nsection .text\n        movsx eax, byte [x]\n        movzx ecx, byte\
+      \ [x]\n        sub ecx, eax"
+    en: "section .data\nx: db 0xF0\nsection .text\n        movsx eax, byte [x]\n        movzx ecx, byte\
+      \ [x]\n        sub ecx, eax"
+base: 10
+solucion: '256'
+pistas:
+- es: 0xF0 es −16 con signo. ¿Y sin él?
+  en: 0xF0 is −16 when signed. And unsigned?
+explicacion:
+  es: '240 − (−16) = 256: se llevan 2⁸. Ver [[ampliar-con-signo]].'
+  en: '240 − (−16) = 256: they differ by 2⁸. See [[ampliar-con-signo]].'

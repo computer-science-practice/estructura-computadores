@@ -1,0 +1,22 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- instruccion-lea
+enunciado:
+  es: Completa para que `rax` tenga la **dirección** de `v[2]`, no su valor.
+  en: Complete it so that `rax` holds the **address** of `v[2]`, not its value.
+codigo: "section .data\nv: dd 5, 10, 15, 20\nsection .text\n        mov rbx, v\n        <<lea>> rax, [rbx\
+  \ + <<8>>]\n        mov ecx, [rax]"
+c: 'q = &v[2];
+
+  c = *q;'
+casos:
+- espera:
+    registros:
+      ecx: 15
+pistas:
+- es: Hay una instrucción que calcula y no lee.
+  en: There is an instruction that works out and does not read.
+explicacion:
+  es: 'Dos elementos de 4 bytes: 8 bytes. Ver [[instruccion-lea]].'
+  en: 'Two elements of 4 bytes: 8 bytes. See [[instruccion-lea]].'

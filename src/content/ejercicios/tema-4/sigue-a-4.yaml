@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- ampliar-con-signo
+- indice-de-64-bits
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 10, 20, 30, 40, 50\nd: db -2\nsection .text\n        lea rbx, [v + 16]\n\
+      \        movsx rcx, byte [d]\n        mov eax, [rbx + rcx*4]\n        add eax, [rbx + rcx*8]"
+    en: "section .data\nv: dd 10, 20, 30, 40, 50\nd: db -2\nsection .text\n        lea rbx, [v + 16]\n\
+      \        movsx rcx, byte [d]\n        mov eax, [rbx + rcx*4]\n        add eax, [rbx + rcx*8]"
+base: 10
+solucion: '40'
+pistas:
+- es: '`rbx` señala el último, y el índice es negativo.'
+  en: '`rbx` points to the last one, and the index is negative.'
+explicacion:
+  es: '`v[2]` + `v[0]` = 30 + 10 = 40: con escala 8 retrocede el doble. Ver [[modo-indexado]].'
+  en: '`v[2]` + `v[0]` = 30 + 10 = 40: with scale 8 it goes back twice as far. See [[modo-indexado]].'

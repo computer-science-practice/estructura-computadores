@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: 'Completa la conversión de minutos y segundos a segundos: `60 · m + s`, con `m` en `rdi` y `s` en
+    `rsi`.'
+  en: 'Complete the conversion of minutes and seconds to seconds: `60 · m + s`, with `m` in `rdi` and
+    `s` in `rsi`.'
+codigo: 'lea rax, [rdi + rdi*<<4>>]     ; 5 · m
+
+  lea rax, [rax + rax*<<2>>]     ; 15 · m
+
+  lea rax, [rsi + rax*<<4>>]     ; 60 · m + s'
+c: total = 60 * m + s;
+casos:
+- registros:
+    rdi: 2
+    rsi: 5
+  espera:
+    registros:
+      rax: 125
+- registros:
+    rdi: 10
+    rsi: 59
+  espera:
+    registros:
+      rax: 659
+pistas:
+- es: 60 = 5 · 3 · 4.
+  en: 60 = 5 · 3 · 4.
+explicacion:
+  es: × 5, × 3 y × 4, sumando `s` en la última. Ver [[cuentas-con-lea]].
+  en: × 5, × 3 and × 4, adding `s` in the last one. See [[cuentas-con-lea]].

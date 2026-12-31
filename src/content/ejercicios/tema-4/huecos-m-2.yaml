@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- indice-de-64-bits
+enunciado:
+  es: '`i` es un `int` en `ecx`, y la mitad alta de `rcx` tiene restos. Completa `a = v[i];`.'
+  en: '`i` is an `int` in `ecx`, and the high half of `rcx` holds leftovers. Complete `a = v[i];`.'
+codigo: "section .data\nv: dq 100, 200, 300\nsection .text\n        <<movsxd>> rcx, <<ecx>>\n        mov\
+  \ rax, [v + rcx*<<8>>]"
+c: a = v[i];
+casos:
+- registros:
+    rcx: 21474836480
+  espera:
+    registros:
+      rax: 100
+- registros:
+    rcx: 21474836482
+  espera:
+    registros:
+      rax: 300
+pistas:
+- es: Amplía el índice con signo.
+  en: Extend the index with its sign.
+explicacion:
+  es: '`movsxd` pasa de 32 a 64 bits. Ver [[indice-de-64-bits]].'
+  en: '`movsxd` goes from 32 to 64 bits. See [[indice-de-64-bits]].'

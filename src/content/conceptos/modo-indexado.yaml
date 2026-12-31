@@ -1,0 +1,9 @@
+nombre: { es: "Direccionamiento indexado", en: "Indexed addressing" }
+tipo: definicion
+definicion:
+  es: "Un índice por el tamaño del elemento, más el principio del vector: [rbx + rcx*4] es v[i] si v es de int."
+  en: "An index times the size of the element, plus the start of the array: [rbx + rcx*4] is v[i] if v holds int."
+relacionados: [direccion-efectiva, indice-de-64-bits]
+errores:
+  - es: "Olvidar la escala: [rbx + rcx] avanza bytes, no elementos."
+    en: "Forgetting the scale: [rbx + rcx] moves in bytes, not elements."

@@ -1,0 +1,56 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- cuentas-con-lea
+enunciado:
+  es: La casilla de la fila `f` y la columna `c` de un tablero de 10 columnas es `10 · f + c`. Con `f`
+    en `rdi` y `c` en `rsi`, déjala en `rax` sin `imul`.
+  en: The square in row `f` and column `c` of a board with 10 columns is `10 · f + c`. With `f` in `rdi`
+    and `c` in `rsi`, leave it in `rax` without `imul`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'lea rax, [rdi + rdi*4]
+
+    lea rax, [rsi + rax*2]
+
+    '
+  en: 'lea rax, [rdi + rdi*4]
+
+    lea rax, [rsi + rax*2]
+
+    '
+casos:
+- registros:
+    rdi: 0
+    rsi: 7
+  espera:
+    registros:
+      rax: 7
+- registros:
+    rdi: 3
+    rsi: 4
+  espera:
+    registros:
+      rax: 34
+- registros:
+    rdi: 9
+    rsi: 9
+  espera:
+    registros:
+      rax: 99
+maximo: 3
+sin:
+- imul
+- mul
+pistas:
+- es: 10 = 5 · 2.
+  en: 10 = 5 · 2.
+explicacion:
+  es: × 5 y, a la vez que × 2, se suma la columna. Ver [[cuentas-con-lea]].
+  en: × 5 and, along with × 2, the column is added. See [[cuentas-con-lea]].

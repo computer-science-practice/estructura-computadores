@@ -1,0 +1,6 @@
+nombre: { es: "movzx: ampliar sin signo", en: "movzx: extending unsigned values" }
+tipo: definicion
+definicion:
+  es: "Copia un dato de 8 o 16 bits en un registro mayor y rellena con ceros. De 32 a 64 bits basta con mov."
+  en: "It copies 8 or 16-bit data into a larger register and fills with zeros. From 32 to 64 bits mov is enough."
+relacionados: [ampliar-con-signo, escribir-en-32-bits]

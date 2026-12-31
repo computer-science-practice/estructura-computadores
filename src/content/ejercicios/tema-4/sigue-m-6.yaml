@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- intercambiar-con-xchg
+enunciado:
+  es: ¿Qué número queda en `a` al final? En decimal, con signo.
+  en: What number is left in `a` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\na: dq 15\nsection .text\n        mov rax, 40\n        xchg rax, [a]\n        sub\
+      \ [a], rax"
+    en: "section .data\na: dq 15\nsection .text\n        mov rax, 40\n        xchg rax, [a]\n        sub\
+      \ [a], rax"
+base: 10
+solucion: '25'
+pistas:
+- es: Tras el `xchg`, cada valor está en el sitio del otro.
+  en: After `xchg`, each value is in the other one's place.
+explicacion:
+  es: '`a` = 40 y `rax` = 15: 40 − 15 = 25. Ver [[intercambiar-con-xchg]].'
+  en: '`a` = 40 and `rax` = 15: 40 − 15 = 25. See [[intercambiar-con-xchg]].'

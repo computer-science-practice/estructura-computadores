@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- ampliar-sin-signo
+- ampliar-con-signo
+enunciado:
+  es: 'Completa: `a` es un `unsigned char` y `b`, un `signed char`. Los dos pasan a 32 bits.'
+  en: 'Complete it: `a` is an `unsigned char` and `b`, a `signed char`. Both become 32 bits.'
+codigo: "section .data\na: db 200\nb: db -5\nsection .text\n        <<movzx>> eax, byte [a]\n        <<movsx>>\
+  \ ecx, byte [b]"
+c: 'unsigned int x = a;
+
+  int y = b;'
+casos:
+- espera:
+    registros:
+      eax: 200
+      ecx: -5
+- datos:
+    a: 255
+    b: -128
+  espera:
+    registros:
+      eax: 255
+      ecx: -128
+pistas:
+- es: Uno rellena con ceros y otro repite el signo.
+  en: One fills with zeros and the other repeats the sign.
+explicacion:
+  es: Z de *zero*, S de *sign*. Ver [[ampliar-con-signo]].
+  en: Z for *zero*, S for *sign*. See [[ampliar-con-signo]].

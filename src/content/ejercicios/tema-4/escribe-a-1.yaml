@@ -1,0 +1,52 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- modo-indexado
+enunciado:
+  es: Intercambia `v[i]` y `v[j]`, de un vector de `int`. `i` está en `rcx` y `j`, en `rdx`.
+  en: Swap `v[i]` and `v[j]`, from an array of `int`. `i` is in `rcx` and `j`, in `rdx`.
+inicio:
+  es: "section .data\nv: dd 1, 2, 3, 4\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 1, 2, 3, 4\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 1, 2, 3, 4\nsection .text\n        mov eax, [v + rcx*4]\n        mov ebx,\
+    \ [v + rdx*4]\n        mov [v + rcx*4], ebx\n        mov [v + rdx*4], eax\n"
+  en: "section .data\nv: dd 1, 2, 3, 4\nsection .text\n        mov eax, [v + rcx*4]\n        mov ebx,\
+    \ [v + rdx*4]\n        mov [v + rcx*4], ebx\n        mov [v + rdx*4], eax\n"
+casos:
+- registros:
+    rcx: 0
+    rdx: 3
+  espera:
+    datos:
+      v:
+      - 4
+      - 2
+      - 3
+      - 1
+- registros:
+    rcx: 2
+    rdx: 1
+  espera:
+    datos:
+      v:
+      - 1
+      - 3
+      - 2
+      - 4
+- registros:
+    rcx: 1
+    rdx: 1
+  espera:
+    datos:
+      v:
+      - 1
+      - 2
+      - 3
+      - 4
+pistas:
+- es: Lee los dos y escríbelos cruzados.
+  en: Read both and write them crossed.
+explicacion:
+  es: 'O con `xchg`: un registro menos. Ver [[modo-indexado]].'
+  en: 'Or with `xchg`: one register fewer. See [[modo-indexado]].'

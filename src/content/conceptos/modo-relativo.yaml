@@ -1,0 +1,9 @@
+nombre: { es: "Direccionamiento relativo al contador de programa", en: "Program-counter-relative addressing" }
+tipo: definicion
+definicion:
+  es: "La instrucción guarda la distancia desde la instrucción siguiente, no la dirección. El programa funciona se cargue donde se cargue."
+  en: "The instruction stores the distance from the next instruction, not the address. The program works wherever it is loaded."
+ejemplo:
+  es: "mov rax, [rel puntos]."
+  en: "mov rax, [rel puntos]."
+relacionados: [modo-directo]

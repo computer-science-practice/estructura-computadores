@@ -1,0 +1,249 @@
+---
+title: 'Tema 4. Mover datos: los modos de direccionamiento'
+description: 'De dónde sale cada operando: modos de direccionamiento de x86-64, dirección efectiva, punteros, lea y conversiones de tamaño con movzx y movsx.'
+sidebar:
+  label: '4. Mover datos: los modos de direccionamiento'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un **modo de direccionamiento** es una forma de decir dónde está un operando. Con unos pocos se llega a todo lo que se escribe en C: una variable, lo que señala un puntero o un elemento de un vector.
+
+## Operandos sin memoria
+
+<Explica concepto="modo-inmediato">
+
+
+El dato va escrito **dentro de la instrucción**: `mov rax, 25`. Es una constante, así que nunca puede ser el destino.
+
+Casi todas las instrucciones admiten como mucho **32 bits con signo**; solo `mov` a un registro de 64 bits admite un número de 64. Para sumar un número mayor, se pone antes en un registro.
+
+
+</Explica>
+
+<Explica concepto="modo-registro">
+
+
+El dato está **en un registro**: `mov rax, rbx`. Es el más rápido, porque no hay que ir a la memoria. Por eso las variables que más se usan se tienen en registros mientras hacen falta.
+
+
+</Explica>
+
+## Operandos en memoria
+
+<Explica concepto="direccion-efectiva">
+
+
+Lo que va entre corchetes es una cuenta que da una dirección: la **dirección efectiva**. El procesador la calcula y después lee o escribe allí. En x86-64 puede tener hasta cuatro partes:
+
+`[base + índice × escala + desplazamiento]`
+
+- **Base** e **índice**: registros de 64 bits (el índice no puede ser `rsp`).
+- **Escala**: 1, 2, 4 u 8.
+- **Desplazamiento**: un número de 32 bits con signo, o una etiqueta.
+
+Se puede quitar cualquiera, y de ahí salen los modos siguientes.
+
+**Ejemplo.** Con `rbx` = 0x1000 y `rcx` = 3, `[rbx + rcx*4 + 8]` es 0x1000 + 12 + 8 = 0x1014.
+
+
+</Explica>
+
+<Explica concepto="modo-directo">
+
+
+Solo una **etiqueta**: `mov rax, [puntos]`. Sirve para las variables globales. Con un número detrás se llega a los vecinos: `[puntos + 8]` está 8 bytes más allá.
+
+
+</Explica>
+
+<Explica concepto="modo-indirecto">
+
+
+Solo un **registro** que contiene la dirección: `mov rax, [rbx]`. Es el `*p` de C:
+
+```asm
+mov rbx, puntos       ; p = &puntos;
+mov rax, [rbx]        ; rax = *p;
+add rax, 10
+mov [rbx], rax        ; *p = rax;
+```
+
+El registro es un **puntero**. Si no tiene una dirección válida, el programa falla.
+
+
+</Explica>
+
+<Explica concepto="modo-base-y-desplazamiento">
+
+
+Un registro más un número: `[rbx + 8]`. El número es fijo y el registro dice dónde empieza todo. Es lo natural cuando varios datos van seguidos y se tiene la dirección del primero.
+
+**Ejemplo.** Si `rbx` señala dos `long` seguidos, `[rbx]` es el primero y `[rbx + 8]`, el segundo.
+
+
+</Explica>
+
+<Explica concepto="modo-indexado">
+
+
+Un índice multiplicado por el tamaño del elemento. Es `v[i]`:
+
+```asm
+section .data
+fichas: dd 4, 8, 15, 16        ; int fichas[4]
+section .text
+        mov rcx, 2             ; i = 2
+        mov eax, [fichas + rcx*4]
+```
+
+El elemento `i` está en `fichas + i × 4`, porque un `int` ocupa 4 bytes. El índice cuenta **elementos** y la dirección, **bytes**: la escala hace la conversión. También vale con la dirección en un registro: `[rbx + rcx*4]`.
+
+
+</Explica>
+
+<Explica concepto="modo-relativo">
+
+
+Las direcciones de un programa se pueden contar **desde la instrucción siguiente**, con el contador de programa: `[rel puntos]`. La instrucción no guarda la dirección, sino la distancia, y así el programa funciona aunque se cargue en otro sitio de la memoria. El procesador lo escribe como `[rip + distancia]`.
+
+En los saltos es lo habitual: casi todos guardan a qué distancia saltan. En los datos, los compiladores lo usan casi siempre.
+
+
+</Explica>
+
+## Punteros y direcciones
+
+<Explica concepto="instruccion-lea">
+
+
+**`lea destino, [cuenta]`** calcula la dirección efectiva y **la guarda sin ir a la memoria**. Es el `&` de C:
+
+```asm
+lea rax, [rbx + rcx*4]     ; rax = &v[i]
+mov eax, [rbx + rcx*4]     ; eax = v[i]
+```
+
+Con `lea`, los corchetes no leen nada: solo encierran la cuenta.
+
+
+</Explica>
+
+<Explica concepto="cuentas-con-lea">
+
+
+Como `lea` solo hace cuentas, también sirve para sumar y multiplicar por números pequeños en una sola instrucción, y el resultado puede ir a otro registro:
+
+```asm
+lea rax, [rbx + rcx]       ; rax = b + c
+lea rax, [rbx + rbx*4]     ; rax = 5 * b
+lea rax, [rbx*8 - 3]       ; rax = 8 * b - 3
+```
+
+Los compiladores lo hacen a menudo, aunque no haya ninguna dirección de por medio.
+
+
+</Explica>
+
+<Explica concepto="avanzar-un-puntero">
+
+
+En C, `p++` avanza un **elemento**; en ensamblador hay que sumar los **bytes** que ocupa:
+
+| Puntero | `p++` es |
+|---|---|
+| `char *` | `add rbx, 1` |
+| `short *` | `add rbx, 2` |
+| `int *` | `add rbx, 4` |
+| `long *` | `add rbx, 8` |
+
+
+</Explica>
+
+## Cambiar de tamaño
+
+<Explica concepto="ampliar-sin-signo">
+
+
+Para usar un `unsigned char` en una cuenta de 32 bits hay que ampliarlo. Si no tiene signo, se rellena **con ceros**: **`movzx destino, origen`**.
+
+```asm
+movzx eax, byte [vidas]    ; eax = vidas
+movzx ecx, ax              ; de 16 a 32 bits
+```
+
+De 32 a 64 bits no hace falta: `mov eax, ebx` ya pone a cero la mitad alta de `rax`.
+
+
+</Explica>
+
+<Explica concepto="ampliar-con-signo">
+
+
+Si tiene signo, se **repite el bit de signo**: **`movsx`**, y de 32 a 64 bits, **`movsxd`**.
+
+**Ejemplo.** El byte 0xFB es −5 con signo y 251 sin él:
+
+```asm
+mov bl, 0xFB
+movzx eax, bl              ; eax = 0x000000FB = 251
+movsx eax, bl              ; eax = 0xFFFFFFFB = -5
+```
+
+Al revés, reducir, no necesita nada: se usa la parte baja del registro. Si el valor no cabe, se pierde lo de arriba, como en C.
+
+
+</Explica>
+
+<Explica concepto="indice-de-64-bits">
+
+
+Un índice de tipo `int` está en 32 bits, y las direcciones se calculan con registros de **64**. Antes de usarlo, se amplía:
+
+```asm
+movsxd rcx, ecx            ; i pasa a 64 bits
+mov eax, [rbx + rcx*4]     ; v[i]
+```
+
+Sin eso, los 32 bits altos pueden tener restos de otra cuenta y la dirección sale mal.
+
+
+</Explica>
+
+<Explica concepto="intercambiar-con-xchg">
+
+
+**`xchg a, b`** intercambia los dos operandos sin un tercero a la vista. Uno puede estar en memoria:
+
+```asm
+mov eax, [rbx]             ; *p y *q
+xchg eax, [rcx]
+mov [rbx], eax
+```
+
+
+</Explica>
+
+## De C a ensamblador
+
+<Explica concepto="traducir-accesos">
+
+
+| En C | En ensamblador | Dónde está |
+|---|---|---|
+| `x = 5;` (global) | `mov dword [x], 5` | `x: dd 0` |
+| `a = *p;` | `mov eax, [rbx]` | `p` en `rbx` |
+| `a = p[3];` | `mov eax, [rbx + 12]` | 3 × 4 bytes |
+| `a = p[i];` | `mov eax, [rbx + rcx*4]` | `i` en `rcx` |
+| `q = &p[i];` | `lea rax, [rbx + rcx*4]` | sin leer |
+| `p++;` | `add rbx, 4` | un `int` más allá |
+
+En todos, `p` es un `int *`. Con otro tipo cambian el tamaño del registro, la escala y los desplazamientos.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 4](../../ejercicios/tema-4/) calculas direcciones efectivas, sigues punteros y traduces accesos de C.

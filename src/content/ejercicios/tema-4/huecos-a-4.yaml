@@ -1,0 +1,45 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- direccion-efectiva
+- modo-indexado
+enunciado:
+  es: Completa la rotación de tres elementos seguidos a partir del `i` (en `rcx`).
+  en: Complete the rotation of three elements in a row starting at `i` (in `rcx`).
+codigo: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        lea rbx, [v + rcx*<<4>>]\n       \
+  \ mov eax, [rbx]\n        mov edx, [rbx + <<4>>]\n        mov <<[rbx]>>, edx\n        mov edx, [rbx\
+  \ + 8]\n        mov [rbx + 4], <<edx>>\n        mov [rbx + <<8>>], eax"
+c: 't = v[i];
+
+  v[i] = v[i + 1];
+
+  v[i + 1] = v[i + 2];
+
+  v[i + 2] = t;'
+casos:
+- registros:
+    rcx: 0
+  espera:
+    datos:
+      v:
+      - 2
+      - 3
+      - 1
+      - 4
+      - 5
+- registros:
+    rcx: 2
+  espera:
+    datos:
+      v:
+      - 1
+      - 2
+      - 4
+      - 5
+      - 3
+pistas:
+- es: Con `lea` se calcula una vez la dirección y se reutiliza.
+  en: With `lea` the address is worked out once and reused.
+explicacion:
+  es: Los tres accesos comparten la base. Ver [[instruccion-lea]].
+  en: The three accesses share the base. See [[instruccion-lea]].

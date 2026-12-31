@@ -1,0 +1,6 @@
+nombre: { es: "xchg", en: "xchg" }
+tipo: definicion
+definicion:
+  es: "Intercambia dos operandos del mismo tamaño; uno de ellos puede estar en memoria."
+  en: "It swaps two operands of the same size; one of them can be in memory."
+relacionados: [instruccion-mov]

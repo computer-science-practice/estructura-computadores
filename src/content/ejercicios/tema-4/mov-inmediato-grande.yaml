@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- modo-inmediato
+enunciado:
+  es: '`add rax, 0x1234567890` no se puede traducir. ¿Cómo se arregla?'
+  en: '`add rax, 0x1234567890` cannot be translated. How is it fixed?'
+opciones:
+- texto:
+    es: Con `lea rax, [rax + 0x1234567890]`
+    en: With `lea rax, [rax + 0x1234567890]`
+  porque:
+    es: El desplazamiento también es de 32 bits.
+    en: The displacement is 32 bits too.
+- texto:
+    es: Con `add eax, 0x1234567890`
+    en: With `add eax, 0x1234567890`
+  porque:
+    es: Aún cabe menos.
+    en: It fits even less.
+- texto:
+    es: Con `add rax, qword 0x1234567890`
+    en: With `add rax, qword 0x1234567890`
+  porque:
+    es: El número sigue sin caber en la instrucción.
+    en: The number still does not fit in the instruction.
+- texto:
+    es: Con `mov rcx, 0x1234567890` y `add rax, rcx`
+    en: With `mov rcx, 0x1234567890` and `add rax, rcx`
+  correcta: true
+  porque:
+    es: Solo `mov` a un registro admite 64 bits.
+    en: Only `mov` to a register accepts 64 bits.
+pistas:
+- es: ¿Qué instrucción sí admite un número de 64 bits?
+  en: Which instruction does accept a 64-bit number?
+explicacion:
+  es: Los inmediatos son de 32 bits con signo, salvo en `mov`. Ver [[modo-inmediato]].
+  en: Immediates are 32 bits with sign, except in `mov`. See [[modo-inmediato]].

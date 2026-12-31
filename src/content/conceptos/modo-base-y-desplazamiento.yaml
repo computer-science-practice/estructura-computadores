@@ -1,0 +1,6 @@
+nombre: { es: "Base más desplazamiento", en: "Base plus displacement" }
+tipo: definicion
+definicion:
+  es: "Un registro con la dirección del principio y un número fijo de bytes: [rbx + 8]."
+  en: "A register with the starting address and a fixed number of bytes: [rbx + 8]."
+relacionados: [modo-indirecto, modo-indexado]

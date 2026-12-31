@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- avanzar-un-puntero
+enunciado:
+  es: Completa la copia de dos `short`, avanzando los dos punteros.
+  en: Complete the copy of two `short`, moving both pointers on.
+codigo: "section .data\na: dw 31, 32\nb: dw 0, 0\nsection .text\n        mov rsi, a\n        mov rdi,\
+  \ b\n        mov ax, [rsi]\n        mov [rdi], ax\n        add rsi, <<2>>\n        add rdi, <<2>>\n\
+  \        mov <<ax>>, [rsi]\n        mov <<[rdi]>>, ax"
+c: '*q++ = *p++;
+
+  *q = *p;'
+casos:
+- espera:
+    datos:
+      b:
+      - 31
+      - 32
+- datos:
+    a:
+    - -7
+    - 9
+  espera:
+    datos:
+      b:
+      - -7
+      - 9
+pistas:
+- es: Un `short` ocupa 2 bytes.
+  en: A `short` takes 2 bytes.
+explicacion:
+  es: Los dos punteros avanzan lo mismo. Ver [[avanzar-un-puntero]].
+  en: Both pointers move on by the same amount. See [[avanzar-un-puntero]].

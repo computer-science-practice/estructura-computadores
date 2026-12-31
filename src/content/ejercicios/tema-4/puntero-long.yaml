@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- avanzar-un-puntero
+enunciado:
+  es: '`p` es un `long *` y está en `rbx`. ¿Qué instrucción es `p++`?'
+  en: '`p` is a `long *` and is in `rbx`. Which instruction is `p++`?'
+opciones:
+- texto:
+    es: '`add rbx, 1`'
+    en: '`add rbx, 1`'
+  porque:
+    es: 'Avanza un byte: quedaría en mitad del `long`.'
+    en: 'It moves one byte: it would be in the middle of the `long`.'
+- texto:
+    es: '`add rbx, 8`'
+    en: '`add rbx, 8`'
+  correcta: true
+  porque:
+    es: Un `long` ocupa 8 bytes.
+    en: A `long` takes 8 bytes.
+- texto:
+    es: '`add qword [rbx], 1`'
+    en: '`add qword [rbx], 1`'
+  porque:
+    es: Eso es `(*p)++`.
+    en: That is `(*p)++`.
+- texto:
+    es: '`add rbx, 4`'
+    en: '`add rbx, 4`'
+  porque:
+    es: Eso es para un `int *`.
+    en: That is for an `int *`.
+pistas:
+- es: ¿Cuántos bytes hay de un elemento al siguiente?
+  en: How many bytes are there from one element to the next?
+explicacion:
+  es: Se suma el tamaño del elemento. Ver [[avanzar-un-puntero]].
+  en: The size of the element is added. See [[avanzar-un-puntero]].

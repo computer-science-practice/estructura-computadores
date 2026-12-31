@@ -1,0 +1,35 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- modo-indexado
+enunciado:
+  es: Deja en `eax` el elemento `i` de `fichas`, un vector de `int`. `i` está en `rcx`.
+  en: Leave in `eax` element `i` of `fichas`, an array of `int`. `i` is in `rcx`.
+inicio:
+  es: "section .data\nfichas: dd 3, 6, 9, 12\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nfichas: dd 3, 6, 9, 12\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nfichas: dd 3, 6, 9, 12\nsection .text\n        mov eax, [fichas + rcx*4]\n"
+  en: "section .data\nfichas: dd 3, 6, 9, 12\nsection .text\n        mov eax, [fichas + rcx*4]\n"
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      eax: 3
+- registros:
+    rcx: 1
+  espera:
+    registros:
+      eax: 6
+- registros:
+    rcx: 3
+  espera:
+    registros:
+      eax: 12
+pistas:
+- es: Una sola instrucción.
+  en: A single instruction.
+explicacion:
+  es: Etiqueta, índice y escala 4. Ver [[modo-indexado]].
+  en: Label, index and scale 4. See [[modo-indexado]].

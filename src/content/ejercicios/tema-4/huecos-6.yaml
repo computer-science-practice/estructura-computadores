@@ -1,0 +1,21 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- modo-base-y-desplazamiento
+enunciado:
+  es: '`rbx` señala tres `long` seguidos: ancho, alto y puntos. Completa la lectura de los tres.'
+  en: '`rbx` points to three `long` in a row: width, height and points. Complete the reading of all three.'
+codigo: "section .data\nd: dq 10, 20, 300\nsection .text\n        mov rbx, d\n        mov rax, [rbx]\n\
+  \        mov rcx, [rbx + <<8>>]\n        mov rdx, [rbx + <<16>>]"
+casos:
+- espera:
+    registros:
+      rax: 10
+      rcx: 20
+      rdx: 300
+pistas:
+- es: Cada `long` empieza 8 bytes después del anterior.
+  en: Each `long` starts 8 bytes after the previous one.
+explicacion:
+  es: Desplazamientos 0, 8 y 16. Ver [[modo-base-y-desplazamiento]].
+  en: Displacements 0, 8 and 16. See [[modo-base-y-desplazamiento]].

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-efectiva
+enunciado:
+  es: Con `rbx` = 0x402000 y `rcx` = 10, ¿qué dirección es `[rbx + rcx*8 - 8]`? En hexadecimal.
+  en: With `rbx` = 0x402000 and `rcx` = 10, which address is `[rbx + rcx*8 - 8]`? In hexadecimal.
+base: 16
+solucion: '402048'
+pistas:
+- es: Calcula en decimal lo que se suma y pásalo a hexadecimal.
+  en: Work out in decimal what is added and convert it to hexadecimal.
+explicacion:
+  es: 'Se suma 80 − 8 = 72 = 0x48: queda 0x402048. Ver [[direccion-efectiva]].'
+  en: '80 − 8 = 72 = 0x48 is added: 0x402048 is left. See [[direccion-efectiva]].'
