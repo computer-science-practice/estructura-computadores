@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- fifo-y-al-azar
+- hay-que-elegir
+enunciado:
+  es: Una caché de 4 vías de 8 líneas, vacía, usa FIFO. Se accede a estos bloques, en orden. Escribe 1
+    si es acierto y 0 si es fallo. Pon - si no se echa a nadie.
+  en: A 4-way cache with 8 lines, empty, uses FIFO. These blocks are accessed, in order. Write 1 for a
+    hit and 0 for a miss. Put - if nobody is thrown out.
+columnas:
+- es: Bloque
+  en: Block
+- es: Acierto
+  en: Hit
+- es: Se echa
+  en: Thrown out
+filas:
+- - '0'
+  - ?0
+  - ?-
+- - '2'
+  - ?0
+  - ?-
+- - '4'
+  - ?0
+  - ?-
+- - '6'
+  - ?0
+  - ?-
+- - '0'
+  - ?1
+  - ?-
+- - '8'
+  - ?0
+  - ?0
+- - '2'
+  - ?1
+  - ?-
+- - '1'
+  - ?0
+  - ?-
+- - '0'
+  - ?0
+  - ?2
+- - '10'
+  - ?0
+  - ?4
+- - '4'
+  - ?0
+  - ?6
+casillas:
+- texto
+- bit
+- texto
+titulos: true
+pistas:
+- es: Hay 2 conjuntos, cada uno con su orden.
+  en: There are 2 sets, each with its own order.
+explicacion:
+  es: 2 aciertos y 9 fallos. Ver [[fifo-y-al-azar]].
+  en: 2 hits and 9 misses. See [[fifo-y-al-azar]].

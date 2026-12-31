@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambiar-la-cache
+enunciado:
+  es: ¿Qué fallos bajan al poner más vías, sin cambiar el tamaño?
+  en: Which misses go down when ways are added, without changing the size?
+opciones:
+- texto:
+    es: Todos por igual
+    en: All of them equally
+  porque:
+    es: Solo los de una clase.
+    en: Only one kind.
+- texto:
+    es: Los obligatorios
+    en: Compulsory ones
+  porque:
+    es: La primera vez falla igual.
+    en: The first time misses all the same.
+- texto:
+    es: Los de conflicto
+    en: Conflict ones
+  correcta: true
+  porque:
+    es: Hay más sitios donde elegir.
+    en: There are more places to choose from.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Para eso se ponen las vías.
+    en: That is what ways are for.
+pistas:
+- es: ¿Qué problema tiene la caché directa?
+  en: What problem does the direct-mapped cache have?
+explicacion:
+  es: Ver [[cambiar-la-cache]].
+  en: See [[cambiar-la-cache]].

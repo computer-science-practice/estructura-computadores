@@ -1,0 +1,6 @@
+nombre: { es: "Más frecuencia con la misma memoria", en: "More frequency with the same memory" }
+tipo: regla
+definicion:
+  es: "La memoria tarda los mismos nanosegundos, que son más ciclos: el CPI sube y se gana menos de lo esperado."
+  en: "Memory takes the same nanoseconds, which are more cycles: the CPI goes up and less is gained than expected."
+relacionados: [cpi-con-cache, amdahl-al-mejorar-una-parte]

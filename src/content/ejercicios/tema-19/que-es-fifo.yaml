@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fifo-y-al-azar
+enunciado:
+  es: Con FIFO, un bloque que se usa sin parar…
+  en: With FIFO, a block that is used non-stop…
+opciones:
+- texto:
+    es: Se copia en otra vía
+    en: Is copied to another way
+  porque:
+    es: Un bloque está en una sola vía.
+    en: A block is in a single way.
+- texto:
+    es: Acabará echado
+    en: Will end up thrown out
+  correcta: true
+  porque:
+    es: FIFO solo mira cuándo entró.
+    en: FIFO only looks at when it came in.
+- texto:
+    es: No se echa nunca
+    en: Is never thrown out
+  porque:
+    es: Eso pasaría con LRU.
+    en: That would happen with LRU.
+- texto:
+    es: Pasa a ser el más nuevo
+    en: Becomes the newest
+  porque:
+    es: Los usos no cambian el orden de entrada.
+    en: Uses do not change the order of arrival.
+pistas:
+- es: ¿Qué mira FIFO?
+  en: What does FIFO look at?
+explicacion:
+  es: Ver [[fifo-y-al-azar]].
+  en: See [[fifo-y-al-azar]].

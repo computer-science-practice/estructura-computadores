@@ -1,0 +1,6 @@
+nombre: { es: "Escritura posterior", en: "Write-back" }
+tipo: definicion
+definicion:
+  es: "Se escribe solo en la caché y se marca la línea como sucia. La memoria se actualiza al echar el bloque, si está sucio."
+  en: "Only the cache is written and the line is marked dirty. Memory is updated when the block is thrown out, if dirty."
+relacionados: [escritura-inmediata, escribir-al-fallar]

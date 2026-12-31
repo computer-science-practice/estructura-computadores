@@ -1,0 +1,6 @@
+nombre: { es: "Efecto de cada cambio en la caché", en: "Effect of each change to the cache" }
+tipo: regla
+definicion:
+  es: "Más tamaño baja los de capacidad; más vías, los de conflicto; bloques más grandes, los obligatorios. Todos cuestan algo."
+  en: "More size lowers capacity misses; more ways, conflict misses; larger blocks, compulsory ones. All cost something."
+relacionados: [tres-clases-de-fallos, mas-vias]

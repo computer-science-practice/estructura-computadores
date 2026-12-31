@@ -1,0 +1,6 @@
+nombre: { es: "El caso malo de LRU", en: "The bad case for LRU" }
+tipo: regla
+definicion:
+  es: "Un bucle que usa en orden un bloque más de los que caben falla en todos los accesos."
+  en: "A loop that uses in order one block more than fit misses on every access."
+relacionados: [lru, trabajar-por-trozos]

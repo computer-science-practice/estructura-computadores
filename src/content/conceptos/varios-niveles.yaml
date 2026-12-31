@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo medio con varios niveles", en: "Average time with several levels" }
+tipo: regla
+definicion:
+  es: "La penalización de un nivel es el tiempo medio del siguiente. La tasa local es sobre lo que llega a ese nivel; la global, sobre todos los accesos."
+  en: "The penalty of a level is the average time of the next one. The local rate is over what reaches that level; the global one, over all accesses."
+relacionados: [tiempo-medio-de-acceso, jerarquia-de-memoria]

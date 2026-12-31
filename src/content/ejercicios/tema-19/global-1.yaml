@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- varios-niveles
+enunciado:
+  es: La L1 falla el 8 % de los accesos. La L2 falla el 25 % de los que le llegan. ¿Qué porcentaje de
+    todos los accesos va a la memoria principal?
+  en: L1 misses 8% of the accesses. L2 misses 25% of those that reach it. What percentage of all the accesses
+    goes to main memory?
+casillas:
+- respuesta: 2
+pistas:
+- es: Multiplica las dos tasas.
+  en: Multiply the two rates.
+explicacion:
+  es: 0,08 · 0,25 = 0,02. Ver [[varios-niveles]].
+  en: 0.08 · 0.25 = 0.02. See [[varios-niveles]].

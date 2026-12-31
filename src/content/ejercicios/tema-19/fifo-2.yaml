@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- fifo-y-al-azar
+- hay-que-elegir
+enunciado:
+  es: Una caché totalmente asociativa de 3 líneas, vacía, usa FIFO. Se accede a estos bloques, en orden.
+    Escribe 1 si es acierto y 0 si es fallo. Pon - si no se echa a nadie.
+  en: A fully associative cache with 3 lines, empty, uses FIFO. These blocks are accessed, in order. Write
+    1 for a hit and 0 for a miss. Put - if nobody is thrown out.
+columnas:
+- es: Bloque
+  en: Block
+- es: Acierto
+  en: Hit
+- es: Se echa
+  en: Thrown out
+filas:
+- - '5'
+  - ?0
+  - ?-
+- - '6'
+  - ?0
+  - ?-
+- - '7'
+  - ?0
+  - ?-
+- - '5'
+  - ?1
+  - ?-
+- - '8'
+  - ?0
+  - ?5
+- - '6'
+  - ?1
+  - ?-
+casillas:
+- texto
+- bit
+- texto
+titulos: true
+pistas:
+- es: Un acierto no cambia el orden de entrada.
+  en: A hit does not change the order of arrival.
+explicacion:
+  es: 2 aciertos y 4 fallos. Ver [[fifo-y-al-azar]].
+  en: 2 hits and 4 misses. See [[fifo-y-al-azar]].

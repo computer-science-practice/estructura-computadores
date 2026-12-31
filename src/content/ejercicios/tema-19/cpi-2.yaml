@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi-con-cache
+enunciado:
+  es: El CPI sin fallos es 1,5. Hay 1 fallos cada 100 instrucciones y cada uno cuesta 80 ciclos. ¿Cuál
+    es el CPI?
+  en: The CPI without misses is 1.5. There are 1 misses per 100 instructions and each costs 80 cycles.
+    What is the CPI?
+casillas:
+- respuesta: 2.3
+pistas:
+- es: Suma los ciclos de espera por instrucción.
+  en: Add the waiting cycles per instruction.
+explicacion:
+  es: 1,5 + 0,01 · 80 = 2,3. Ver [[cpi-con-cache]].
+  en: 1.5 + 0.01 · 80 = 2.3. See [[cpi-con-cache]].

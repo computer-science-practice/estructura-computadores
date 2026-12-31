@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- acelerar-solo-el-procesador
+- cpi-con-cache
+enunciado:
+  es: Un procesador tiene un CPI sin fallos de 1,5 y 1 fallos cada 100 instrucciones; cada fallo cuesta
+    80 ns. Se pasa de 3 a 4 GHz sin cambiar la memoria. Completa.
+  en: A processor has a CPI without misses of 1.5 and 1 misses per 100 instructions; each miss costs 80
+    ns. It goes from 3 to 4 GHz without changing memory. Complete it.
+columnas:
+- es: Qué
+  en: What
+- 3 GHz
+- 4 GHz
+filas:
+- - es: Penalización en ciclos
+    en: Penalty in cycles
+  - ?240
+  - ?320
+- - CPI
+  - es: ?3,9
+    en: ?3.9
+  - es: ?4,7
+    en: ?4.7
+- - es: Tiempo por instrucción (ns)
+    en: Time per instruction (ns)
+  - es: ?1,3
+    en: ?1.3
+  - es: ?1,175
+    en: ?1.175
+- - es: Aceleración
+    en: Speedup
+  - '1'
+  - es: ?1,106
+    en: ?1.106
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: Nanosegundos por gigahercios son ciclos.
+  en: Nanoseconds times gigahertz are cycles.
+explicacion:
+  es: La frecuencia sube 1,33 veces y el programa, 1,11. Ver [[acelerar-solo-el-procesador]].
+  en: The frequency goes up 1.33 times and the program, 1.11. See [[acelerar-solo-el-procesador]].

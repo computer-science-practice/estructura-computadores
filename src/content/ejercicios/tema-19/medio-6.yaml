@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: Una caché acierta en 2 ns y cada fallo cuesta 120 ns más. ¿Qué tasa de fallos, en porcentaje, da
+    un tiempo medio de 5 ns? ¿Y cuántos aciertos hay por cada 1000 accesos?
+  en: A cache hits in 2 ns and each miss costs 120 ns more. Which miss rate, as a percentage, gives an
+    average time of 5 ns? And how many hits are there per 1000 accesses?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Fallos (%)
+    en: Misses (%)
+  - es: ?2,5
+    en: ?2.5
+- - es: Aciertos por cada 1000
+    en: Hits per 1000
+  - ?975
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Despeja la tasa de la fórmula.
+  en: Solve the formula for the rate.
+explicacion:
+  es: (5 − 2) / 120 = 0,025. Ver [[tiempo-medio-de-acceso]].
+  en: (5 − 2) / 120 = 0.025. See [[tiempo-medio-de-acceso]].

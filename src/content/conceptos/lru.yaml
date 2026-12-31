@@ -1,0 +1,9 @@
+nombre: { es: "LRU", en: "LRU" }
+tipo: metodo
+definicion:
+  es: "Se echa al bloque que lleva más tiempo sin usarse."
+  en: "The block that has gone longest without being used is thrown out."
+relacionados: [fifo-y-al-azar, localidad-temporal, lru-y-los-bucles]
+errores:
+  - es: "Echar al que entró antes aunque se acabe de usar: eso es FIFO."
+    en: "Throwing out the one that came in first even if it has just been used: that is FIFO."

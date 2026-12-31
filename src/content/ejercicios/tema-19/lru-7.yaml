@@ -1,0 +1,59 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lru
+- hay-que-elegir
+enunciado:
+  es: Una caché de 3 vías de 6 líneas, vacía, usa LRU. Se accede a estos bloques, en orden. Escribe 1
+    si es acierto y 0 si es fallo. Pon - si no se echa a nadie.
+  en: A 3-way cache with 6 lines, empty, uses LRU. These blocks are accessed, in order. Write 1 for a
+    hit and 0 for a miss. Put - if nobody is thrown out.
+columnas:
+- es: Bloque
+  en: Block
+- es: Acierto
+  en: Hit
+- es: Se echa
+  en: Thrown out
+filas:
+- - '1'
+  - ?0
+  - ?-
+- - '3'
+  - ?0
+  - ?-
+- - '5'
+  - ?0
+  - ?-
+- - '1'
+  - ?1
+  - ?-
+- - '7'
+  - ?0
+  - ?3
+- - '3'
+  - ?0
+  - ?5
+- - '2'
+  - ?0
+  - ?-
+- - '5'
+  - ?0
+  - ?1
+- - '9'
+  - ?0
+  - ?7
+- - '7'
+  - ?0
+  - ?3
+casillas:
+- texto
+- bit
+- texto
+titulos: true
+pistas:
+- es: Hay 2 conjuntos, cada uno con su orden.
+  en: There are 2 sets, each with its own order.
+explicacion:
+  es: 1 aciertos y 9 fallos. Ver [[lru]].
+  en: 1 hits and 9 misses. See [[lru]].

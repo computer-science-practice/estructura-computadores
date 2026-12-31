@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo hay reemplazo", en: "When there is replacement" }
+tipo: regla
+definicion:
+  es: "Con varias vías y el conjunto lleno se elige un bloque para echarlo. En una caché directa no hay elección."
+  en: "With several ways and a full set, a block is chosen to be thrown out. In a direct-mapped cache there is no choice."
+relacionados: [lru, fifo-y-al-azar, asociativa-por-conjuntos]

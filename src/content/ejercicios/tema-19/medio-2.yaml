@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: Un acierto cuesta 2 ns, falla el 10 % de los accesos y la penalización es de 60 ns. ¿Cuál es el
+    tiempo medio de acceso, en nanosegundos?
+  en: A hit costs 2 ns, 10% of the accesses miss and the penalty is 60 ns. What is the average access
+    time, in nanoseconds?
+casillas:
+- respuesta: 8
+pistas:
+- es: Acierto + tasa × penalización.
+  en: Hit + rate × penalty.
+explicacion:
+  es: 2 + 0,1 · 60 = 8. Ver [[tiempo-medio-de-acceso]].
+  en: 2 + 0.1 · 60 = 8. See [[tiempo-medio-de-acceso]].

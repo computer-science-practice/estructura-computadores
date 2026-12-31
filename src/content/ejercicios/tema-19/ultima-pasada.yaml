@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- trabajar-por-trozos
+enunciado:
+  es: 'Un programa aplica tres filtros a una imagen mucho mayor que la caché: el primero a toda la imagen,
+    luego el segundo y luego el tercero. ¿Qué cambio reduce los fallos?'
+  en: 'A program applies three filters to an image much larger than the cache: the first to the whole
+    image, then the second and then the third. Which change reduces the misses?'
+opciones:
+- texto:
+    es: Copiar la imagen en otra parte antes de empezar
+    en: Copying the image elsewhere before starting
+  porque:
+    es: Añade otra pasada.
+    en: It adds another pass.
+- texto:
+    es: Aplicar los tres a un trozo pequeño y pasar al siguiente
+    en: Applying all three to a small chunk and moving to the next
+  correcta: true
+  porque:
+    es: El trozo sigue en la caché para el segundo y el tercero.
+    en: The chunk is still in the cache for the second and third.
+- texto:
+    es: Recorrer la imagen por columnas en los tres
+    en: Going through the image by columns in all three
+  porque:
+    es: Se perdería la localidad espacial.
+    en: Spatial locality would be lost.
+- texto:
+    es: Aplicar los tres filtros en el orden contrario
+    en: Applying the three filters in the opposite order
+  porque:
+    es: Se recorre entera tres veces igual.
+    en: It is still gone through three times.
+pistas:
+- es: ¿Qué queda en la caché al acabar el primer filtro?
+  en: What is left in the cache when the first filter ends?
+explicacion:
+  es: Ver [[trabajar-por-trozos]].
+  en: See [[trabajar-por-trozos]].

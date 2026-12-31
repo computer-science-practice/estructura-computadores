@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escritura-posterior
+enunciado:
+  es: ¿Qué indica el bit de sucio de una línea?
+  en: What does the dirty bit of a line say?
+opciones:
+- texto:
+    es: Que la memoria tiene un valor antiguo
+    en: That memory holds an old value
+  correcta: true
+  porque:
+    es: Hay que escribir el bloque antes de echarlo.
+    en: The block has to be written before being thrown out.
+- texto:
+    es: Que la línea está vacía
+    en: That the line is empty
+  porque:
+    es: Eso es el de validez.
+    en: That is the valid bit.
+- texto:
+    es: Que la línea lleva tiempo sin usarse
+    en: That the line has not been used for a while
+  porque:
+    es: Eso lo mira el reemplazo.
+    en: Replacement looks at that.
+- texto:
+    es: Que el dato es incorrecto
+    en: That the data is wrong
+  porque:
+    es: El de la caché es el bueno.
+    en: The one in the cache is the good one.
+pistas:
+- es: ¿Quién tiene el valor más nuevo?
+  en: Who has the newest value?
+explicacion:
+  es: Ver [[escritura-posterior]].
+  en: See [[escritura-posterior]].

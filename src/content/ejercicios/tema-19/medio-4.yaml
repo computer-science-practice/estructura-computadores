@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-medio-de-acceso
+enunciado:
+  es: Con un acierto de 2 ns y una penalización de 50 ns, el tiempo medio es de 5 ns. ¿Qué porcentaje
+    de los accesos falla?
+  en: With a 2 ns hit and a 50 ns penalty, the average time is 5 ns. What percentage of the accesses miss?
+casillas:
+- respuesta: 6
+pistas:
+- es: 'Despeja la tasa: (medio − acierto) / penalización.'
+  en: 'Solve for the rate: (average − hit) / penalty.'
+explicacion:
+  es: (5 − 2) / 50 = 0,06. Ver [[tiempo-medio-de-acceso]].
+  en: (5 − 2) / 50 = 0.06. See [[tiempo-medio-de-acceso]].

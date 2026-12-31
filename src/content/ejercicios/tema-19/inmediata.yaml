@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escritura-inmediata
+enunciado:
+  es: ¿Qué hace la escritura inmediata?
+  en: What does write-through do?
+opciones:
+- texto:
+    es: Escribe en la memoria al apagar
+    en: It writes to memory on switching off
+  porque:
+    es: Se perderían los datos.
+    en: The data would be lost.
+- texto:
+    es: Escribe solo en la caché
+    en: It writes only to the cache
+  porque:
+    es: Eso es la posterior.
+    en: That is write-back.
+- texto:
+    es: Escribe en la caché y en la memoria
+    en: It writes to the cache and to memory
+  correcta: true
+  porque:
+    es: La memoria está siempre al día.
+    en: Memory is always up to date.
+- texto:
+    es: Escribe solo en los registros
+    en: It writes only to the registers
+  porque:
+    es: Un `sw` va a la memoria.
+    en: An `sw` goes to memory.
+pistas:
+- es: ¿En cuántos sitios se escribe a la vez?
+  en: How many places are written at once?
+explicacion:
+  es: Ver [[escritura-inmediata]].
+  en: See [[escritura-inmediata]].

@@ -1,0 +1,6 @@
+nombre: { es: "Las tres clases de fallos", en: "The three kinds of misses" }
+tipo: ley
+definicion:
+  es: "Obligatorios, la primera vez. De capacidad, no cabe ni en una totalmente asociativa. De conflicto, los que en esa no fallarían."
+  en: "Compulsory, the first time. Capacity, it does not fit even in a fully associative one. Conflict, those that would not miss in it."
+relacionados: [conflicto, cambiar-la-cache]

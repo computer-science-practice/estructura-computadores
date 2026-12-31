@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cambiar-el-programa
+enunciado:
+  es: Al sumar una matriz de C, ¿qué índice debe cambiar en el bucle de dentro?
+  en: When adding up a C matrix, which index should change in the inner loop?
+opciones:
+- texto:
+    es: Los dos a la vez
+    en: Both at once
+  porque:
+    es: Solo recorrería la diagonal.
+    en: It would only cover the diagonal.
+- texto:
+    es: El de la columna
+    en: The column one
+  correcta: true
+  porque:
+    es: Así se avanza por una fila.
+    en: That way it moves along a row.
+- texto:
+    es: Cualquiera de los dos
+    en: Either of them
+  porque:
+    es: Los fallos cambian mucho.
+    en: The misses change a lot.
+- texto:
+    es: El de la fila
+    en: The row one
+  porque:
+    es: Saltaría una fila en cada paso.
+    en: It would jump a row at each step.
+pistas:
+- es: ¿Qué está seguido en memoria?
+  en: What is consecutive in memory?
+explicacion:
+  es: Ver [[cambiar-el-programa]].
+  en: See [[cambiar-el-programa]].

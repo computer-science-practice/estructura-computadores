@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hay-que-elegir
+enunciado:
+  es: ¿Qué política de reemplazo necesita una caché de correspondencia directa?
+  en: Which replacement policy does a direct-mapped cache need?
+opciones:
+- texto:
+    es: LRU
+    en: LRU
+  porque:
+    es: No hay entre quién elegir.
+    en: There is nobody to choose from.
+- texto:
+    es: FIFO
+    en: FIFO
+  porque:
+    es: Solo hay un candidato.
+    en: There is only one candidate.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Cada bloque tiene un solo sitio.
+    en: Each block has a single place.
+- texto:
+    es: Al azar
+    en: Random
+  porque:
+    es: No hay nada que sortear.
+    en: There is nothing to draw.
+pistas:
+- es: ¿Cuántos candidatos hay?
+  en: How many candidates are there?
+explicacion:
+  es: Ver [[hay-que-elegir]].
+  en: See [[hay-que-elegir]].

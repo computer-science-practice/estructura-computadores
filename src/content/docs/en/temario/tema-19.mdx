@@ -1,0 +1,234 @@
+---
+title: 'Topic 19. The cache: replacement, writing and performance'
+description: 'Which block is thrown out when there is no room, what happens on a write, how long an access takes on average and how to write programs that miss less.'
+sidebar:
+  label: '19. The cache: replacement, writing and performance'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Three questions are left over from topic 18: who is thrown out when the set is full, what is done on a write and how much time all of that costs.
+
+## Who is thrown out
+
+<Explica concepto="hay-que-elegir">
+
+
+In a direct-mapped cache there is nothing to decide: each block has a single place. With several ways, if the set is full, a victim has to be chosen. Ideally, the block that will take longest to be used again would be thrown out, but the processor does not know the future. It can only look at the past.
+
+While there is an empty way left in the set, nobody is thrown out.
+
+
+</Explica>
+
+<Explica concepto="lru">
+
+
+**LRU** (*least recently used*) throws out the one that has gone **longest without being used**. It relies on temporal locality: if it has not been used for a long time, perhaps it is no longer needed.
+
+**Example.** A 3-way set, with accesses to blocks 1, 2, 3, 1, 4, 1 and 2:
+
+| Access | 1 | 2 | 3 | 1 | 4 | 1 | 2 |
+|---|---|---|---|---|---|---|---|
+| Result | miss | miss | miss | hit | miss | hit | miss |
+| Thrown out | | | | | 2 | | 3 |
+
+When 4 arrives, the one that has gone longest without being used is 2. Block 1 is saved because it has just been used.
+
+
+</Explica>
+
+<Explica concepto="fifo-y-al-azar">
+
+
+There are cheaper ways:
+
+- **FIFO** (*first in, first out*): the one that **came in first** is thrown out, whether it has been used or not. In the example, 4 throws out 1, which was exactly the one needed: 6 misses instead of 5.
+- **Random**: nothing has to be noted down, and with many ways little is lost.
+
+With 8 ways or more, keeping the exact order costs too much. Processors use approximations of LRU that only note which half has been used more recently.
+
+
+</Explica>
+
+<Explica concepto="lru-y-los-bucles">
+
+
+LRU has a bad case: a loop that uses, always in the same order, **one block more** than fit. Each block is thrown out just before being used again, and everything misses.
+
+**Example.** 3 ways and blocks 1, 2, 3, 4, 1, 2, 3, 4: 8 misses out of 8.
+
+
+</Explica>
+
+## Writing
+
+<Explica concepto="escritura-inmediata">
+
+
+An `sw` that hits changes the copy in the cache. What about memory?
+
+With **write-through**, both are written at the same time. It is simple, and memory is always up to date, but every write goes to memory.
+
+To avoid waiting, the data is left in a **write buffer**, a small queue that empties by itself while the program carries on. There is only a wait if it fills up.
+
+
+</Explica>
+
+<Explica concepto="escritura-posterior">
+
+
+With **write-back**, only the cache is written, and the line is marked with a **dirty bit**. Memory is updated when the block is **thrown out**, and only if it is dirty.
+
+It is what almost all current caches use.
+
+**Example.** A counter incremented 1000 times: with write-through, there are 1000 writes to memory; with write-back, one, at the end.
+
+
+</Explica>
+
+<Explica concepto="escribir-al-fallar">
+
+
+What if the write is to a block that is not there?
+
+- **Write-allocate**: the block is brought and written. It goes well with write-back.
+- **No-write-allocate**: only memory is written, without bringing anything. It goes well with write-through.
+
+
+</Explica>
+
+## How long it takes
+
+<Explica concepto="tiempo-medio-de-acceso">
+
+
+The **miss penalty** is the extra time a miss costs. The **average access time** is:
+
+**hit time + miss rate × penalty**
+
+**Example.** 1 ns for a hit, 5% misses and a 100 ns penalty: 1 + 0.05 · 100 = **6 ns**. With 5% misses, memory seems six times slower than the cache. Bringing the misses down to 2% leaves it at 3 ns: half.
+
+
+</Explica>
+
+<Explica concepto="varios-niveles">
+
+
+With another cache behind it, the L1 penalty is the average time of L2:
+
+**L1 hit + L1 misses × (L2 hit + L2 misses × memory)**
+
+**Example.** A 1 ns L1 with 5% misses; a 5 ns L2, which misses 20% of what reaches it; 100 ns memory:
+
+1 + 0.05 · (5 + 0.2 · 100) = 1 + 0.05 · 25 = **2.25 ns**
+
+That 20% is the **local** rate, relative to what reaches L2. The **global** rate is relative to all the accesses: 0.05 · 0.2 = 1%.
+
+
+</Explica>
+
+<Explica concepto="cpi-con-cache">
+
+
+While it waits for memory, the processor does not move forward. The waits are added to the CPI, as in topic 16:
+
+**CPI = CPI without misses + misses per instruction × penalty cycles**
+
+Every instruction is read from the instruction cache. In addition, `lw` and `sw` use the data cache.
+
+**Example.** A CPI of 1 without misses and a 100-cycle penalty. 2% of the instruction reads and 4% of the data accesses miss, and 36% of the instructions are `lw` or `sw`:
+
+1 + 0.02 · 100 + 0.36 · 0.04 · 100 = 1 + 2 + 1.44 = **4.44**
+
+Three quarters of the time goes on waiting.
+
+
+</Explica>
+
+<Explica concepto="acelerar-solo-el-procesador">
+
+
+A processor with twice the frequency and the same memory does **not** go twice as fast: memory takes the same nanoseconds, which are now twice as many cycles.
+
+**Example.** In the previous case, the penalty becomes 200 cycles and the CPI, 1 + 4 + 2.88 = 7.88. The program runs 2 · 4.44 / 7.88 ≈ **1.13** times faster.
+
+
+</Explica>
+
+## Missing less
+
+<Explica concepto="tres-clases-de-fallos">
+
+
+There are three kinds of misses:
+
+- **Compulsory**: the first time a block is touched.
+- **Capacity**: the data does not fit. They would also miss in a fully associative cache of the same size.
+- **Conflict**: they fit, but belong in the same place. In a fully associative one they would not miss.
+
+**Example.** A direct-mapped cache with 4 lines and blocks 0, 4, 0, 1. Blocks 0, 4 and 1 miss for the first time: compulsory. The second 0 is a conflict miss.
+
+
+</Explica>
+
+<Explica concepto="cambiar-la-cache">
+
+
+| Change | What it improves | What it worsens |
+|---|---|---|
+| Larger | capacity | hit time, cost |
+| More ways | conflict | hit time |
+| Larger blocks | compulsory, if there is spatial locality | penalty; with few lines, conflicts |
+
+There is no best cache for everything: it is chosen by measuring with benchmarks (topic 2).
+
+
+</Explica>
+
+<Explica concepto="precarga">
+
+
+**Prefetching** brings blocks **before** they are asked for. The processor notices that the program always moves forward by the same number of bytes and gets ahead. With an array it is almost always right; with a linked list it cannot do it, because it does not know where the next node is.
+
+
+</Explica>
+
+<Explica concepto="cambiar-el-programa">
+
+
+The cheapest thing is to change the order of the code. Multiplying matrices can be done in two orders with the same calculations:
+
+```c
+for (i = 0; i < n; i++)           // slow: b is gone through by columns
+    for (j = 0; j < n; j++)
+        for (k = 0; k < n; k++)
+            c[i][j] += a[i][k] * b[k][j];
+```
+
+```c
+for (i = 0; i < n; i++)           // fast: b and c, by rows
+    for (k = 0; k < n; k++)
+        for (j = 0; j < n; j++)
+            c[i][j] += a[i][k] * b[k][j];
+```
+
+The loop that matters is the **inner** one: in the first, `k` changes row in `b`; in the second, `j` moves along a row in both.
+
+
+</Explica>
+
+<Explica concepto="trabajar-por-trozos">
+
+
+If a lot of data has to be gone through several times, it is best to do all the passes over a **chunk that fits** in the cache before going on to the next.
+
+**Example.** Two passes over 8 blocks with a 4-line cache. One after the other, each pass throws out the previous one: 16 misses. In chunks (blocks 0 to 3 twice and then 4 to 7 twice): 8.
+
+
+</Explica>
+
+## To practise
+
+Compile the two multiplication programs with `n` = 1000 and time them. On Linux, `perf stat -e cache-misses` counts the misses.

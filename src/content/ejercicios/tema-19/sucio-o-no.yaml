@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- escritura-posterior
+enunciado:
+  es: Con escritura posterior se echa un bloque que solo se ha leído. ¿Qué se hace?
+  en: With write-back, a block that has only been read is thrown out. What is done?
+opciones:
+- texto:
+    es: Se marca como sucio
+    en: It is marked dirty
+  porque:
+    es: Se marca al escribir.
+    en: It is marked on writing.
+- texto:
+    es: Se guarda en un registro
+    en: It is kept in a register
+  porque:
+    es: No hace falta guardarlo.
+    en: There is no need to keep it.
+- texto:
+    es: Se copia en la memoria
+    en: It is copied to memory
+  porque:
+    es: Solo si está sucio.
+    en: Only if it is dirty.
+- texto:
+    es: 'Nada: se escribe encima'
+    en: 'Nothing: it is written over'
+  correcta: true
+  porque:
+    es: La memoria ya tiene lo mismo.
+    en: Memory already has the same.
+pistas:
+- es: ¿Son distintas las dos copias?
+  en: Are the two copies different?
+explicacion:
+  es: Ver [[escritura-posterior]].
+  en: See [[escritura-posterior]].

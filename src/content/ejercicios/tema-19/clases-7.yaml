@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tres-clases-de-fallos
+- lru
+enunciado:
+  es: Una caché de 2 vías, con LRU, de 4 líneas está vacía y se accede a los bloques 0, 1, 2, 3, 4, 5,
+    0, 1, 2, 0. ¿Cuántos fallos hay de cada clase?
+  en: A 2-way cache with 4 lines, with LRU, is empty and blocks 0, 1, 2, 3, 4, 5, 0, 1, 2, 0 are accessed.
+    How many misses are there of each kind?
+columnas:
+- es: Clase
+  en: Kind
+- es: Fallos
+  en: Misses
+filas:
+- - es: Obligatorios
+    en: Compulsory
+  - ?6
+- - es: De capacidad
+    en: Capacity
+  - ?3
+- - es: De conflicto
+    en: Conflict
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Simula también una totalmente asociativa de las mismas líneas, con LRU.
+  en: Simulate a fully associative one with the same lines and LRU too.
+explicacion:
+  es: 9 fallos en 10 accesos. Ver [[tres-clases-de-fallos]].
+  en: 9 misses in 10 accesses. See [[tres-clases-de-fallos]].

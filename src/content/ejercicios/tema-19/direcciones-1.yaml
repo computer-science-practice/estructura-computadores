@@ -1,0 +1,61 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lru
+- campos-de-la-direccion
+- hay-que-elegir
+enunciado:
+  es: 'Caché de 2 vías y 128 bytes con bloques de 16, LRU, vacía. Completa cada acceso: conjunto, etiqueta
+    en hexadecimal y si es acierto (1) o fallo (0).'
+  en: 'A 2-way, 128-byte cache with 16-byte blocks, LRU, empty. Complete each access: set, tag in hexadecimal
+    and whether it is a hit (1) or a miss (0).'
+columnas:
+- es: Dirección
+  en: Address
+- es: Conjunto
+  en: Set
+- es: Etiqueta
+  en: Tag
+- es: Acierto
+  en: Hit
+filas:
+- - '0x000'
+  - ?0
+  - ?0x0
+  - ?0
+- - '0x040'
+  - ?0
+  - ?0x1
+  - ?0
+- - '0x008'
+  - ?0
+  - ?0x0
+  - ?1
+- - '0x080'
+  - ?0
+  - ?0x2
+  - ?0
+- - '0x044'
+  - ?0
+  - ?0x1
+  - ?0
+- - '0x004'
+  - ?0
+  - ?0x0
+  - ?0
+- - '0x0C0'
+  - ?0
+  - ?0x3
+  - ?0
+casillas:
+- texto
+- valor
+- hex
+- bit
+titulos: true
+pistas:
+- es: Hay 4 conjuntos.
+  en: There are 4 sets.
+explicacion:
+  es: 1 aciertos y 6 fallos. Ver [[lru]].
+  en: 1 hits and 6 misses. See [[lru]].

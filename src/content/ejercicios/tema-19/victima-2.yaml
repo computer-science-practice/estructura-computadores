@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- lru
+enunciado:
+  es: 'Un conjunto de 4 vías tiene los bloques A, B, C, D. Los últimos usos han sido, en orden: D, C,
+    B, A, D, B. Llega otro bloque. ¿A cuál echa LRU?'
+  en: 'A 4-way set holds blocks A, B, C, D. The latest uses were, in order: D, C, B, A, D, B. Another
+    block arrives. Which one does LRU throw out?'
+respuestas:
+  es:
+  - C
+  en:
+  - C
+pistas:
+- es: Busca el último uso de cada uno.
+  en: Look for the last use of each one.
+explicacion:
+  es: El último uso de C es el más antiguo. Ver [[lru]].
+  en: The last use of C is the oldest. See [[lru]].

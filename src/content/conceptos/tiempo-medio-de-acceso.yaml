@@ -1,0 +1,9 @@
+nombre: { es: "Tiempo medio de acceso", en: "Average access time" }
+tipo: regla
+definicion:
+  es: "Tiempo de acierto más tasa de fallos por penalización."
+  en: "Hit time plus miss rate times penalty."
+ejemplo:
+  es: "1 ns, 5 % y 100 ns: 6 ns."
+  en: "1 ns, 5% and 100 ns: 6 ns."
+relacionados: [acierto-y-fallo, varios-niveles]

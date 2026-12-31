@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- escritura-inmediata
+- escritura-posterior
+enunciado:
+  es: Un programa escribe 8 veces cada uno de los 1000 bloques de 64 bytes de una imagen, con todas las
+    escrituras de un bloque seguidas y de 8 bytes. Los bloques ya estaban en la caché y al final se echan
+    todos. ¿Cuántos kB se envían a la memoria con cada política?
+  en: A program writes 8 times to each of the 1000 blocks of 64 bytes of an image, with all the writes
+    to a block together and of 8 bytes. The blocks were already in the cache and at the end they are all
+    thrown out. How many kB are sent to memory with each policy?
+columnas:
+- es: Política
+  en: Policy
+- kB
+filas:
+- - es: Inmediata
+    en: Write-through
+  - ?64
+- - es: Posterior
+    en: Write-back
+  - ?64
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La inmediata envía lo escrito; la posterior, bloques enteros.
+  en: Write-through sends what is written; write-back, whole blocks.
+explicacion:
+  es: 1000 · 8 · 8 y 1000 · 64 bytes. Ver [[escritura-posterior]].
+  en: 1000 · 8 · 8 and 1000 · 64 bytes. See [[escritura-posterior]].

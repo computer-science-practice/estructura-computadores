@@ -1,0 +1,6 @@
+nombre: { es: "CPI con fallos de caché", en: "CPI with cache misses" }
+tipo: regla
+definicion:
+  es: "CPI sin fallos más los fallos por instrucción, de instrucciones y de datos, por los ciclos de penalización."
+  en: "CPI without misses plus misses per instruction, for instructions and data, times the penalty cycles."
+relacionados: [cpi-con-esperas, tiempo-medio-de-acceso]

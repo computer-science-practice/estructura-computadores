@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- escritura-inmediata
+enunciado:
+  es: Con escritura inmediata y búfer, un programa hace 200 `sw` seguidos y a partir del décimo empieza
+    a ir lento. ¿Por qué?
+  en: With write-through and a buffer, a program does 200 `sw` in a row and slows down from the tenth
+    on. Why?
+opciones:
+- texto:
+    es: Los `sw` pasan a tener más bytes
+    en: The `sw` instructions get more bytes
+  porque:
+    es: Todos escriben lo mismo.
+    en: They all write the same amount.
+- texto:
+    es: La caché se vacía al escribir en ella
+    en: The cache empties when written to
+  porque:
+    es: Los bloques siguen ahí.
+    en: The blocks are still there.
+- texto:
+    es: El búfer está lleno y hay que esperar
+    en: The buffer is full and it has to wait
+  correcta: true
+  porque:
+    es: Llegan más deprisa de lo que salen.
+    en: They arrive faster than they leave.
+- texto:
+    es: El búfer solo sirve para las lecturas
+    en: The buffer is only for reads
+  porque:
+    es: Es de escritura.
+    en: It is a write buffer.
+pistas:
+- es: ¿Qué pasa si una cola se llena más deprisa de lo que se vacía?
+  en: What happens if a queue fills faster than it empties?
+explicacion:
+  es: Ver [[escritura-inmediata]].
+  en: See [[escritura-inmediata]].

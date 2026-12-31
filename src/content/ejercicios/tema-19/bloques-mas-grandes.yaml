@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambiar-la-cache
+enunciado:
+  es: Una caché de 4 KiB pasa de bloques de 64 bytes a bloques de 1024. Un programa que usa a la vez seis
+    vectores empeora. ¿Por qué?
+  en: A 4 KiB cache goes from 64-byte blocks to 1024-byte ones. A program using six arrays at once gets
+    worse. Why?
+opciones:
+- texto:
+    es: La caché guarda menos bytes que antes
+    en: The cache holds fewer bytes than before
+  porque:
+    es: Guarda los mismos 4 KiB.
+    en: It holds the same 4 KiB.
+- texto:
+    es: Solo quedan 4 líneas para los seis vectores
+    en: Only 4 lines are left for the six arrays
+  correcta: true
+  porque:
+    es: Se echan unos a otros.
+    en: They throw each other out.
+- texto:
+    es: Hay más fallos obligatorios que antes
+    en: There are more compulsory misses than before
+  porque:
+    es: Con bloques grandes hay menos.
+    en: With large blocks there are fewer.
+- texto:
+    es: Los vectores pierden la localidad espacial
+    en: The arrays lose their spatial locality
+  porque:
+    es: Depende del programa, que no ha cambiado.
+    en: It depends on the program, which has not changed.
+pistas:
+- es: ¿Cuántas líneas tiene ahora?
+  en: How many lines does it have now?
+explicacion:
+  es: Ver [[cambiar-la-cache]].
+  en: See [[cambiar-la-cache]].

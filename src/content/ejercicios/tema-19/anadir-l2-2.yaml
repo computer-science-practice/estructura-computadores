@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- varios-niveles
+- cpi-con-cache
+enunciado:
+  es: 'CPI sin fallos: 1,1. Hay 4 fallos de L1 cada 100 instrucciones y la memoria cuesta 150 ciclos.
+    Se añade una L2 de 10 ciclos que falla el 30 % de lo que le llega; esos fallos cuestan, además, los
+    150 de la memoria. ¿Cuál es el CPI antes y después? ¿Cuántas veces más rápido va?'
+  en: 'CPI without misses: 1.1. There are 4 L1 misses per 100 instructions and memory costs 150 cycles.
+    A 10-cycle L2 is added, missing 30% of what reaches it; those misses also cost the 150 of memory.
+    What is the CPI before and after? How many times faster is it?'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: CPI sin L2
+    en: CPI without L2
+  - es: ?7,1
+    en: ?7.1
+- - es: CPI con L2
+    en: CPI with L2
+  - es: ?3,3
+    en: ?3.3
+- - es: Aceleración
+    en: Speedup
+  - es: ?2,152
+    en: ?2.152
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: La penalización de la L1 pasa a ser el tiempo medio de la L2.
+  en: The L1 penalty becomes the average time of L2.
+explicacion:
+  es: 'Penalización: 150 antes y 55 después. Ver [[varios-niveles]].'
+  en: 'Penalty: 150 before and 55 after. See [[varios-niveles]].'

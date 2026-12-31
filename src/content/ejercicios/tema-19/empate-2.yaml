@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tiempo-medio-de-acceso
+- cambiar-la-cache
+enunciado:
+  es: La caché A acierta en 0,8 ns y falla el 5 %. La B acierta en 1,1 ns y falla el 4 %. ¿Con qué penalización
+    empatan? ¿Cuál gana si la penalización es de 60 ns?
+  en: Cache A hits in 0.8 ns and misses 5%. Cache B hits in 1.1 ns and misses 4%. At which penalty do
+    they tie? Which one wins if the penalty is 60 ns?
+columnas:
+- es: Qué
+  en: What
+- es: Respuesta
+  en: Answer
+filas:
+- - es: Penalización de empate (ns)
+    en: Penalty for a tie (ns)
+  - ?30
+- - es: Con 60 ns gana
+    en: At 60 ns the winner is
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Iguala los dos tiempos medios.
+  en: Set the two average times equal.
+explicacion:
+  es: (1,1 − 0,8) / 0,01 = 30. Con penalizaciones mayores conviene fallar menos. Ver [[tiempo-medio-de-acceso]].
+  en: (1.1 − 0.8) / 0.01 = 30. With larger penalties, missing less pays off. See [[tiempo-medio-de-acceso]].

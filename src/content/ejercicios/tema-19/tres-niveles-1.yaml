@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- varios-niveles
+enunciado:
+  es: La L1 tarda 1 ns y falla el 5 %; la L2, 10 ns más, y falla el 20 % de lo que le llega; la L3, 30
+    ns más, y falla el 40 %; la memoria, otros 100 ns. Completa.
+  en: L1 takes 1 ns and misses 5%; L2, 10 ns more, and misses 20% of what reaches it; L3, 30 ns more,
+    and misses 40%; memory, another 100 ns. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Tiempo medio desde la L3 (ns)
+    en: Average time from L3 (ns)
+  - ?70
+- - es: Tiempo medio desde la L2 (ns)
+    en: Average time from L2 (ns)
+  - ?24
+- - es: Tiempo medio desde la L1 (ns)
+    en: Average time from L1 (ns)
+  - es: ?2,2
+    en: ?2.2
+- - es: Accesos que van a la memoria (%)
+    en: Accesses that go to memory (%)
+  - es: ?0,4
+    en: ?0.4
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Empieza por el último nivel.
+  en: Start with the last level.
+explicacion:
+  es: 30 + 0,4 · 100; 10 + 0,2 · 70; 1 + 0,05 · 24. Ver [[varios-niveles]].
+  en: 30 + 0.4 · 100; 10 + 0.2 · 70; 1 + 0.05 · 24. See [[varios-niveles]].

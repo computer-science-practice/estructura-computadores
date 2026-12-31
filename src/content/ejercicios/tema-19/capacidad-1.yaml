@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tres-clases-de-fallos
+enunciado:
+  es: Un programa usa una y otra vez 1 MiB de datos con una caché totalmente asociativa de 32 KiB. ¿De
+    qué clase son casi todos sus fallos?
+  en: A program uses the same 1 MiB of data over and over with a 32 KiB fully associative cache. What
+    kind are almost all its misses?
+opciones:
+- texto:
+    es: Obligatorios
+    en: Compulsory
+  porque:
+    es: Solo los de la primera vuelta.
+    en: Only those of the first pass.
+- texto:
+    es: De conflicto
+    en: Conflict
+  porque:
+    es: En una totalmente asociativa no hay.
+    en: There are none in a fully associative one.
+- texto:
+    es: De capacidad
+    en: Capacity
+  correcta: true
+  porque:
+    es: Los datos no caben.
+    en: The data does not fit.
+- texto:
+    es: De escritura
+    en: Write
+  porque:
+    es: No es una de las tres clases.
+    en: It is not one of the three kinds.
+pistas:
+- es: ¿Cabe todo?
+  en: Does it all fit?
+explicacion:
+  es: Ver [[tres-clases-de-fallos]].
+  en: See [[tres-clases-de-fallos]].

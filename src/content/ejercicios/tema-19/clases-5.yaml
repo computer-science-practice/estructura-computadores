@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tres-clases-de-fallos
+- lru
+enunciado:
+  es: Una caché directa de 2 líneas está vacía y se accede a los bloques 0, 1, 2, 3, 0, 1, 1. ¿Cuántos
+    fallos hay de cada clase?
+  en: A direct-mapped cache with 2 lines is empty and blocks 0, 1, 2, 3, 0, 1, 1 are accessed. How many
+    misses are there of each kind?
+columnas:
+- es: Clase
+  en: Kind
+- es: Fallos
+  en: Misses
+filas:
+- - es: Obligatorios
+    en: Compulsory
+  - ?4
+- - es: De capacidad
+    en: Capacity
+  - ?2
+- - es: De conflicto
+    en: Conflict
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Compara cada fallo con una totalmente asociativa de las mismas líneas, con LRU.
+  en: Compare each miss with a fully associative one with the same lines, with LRU.
+explicacion:
+  es: 6 fallos en 7 accesos. Ver [[tres-clases-de-fallos]].
+  en: 6 misses in 7 accesses. See [[tres-clases-de-fallos]].

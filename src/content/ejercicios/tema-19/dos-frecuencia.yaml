@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- acelerar-solo-el-procesador
+enunciado:
+  es: Un programa pasa el 60 % del tiempo esperando a la memoria. Se dobla la frecuencia del procesador
+    y la memoria no cambia. ¿Cuántas veces más rápido va?
+  en: A program spends 60% of its time waiting for memory. The processor frequency is doubled and memory
+    does not change. How many times faster does it run?
+opciones:
+- texto:
+    es: 1,43
+    en: '1.43'
+  porque:
+    es: Eso sería si la espera fuese lo que mejora.
+    en: That would be if the waiting were what improves.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: El 40 % sí mejora.
+    en: 40% does improve.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: La memoria sigue tardando lo mismo.
+    en: Memory still takes the same time.
+- texto:
+    es: 1,25
+    en: '1.25'
+  correcta: true
+  porque:
+    es: Queda 0,6 + 0,4 / 2 = 0,8 del tiempo.
+    en: 0.6 + 0.4 / 2 = 0.8 of the time is left.
+pistas:
+- es: 'Es la ley de Amdahl: solo mejora una parte.'
+  en: 'It is Amdahl''s law: only a part improves.'
+explicacion:
+  es: Ver [[acelerar-solo-el-procesador]].
+  en: See [[acelerar-solo-el-procesador]].

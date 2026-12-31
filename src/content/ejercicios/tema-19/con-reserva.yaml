@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-al-fallar
+enunciado:
+  es: Con reserva (*write-allocate*), ¿qué se hace al escribir en un bloque que no está?
+  en: With write-allocate, what is done when writing to a block that is not there?
+opciones:
+- texto:
+    es: Vaciar toda la caché
+    en: Empty the whole cache
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: No escribir nada
+    en: Write nothing
+  porque:
+    es: Se perdería el dato.
+    en: The data would be lost.
+- texto:
+    es: Escribir solo en la memoria
+    en: Write only to memory
+  porque:
+    es: Eso es sin reserva.
+    en: That is no-write-allocate.
+- texto:
+    es: Traerlo y escribir en él
+    en: Bring it and write to it
+  correcta: true
+  porque:
+    es: Los accesos siguientes acertarán.
+    en: The following accesses will hit.
+pistas:
+- es: ¿Qué se reserva?
+  en: What is allocated?
+explicacion:
+  es: Ver [[escribir-al-fallar]].
+  en: See [[escribir-al-fallar]].

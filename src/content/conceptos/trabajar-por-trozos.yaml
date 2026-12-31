@@ -1,0 +1,6 @@
+nombre: { es: "Trabajar por trozos", en: "Working in chunks" }
+tipo: metodo
+definicion:
+  es: "Hacer todas las pasadas sobre un trozo que quepa en la caché antes de ir al siguiente."
+  en: "Doing all the passes over a chunk that fits in the cache before going on to the next."
+relacionados: [lru-y-los-bucles, cuando-cabe-todo]

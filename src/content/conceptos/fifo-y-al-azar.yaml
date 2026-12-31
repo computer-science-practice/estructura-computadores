@@ -1,0 +1,6 @@
+nombre: { es: "FIFO y al azar", en: "FIFO and random" }
+tipo: metodo
+definicion:
+  es: "FIFO echa al que entró antes, se haya usado o no. Al azar no apunta nada. Son más baratas que LRU."
+  en: "FIFO throws out the one that came in first, whether used or not. Random notes nothing down. They are cheaper than LRU."
+relacionados: [lru]

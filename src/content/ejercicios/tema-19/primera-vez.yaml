@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tres-clases-de-fallos
+enunciado:
+  es: ¿De qué clase es el fallo la primera vez que se usa un bloque?
+  en: What kind of miss is the first use of a block?
+opciones:
+- texto:
+    es: Obligatorio
+    en: Compulsory
+  correcta: true
+  porque:
+    es: Nunca ha estado en la caché.
+    en: It has never been in the cache.
+- texto:
+    es: De conflicto
+    en: Conflict
+  porque:
+    es: Habría tenido que estar antes.
+    en: It would have had to be there before.
+- texto:
+    es: De capacidad
+    en: Capacity
+  porque:
+    es: Pasa aunque sobre sitio.
+    en: It happens even with room to spare.
+- texto:
+    es: No es un fallo
+    en: It is not a miss
+  porque:
+    es: El bloque no está.
+    en: The block is not there.
+pistas:
+- es: ¿Lo evitaría una caché enorme?
+  en: Would a huge cache avoid it?
+explicacion:
+  es: Ver [[tres-clases-de-fallos]].
+  en: See [[tres-clases-de-fallos]].

@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lru
+- fifo-y-al-azar
+enunciado:
+  es: Se accede a los bloques 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 con una caché totalmente asociativa de
+    3 líneas, vacía. ¿Cuántos fallos hay con cada política?
+  en: Blocks 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 are accessed with an empty fully associative cache of
+    3 lines. How many misses are there with each policy?
+columnas:
+- es: Política
+  en: Policy
+- es: Fallos
+  en: Misses
+filas:
+- - LRU
+  - ?10
+- - FIFO
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Apunta tras cada acceso qué bloques quedan y en qué orden.
+  en: After each access, note which blocks are left and in what order.
+explicacion:
+  es: Al final quedan con LRU 3, 4, 5 y con FIFO 3, 4, 5. Ver [[lru]].
+  en: At the end, LRU is left with 3, 4, 5 and FIFO with 3, 4, 5. See [[lru]].

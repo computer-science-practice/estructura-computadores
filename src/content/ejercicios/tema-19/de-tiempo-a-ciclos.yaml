@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi-con-cache
+enunciado:
+  es: La memoria tarda 80 ns y el procesador va a 3 GHz. ¿Cuántos ciclos se espera en cada fallo?
+  en: Memory takes 80 ns and the processor runs at 3 GHz. How many cycles is the wait on each miss?
+casillas:
+- respuesta: 240
+pistas:
+- es: 3 GHz son 3 ciclos por nanosegundo.
+  en: 3 GHz is 3 cycles per nanosecond.
+explicacion:
+  es: 80 · 3 = 240. Ver [[cpi-con-cache]].
+  en: 80 · 3 = 240. See [[cpi-con-cache]].

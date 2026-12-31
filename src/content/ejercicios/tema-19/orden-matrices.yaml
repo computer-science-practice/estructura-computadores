@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambiar-el-programa
+- recorrer-por-filas
+enunciado:
+  es: Se multiplican matrices grandes con `c[i][j] += a[i][k] * b[k][j]`. ¿Qué orden de bucles, de fuera
+    a dentro, falla **menos**?
+  en: Large matrices are multiplied with `c[i][j] += a[i][k] * b[k][j]`. Which order of loops, from outer
+    to inner, misses **least**?
+opciones:
+- texto:
+    es: i, k, j
+    en: i, k, j
+  correcta: true
+  porque:
+    es: Dentro, `b` y `c` avanzan por una fila.
+    en: Inside, `b` and `c` move along a row.
+- texto:
+    es: j, k, i
+    en: j, k, i
+  porque:
+    es: 'Dentro, `a` y `c` avanzan por columnas: es el peor.'
+    en: 'Inside, `a` and `c` move down columns: it is the worst.'
+- texto:
+    es: i, j, k
+    en: i, j, k
+  porque:
+    es: Dentro, `b` avanza por una columna.
+    en: Inside, `b` moves down a column.
+- texto:
+    es: k, j, i
+    en: k, j, i
+  porque:
+    es: Dentro, `a` y `c` avanzan por columnas.
+    en: Inside, `a` and `c` move down columns.
+pistas:
+- es: ¿Qué índice conviene que cambie más deprisa?
+  en: Which index should change fastest?
+explicacion:
+  es: Con `j` dentro, nadie salta de fila en cada vuelta. Ver [[cambiar-el-programa]].
+  en: With `j` inside, nobody jumps rows on each pass. See [[cambiar-el-programa]].

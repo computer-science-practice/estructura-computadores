@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- escritura-posterior
+- escribir-al-fallar
+enunciado:
+  es: Una caché con escritura posterior, reserva y bloques de 64 bytes falla 20 000 veces en un programa.
+    El 40 % de los bloques que se echan están sucios; se echan tantos como se traen. ¿Cuántos bytes van
+    y vienen de la memoria, en kB?
+  en: A cache with write-back, write-allocate and 64-byte blocks misses 20,000 times in a program. 40%
+    of the blocks thrown out are dirty; as many are thrown out as are brought. How many bytes travel to
+    and from memory, in kB?
+columnas:
+- es: Sentido
+  en: Direction
+- kB
+filas:
+- - es: De la memoria a la caché
+    en: From memory to the cache
+  - ?1280
+- - es: De la caché a la memoria
+    en: From the cache to memory
+  - ?512
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada fallo trae un bloque; cada bloque sucio que sale se escribe.
+  en: Each miss brings a block; each dirty block leaving is written.
+explicacion:
+  es: 20 000 · 64 y 8000 · 64 bytes. Ver [[escritura-posterior]].
+  en: 20,000 · 64 and 8000 · 64 bytes. See [[escritura-posterior]].

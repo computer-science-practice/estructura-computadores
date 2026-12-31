@@ -1,0 +1,6 @@
+nombre: { es: "Precarga", en: "Prefetching" }
+tipo: definicion
+definicion:
+  es: "Traer bloques antes de que se pidan, cuando el programa avanza siempre los mismos bytes."
+  en: "Bringing blocks before they are asked for, when the program always moves forward by the same number of bytes."
+relacionados: [localidad-espacial]

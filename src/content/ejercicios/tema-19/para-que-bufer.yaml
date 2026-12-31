@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escritura-inmediata
+enunciado:
+  es: ¿Para qué sirve el búfer de escritura?
+  en: What is the write buffer for?
+opciones:
+- texto:
+    es: Para elegir a quién se echa
+    en: To choose who is thrown out
+  porque:
+    es: Eso es la política de reemplazo.
+    en: That is the replacement policy.
+- texto:
+    es: Para seguir sin esperar a la memoria
+    en: To carry on without waiting for memory
+  correcta: true
+  porque:
+    es: La cola se vacía sola.
+    en: The queue empties by itself.
+- texto:
+    es: Para guardar las etiquetas
+    en: To store the tags
+  porque:
+    es: Van en cada línea.
+    en: They go in each line.
+- texto:
+    es: Para no tener que escribir en la memoria
+    en: To avoid writing to memory
+  porque:
+    es: Se escribe, pero más tarde.
+    en: It is written, only later.
+pistas:
+- es: ¿Qué tarda mucho en una escritura?
+  en: What takes long in a write?
+explicacion:
+  es: Ver [[escritura-inmediata]].
+  en: See [[escritura-inmediata]].

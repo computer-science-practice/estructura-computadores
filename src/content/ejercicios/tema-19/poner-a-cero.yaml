@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- escribir-al-fallar
+- escritura-inmediata
+enunciado:
+  es: Un programa pone a cero, una sola vez, un vector enorme que no se vuelve a leer. ¿Qué política trae
+    **menos** bloques de la memoria?
+  en: A program sets to zero, just once, a huge array that is not read again. Which policy brings **fewer**
+    blocks from memory?
+opciones:
+- texto:
+    es: Las dos traen todos los bloques
+    en: Both bring all the blocks
+  porque:
+    es: Sin reserva no se trae nada.
+    en: Without allocating nothing is brought.
+- texto:
+    es: Las dos traen la mitad de ellos
+    en: Both bring half of them
+  porque:
+    es: No tiene por qué ser la mitad.
+    en: There is no reason for it to be half.
+- texto:
+    es: 'Con reserva: trae solo los sucios'
+    en: 'Write-allocate: it brings only the dirty ones'
+  porque:
+    es: Trae todos, para escribir en ellos.
+    en: It brings them all, to write to them.
+- texto:
+    es: 'Sin reserva: no trae ninguno'
+    en: 'No-write-allocate: it brings none'
+  correcta: true
+  porque:
+    es: Escribe directamente en la memoria.
+    en: It writes straight to memory.
+pistas:
+- es: ¿Para qué se trae un bloque que se va a escribir entero?
+  en: Why bring a block that is going to be written in full?
+explicacion:
+  es: Ver [[escribir-al-fallar]].
+  en: See [[escribir-al-fallar]].

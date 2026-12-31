@@ -1,0 +1,6 @@
+nombre: { es: "Escribir en un bloque que no está", en: "Writing to a block that is not there" }
+tipo: definicion
+definicion:
+  es: "Con reserva se trae el bloque y se escribe en él. Sin reserva se escribe solo en la memoria."
+  en: "With write-allocate the block is brought and written. With no-write-allocate only memory is written."
+relacionados: [escritura-inmediata, escritura-posterior]

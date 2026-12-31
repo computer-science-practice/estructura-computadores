@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cpi-con-cache
+enunciado:
+  es: 'CPI sin fallos: 1. Falla el 0,5 % de las lecturas de instrucciones y el 3 % de los accesos a datos.
+    Un 40 % de las instrucciones son `lw` o `sw`. La penalización es de 200 ciclos. Completa los ciclos
+    por instrucción.'
+  en: 'CPI without misses: 1. 0.5% of the instruction reads and 3% of the data accesses miss. 40% of the
+    instructions are `lw` or `sw`. The penalty is 200 cycles. Complete the cycles per instruction.'
+columnas:
+- es: Parte
+  en: Part
+- es: Ciclos
+  en: Cycles
+filas:
+- - es: Esperar instrucciones
+    en: Waiting for instructions
+  - ?1
+- - es: Esperar datos
+    en: Waiting for data
+  - es: ?2,4
+    en: ?2.4
+- - CPI
+  - es: ?4,4
+    en: ?4.4
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Los datos solo los usa una parte de las instrucciones.
+  en: Only some of the instructions use data.
+explicacion:
+  es: 0,005 · 200, y 0,4 · 0,03 · 200. Ver [[cpi-con-cache]].
+  en: 0.005 · 200, and 0.4 · 0.03 · 200. See [[cpi-con-cache]].

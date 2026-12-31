@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tres-clases-de-fallos
+- cambiar-la-cache
+enunciado:
+  es: Se dobla el tamaño de una caché totalmente asociativa con LRU y un programa falla **exactamente**
+    igual. ¿Qué explicación encaja?
+  en: The size of a fully associative cache with LRU is doubled and a program misses **exactly** as before.
+    Which explanation fits?
+opciones:
+- texto:
+    es: Sus fallos son todos de conflicto
+    en: Its misses are all conflict misses
+  porque:
+    es: En una totalmente asociativa no hay.
+    en: There are none in a fully associative one.
+- texto:
+    es: Todos los datos cabían a medias
+    en: All the data half fitted
+  porque:
+    es: Entonces bajarían los de capacidad.
+    en: Then the capacity ones would go down.
+- texto:
+    es: LRU no funciona en cachés grandes
+    en: LRU does not work in large caches
+  porque:
+    es: Funciona, aunque cueste más.
+    en: It works, though it costs more.
+- texto:
+    es: Sus fallos son todos obligatorios
+    en: Its misses are all compulsory
+  correcta: true
+  porque:
+    es: La primera vez no la evita ningún tamaño.
+    en: No size avoids the first time.
+pistas:
+- es: ¿Qué fallos no dependen del tamaño?
+  en: Which misses do not depend on size?
+explicacion:
+  es: También podría ser un bucle que sigue sin caber, pero no está entre las opciones. Ver [[tres-clases-de-fallos]].
+  en: It could also be a loop that still does not fit, but that is not among the options. See [[tres-clases-de-fallos]].

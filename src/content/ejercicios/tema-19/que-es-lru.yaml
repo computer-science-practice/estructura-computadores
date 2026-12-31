@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lru
+enunciado:
+  es: ¿A qué bloque echa LRU?
+  en: Which block does LRU throw out?
+opciones:
+- texto:
+    es: Al que se acaba de usar
+    en: The one just used
+  porque:
+    es: Es el que más conviene guardar.
+    en: It is the one most worth keeping.
+- texto:
+    es: Al que se ha usado menos veces
+    en: The one used the fewest times
+  porque:
+    es: Cuenta el último uso, no cuántos.
+    en: The last use counts, not how many.
+- texto:
+    es: Al que lleva más tiempo sin usarse
+    en: The one unused for longest
+  correcta: true
+  porque:
+    es: Es lo que dicen sus siglas.
+    en: That is what its initials say.
+- texto:
+    es: Al que entró antes
+    en: The one that came in first
+  porque:
+    es: Eso es FIFO.
+    en: That is FIFO.
+pistas:
+- es: '*Least recently used*.'
+  en: '*Least recently used*.'
+explicacion:
+  es: Ver [[lru]].
+  en: See [[lru]].

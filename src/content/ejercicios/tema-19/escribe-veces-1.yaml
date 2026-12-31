@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- escritura-inmediata
+- escritura-posterior
+enunciado:
+  es: Un bloque que ya está en la caché se escribe 25 veces y después se echa. ¿Cuántas veces se escribe
+    en la memoria con cada política?
+  en: A block already in the cache is written 25 times and then thrown out. How many times is memory written
+    with each policy?
+columnas:
+- es: Política
+  en: Policy
+- es: Escrituras
+  en: Writes
+filas:
+- - es: Inmediata
+    en: Write-through
+  - ?25
+- - es: Posterior
+    en: Write-back
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La posterior escribe al echarlo.
+  en: Write-back writes on throwing it out.
+explicacion:
+  es: Con la posterior, el bloque entero va una vez. Ver [[escritura-posterior]].
+  en: With write-back, the whole block goes once. See [[escritura-posterior]].

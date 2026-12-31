@@ -1,0 +1,234 @@
+---
+title: 'Tema 19. La caché: reemplazo, escritura y rendimiento'
+description: 'A qué bloque se echa cuando no hay sitio, qué pasa al escribir, cuánto tarda de media un acceso y cómo escribir programas que fallen menos.'
+sidebar:
+  label: '19. La caché: reemplazo, escritura y rendimiento'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Quedan tres preguntas del tema 18: a quién se echa cuando el conjunto está lleno, qué se hace al escribir y cuánto tiempo cuesta todo eso.
+
+## A quién se echa
+
+<Explica concepto="hay-que-elegir">
+
+
+En una caché directa no hay nada que decidir: cada bloque tiene un solo sitio. Con varias vías, si el conjunto está lleno, hay que elegir una víctima. Lo ideal sería echar al bloque que más vaya a tardar en usarse, pero el procesador no conoce el futuro. Solo puede mirar el pasado.
+
+Mientras quede una vía vacía en el conjunto, no se echa a nadie.
+
+
+</Explica>
+
+<Explica concepto="lru">
+
+
+**LRU** (*least recently used*) echa al que lleva **más tiempo sin usarse**. Se apoya en la localidad temporal: si hace mucho que no se usa, quizá ya no haga falta.
+
+**Ejemplo.** Un conjunto de 3 vías, con los accesos a los bloques 1, 2, 3, 1, 4, 1 y 2:
+
+| Acceso | 1 | 2 | 3 | 1 | 4 | 1 | 2 |
+|---|---|---|---|---|---|---|---|
+| Resultado | fallo | fallo | fallo | acierto | fallo | acierto | fallo |
+| Se echa | | | | | 2 | | 3 |
+
+Al llegar el 4, el que lleva más tiempo sin usarse es el 2. El 1 se salva porque se acaba de usar.
+
+
+</Explica>
+
+<Explica concepto="fifo-y-al-azar">
+
+
+Hay formas más baratas:
+
+- **FIFO** (*first in, first out*): se echa al que **entró antes**, se haya usado o no. En el ejemplo, el 4 echa al 1, que era justo el que hacía falta: 6 fallos en vez de 5.
+- **Al azar**: no hay que apuntar nada, y con muchas vías pierde poco.
+
+Con 8 o más vías, llevar el orden exacto cuesta demasiado. Los procesadores usan aproximaciones de LRU que solo apuntan qué mitad se ha usado hace menos.
+
+
+</Explica>
+
+<Explica concepto="lru-y-los-bucles">
+
+
+LRU tiene un caso malo: un bucle que usa, siempre en el mismo orden, **un bloque más** de los que caben. Cada bloque se echa justo antes de volver a usarse, y falla todo.
+
+**Ejemplo.** 3 vías y los bloques 1, 2, 3, 4, 1, 2, 3, 4: 8 fallos de 8.
+
+
+</Explica>
+
+## Escribir
+
+<Explica concepto="escritura-inmediata">
+
+
+Un `sw` que acierta cambia la copia de la caché. ¿Y la memoria?
+
+Con **escritura inmediata** (*write-through*) se escribe en las dos a la vez. Es sencillo, y la memoria siempre está al día, pero cada escritura va a la memoria.
+
+Para no esperar, el dato se deja en un **búfer de escritura**, una cola pequeña que se vacía sola mientras el programa sigue. Solo se espera si se llena.
+
+
+</Explica>
+
+<Explica concepto="escritura-posterior">
+
+
+Con **escritura posterior** (*write-back*) se escribe solo en la caché, y la línea se marca con un **bit de sucio** (*dirty*). La memoria se actualiza cuando se **echa** el bloque, y solo si está sucio.
+
+Es lo que usan casi todas las cachés actuales.
+
+**Ejemplo.** Un contador que se incrementa 1000 veces: con escritura inmediata son 1000 escrituras en memoria; con posterior, una, al final.
+
+
+</Explica>
+
+<Explica concepto="escribir-al-fallar">
+
+
+¿Y si se escribe en un bloque que no está?
+
+- **Con reserva** (*write-allocate*): se trae el bloque y se escribe en él. Va bien con la escritura posterior.
+- **Sin reserva** (*no-write-allocate*): se escribe solo en la memoria, sin traer nada. Va bien con la inmediata.
+
+
+</Explica>
+
+## Cuánto tarda
+
+<Explica concepto="tiempo-medio-de-acceso">
+
+
+La **penalización** es el tiempo de más que cuesta un fallo. El **tiempo medio de acceso** es:
+
+**tiempo de acierto + tasa de fallos × penalización**
+
+**Ejemplo.** 1 ns de acierto, 5 % de fallos y 100 ns de penalización: 1 + 0,05 · 100 = **6 ns**. Con un 5 % de fallos, la memoria parece seis veces más lenta que la caché. Bajar los fallos al 2 % la deja en 3 ns: la mitad.
+
+
+</Explica>
+
+<Explica concepto="varios-niveles">
+
+
+Con otra caché detrás, la penalización de la L1 es el tiempo medio de la L2:
+
+**acierto L1 + fallos L1 × (acierto L2 + fallos L2 × memoria)**
+
+**Ejemplo.** L1 de 1 ns con un 5 % de fallos; L2 de 5 ns, que falla el 20 % de lo que le llega; memoria de 100 ns:
+
+1 + 0,05 · (5 + 0,2 · 100) = 1 + 0,05 · 25 = **2,25 ns**
+
+Ese 20 % es la tasa **local**, respecto a lo que llega a la L2. La **global** es respecto a todos los accesos: 0,05 · 0,2 = 1 %.
+
+
+</Explica>
+
+<Explica concepto="cpi-con-cache">
+
+
+Mientras espera a la memoria, el procesador no avanza. Las esperas se suman al CPI, como en el tema 16:
+
+**CPI = CPI sin fallos + fallos por instrucción × ciclos de penalización**
+
+Cada instrucción se lee de la caché de instrucciones. Además, los `lw` y `sw` usan la de datos.
+
+**Ejemplo.** CPI de 1 sin fallos y penalización de 100 ciclos. Falla el 2 % de las instrucciones y el 4 % de los datos, y un 36 % de las instrucciones son `lw` o `sw`:
+
+1 + 0,02 · 100 + 0,36 · 0,04 · 100 = 1 + 2 + 1,44 = **4,44**
+
+Tres cuartas partes del tiempo se van en esperar.
+
+
+</Explica>
+
+<Explica concepto="acelerar-solo-el-procesador">
+
+
+Un procesador con el doble de frecuencia y la misma memoria **no** va el doble de rápido: la memoria tarda los mismos nanosegundos, que ahora son el doble de ciclos.
+
+**Ejemplo.** En el caso anterior, la penalización pasa a 200 ciclos y el CPI, a 1 + 4 + 2,88 = 7,88. El programa va 2 · 4,44 / 7,88 ≈ **1,13** veces más rápido.
+
+
+</Explica>
+
+## Fallar menos
+
+<Explica concepto="tres-clases-de-fallos">
+
+
+Los fallos son de tres clases:
+
+- **Obligatorios**: la primera vez que se toca un bloque.
+- **De capacidad**: los datos no caben. Fallarían también en una caché totalmente asociativa del mismo tamaño.
+- **De conflicto**: caben, pero les toca el mismo sitio. En una totalmente asociativa no fallarían.
+
+**Ejemplo.** Caché directa de 4 líneas y los bloques 0, 4, 0, 1. El 0, el 4 y el 1 fallan por primera vez: obligatorios. El segundo 0 falla por conflicto.
+
+
+</Explica>
+
+<Explica concepto="cambiar-la-cache">
+
+
+| Cambio | Qué mejora | Qué empeora |
+|---|---|---|
+| Más grande | capacidad | tiempo de acierto, coste |
+| Más vías | conflicto | tiempo de acierto |
+| Bloques más grandes | obligatorios, si hay localidad espacial | penalización; con pocas líneas, los conflictos |
+
+No hay una caché mejor para todo: se elige midiendo con programas de prueba (tema 2).
+
+
+</Explica>
+
+<Explica concepto="precarga">
+
+
+La **precarga** (*prefetching*) trae bloques **antes** de que se pidan. El procesador se da cuenta de que se avanza siempre los mismos bytes y se adelanta. Con un vector acierta casi siempre; con una lista enlazada no puede, porque no sabe dónde está el nodo siguiente.
+
+
+</Explica>
+
+<Explica concepto="cambiar-el-programa">
+
+
+Lo más barato es cambiar el orden del código. Multiplicar matrices admite dos órdenes con las mismas cuentas:
+
+```c
+for (i = 0; i < n; i++)           // lento: b se recorre por columnas
+    for (j = 0; j < n; j++)
+        for (k = 0; k < n; k++)
+            c[i][j] += a[i][k] * b[k][j];
+```
+
+```c
+for (i = 0; i < n; i++)           // rápido: b y c, por filas
+    for (k = 0; k < n; k++)
+        for (j = 0; j < n; j++)
+            c[i][j] += a[i][k] * b[k][j];
+```
+
+El bucle que importa es el **de dentro**: en el primero, `k` cambia de fila en `b`; en el segundo, `j` avanza por una fila en las dos.
+
+
+</Explica>
+
+<Explica concepto="trabajar-por-trozos">
+
+
+Si hay que pasar varias veces por muchos datos, conviene hacer todas las pasadas sobre un **trozo que quepa** en la caché antes de ir al siguiente.
+
+**Ejemplo.** Dos pasadas a 8 bloques con una caché de 4 líneas. Seguidas, cada pasada echa a la anterior: 16 fallos. Por trozos (los bloques 0 a 3 dos veces y luego 4 a 7 dos veces): 8.
+
+
+</Explica>
+
+## Para practicar
+
+Compila los dos programas de multiplicar con `n` = 1000 y mide. En Linux, `perf stat -e cache-misses` cuenta los fallos.

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cpi-con-cache
+enunciado:
+  es: Un programa ejecuta 1 000 000 de instrucciones, de las que 300 000 son `lw` o `sw`. Falla el 1 %
+    de las lecturas de instrucciones y el 5 % de los accesos a datos. ¿Cuántos accesos a las cachés y
+    cuántos fallos hay?
+  en: A program runs 1,000,000 instructions, of which 300,000 are `lw` or `sw`. 1% of the instruction
+    reads and 5% of the data accesses miss. How many cache accesses and how many misses are there?
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Accesos
+    en: Accesses
+  - ?1300000
+- - es: Fallos de instrucciones
+    en: Instruction misses
+  - ?10000
+- - es: Fallos de datos
+    en: Data misses
+  - ?15000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada instrucción se lee una vez.
+  en: Each instruction is read once.
+explicacion:
+  es: 1 000 000 + 300 000 accesos. Ver [[cpi-con-cache]].
+  en: 1,000,000 + 300,000 accesses. See [[cpi-con-cache]].

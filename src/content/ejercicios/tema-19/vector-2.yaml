@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-medio-de-acceso
+- bloques-entre-niveles
+enunciado:
+  es: Se lee en orden un vector de 1024 elementos de 8 bytes, desde el principio de un bloque de 64 bytes
+    y con la caché vacía. Un acierto cuesta 2 ns y un fallo, 70 ns más. Completa.
+  en: An array of 1024 elements of 8 bytes is read in order, from the beginning of a 64-byte block and
+    with the cache empty. A hit costs 2 ns and a miss, 70 ns more. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Fallos
+    en: Misses
+  - ?128
+- - es: Tasa (%)
+    en: Rate (%)
+  - es: ?12,5
+    en: ?12.5
+- - es: Tiempo medio (ns)
+    en: Average time (ns)
+  - es: ?10,75
+    en: ?10.75
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Falla el primer elemento de cada bloque.
+  en: The first element of each block misses.
+explicacion:
+  es: '1 de cada 8: 2 + 70 / 8. Ver [[tiempo-medio-de-acceso]].'
+  en: '1 in 8: 2 + 70 / 8. See [[tiempo-medio-de-acceso]].'

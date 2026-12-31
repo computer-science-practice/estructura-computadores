@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escritura-posterior
+- escritura-inmediata
+enunciado:
+  es: Un dispositivo lee directamente de la memoria principal un bloque que el programa acaba de escribir.
+    ¿Con qué política puede recibir un dato **antiguo**?
+  en: A device reads directly from main memory a block that the program has just written. With which policy
+    can it receive **old** data?
+opciones:
+- texto:
+    es: 'Con ninguna: la caché avisa al programa'
+    en: 'With neither: the cache warns the program'
+  porque:
+    es: El programa no se entera.
+    en: The program does not notice.
+- texto:
+    es: Con la inmediata, si el bloque está en la caché
+    en: With write-through, if the block is in the cache
+  porque:
+    es: La memoria también se ha escrito.
+    en: Memory has been written too.
+- texto:
+    es: Con la posterior, si el bloque está sucio
+    en: With write-back, if the block is dirty
+  correcta: true
+  porque:
+    es: El valor nuevo aún está solo en la caché.
+    en: The new value is still only in the cache.
+- texto:
+    es: Con cualquiera de las dos, siempre
+    en: With either of them, always
+  porque:
+    es: Con la inmediata, la memoria está al día.
+    en: With write-through, memory is up to date.
+pistas:
+- es: ¿Quién tiene el valor nuevo en cada caso?
+  en: Who has the new value in each case?
+explicacion:
+  es: Ver [[escritura-posterior]].
+  en: See [[escritura-posterior]].

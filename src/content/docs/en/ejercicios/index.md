@@ -39,3 +39,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 
 17. [Types of memory and the hierarchy](tema-17/) · [exam](tema-17/examen/)
 18. [The cache: where each block is stored](tema-18/) · [exam](tema-18/examen/)
+19. [The cache: replacement, writing and performance](tema-19/) · [exam](tema-19/examen/)

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lru-y-los-bucles
+- fifo-y-al-azar
+enunciado:
+  es: Un bucle recorre una y otra vez 9 bloques en una caché totalmente asociativa de 8 líneas. ¿Qué política
+    falla **menos**?
+  en: A loop goes over the same 9 blocks again and again in a fully associative cache with 8 lines. Which
+    policy misses **least**?
+opciones:
+- texto:
+    es: Las tres fallan lo mismo
+    en: All three miss the same
+  porque:
+    es: LRU y FIFO fallan siempre; al azar, no.
+    en: LRU and FIFO always miss; random does not.
+- texto:
+    es: FIFO
+    en: FIFO
+  porque:
+    es: Aquí hace lo mismo que LRU.
+    en: Here it does the same as LRU.
+- texto:
+    es: Al azar
+    en: Random
+  correcta: true
+  porque:
+    es: A veces deja bloques que se usarán pronto.
+    en: Sometimes it leaves blocks that will be used soon.
+- texto:
+    es: LRU
+    en: LRU
+  porque:
+    es: 'Echa siempre el que va a hacer falta: falla todo.'
+    en: 'It always throws out the one about to be needed: everything misses.'
+pistas:
+- es: ¿A quién echa LRU al llegar el noveno?
+  en: Who does LRU throw out when the ninth arrives?
+explicacion:
+  es: Ver [[lru-y-los-bucles]].
+  en: See [[lru-y-los-bucles]].

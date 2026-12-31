@@ -1,0 +1,55 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- escritura-posterior
+- escribir-al-fallar
+enunciado:
+  es: Una caché totalmente asociativa, con LRU, de 3 líneas, vacía, usa escritura posterior con reserva.
+    Para cada acceso a un bloque, ¿es acierto (1) o fallo (0)? ¿Obliga a escribir un bloque en la memoria
+    (1) o no (0)?
+  en: A fully associative cache with 3 lines with LRU, empty, uses write-back with write-allocate. For
+    each access to a block, is it a hit (1) or a miss (0)? Does it force a block to be written to memory
+    (1) or not (0)?
+columnas:
+- es: Acceso
+  en: Access
+- es: Acierto
+  en: Hit
+- es: Escribe en memoria
+  en: Writes to memory
+filas:
+- - es: escribe 4
+    en: write 4
+  - ?0
+  - ?0
+- - es: escribe 5
+    en: write 5
+  - ?0
+  - ?0
+- - es: lee 6
+    en: read 6
+  - ?0
+  - ?0
+- - es: lee 4
+    en: read 4
+  - ?1
+  - ?0
+- - es: lee 7
+    en: read 7
+  - ?0
+  - ?1
+- - es: escribe 8
+    en: write 8
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Se escribe en la memoria al echar un bloque sucio.
+  en: Memory is written when a dirty block is thrown out.
+explicacion:
+  es: 1 escrituras en memoria, y al acabar quedan 2 bloques sucios en la caché. Ver [[escritura-posterior]].
+  en: 1 writes to memory, and at the end 2 dirty blocks are left in the cache. See [[escritura-posterior]].

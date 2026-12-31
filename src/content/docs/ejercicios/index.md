@@ -39,3 +39,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 
 17. [Tipos de memoria y jerarquía](tema-17/) · [examen](tema-17/examen/)
 18. [La caché: dónde se guarda cada bloque](tema-18/) · [examen](tema-18/examen/)
+19. [La caché: reemplazo, escritura y rendimiento](tema-19/) · [examen](tema-19/examen/)

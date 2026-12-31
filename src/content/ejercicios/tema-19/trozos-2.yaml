@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- trabajar-por-trozos
+- lru-y-los-bucles
+enunciado:
+  es: Un programa da 3 pasadas a un vector de 12 bloques. La caché, vacía, es totalmente asociativa, de
+    4 líneas, con LRU. ¿Cuántos bloques se traen de la memoria si se hacen las pasadas enteras, una tras
+    otra? ¿Y si se dan las 3 a cada trozo de 4 bloques antes de seguir?
+  en: A program makes 3 passes over an array of 12 blocks. The cache, empty, is fully associative, with
+    4 lines and LRU. How many blocks are brought from memory if the passes are made in full, one after
+    another? And if all 3 are made over each chunk of 4 blocks before moving on?
+columnas:
+- es: Orden
+  en: Order
+- es: Bloques
+  en: Blocks
+filas:
+- - es: Pasadas enteras
+    en: Full passes
+  - ?36
+- - es: Por trozos
+    en: In chunks
+  - ?12
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Qué queda en la caché al empezar la segunda pasada?
+  en: What is left in the cache when the second pass starts?
+explicacion:
+  es: 12 · 3 frente a 12. Ver [[trabajar-por-trozos]].
+  en: 12 · 3 against 12. See [[trabajar-por-trozos]].

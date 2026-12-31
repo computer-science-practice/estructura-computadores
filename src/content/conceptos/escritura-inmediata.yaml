@@ -1,0 +1,6 @@
+nombre: { es: "Escritura inmediata", en: "Write-through" }
+tipo: definicion
+definicion:
+  es: "Cada escritura va a la caché y a la memoria. Un búfer de escritura evita esperar."
+  en: "Each write goes to the cache and to memory. A write buffer avoids waiting."
+relacionados: [escritura-posterior, escribir-al-fallar]

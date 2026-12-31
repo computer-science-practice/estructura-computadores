@@ -1,0 +1,56 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- lru
+- hay-que-elegir
+enunciado:
+  es: Una caché totalmente asociativa de 4 líneas, vacía, usa LRU. Se accede a estos bloques, en orden.
+    Escribe 1 si es acierto y 0 si es fallo. Pon - si no se echa a nadie.
+  en: A fully associative cache with 4 lines, empty, uses LRU. These blocks are accessed, in order. Write
+    1 for a hit and 0 for a miss. Put - if nobody is thrown out.
+columnas:
+- es: Bloque
+  en: Block
+- es: Acierto
+  en: Hit
+- es: Se echa
+  en: Thrown out
+filas:
+- - '1'
+  - ?0
+  - ?-
+- - '2'
+  - ?0
+  - ?-
+- - '3'
+  - ?0
+  - ?-
+- - '4'
+  - ?0
+  - ?-
+- - '2'
+  - ?1
+  - ?-
+- - '5'
+  - ?0
+  - ?1
+- - '1'
+  - ?0
+  - ?3
+- - '2'
+  - ?1
+  - ?-
+- - '6'
+  - ?0
+  - ?4
+casillas:
+- texto
+- bit
+- texto
+titulos: true
+pistas:
+- es: Un acierto también cuenta como uso.
+  en: A hit counts as a use too.
+explicacion:
+  es: 2 aciertos y 7 fallos. Ver [[lru]].
+  en: 2 hits and 7 misses. See [[lru]].

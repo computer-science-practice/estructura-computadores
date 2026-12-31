@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-medio-de-acceso
+- cambiar-la-cache
+enunciado:
+  es: Una caché A acierta en 1 ns y falla el 3 %. Otra B, con más vías, tarda 1,5 ns y falla el 2 %. La
+    penalización es de 40 ns. ¿Cuál es el tiempo medio de cada una? ¿Cuál conviene?
+  en: A cache A hits in 1 ns and misses 3%. Another one, B, with more ways, takes 1.5 ns and misses 2%.
+    The penalty is 40 ns. What is the average time of each? Which one is better?
+columnas:
+- es: Qué
+  en: What
+- es: Respuesta
+  en: Answer
+filas:
+- - A (ns)
+  - es: ?2,2
+    en: ?2.2
+- - B (ns)
+  - es: ?2,3
+    en: ?2.3
+- - es: Mejor
+    en: Better
+  - ?A
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Fallar menos no siempre compensa tardar más en cada acierto.
+  en: Missing less does not always make up for slower hits.
+explicacion:
+  es: 1 + 0,03 · 40 y 1,5 + 0,02 · 40. Ver [[tiempo-medio-de-acceso]].
+  en: 1 + 0.03 · 40 and 1.5 + 0.02 · 40. See [[tiempo-medio-de-acceso]].

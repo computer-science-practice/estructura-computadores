@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tiempo-medio-de-acceso
+- cambiar-la-cache
+enunciado:
+  es: Una caché nueva falla menos que la anterior y, aun así, los programas van más lentos. ¿Cómo puede
+    ser?
+  en: A new cache misses less than the previous one and, even so, programs run slower. How can that be?
+opciones:
+- texto:
+    es: Los programas hacen ahora más accesos a la memoria
+    en: Programs now make more memory accesses
+  porque:
+    es: Los programas no han cambiado.
+    en: The programs have not changed.
+- texto:
+    es: 'Es imposible: menos fallos es siempre menos tiempo'
+    en: 'It is impossible: fewer misses always means less time'
+  porque:
+    es: El acierto también cuenta.
+    en: The hit time counts too.
+- texto:
+    es: Tarda más en cada acierto, y los aciertos son casi todos
+    en: It takes longer on each hit, and almost all are hits
+  correcta: true
+  porque:
+    es: Hay que mirar el tiempo medio, no solo los fallos.
+    en: The average time matters, not just the misses.
+- texto:
+    es: Las etiquetas ocupan sitio y caben menos datos
+    en: Tags take up room and less data fits
+  porque:
+    es: Entonces fallaría más.
+    en: Then it would miss more.
+pistas:
+- es: Mira los dos términos de la fórmula.
+  en: Look at both terms of the formula.
+explicacion:
+  es: Ver [[tiempo-medio-de-acceso]].
+  en: See [[tiempo-medio-de-acceso]].

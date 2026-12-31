@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- precarga
+enunciado:
+  es: ¿Con qué datos funciona mejor la precarga?
+  en: With which data does prefetching work best?
+opciones:
+- texto:
+    es: Una lista enlazada
+    en: A linked list
+  porque:
+    es: Hay que leer un nodo para saber dónde está el otro.
+    en: One node has to be read to know where the next one is.
+- texto:
+    es: Una tabla *hash*
+    en: A hash table
+  porque:
+    es: Salta por la memoria.
+    en: It jumps around memory.
+- texto:
+    es: Un vector leído en orden
+    en: An array read in order
+  correcta: true
+  porque:
+    es: Se sabe cuál viene después.
+    en: It is known which one comes next.
+- texto:
+    es: Posiciones al azar
+    en: Random positions
+  porque:
+    es: No se pueden adivinar.
+    en: They cannot be guessed.
+pistas:
+- es: ¿Cuándo se puede adivinar el acceso siguiente?
+  en: When can the next access be guessed?
+explicacion:
+  es: Ver [[precarga]].
+  en: See [[precarga]].

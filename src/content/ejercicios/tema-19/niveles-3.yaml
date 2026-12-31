@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- varios-niveles
+enunciado:
+  es: La L1 tarda 2 ns y falla el 10 %. La L2 tarda 10 ns más y falla el 20 % de lo que le llega. La memoria
+    tarda otros 90 ns. Completa.
+  en: L1 takes 2 ns and misses 10%. L2 takes 10 ns more and misses 20% of what reaches it. Memory takes
+    another 90 ns. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Penalización de la L1 (ns)
+    en: L1 penalty (ns)
+  - ?28
+- - es: Tiempo medio (ns)
+    en: Average time (ns)
+  - es: ?4,8
+    en: ?4.8
+- - es: Accesos que van a la memoria (%)
+    en: Accesses that go to memory (%)
+  - ?2
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Empieza por la L2.
+  en: Start with L2.
+explicacion:
+  es: 10 + 0,2 · 90 = 28; 2 + 0,1 · 28 = 4,8. Ver [[varios-niveles]].
+  en: 10 + 0.2 · 90 = 28; 2 + 0.1 · 28 = 4.8. See [[varios-niveles]].
