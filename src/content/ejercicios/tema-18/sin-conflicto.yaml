@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- totalmente-asociativa
+- conflicto
+- cuando-cabe-todo
+enunciado:
+  es: Un bucle usa por turnos 5 bloques en una caché totalmente asociativa de 8 líneas, vacía. ¿Cuántos
+    fallos hay en 100 vueltas?
+  en: A loop uses 5 blocks in turns in an empty fully associative cache with 8 lines. How many misses
+    are there in 100 passes?
+opciones:
+- texto:
+    es: 500, porque se echan unos a otros
+    en: 500, because they throw each other out
+  porque:
+    es: Hay sitio para los cinco.
+    en: There is room for all five.
+- texto:
+    es: 100, uno por cada vuelta del bucle
+    en: 100, one for each pass of the loop
+  porque:
+    es: Tras la primera vuelta están todos.
+    en: After the first pass they are all there.
+- texto:
+    es: 5, sean cuales sean los bloques
+    en: 5, whichever blocks they are
+  correcta: true
+  porque:
+    es: Caben todos y no hay conflictos.
+    en: They all fit and there are no conflicts.
+- texto:
+    es: Depende de los números de los bloques
+    en: It depends on the block numbers
+  porque:
+    es: Eso pasa en las otras organizaciones.
+    en: That happens in the other organisations.
+pistas:
+- es: ¿Puede un bloque echar a otro si quedan líneas vacías?
+  en: Can one block throw another out if there are empty lines left?
+explicacion:
+  es: Ver [[totalmente-asociativa]].
+  en: See [[totalmente-asociativa]].

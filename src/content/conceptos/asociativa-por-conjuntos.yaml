@@ -1,0 +1,6 @@
+nombre: { es: "Caché asociativa por conjuntos", en: "Set-associative cache" }
+tipo: definicion
+definicion:
+  es: "Un bloque va a un conjunto fijo, el número de bloque mod los conjuntos, y dentro de él a cualquier vía."
+  en: "A block goes to a fixed set, the block number mod the sets, and within it to any way."
+relacionados: [mas-vias, totalmente-asociativa, conflicto]

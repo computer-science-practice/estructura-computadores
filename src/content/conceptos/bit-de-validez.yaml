@@ -1,0 +1,6 @@
+nombre: { es: "Bit de validez", en: "Valid bit" }
+tipo: definicion
+definicion:
+  es: "Vale 1 si la línea tiene un bloque y 0 si está vacía. Al encender, todos son 0."
+  en: "It is 1 if the line holds a block and 0 if it is empty. On switching on, all are 0."
+relacionados: [buscar-en-la-cache]

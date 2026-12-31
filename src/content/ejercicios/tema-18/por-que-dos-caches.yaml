@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-caches
+enunciado:
+  es: ¿Por qué la L1 está partida en una caché de instrucciones y otra de datos?
+  en: Why is L1 split into an instruction cache and a data cache?
+opciones:
+- texto:
+    es: Porque están en memorias principales distintas
+    en: Because they are in different main memories
+  porque:
+    es: La memoria principal es la misma.
+    en: Main memory is the same.
+- texto:
+    es: Para que quepa el doble de datos
+    en: So that twice as much data fits
+  porque:
+    es: Se reparte el sitio que hay.
+    en: The available room is shared out.
+- texto:
+    es: Para leer de las dos en el mismo ciclo
+    en: To read from both in the same cycle
+  correcta: true
+  porque:
+    es: IF y MEM trabajan a la vez.
+    en: IF and MEM work at the same time.
+- texto:
+    es: Porque las instrucciones no caben en SRAM
+    en: Because instructions do not fit in SRAM
+  porque:
+    es: Las dos cachés son SRAM.
+    en: Both caches are SRAM.
+pistas:
+- es: Recuerda el riesgo estructural.
+  en: Remember the structural hazard.
+explicacion:
+  es: Ver [[dos-caches]].
+  en: See [[dos-caches]].

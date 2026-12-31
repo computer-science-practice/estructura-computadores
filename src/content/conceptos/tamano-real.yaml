@@ -1,0 +1,6 @@
+nombre: { es: "Bits totales de una caché", en: "Total bits in a cache" }
+tipo: regla
+definicion:
+  es: "Líneas × (bits de datos + etiqueta + validez). El tamaño que se anuncia cuenta solo los datos."
+  en: "Lines × (data bits + tag + valid). The advertised size counts only the data."
+relacionados: [etiqueta, bit-de-validez]

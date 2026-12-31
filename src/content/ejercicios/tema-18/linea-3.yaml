@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- correspondencia-directa
+- etiqueta
+enunciado:
+  es: Una caché directa tiene 32 líneas. ¿A qué línea va el bloque 100 y con qué etiqueta?
+  en: A direct-mapped cache has 32 lines. Which line does block 100 go to and with what tag?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Línea
+    en: Line
+  - ?4
+- - es: Etiqueta
+    en: Tag
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Divide 100 entre 32: cociente y resto.'
+  en: 'Divide 100 by 32: quotient and remainder.'
+explicacion:
+  es: 100 = 3 · 32 + 4. Ver [[correspondencia-directa]].
+  en: 100 = 3 · 32 + 4. See [[correspondencia-directa]].

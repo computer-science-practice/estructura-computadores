@@ -1,0 +1,6 @@
+tipo: cache
+conjuntos:
+  - { nombre: '0', vias: [{ etiqueta: '1', datos: 'bloque 8|block 8' }] }
+  - { nombre: '1', vias: [{}] }
+  - { nombre: '2', vias: [{ etiqueta: '3', datos: 'bloque 26|block 26', tono: 1 }] }
+  - { nombre: '3', vias: [{ etiqueta: '0', datos: 'bloque 3|block 3' }] }

@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mas-vias
+enunciado:
+  es: Una caché de 1024 líneas con bloques de 64 bytes recibe direcciones de 32 bits. Completa para cada
+    número de vías.
+  en: A cache with 1024 lines and 64-byte blocks receives 32-bit addresses. Complete it for each number
+    of ways.
+columnas:
+- es: Vías
+  en: Ways
+- es: Conjuntos
+  en: Sets
+- es: Bits de conjunto
+  en: Set bits
+- es: Bits de etiqueta
+  en: Tag bits
+filas:
+- - '1'
+  - ?1024
+  - ?10
+  - ?16
+- - '2'
+  - ?512
+  - ?9
+  - ?17
+- - '8'
+  - ?128
+  - ?7
+  - ?19
+- - '16'
+  - ?64
+  - ?6
+  - ?20
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Conjuntos = líneas / vías.
+  en: Sets = lines / ways.
+explicacion:
+  es: Conjunto y etiqueta suman siempre 26. Ver [[mas-vias]].
+  en: Set and tag always add up to 26. See [[mas-vias]].

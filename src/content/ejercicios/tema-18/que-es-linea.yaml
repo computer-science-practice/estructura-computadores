@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloque-y-linea
+enunciado:
+  es: ¿Qué es una línea de la caché?
+  en: What is a cache line?
+opciones:
+- texto:
+    es: Un hilo del bus de datos
+    en: One wire of the data bus
+  porque:
+    es: Eso lleva un bit.
+    en: That carries one bit.
+- texto:
+    es: El hueco donde cabe un bloque
+    en: The slot where one block fits
+  correcta: true
+  porque:
+    es: Se llena y se vacía entera.
+    en: It is filled and emptied whole.
+- texto:
+    es: Una fila de la DRAM
+    en: A row of the DRAM
+  porque:
+    es: Es de la memoria principal.
+    en: That belongs to main memory.
+- texto:
+    es: Una instrucción guardada
+    en: A stored instruction
+  porque:
+    es: En una línea caben varias.
+    en: Several fit in one line.
+pistas:
+- es: ¿Qué se copia cada vez entre la memoria y la caché?
+  en: What is copied each time between memory and the cache?
+explicacion:
+  es: Ver [[bloque-y-linea]].
+  en: See [[bloque-y-linea]].

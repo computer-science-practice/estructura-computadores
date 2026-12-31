@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- buscar-en-la-cache
+- campos-de-la-direccion
+enunciado:
+  es: Caché de correspondencia directa de 1 KiB con bloques de 64 bytes, vacía al empezar. Completa estos
+    accesos, en orden, con la etiqueta en hexadecimal. Escribe 1 si es acierto y 0 si es fallo.
+  en: A 1 KiB direct-mapped cache with 64-byte blocks, empty at the start. Complete these accesses, in
+    order, with the tag in hexadecimal. Write 1 for a hit and 0 for a miss.
+columnas:
+- es: Dirección
+  en: Address
+- es: Línea
+  en: Line
+- es: Etiqueta
+  en: Tag
+- es: Acierto
+  en: Hit
+filas:
+- - '0x4C0'
+  - ?3
+  - ?0x1
+  - ?0
+- - '0x0C4'
+  - ?3
+  - ?0x0
+  - ?0
+- - '0x4FC'
+  - ?3
+  - ?0x1
+  - ?0
+- - '0x8C0'
+  - ?3
+  - ?0x2
+  - ?0
+- - '0x100'
+  - ?4
+  - ?0x0
+  - ?0
+casillas:
+- texto
+- valor
+- hex
+- bit
+titulos: true
+pistas:
+- es: El desplazamiento son 6 bits y la línea, 4.
+  en: The offset is 6 bits and the line, 4.
+explicacion:
+  es: 0 aciertos y 5 fallos. Ver [[buscar-en-la-cache]].
+  en: 0 hits and 5 misses. See [[buscar-en-la-cache]].

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- campos-de-la-direccion
+enunciado:
+  es: Direcciones de 24 bits y una caché de correspondencia directa de 2 KiB con bloques de 16 bytes.
+    ¿Cuántos bits tiene cada parte?
+  en: 24-bit addresses and a 2 KiB direct-mapped cache with 16-byte blocks. How many bits does each part
+    have?
+columnas:
+- es: Parte
+  en: Part
+- Bits
+filas:
+- - es: Etiqueta
+    en: Tag
+  - ?13
+- - es: Línea
+    en: Line
+  - ?7
+- - es: Desplazamiento
+    en: Offset
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántas líneas hay? ¿Y cuántos conjuntos?
+  en: How many lines are there? And how many sets?
+explicacion:
+  es: '128 líneas y 128 conjuntos: 2⁷. Para la etiqueta quedan 24 − 4 − 7. Ver [[campos-de-la-direccion]].'
+  en: '128 lines and 128 sets: 2⁷. For the tag, 24 − 4 − 7 are left. See [[campos-de-la-direccion]].'

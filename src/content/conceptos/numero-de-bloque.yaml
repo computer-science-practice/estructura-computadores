@@ -1,0 +1,9 @@
+nombre: { es: "Número de bloque y desplazamiento", en: "Block number and offset" }
+tipo: regla
+definicion:
+  es: "Dirección entre el tamaño del bloque; el resto es el desplazamiento. En binario, basta con cortar los bits de la derecha."
+  en: "Address divided by the block size; the remainder is the offset. In binary, cutting off the bits on the right is enough."
+ejemplo:
+  es: "Con bloques de 16 bytes, 0x1A4 es el byte 4 del bloque 0x1A."
+  en: "With 16-byte blocks, 0x1A4 is byte 4 of block 0x1A."
+relacionados: [campos-de-la-direccion, bloque-y-linea]

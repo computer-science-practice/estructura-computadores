@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- asociativa-por-conjuntos
+enunciado:
+  es: Una caché asociativa por conjuntos de 4 vías, de 8 líneas en total, está vacía. Se accede a estos
+    **bloques**, en orden. Escribe 1 si es acierto y 0 si es fallo.
+  en: A 4-way set-associative cache, with 8 lines in total, is empty. These **blocks** are accessed, in
+    order. Write 1 for a hit and 0 for a miss.
+columnas:
+- es: Bloque
+  en: Block
+- es: Conjunto
+  en: Set
+- es: Acierto
+  en: Hit
+filas:
+- - '1'
+  - ?1
+  - ?0
+- - '3'
+  - ?1
+  - ?0
+- - '5'
+  - ?1
+  - ?0
+- - '1'
+  - ?1
+  - ?1
+- - '7'
+  - ?1
+  - ?0
+- - '3'
+  - ?1
+  - ?1
+- - '2'
+  - ?0
+  - ?0
+- - '5'
+  - ?1
+  - ?1
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: 'Hay 2 conjuntos: pares e impares.'
+  en: 'There are 2 sets: even and odd.'
+explicacion:
+  es: 2 conjuntos. 3 aciertos y 5 fallos. Ver [[asociativa-por-conjuntos]].
+  en: 2 sets. 3 hits and 5 misses. See [[asociativa-por-conjuntos]].

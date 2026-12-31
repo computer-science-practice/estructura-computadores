@@ -1,0 +1,6 @@
+nombre: { es: "Etiqueta", en: "Tag" }
+tipo: definicion
+definicion:
+  es: "Lo que se guarda con cada línea para saber qué bloque es: el número de bloque entre el número de líneas o de conjuntos."
+  en: "What is stored with each line to know which block it is: the block number divided by the number of lines or sets."
+relacionados: [buscar-en-la-cache, campos-de-la-direccion]

@@ -36,7 +36,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## La memoria
 
 17. [Tipos de memoria y jerarquía](tema-17/)
-18. La caché: dónde se guarda cada bloque
+18. [La caché: dónde se guarda cada bloque](tema-18/)
 19. La caché: reemplazo, escritura y rendimiento
 20. Memoria virtual
 

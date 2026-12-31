@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- asociativa-por-conjuntos
+- campos-de-la-direccion
+enunciado:
+  es: Caché asociativa por conjuntos de 4 vías de 512 bytes con bloques de 64 bytes, vacía al empezar.
+    Completa estos accesos, en orden, con la etiqueta en hexadecimal. Escribe 1 si es acierto y 0 si es
+    fallo.
+  en: A 512 bytes 4-way set-associative cache with 64-byte blocks, empty at the start. Complete these
+    accesses, in order, with the tag in hexadecimal. Write 1 for a hit and 0 for a miss.
+columnas:
+- es: Dirección
+  en: Address
+- es: Conjunto
+  en: Set
+- es: Etiqueta
+  en: Tag
+- es: Acierto
+  en: Hit
+filas:
+- - '0x040'
+  - ?1
+  - ?0x0
+  - ?0
+- - '0x140'
+  - ?1
+  - ?0x2
+  - ?0
+- - '0x240'
+  - ?1
+  - ?0x4
+  - ?0
+- - '0x078'
+  - ?1
+  - ?0x0
+  - ?1
+- - '0x17C'
+  - ?1
+  - ?0x2
+  - ?1
+casillas:
+- texto
+- valor
+- hex
+- bit
+titulos: true
+pistas:
+- es: El desplazamiento son 6 bits y el conjunto, 1.
+  en: The offset is 6 bits and the set, 1.
+explicacion:
+  es: 2 aciertos y 3 fallos. Ver [[buscar-en-la-cache]].
+  en: 2 hits and 3 misses. See [[buscar-en-la-cache]].

@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recorrer-por-filas
+- numero-de-bloque
+enunciado:
+  es: De la matriz de C `long m[100][32]` (8 bytes por elemento), que empieza en la dirección 0, se suma
+    solo la fila 5 o solo la columna 5. La caché, vacía, es directa, de 2 KiB con bloques de 64 bytes.
+    ¿Cuántos fallos hay y qué porcentaje de los accesos son?
+  en: From the C matrix `long m[100][32]` (8 bytes per element), starting at address 0, only row 5 or
+    only column 5 is added up. The cache, empty, is direct-mapped, 2 KiB with 64-byte blocks. How many
+    misses are there, and what percentage of the accesses are they?
+columnas:
+- es: Suma
+  en: Sum
+- es: Fallos
+  en: Misses
+- '%'
+filas:
+- - es: Fila 5
+    en: Row 5
+  - ?4
+  - es: ?12,5
+    en: ?12.5
+- - es: Columna 5
+    en: Column 5
+  - ?100
+  - ?100
+casillas:
+- texto
+- valor
+- num
+titulos: true
+pistas:
+- es: Una fila ocupa 256 bytes.
+  en: One row takes 256 bytes.
+explicacion:
+  es: La fila está seguida, en 4 bloques; la columna toca un bloque por elemento. Ver [[recorrer-por-filas]].
+  en: The row is consecutive, in 4 blocks; the column touches one block per element. See [[recorrer-por-filas]].

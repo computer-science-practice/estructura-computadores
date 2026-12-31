@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- buscar-en-la-cache
+enunciado:
+  es: En una caché directa, una línea con V = 1 tiene la etiqueta 5. Se busca una dirección de esa línea
+    con etiqueta 7. ¿Qué ocurre?
+  en: In a direct-mapped cache, a line with V = 1 has tag 5. An address in that line with tag 7 is looked
+    up. What happens?
+opciones:
+- texto:
+    es: Es un fallo, y la línea queda con V = 0
+    en: It is a miss, and the line is left with V = 0
+  porque:
+    es: Queda válida, con el bloque nuevo.
+    en: It is left valid, with the new block.
+- texto:
+    es: Es un fallo, y el bloque nuevo va a la línea de al lado
+    en: It is a miss, and the new block goes to the next line
+  porque:
+    es: Solo tiene un sitio posible.
+    en: It has only one possible place.
+- texto:
+    es: Es un fallo, y la línea queda con etiqueta 7
+    en: It is a miss, and the line is left with tag 7
+  correcta: true
+  porque:
+    es: El bloque nuevo ocupa el sitio.
+    en: The new block takes the place.
+- texto:
+    es: Es un acierto, porque la línea es válida
+    en: It is a hit, because the line is valid
+  porque:
+    es: Es válida, pero de otro bloque.
+    en: It is valid, but for another block.
+pistas:
+- es: ¿Coinciden las etiquetas?
+  en: Do the tags match?
+explicacion:
+  es: Ver [[buscar-en-la-cache]].
+  en: See [[buscar-en-la-cache]].

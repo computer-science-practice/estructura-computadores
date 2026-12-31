@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tamano-real
+- campos-de-la-direccion
+enunciado:
+  es: Una caché de correspondencia directa guarda 16 KiB de datos en bloques de 32 bytes, con direcciones
+    de 32 bits. Cada línea lleva además etiqueta y bit de validez.
+  en: A direct-mapped cache holds 16 KiB of data in 32-byte blocks, with 32-bit addresses. Each line also
+    has a tag and a valid bit.
+columnas:
+- es: Qué
+  en: What
+- Bits
+filas:
+- - es: Etiqueta
+    en: Tag
+  - ?18
+- - es: Una línea completa
+    en: One full line
+  - ?275
+- - es: Todo lo que no son datos
+    en: Everything that is not data
+  - ?9728
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Son 512 líneas.
+  en: There are 512 lines.
+explicacion:
+  es: 256 + 18 + 1 por línea; 512 · 19 bits de más. Ver [[tamano-real]].
+  en: 256 + 18 + 1 per line; 512 · 19 extra bits. See [[tamano-real]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-real
+- bloque-y-linea
+enunciado:
+  es: 'Dos cachés directas de 64 KiB: una con bloques de 32 bytes y otra de 64. ¿Cuál gasta más bits en
+    etiquetas?'
+  en: 'Two 64 KiB direct-mapped caches: one with 32-byte blocks and one with 64. Which spends more bits
+    on tags?'
+opciones:
+- texto:
+    es: 'Las dos igual: tienen el mismo tamaño'
+    en: 'Both the same: they have the same size'
+  porque:
+    es: No tienen las mismas líneas.
+    en: They do not have the same number of lines.
+- texto:
+    es: 'La de 64: sus etiquetas son más largas'
+    en: 'The 64 one: its tags are longer'
+  porque:
+    es: 'Tienen los mismos bits: cambia el reparto de los otros.'
+    en: 'They have the same bits: the sharing of the rest changes.'
+- texto:
+    es: 'La de 32: tiene el doble de líneas'
+    en: 'The 32 one: it has twice as many lines'
+  correcta: true
+  porque:
+    es: Y cada etiqueta mide lo mismo en las dos.
+    en: And each tag has the same length in both.
+- texto:
+    es: 'Ninguna: la directa no usa etiquetas'
+    en: 'Neither: direct-mapped caches use no tags'
+  porque:
+    es: 'Las necesita: muchos bloques comparten línea.'
+    en: 'It needs them: many blocks share a line.'
+pistas:
+- es: Calcula las líneas y los bits de etiqueta de cada una.
+  en: Work out the lines and the tag bits of each one.
+explicacion:
+  es: Ver [[tamano-real]].
+  en: See [[tamano-real]].

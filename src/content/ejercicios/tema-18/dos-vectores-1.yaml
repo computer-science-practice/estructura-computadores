@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- conflicto
+- correspondencia-directa
+enunciado:
+  es: 'Un bucle calcula `s += a[i] * b[i]` con dos vectores de 256 `int`: `a` empieza en la dirección
+    0 y `b`, en 0x400. En cada vuelta se lee primero `a[i]`. La caché, vacía, es de correspondencia directa,
+    de 1 KiB con bloques de 64 bytes, y `s` está en un registro.'
+  en: 'A loop works out `s += a[i] * b[i]` with two arrays of 256 `int`: `a` starts at address 0 and `b`,
+    at 0x400. On each pass `a[i]` is read first. The cache, empty, is direct-mapped, 1 KiB with 64-byte
+    blocks, and `s` is in a register.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Accesos a datos
+    en: Data accesses
+  - ?512
+- - es: Fallos
+    en: Misses
+  - ?512
+- - es: Tasa de fallos (%)
+    en: Miss rate (%)
+  - ?100
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: ¿A qué línea o conjunto van `a[0]` y `b[0]`?
+  en: Which line or set do `a[0]` and `b[0]` go to?
+explicacion:
+  es: Van al mismo sitio y se echan en cada acceso. Ver [[conflicto]].
+  en: They go to the same place and throw each other out on every access. See [[conflicto]].

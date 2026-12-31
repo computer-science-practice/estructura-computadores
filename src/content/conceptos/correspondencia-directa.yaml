@@ -1,0 +1,6 @@
+nombre: { es: "Caché de correspondencia directa", en: "Direct-mapped cache" }
+tipo: definicion
+definicion:
+  es: "Cada bloque solo puede ir a una línea: el número de bloque mod el número de líneas."
+  en: "Each block can only go to one line: the block number mod the number of lines."
+relacionados: [etiqueta, conflicto]

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mas-vias
+- tamano-real
+enunciado:
+  es: Una caché pasa de 2 a 4 vías sin cambiar de tamaño ni de bloque. ¿Qué cambia?
+  en: A cache goes from 2 to 4 ways without changing its size or its block. What changes?
+opciones:
+- texto:
+    es: Hay los mismos conjuntos y el desplazamiento crece un bit
+    en: There are the same sets and the offset grows by one bit
+  porque:
+    es: El bloque no ha cambiado.
+    en: The block has not changed.
+- texto:
+    es: Hay el doble de líneas y las etiquetas no cambian
+    en: There are twice as many lines and tags do not change
+  porque:
+    es: Las líneas son las mismas.
+    en: The lines are the same.
+- texto:
+    es: Hay el doble de conjuntos y las etiquetas pierden un bit
+    en: There are twice as many sets and tags lose one bit
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Hay la mitad de conjuntos y las etiquetas crecen un bit
+    en: There are half as many sets and tags grow by one bit
+  correcta: true
+  porque:
+    es: El bit que pierde el conjunto lo gana la etiqueta.
+    en: The bit the set loses goes to the tag.
+pistas:
+- es: Conjuntos = líneas / vías.
+  en: Sets = lines / ways.
+explicacion:
+  es: Ver [[mas-vias]].
+  en: See [[mas-vias]].

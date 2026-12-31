@@ -1,0 +1,222 @@
+---
+title: 'Topic 18. The cache: where each block is stored'
+description: 'How the processor knows whether data is in the cache and where: lines, tags, sets and ways, and why going through a matrix by rows is faster.'
+sidebar:
+  label: '18. The cache: where each block is stored'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The cache keeps copies of a few blocks of memory. On each access, two questions have to be answered within a nanosecond: is what I am looking for here? If it is not, where do I put it when it arrives?
+
+## What it holds
+
+<Explica concepto="bloque-y-linea">
+
+
+Memory is divided into **blocks** of the same size, numbered from 0. The cache is divided into slots of that size, the **lines**. A block always goes into a line whole.
+
+There are as many as blocks fit: a 32 KiB cache with 64-byte blocks has 32,768 / 64 = **512** lines.
+
+
+</Explica>
+
+<Explica concepto="acierto-y-fallo">
+
+
+- **Hit**: the data is in the cache and is used.
+- **Miss**: it is not. Its block is brought from memory, stored in a line and used.
+
+The **miss rate** is misses divided by accesses. An L1 cache usually misses less than 1 time in 20.
+
+
+</Explica>
+
+<Explica concepto="dos-caches">
+
+
+L1 is split in two: one for **instructions** and one for **data**, to read an instruction and a piece of data in the same cycle. They are the two memories the datapath in topic 12 had. The following levels are shared by both.
+
+
+</Explica>
+
+## Splitting the address
+
+<Explica concepto="numero-de-bloque">
+
+
+The address of a byte says which block it is in and where in the block:
+
+- **block number** = address / block size, with no decimals;
+- **offset** = the remainder.
+
+As the size is a power of 2, there is no need to divide: the offset is the bits on the right, and the block number, the rest.
+
+**Example.** With 16-byte blocks, the offset is 4 bits, one hexadecimal digit. Address 0x1A4 is byte 4 of block **0x1A**, which is 26.
+
+
+</Explica>
+
+## Only one possible place
+
+<Explica concepto="correspondencia-directa">
+
+
+In a **direct-mapped** cache each block can only go to one line:
+
+**line = block number mod number of lines**
+
+**Example.** With 8 lines, block 26 goes to line 26 mod 8 = **2**. So do 2, 10, 18, 34…
+
+
+</Explica>
+
+<Explica concepto="etiqueta">
+
+
+As many blocks share a line, which one is there has to be noted down. That is the **tag**: what is left of the block number after taking away the line.
+
+**tag = block number / number of lines**, with no decimals
+
+**Example.** Block 26 carries tag 26 / 8 = **3**. Block 10, which goes to the same line, tag 1.
+
+
+</Explica>
+
+<Explica concepto="campos-de-la-direccion">
+
+
+In binary, all three come from cutting up the address. With 16-byte blocks and 8 lines, 0x1A4 is split like this:
+
+<Diagrama nombre="tema-18/partes" />
+
+- **Offset**: log₂ of the block size.
+- **Line**: log₂ of the number of lines.
+- **Tag**: the bits left over.
+
+
+</Explica>
+
+<Explica concepto="bit-de-validez">
+
+
+On switching on, the lines hold rubbish that looks like a tag. The **valid bit** (V) is 0 while the line is empty, and 1 once a block is stored in it.
+
+
+</Explica>
+
+<Explica concepto="buscar-en-la-cache">
+
+
+To look up an address:
+
+1. its three parts are cut;
+2. **only** the corresponding line is looked at;
+3. if V is 1 and the tag matches, it is a **hit**: the offset says which byte it is;
+4. otherwise, a **miss**: the block is brought and its tag noted down.
+
+<Diagrama nombre="tema-18/cache-directa" />
+
+**Example.** These are the first four lines of the 8-line cache. Looking up 0x1A4 (line 2, tag 3) is a hit. Looking up 0x0A4 (line 2, tag 1) is a miss: block 10 comes in and 26 leaves.
+
+
+</Explica>
+
+<Explica concepto="tamano-real">
+
+
+When a cache is said to be 32 KiB, only the **data** is counted. The tag and V bit of each line have to be stored too.
+
+**Example.** 512 lines of 64 bytes, with 32-bit addresses: 6 offset bits, 9 line bits and 17 tag bits. Each line holds 512 + 17 + 1 = 530 bits: **3.5%** more than the data.
+
+
+</Explica>
+
+## When two blocks fight
+
+<Explica concepto="conflicto">
+
+
+If a program uses two blocks of the same line in turns, each one throws the other out: **all** the accesses miss, even if the rest of the cache is empty. It is a **conflict**.
+
+**Example.** With 8 lines, accesses to blocks 2, 10, 2, 10, 2, 10 are 6 misses.
+
+
+</Explica>
+
+<Explica concepto="asociativa-por-conjuntos">
+
+
+The solution is to offer a choice. In a **set-associative** cache the lines are grouped into **sets** of several **ways**. A block goes to a fixed set, but within it, it can take any way:
+
+**set = block number mod number of sets**
+
+**Example.** The same 8 lines as 4 sets of 2 ways. Blocks 2 and 10 both go to set 2, and fit at the same time: 2 misses and 4 hits.
+
+<Diagrama nombre="tema-18/dos-vias" />
+
+
+</Explica>
+
+<Explica concepto="totalmente-asociativa">
+
+
+In a **fully associative** cache there is a single set: a block can go to **any** line. There are no conflicts, but to look something up its tag has to be compared with those of all the lines at once.
+
+All three are the same idea with a different number of ways: direct-mapped, 1; set-associative, a few; fully associative, all of them.
+
+
+</Explica>
+
+<Explica concepto="mas-vias">
+
+
+When the ways are doubled without changing the size, there are half as many sets: the address uses **one bit fewer** for the set and **one more** for the tag.
+
+One comparator per way is needed, all working at once, plus a multiplexer to choose. That costs time, so L1 caches usually stay between 8 and 12 ways.
+
+| 512 lines, 64-byte blocks, 32 bits | Sets | Tag | Set | Offset |
+|---|---|---|---|---|
+| Direct-mapped | 512 | 17 | 9 | 6 |
+| 8 ways | 64 | 20 | 6 | 6 |
+| Fully associative | 1 | 26 | 0 | 6 |
+
+
+</Explica>
+
+## What the program notices
+
+<Explica concepto="recorrer-por-filas">
+
+
+In C a matrix is stored by rows (topic 7). With `int m[64][64]` and 64-byte blocks:
+
+```c
+for (f = 0; f < 64; f++)          // by rows
+    for (c = 0; c < 64; c++)
+        suma += m[f][c];
+```
+
+- **By rows**, each access is 4 bytes after the previous one. One in 16 misses: **6.25%**.
+- **By columns** (the two `for` loops swapped), each access is 256 bytes later: a different block each time. In a 4 KiB direct-mapped cache, by the time a block is needed again it has gone: **100%** miss.
+
+The program does the same additions, and takes several times longer.
+
+
+</Explica>
+
+<Explica concepto="cuando-cabe-todo">
+
+
+If the whole matrix fits in the cache, only the first touch of each block misses, and the order hardly matters. That is why a program can do well with little data and collapse as it grows: it no longer fits.
+
+**Example.** The console's board, with 8 × 8 integers, is 256 bytes: 4 blocks. However it is gone through, 4 misses.
+
+
+</Explica>
+
+## To practise
+
+Write both traversals of a 4000 × 4000 matrix in C and time them. To see the size of your caches: `lscpu` on Linux and `sysctl hw` on a Mac.

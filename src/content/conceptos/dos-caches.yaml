@@ -1,0 +1,6 @@
+nombre: { es: "Caché de instrucciones y caché de datos", en: "Instruction cache and data cache" }
+tipo: regla
+definicion:
+  es: "La L1 está partida en dos para leer una instrucción y un dato en el mismo ciclo."
+  en: "L1 is split in two to read an instruction and a piece of data in the same cycle."
+relacionados: [dos-memorias, arquitectura-harvard, riesgo-estructural]

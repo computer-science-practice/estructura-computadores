@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- asociativa-por-conjuntos
+enunciado:
+  es: Una caché de 32 líneas tiene 4 vías. ¿A qué conjunto va el bloque 50?
+  en: A cache with 32 lines has 4 ways. Which set does block 50 go to?
+base: 10
+solucion: '2'
+pistas:
+- es: Hay 32 / 4 conjuntos.
+  en: There are 32 / 4 sets.
+explicacion:
+  es: 8 conjuntos, y 50 mod 8 = 2. Ver [[asociativa-por-conjuntos]].
+  en: 8 sets, and 50 mod 8 = 2. See [[asociativa-por-conjuntos]].

@@ -1,0 +1,8 @@
+tipo: campos
+descripcion: 'La dirección 0x1A4, en 12 bits: etiqueta 00011, línea 010 y desplazamiento 0100.|The address 0x1A4, in 12 bits: tag 00011, line 010 and offset 0100.'
+escala: 34
+filas:
+  - campos:
+      - { texto: '00011', ancho: 5, tono: 1, debajo: 'etiqueta 3|tag 3' }
+      - { texto: '010', ancho: 3, tono: 2, debajo: 'línea 2|line 2' }
+      - { texto: '0100', ancho: 4, tono: 3, debajo: 'despl. 4|offset 4' }

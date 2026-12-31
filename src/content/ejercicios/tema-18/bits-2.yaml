@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tamano-real
+- campos-de-la-direccion
+enunciado:
+  es: Una caché asociativa por conjuntos de 4 vías guarda 64 KiB de datos en bloques de 64 bytes, con
+    direcciones de 40 bits. Cada línea lleva además etiqueta y bit de validez.
+  en: A 4-way set-associative cache holds 64 KiB of data in 64-byte blocks, with 40-bit addresses. Each
+    line also has a tag and a valid bit.
+columnas:
+- es: Qué
+  en: What
+- Bits
+filas:
+- - es: Etiqueta
+    en: Tag
+  - ?26
+- - es: Una línea completa
+    en: One full line
+  - ?539
+- - es: Todo lo que no son datos
+    en: Everything that is not data
+  - ?27648
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Son 1024 líneas.
+  en: There are 1024 lines.
+explicacion:
+  es: 512 + 26 + 1 por línea; 1024 · 27 bits de más. Ver [[tamano-real]].
+  en: 512 + 26 + 1 per line; 1024 · 27 extra bits. See [[tamano-real]].

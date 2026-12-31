@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- asociativa-por-conjuntos
+- conflicto
+enunciado:
+  es: ¿A qué conjunto va cada bloque en una caché de 16 líneas y 2 vías? ¿Y a qué línea en una directa
+    del mismo tamaño?
+  en: Which set does each block go to in a cache with 16 lines and 2 ways? And which line in a direct-mapped
+    one of the same size?
+columnas:
+- es: Bloque
+  en: Block
+- es: Conjunto
+  en: Set
+- es: Línea
+  en: Line
+filas:
+- - '5'
+  - ?5
+  - ?5
+- - '13'
+  - ?5
+  - ?13
+- - '21'
+  - ?5
+  - ?5
+- - '6'
+  - ?6
+  - ?6
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: 16 / 2 = 8 conjuntos.
+  en: 16 / 2 = 8 sets.
+explicacion:
+  es: Al conjunto 5 van 3 de los cuatro, y caben hasta 2. Ver [[asociativa-por-conjuntos]].
+  en: 3 of the four go to set 5, which has room for 2. See [[asociativa-por-conjuntos]].

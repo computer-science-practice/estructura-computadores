@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- bloque-y-linea
+enunciado:
+  es: Una caché de 64 KiB tiene bloques de 32 bytes. ¿Cuántas líneas tiene?
+  en: A 64 KiB cache has 32-byte blocks. How many lines does it have?
+base: 10
+solucion: '2048'
+pistas:
+- es: Tamaño entre tamaño del bloque.
+  en: Size divided by block size.
+explicacion:
+  es: 65536 / 32 = 2048. Ver [[bloque-y-linea]].
+  en: 65536 / 32 = 2048. See [[bloque-y-linea]].

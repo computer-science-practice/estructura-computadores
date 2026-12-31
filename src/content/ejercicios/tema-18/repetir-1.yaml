@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuando-cabe-todo
+- conflicto
+enunciado:
+  es: Un vector de 2048 `int`, que empieza en la dirección 0, se recorre 10 veces. La caché, vacía, es
+    directa, de 16 KiB con bloques de 64 bytes. ¿Cuántos fallos hay en total y cuál es la tasa de fallos,
+    en porcentaje?
+  en: An array of 2048 `int` values, starting at address 0, is gone through 10 times. The cache, empty,
+    is direct-mapped, 16 KiB with 64-byte blocks. How many misses are there in total and what is the miss
+    rate, as a percentage?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Fallos
+    en: Misses
+  - ?128
+- - es: Tasa (%)
+    en: Rate (%)
+  - es: ?0,625
+    en: ?0.625
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: El vector ocupa 8 KiB.
+  en: The array takes 8 KiB.
+explicacion:
+  es: '128 bloques. Caben: solo fallan en la primera vuelta. Ver [[cuando-cabe-todo]].'
+  en: '128 blocks. They fit: they miss only on the first pass. See [[cuando-cabe-todo]].'

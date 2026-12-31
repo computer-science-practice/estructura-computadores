@@ -1,0 +1,6 @@
+nombre: { es: "Recorrer una matriz por filas", en: "Going through a matrix by rows" }
+tipo: regla
+definicion:
+  es: "En C los elementos de una fila están seguidos: por filas se aprovecha cada bloque entero; por columnas, solo un elemento."
+  en: "In C the elements of a row are consecutive: by rows each block is fully used; by columns, only one element."
+relacionados: [matriz-por-filas, localidad-espacial, cuando-cabe-todo]

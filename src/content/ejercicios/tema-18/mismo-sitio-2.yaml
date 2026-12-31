@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- asociativa-por-conjuntos
+- conflicto
+enunciado:
+  es: ¿A qué conjunto va cada bloque en una caché de 64 líneas y 8 vías? ¿Y a qué línea en una directa
+    del mismo tamaño?
+  en: Which set does each block go to in a cache with 64 lines and 8 ways? And which line in a direct-mapped
+    one of the same size?
+columnas:
+- es: Bloque
+  en: Block
+- es: Conjunto
+  en: Set
+- es: Línea
+  en: Line
+filas:
+- - '3'
+  - ?3
+  - ?3
+- - '11'
+  - ?3
+  - ?11
+- - '12'
+  - ?4
+  - ?12
+- - '19'
+  - ?3
+  - ?19
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: 64 / 8 = 8 conjuntos.
+  en: 64 / 8 = 8 sets.
+explicacion:
+  es: Al conjunto 3 van 3 de los cuatro, y caben hasta 8. Ver [[asociativa-por-conjuntos]].
+  en: 3 of the four go to set 3, which has room for 8. See [[asociativa-por-conjuntos]].

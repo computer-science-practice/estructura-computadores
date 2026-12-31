@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- correspondencia-directa
+- etiqueta
+enunciado:
+  es: Una caché directa tiene 8 líneas. ¿A qué línea va el bloque 21 y con qué etiqueta?
+  en: A direct-mapped cache has 8 lines. Which line does block 21 go to and with what tag?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Línea
+    en: Line
+  - ?5
+- - es: Etiqueta
+    en: Tag
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Divide 21 entre 8: cociente y resto.'
+  en: 'Divide 21 by 8: quotient and remainder.'
+explicacion:
+  es: 21 = 2 · 8 + 5. Ver [[correspondencia-directa]].
+  en: 21 = 2 · 8 + 5. See [[correspondencia-directa]].

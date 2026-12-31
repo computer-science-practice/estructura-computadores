@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- asociativa-por-conjuntos
+enunciado:
+  es: Una caché de 16 líneas tiene 2 vías. ¿A qué conjunto va el bloque 21?
+  en: A cache with 16 lines has 2 ways. Which set does block 21 go to?
+base: 10
+solucion: '5'
+pistas:
+- es: Hay 16 / 2 conjuntos.
+  en: There are 16 / 2 sets.
+explicacion:
+  es: 8 conjuntos, y 21 mod 8 = 5. Ver [[asociativa-por-conjuntos]].
+  en: 8 sets, and 21 mod 8 = 5. See [[asociativa-por-conjuntos]].

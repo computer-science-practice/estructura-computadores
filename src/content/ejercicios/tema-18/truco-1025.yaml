@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conflicto
+- recorrer-por-filas
+enunciado:
+  es: Un programa recorre por columnas una matriz `int m[1024][1024]` con una caché de varias vías. Va
+    mucho mejor si se declara como `int m[1024][1040]`, sin usar las columnas de más. ¿Por qué?
+  en: A program goes through a matrix `int m[1024][1024]` by columns with a cache of several ways. It
+    does much better if it is declared as `int m[1024][1040]`, without using the extra columns. Why?
+opciones:
+- texto:
+    es: Las filas son más largas y caben más bloques en la caché
+    en: The rows are longer and more blocks fit in the cache
+  porque:
+    es: Caben los mismos bloques.
+    en: The same number of blocks fit.
+- texto:
+    es: Los elementos de una columna dejan de ir a los mismos conjuntos
+    en: The elements of a column no longer go to the same sets
+  correcta: true
+  porque:
+    es: Una fila de 4096 bytes salta siempre a los mismos sitios.
+    en: A 4096-byte row always jumps to the same places.
+- texto:
+    es: La matriz pasa a guardarse por columnas y no por filas
+    en: The matrix is now stored by columns instead of rows
+  porque:
+    es: C guarda siempre por filas.
+    en: C always stores by rows.
+- texto:
+    es: El programa hace menos accesos a la memoria en total
+    en: The program makes fewer accesses to memory in total
+  porque:
+    es: Hace los mismos.
+    en: It makes the same ones.
+pistas:
+- es: 4096 es múltiplo del número de conjuntos por 64.
+  en: 4096 is a multiple of the number of sets times 64.
+explicacion:
+  es: Ver [[conflicto]].
+  en: See [[conflicto]].

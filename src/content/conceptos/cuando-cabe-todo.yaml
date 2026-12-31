@@ -1,0 +1,6 @@
+nombre: { es: "Datos que caben en la caché", en: "Data that fits in the cache" }
+tipo: regla
+definicion:
+  es: "Si caben enteros, cada bloque falla solo la primera vez y el orden apenas importa."
+  en: "If it fits whole, each block misses only the first time and the order hardly matters."
+relacionados: [recorrer-por-filas, bloques-entre-niveles]

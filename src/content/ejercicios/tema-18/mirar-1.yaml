@@ -1,0 +1,63 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- buscar-en-la-cache
+- etiqueta
+enunciado:
+  es: Este es el contenido de una caché directa de 8 líneas. ¿Es acierto (1) o fallo (0) cada bloque,
+    mirado por separado y sin cambiar la caché?
+  en: These are the contents of a direct-mapped cache with 8 lines. Is each block a hit (1) or a miss
+    (0), looked up separately and without changing the cache?
+figura:
+  diagrama:
+    tipo: cache
+    conjuntos:
+    - nombre: '0'
+      vias:
+      - etiqueta: '1'
+        datos: bloque 8|block 8
+    - nombre: '1'
+      vias:
+      - {}
+    - nombre: '2'
+      vias:
+      - etiqueta: '3'
+        datos: bloque 26|block 26
+    - nombre: '3'
+      vias:
+      - etiqueta: '0'
+        datos: bloque 3|block 3
+    - nombre: '4'
+      vias:
+      - {}
+    - nombre: '5'
+      vias:
+      - {}
+    - nombre: '6'
+      vias:
+      - {}
+    - nombre: '7'
+      vias:
+      - {}
+columnas:
+- es: Bloque
+  en: Block
+- es: Acierto
+  en: Hit
+filas:
+- - '26'
+  - ?1
+- - '10'
+  - ?0
+- - '8'
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Calcula la línea y la etiqueta, y compara.
+  en: Work out the line and the tag, and compare.
+explicacion:
+  es: '26: línea 2, etiqueta 3; 10: línea 2, etiqueta 1; 8: línea 0, etiqueta 1. Ver [[buscar-en-la-cache]].'
+  en: '26: line 2, tag 3; 10: line 2, tag 1; 8: line 0, tag 1. See [[buscar-en-la-cache]].'

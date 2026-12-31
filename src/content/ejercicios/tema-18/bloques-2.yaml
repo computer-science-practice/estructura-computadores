@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- correspondencia-directa
+- conflicto
+enunciado:
+  es: Una caché de correspondencia directa de 8 líneas está vacía. Se accede a estos **bloques**, en orden.
+    Escribe 1 si es acierto y 0 si es fallo.
+  en: A direct-mapped cache with 8 lines is empty. These **blocks** are accessed, in order. Write 1 for
+    a hit and 0 for a miss.
+columnas:
+- es: Bloque
+  en: Block
+- es: Línea
+  en: Line
+- es: Acierto
+  en: Hit
+filas:
+- - '3'
+  - ?3
+  - ?0
+- - '11'
+  - ?3
+  - ?0
+- - '3'
+  - ?3
+  - ?0
+- - '6'
+  - ?6
+  - ?0
+- - '14'
+  - ?6
+  - ?0
+- - '6'
+  - ?6
+  - ?0
+- - '3'
+  - ?3
+  - ?1
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: Bloque mod 8.
+  en: Block mod 8.
+explicacion:
+  es: 8 líneas. 1 aciertos y 6 fallos. Ver [[correspondencia-directa]].
+  en: 8 lines. 1 hits and 6 misses. See [[correspondencia-directa]].

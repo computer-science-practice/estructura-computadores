@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- etiqueta
+enunciado:
+  es: ¿Para qué sirve la etiqueta de una línea?
+  en: What is the tag of a line for?
+opciones:
+- texto:
+    es: Para elegir el byte del bloque
+    en: To choose the byte in the block
+  porque:
+    es: Eso lo hace el desplazamiento.
+    en: The offset does that.
+- texto:
+    es: Para saber en qué línea buscar
+    en: To know which line to look at
+  porque:
+    es: Eso lo dicen los bits de línea.
+    en: The line bits say that.
+- texto:
+    es: Para saber qué bloque hay en ella
+    en: To know which block is in it
+  correcta: true
+  porque:
+    es: Muchos bloques comparten línea.
+    en: Many blocks share a line.
+- texto:
+    es: Para saber si está vacía
+    en: To know whether it is empty
+  porque:
+    es: Eso lo dice el bit de validez.
+    en: The valid bit says that.
+pistas:
+- es: ¿Qué falta por saber cuando ya se tiene la línea?
+  en: What is still unknown once the line is known?
+explicacion:
+  es: Ver [[etiqueta]].
+  en: See [[etiqueta]].

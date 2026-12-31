@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- campos-de-la-direccion
+enunciado:
+  es: Corta la dirección 011100101010 (12 bits) para una caché directa de 4 líneas con bloques de 32 bytes.
+  en: Cut address 011100101010 (12 bits) for a direct-mapped cache with 4 lines and 32-byte blocks.
+columnas:
+- es: Parte
+  en: Part
+- Bits
+filas:
+- - es: Etiqueta
+    en: Tag
+  - ?01110
+- - es: Línea
+    en: Line
+  - ?01
+- - es: Desplazamiento
+    en: Offset
+  - ?01010
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Empieza por la derecha, con el desplazamiento.
+  en: Start from the right, with the offset.
+explicacion:
+  es: 5 bits de desplazamiento, 2 de línea y el resto, de etiqueta. Ver [[campos-de-la-direccion]].
+  en: 5 offset bits, 2 line bits and the rest, tag. See [[campos-de-la-direccion]].

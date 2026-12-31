@@ -1,0 +1,6 @@
+nombre: { es: "Partes de la dirección en la caché", en: "Parts of the address in the cache" }
+tipo: regla
+definicion:
+  es: "De izquierda a derecha: etiqueta, línea o conjunto y desplazamiento. Los dos últimos son logaritmos en base 2."
+  en: "From left to right: tag, line or set, and offset. The last two are base-2 logarithms."
+relacionados: [numero-de-bloque, etiqueta, mas-vias]

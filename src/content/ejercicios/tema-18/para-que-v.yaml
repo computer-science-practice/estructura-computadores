@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bit-de-validez
+enunciado:
+  es: Al encender, una línea tiene por casualidad la etiqueta que se busca. ¿Qué evita un acierto falso?
+  en: On switching on, a line happens to hold the tag being looked for. What prevents a false hit?
+opciones:
+- texto:
+    es: 'Nada: se leería basura'
+    en: 'Nothing: rubbish would be read'
+  porque:
+    es: Para eso hay un bit.
+    en: There is a bit for that.
+- texto:
+    es: El desplazamiento, que es 0
+    en: The offset, which is 0
+  porque:
+    es: No se compara.
+    en: It is not compared.
+- texto:
+    es: La memoria, que está vacía
+    en: Memory, which is empty
+  porque:
+    es: La caché no la consulta en un acierto.
+    en: The cache does not ask it on a hit.
+- texto:
+    es: El bit de validez, que vale 0
+    en: The valid bit, which is 0
+  correcta: true
+  porque:
+    es: La línea cuenta como vacía.
+    en: The line counts as empty.
+pistas:
+- es: ¿Qué se pone a 0 al encender?
+  en: What is set to 0 on switching on?
+explicacion:
+  es: Ver [[bit-de-validez]].
+  en: See [[bit-de-validez]].

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- conflicto
+- asociativa-por-conjuntos
+enunciado:
+  es: 'Un bucle calcula `s += a[i] * b[i]` con dos vectores de 256 `int`: `a` empieza en la dirección
+    0 y `b`, en 0x400. En cada vuelta se lee primero `a[i]`. La caché, vacía, es asociativa por conjuntos
+    de 2 vías, de 1 KiB con bloques de 64 bytes, y `s` está en un registro.'
+  en: 'A loop works out `s += a[i] * b[i]` with two arrays of 256 `int`: `a` starts at address 0 and `b`,
+    at 0x400. On each pass `a[i]` is read first. The cache, empty, is 2-way set-associative, 1 KiB with
+    64-byte blocks, and `s` is in a register.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Accesos a datos
+    en: Data accesses
+  - ?512
+- - es: Fallos
+    en: Misses
+  - ?32
+- - es: Tasa de fallos (%)
+    en: Miss rate (%)
+  - es: ?6,25
+    en: ?6.25
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: ¿A qué línea o conjunto van `a[0]` y `b[0]`?
+  en: Which line or set do `a[0]` and `b[0]` go to?
+explicacion:
+  es: 'Van al mismo sitio y caben los dos: solo falla el primer acceso a cada bloque. Ver [[conflicto]].'
+  en: 'They go to the same place and both fit: only the first access to each block misses. See [[conflicto]].'

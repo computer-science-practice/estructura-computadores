@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- conflicto
+- correspondencia-directa
+enunciado:
+  es: Un bucle lee por turnos `a[i]` y `b[i]`, dos vectores de 512 `int` declarados seguidos, `a` desde
+    la dirección 0. La caché es directa, de 2 KiB con bloques de 64 bytes. ¿Cuántos fallos hay tal cual?
+    ¿Y si se dejan 64 bytes sin usar entre los dos vectores?
+  en: A loop reads `a[i]` and `b[i]` in turns, two arrays of 512 `int` declared one after the other, `a`
+    from address 0. The cache is direct-mapped, 2 KiB with 64-byte blocks. How many misses are there as
+    is? And if 64 unused bytes are left between the two arrays?
+columnas:
+- es: Caso
+  en: Case
+- es: Fallos
+  en: Misses
+filas:
+- - es: Seguidos
+    en: One after the other
+  - ?1024
+- - es: Con 64 bytes en medio
+    en: With 64 bytes in between
+  - ?64
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Con el hueco, `a[i]` y `b[i]` caen en líneas distintas.
+  en: With the gap, `a[i]` and `b[i]` fall in different lines.
+explicacion:
+  es: 'Sin hueco falla todo. Con él, solo la primera vez de cada bloque: 32 por vector. Ver [[conflicto]].'
+  en: 'Without the gap everything misses. With it, only the first time for each block: 32 per array. See
+    [[conflicto]].'

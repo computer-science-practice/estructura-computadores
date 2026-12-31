@@ -1,0 +1,6 @@
+nombre: { es: "Conflicto en la caché", en: "Cache conflict" }
+tipo: definicion
+definicion:
+  es: "Dos bloques que van al mismo sitio se echan el uno al otro aunque haya líneas vacías."
+  en: "Two blocks that go to the same place throw each other out even if there are empty lines."
+relacionados: [correspondencia-directa, asociativa-por-conjuntos]

@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- campos-de-la-direccion
+- etiqueta
+- numero-de-bloque
+enunciado:
+  es: En una caché directa de 128 líneas con bloques de 32 bytes, la línea 100 es válida y tiene la etiqueta
+    9. ¿Qué dirección de memoria tiene el byte 0 de esa línea? Escríbela en hexadecimal.
+  en: In a direct-mapped cache with 128 lines and 32-byte blocks, line 100 is valid and has tag 9. What
+    memory address does byte 0 of that line have? Write it in hexadecimal.
+base: 16
+solucion: 9C80
+pistas:
+- es: 'Primero, el número de bloque: etiqueta · líneas + línea.'
+  en: 'First, the block number: tag · lines + line.'
+explicacion:
+  es: Bloque 9 · 128 + 100 = 1252. Dirección 1252 · 32 + 0 = 40064. Ver [[campos-de-la-direccion]].
+  en: Block 9 · 128 + 100 = 1252. Address 1252 · 32 + 0 = 40064. See [[campos-de-la-direccion]].

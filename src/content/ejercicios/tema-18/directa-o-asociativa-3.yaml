@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- conflicto
+- totalmente-asociativa
+- correspondencia-directa
+enunciado:
+  es: Se accede a los bloques 0, 8, 0, 8, 1, 9, 1, 9 con una caché vacía de 8 líneas. ¿Cuántos fallos
+    hay con cada organización?
+  en: Blocks 0, 8, 0, 8, 1, 9, 1, 9 are accessed with an empty cache of 8 lines. How many misses are there
+    with each organisation?
+columnas:
+- es: Caché
+  en: Cache
+- es: Fallos
+  en: Misses
+filas:
+- - es: Directa
+    en: Direct-mapped
+  - ?8
+- - es: Totalmente asociativa
+    en: Fully associative
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: En la asociativa caben todos.
+  en: In the associative one they all fit.
+explicacion:
+  es: En la directa van a las líneas 0, 0, 1, 1. Ver [[conflicto]].
+  en: In the direct-mapped one they go to lines 0, 0, 1, 1. See [[conflicto]].

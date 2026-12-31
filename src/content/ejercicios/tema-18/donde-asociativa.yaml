@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- totalmente-asociativa
+enunciado:
+  es: ¿Qué hay que comparar para buscar en una caché totalmente asociativa?
+  en: What has to be compared to look something up in a fully associative cache?
+opciones:
+- texto:
+    es: La etiqueta con la de todas las líneas
+    en: The tag with that of every line
+  correcta: true
+  porque:
+    es: El bloque puede estar en cualquiera.
+    en: The block can be in any of them.
+- texto:
+    es: La etiqueta con la de una sola línea
+    en: The tag with that of a single line
+  porque:
+    es: Eso es en la directa.
+    en: That is direct-mapped.
+- texto:
+    es: El dato con todos los de la caché
+    en: The data with all that is in the cache
+  porque:
+    es: 'No se conoce: es lo que se busca.'
+    en: 'It is not known: it is what is being looked for.'
+- texto:
+    es: 'Nada: siempre es un acierto'
+    en: 'Nothing: it is always a hit'
+  porque:
+    es: El bloque puede no estar.
+    en: The block may not be there.
+pistas:
+- es: ¿Dónde puede estar el bloque?
+  en: Where can the block be?
+explicacion:
+  es: Ver [[totalmente-asociativa]].
+  en: See [[totalmente-asociativa]].

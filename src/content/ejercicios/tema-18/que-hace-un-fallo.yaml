@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acierto-y-fallo
+enunciado:
+  es: ¿Qué hace el procesador cuando un `lw` falla en la caché?
+  en: What does the processor do when an `lw` misses in the cache?
+opciones:
+- texto:
+    es: Devuelve un cero en el registro
+    en: It returns a zero in the register
+  porque:
+    es: El dato es siempre el correcto.
+    en: The data is always the right one.
+- texto:
+    es: Trae el bloque de la memoria y lo guarda
+    en: It brings the block from memory and stores it
+  correcta: true
+  porque:
+    es: El próximo acceso será rápido.
+    en: The next access will be fast.
+- texto:
+    es: Avisa al programa con un error
+    en: It warns the program with an error
+  porque:
+    es: El programa no se entera.
+    en: The program does not notice.
+- texto:
+    es: Se salta esa instrucción y sigue
+    en: It skips that instruction and carries on
+  porque:
+    es: El programa daría mal.
+    en: The program would go wrong.
+pistas:
+- es: Un fallo de caché no es un error.
+  en: A cache miss is not an error.
+explicacion:
+  es: Ver [[acierto-y-fallo]].
+  en: See [[acierto-y-fallo]].

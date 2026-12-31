@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- numero-de-bloque
+- campos-de-la-direccion
+enunciado:
+  es: Dos direcciones se diferencian solo en los bits de desplazamiento. ¿Qué se puede asegurar?
+  en: Two addresses differ only in their offset bits. What is certain?
+opciones:
+- texto:
+    es: Están en líneas distintas
+    en: They are in different lines
+  porque:
+    es: Los bits de línea coinciden.
+    en: The line bits are the same.
+- texto:
+    es: Se echan una a otra de la caché
+    en: They throw each other out of the cache
+  porque:
+    es: Entran juntas.
+    en: They come in together.
+- texto:
+    es: Son la misma dirección
+    en: They are the same address
+  porque:
+    es: Son bytes distintos.
+    en: They are different bytes.
+- texto:
+    es: Están en el mismo bloque
+    en: They are in the same block
+  correcta: true
+  porque:
+    es: El número de bloque es igual.
+    en: The block number is the same.
+pistas:
+- es: ¿Qué dice el desplazamiento?
+  en: What does the offset say?
+explicacion:
+  es: Tras traer una, la otra es un acierto. Ver [[numero-de-bloque]].
+  en: After bringing one, the other is a hit. See [[numero-de-bloque]].

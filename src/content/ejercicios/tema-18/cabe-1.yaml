@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- cuando-cabe-todo
+enunciado:
+  es: Un vector de 512 `int` que empieza en un bloque nuevo se lee **tres veces** seguidas. La caché,
+    vacía, es de 8 KiB con bloques de 64 bytes. ¿Cuántos fallos hay?
+  en: An array of 512 `int` values starting at a new block is read **three times** in a row. The cache,
+    empty, is 8 KiB with 64-byte blocks. How many misses are there?
+base: 10
+solucion: '32'
+pistas:
+- es: ¿Cabe el vector entero?
+  en: Does the whole array fit?
+explicacion:
+  es: 2048 bytes son 32 bloques, y ya no se van. Ver [[cuando-cabe-todo]].
+  en: 2048 bytes are 32 blocks, and they stay. See [[cuando-cabe-todo]].

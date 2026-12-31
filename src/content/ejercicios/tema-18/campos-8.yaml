@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- campos-de-la-direccion
+- asociativa-por-conjuntos
+enunciado:
+  es: Direcciones de 48 bits y una caché asociativa por conjuntos de 12 vías de 48 KiB con bloques de
+    64 bytes. ¿Cuántos bits tiene cada parte?
+  en: 48-bit addresses and a 48 KiB 12-way set-associative cache with 64-byte blocks. How many bits does
+    each part have?
+columnas:
+- es: Parte
+  en: Part
+- Bits
+filas:
+- - es: Etiqueta
+    en: Tag
+  - ?36
+- - es: Conjunto
+    en: Set
+  - ?6
+- - es: Desplazamiento
+    en: Offset
+  - ?6
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuántas líneas hay? ¿Y cuántos conjuntos?
+  en: How many lines are there? And how many sets?
+explicacion:
+  es: '768 líneas y 64 conjuntos: 2⁶. Para la etiqueta quedan 48 − 6 − 6. Ver [[campos-de-la-direccion]].'
+  en: '768 lines and 64 sets: 2⁶. For the tag, 48 − 6 − 6 are left. See [[campos-de-la-direccion]].'

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- asociativa-por-conjuntos
+enunciado:
+  es: Una caché de 64 líneas tiene 8 vías. ¿A qué conjunto va el bloque 77?
+  en: A cache with 64 lines has 8 ways. Which set does block 77 go to?
+base: 10
+solucion: '5'
+pistas:
+- es: Hay 64 / 8 conjuntos.
+  en: There are 64 / 8 sets.
+explicacion:
+  es: 8 conjuntos, y 77 mod 8 = 5. Ver [[asociativa-por-conjuntos]].
+  en: 8 sets, and 77 mod 8 = 5. See [[asociativa-por-conjuntos]].

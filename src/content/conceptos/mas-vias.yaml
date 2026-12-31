@@ -1,0 +1,6 @@
+nombre: { es: "Efecto de cambiar las vías", en: "Effect of changing the ways" }
+tipo: regla
+definicion:
+  es: "El doble de vías con el mismo tamaño: la mitad de conjuntos, un bit menos de conjunto, uno más de etiqueta y el doble de comparadores."
+  en: "Twice the ways with the same size: half the sets, one set bit fewer, one tag bit more and twice the comparators."
+relacionados: [campos-de-la-direccion, asociativa-por-conjuntos]

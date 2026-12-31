@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrer-por-filas
+- conflicto
+enunciado:
+  es: Se suma una matriz de C `long m[32][64]` (8 bytes por elemento), que empieza en la dirección 0.
+    La caché, vacía, es directa, de 2 KiB con bloques de 64 bytes. ¿Cuántos fallos hay?
+  en: A C matrix `long m[32][64]` (8 bytes per element), starting at address 0, is added up. The cache,
+    empty, is direct-mapped, 2 KiB with 64-byte blocks. How many misses are there?
+columnas:
+- es: Recorrido
+  en: Traversal
+- es: Fallos
+  en: Misses
+filas:
+- - es: Por filas
+    en: By rows
+  - ?256
+- - es: Por columnas
+    en: By columns
+  - ?2048
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una fila ocupa 512 bytes.
+  en: One row takes 512 bytes.
+explicacion:
+  es: '2048 accesos. Por filas falla 1 de cada 8; por columnas, todos: cuando se vuelve a un bloque, ya
+    se ha ido. Ver [[recorrer-por-filas]].'
+  en: '2048 accesses. By rows 1 in 8 misses; by columns, all of them: by the time a block is needed again,
+    it has gone. See [[recorrer-por-filas]].'

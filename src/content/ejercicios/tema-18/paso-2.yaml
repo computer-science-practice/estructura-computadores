@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- acierto-y-fallo
+- numero-de-bloque
+enunciado:
+  es: De un vector de 1000 elementos de 8 bytes, que empieza en la dirección 0, se lee uno de cada 3 (el
+    0, el 3, el 6…). La caché, vacía, es directa, de 2 KiB con bloques de 64 bytes. ¿Cuántos accesos y
+    cuántos fallos hay?
+  en: From an array of 1000 elements of 8 bytes, starting at address 0, one in every 3 is read (0, 3,
+    6…). The cache, empty, is direct-mapped, 2 KiB with 64-byte blocks. How many accesses and how many
+    misses are there?
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Accesos
+    en: Accesses
+  - ?334
+- - es: Fallos
+    en: Misses
+  - ?125
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Dos accesos seguidos están a 24 bytes.
+  en: Two consecutive accesses are 24 bytes apart.
+explicacion:
+  es: Se tocan 125 bloques distintos, cada uno una sola temporada. Ver [[acierto-y-fallo]].
+  en: 125 different blocks are touched, each during a single stretch. See [[acierto-y-fallo]].

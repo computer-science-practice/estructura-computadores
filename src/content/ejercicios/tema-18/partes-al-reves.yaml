@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- campos-de-la-direccion
+- conflicto
+enunciado:
+  es: Alguien propone usar los bits de la **izquierda** de la dirección para elegir la línea. ¿Qué pasaría
+    al recorrer un vector?
+  en: Someone suggests using the **leftmost** bits of the address to choose the line. What would happen
+    when going through an array?
+opciones:
+- texto:
+    es: La caché necesitaría el doble de líneas
+    en: The cache would need twice as many lines
+  porque:
+    es: Tiene las mismas, mal aprovechadas.
+    en: It has the same ones, badly used.
+- texto:
+    es: Fallarían también los datos del mismo bloque
+    en: Data in the same block would miss too
+  porque:
+    es: El bloque se sigue trayendo entero.
+    en: The block is still brought whole.
+- texto:
+    es: Cada bloque iría a una línea distinta
+    en: Each block would go to a different line
+  porque:
+    es: Eso es lo que hacen los bits del medio.
+    en: That is what the middle bits do.
+- texto:
+    es: Todos sus bloques irían a la misma línea
+    en: All its blocks would go to the same line
+  correcta: true
+  porque:
+    es: Las direcciones cercanas empiezan igual.
+    en: Nearby addresses start the same.
+pistas:
+- es: ¿En qué se parecen las direcciones de un vector?
+  en: How are the addresses of an array alike?
+explicacion:
+  es: Ver [[campos-de-la-direccion]].
+  en: See [[campos-de-la-direccion]].

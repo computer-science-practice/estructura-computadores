@@ -1,0 +1,6 @@
+nombre: { es: "Acierto y fallo de caché", en: "Cache hit and miss" }
+tipo: definicion
+definicion:
+  es: "Acierto, el dato está en la caché. Fallo, hay que traer su bloque. Tasa de fallos: fallos entre accesos."
+  en: "Hit, the data is in the cache. Miss, its block has to be brought. Miss rate: misses divided by accesses."
+relacionados: [buscar-en-la-cache]

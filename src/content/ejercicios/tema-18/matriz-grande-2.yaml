@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recorrer-por-filas
+- cuando-cabe-todo
+- conflicto
+enunciado:
+  es: La matriz de C `int m[8][256]` (4 bytes por elemento) empieza en la dirección 0. La caché, vacía,
+    es directa, de 4 KiB con bloques de 64 bytes. ¿Cuántos fallos hay al recorrerla?
+  en: The C matrix `int m[8][256]` (4 bytes per element) starts at address 0. The cache, empty, is direct-mapped,
+    4 KiB with 64-byte blocks. How many misses are there when going through it?
+columnas:
+- es: Recorrido
+  en: Traversal
+- es: Fallos
+  en: Misses
+filas:
+- - es: Por filas
+    en: By rows
+  - ?128
+- - es: Por columnas
+    en: By columns
+  - ?2048
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Cuánto ocupa la matriz? ¿Cabe entera?
+  en: How much room does the matrix take? Does it fit whole?
+explicacion:
+  es: 'Ocupa 8 KiB: no cabe. Ver [[cuando-cabe-todo]].'
+  en: 'It takes 8 KiB: it does not fit. See [[cuando-cabe-todo]].'

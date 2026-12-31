@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- numero-de-bloque
+- bloque-y-linea
+enunciado:
+  es: Falla el acceso a la dirección 0x1F64, con bloques de 64 bytes. ¿Cuáles son la primera y la última
+    dirección del bloque que se trae?
+  en: The access to address 0x1F64 misses, with 64-byte blocks. What are the first and last addresses
+    of the block that is brought?
+columnas:
+- es: Qué
+  en: What
+- es: Dirección
+  en: Address
+filas:
+- - es: Primera
+    en: First
+  - ?0x1F40
+- - es: Última
+    en: Last
+  - ?0x1F7F
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: La primera tiene a 0 los 6 bits de la derecha.
+  en: The first one has its 6 rightmost bits at 0.
+explicacion:
+  es: 'Es el bloque 125: empieza en 125 · 64. Ver [[numero-de-bloque]].'
+  en: 'It is block 125: it starts at 125 · 64. See [[numero-de-bloque]].'

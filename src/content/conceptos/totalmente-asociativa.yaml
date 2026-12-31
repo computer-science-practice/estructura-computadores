@@ -1,0 +1,6 @@
+nombre: { es: "Caché totalmente asociativa", en: "Fully associative cache" }
+tipo: definicion
+definicion:
+  es: "Un bloque puede ir a cualquier línea. No hay conflictos, pero se comparan todas las etiquetas a la vez."
+  en: "A block can go to any line. There are no conflicts, but all the tags are compared at once."
+relacionados: [asociativa-por-conjuntos]

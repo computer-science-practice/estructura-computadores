@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- correspondencia-directa
+- conflicto
+enunciado:
+  es: Una caché de correspondencia directa de 16 líneas está vacía. Se accede a estos **bloques**, en
+    orden. Escribe 1 si es acierto y 0 si es fallo.
+  en: A direct-mapped cache with 16 lines is empty. These **blocks** are accessed, in order. Write 1 for
+    a hit and 0 for a miss.
+columnas:
+- es: Bloque
+  en: Block
+- es: Línea
+  en: Line
+- es: Acierto
+  en: Hit
+filas:
+- - '17'
+  - ?1
+  - ?0
+- - '1'
+  - ?1
+  - ?0
+- - '18'
+  - ?2
+  - ?0
+- - '17'
+  - ?1
+  - ?0
+- - '33'
+  - ?1
+  - ?0
+- - '18'
+  - ?2
+  - ?1
+- - '1'
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: Bloque mod 16.
+  en: Block mod 16.
+explicacion:
+  es: 16 líneas. 1 aciertos y 6 fallos. Ver [[correspondencia-directa]].
+  en: 16 lines. 1 hits and 6 misses. See [[correspondencia-directa]].

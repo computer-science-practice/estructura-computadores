@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- asociativa-por-conjuntos
+- bloque-y-linea
+enunciado:
+  es: Una caché de 48 KiB tiene bloques de 64 bytes y 12 vías. ¿Cuántas líneas y cuántos conjuntos tiene?
+  en: A 48 KiB cache has 64-byte blocks and 12 ways. How many lines and how many sets does it have?
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Líneas
+    en: Lines
+  - ?768
+- - es: Conjuntos
+    en: Sets
+  - ?64
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Primero las líneas; después, divide entre las vías.
+  en: First the lines; then divide by the ways.
+explicacion:
+  es: 49 152 / 64 = 768 y 768 / 12 = 64. Ver [[asociativa-por-conjuntos]].
+  en: 49,152 / 64 = 768 and 768 / 12 = 64. See [[asociativa-por-conjuntos]].

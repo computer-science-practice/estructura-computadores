@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-por-filas
+enunciado:
+  es: ¿Cuál es la forma rápida de recorrer una matriz grande en C?
+  en: What is the fast way of going through a large matrix in C?
+opciones:
+- texto:
+    es: 'Por filas: el bucle de dentro cambia la columna'
+    en: 'By rows: the inner loop changes the column'
+  correcta: true
+  porque:
+    es: Se leen posiciones seguidas.
+    en: Consecutive positions are read.
+- texto:
+    es: 'En diagonal: los dos cambian a la vez'
+    en: 'Diagonally: both change at once'
+  porque:
+    es: Salta aún más.
+    en: It jumps even further.
+- texto:
+    es: 'Da igual: son las mismas sumas'
+    en: 'It makes no difference: the additions are the same'
+  porque:
+    es: Los fallos de caché no son los mismos.
+    en: The cache misses are not the same.
+- texto:
+    es: 'Por columnas: el bucle de dentro cambia la fila'
+    en: 'By columns: the inner loop changes the row'
+  porque:
+    es: Salta una fila entera cada vez.
+    en: It jumps a whole row each time.
+pistas:
+- es: ¿Qué elementos están seguidos en memoria?
+  en: Which elements are consecutive in memory?
+explicacion:
+  es: Ver [[recorrer-por-filas]].
+  en: See [[recorrer-por-filas]].

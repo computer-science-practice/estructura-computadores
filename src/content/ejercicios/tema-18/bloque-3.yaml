@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- numero-de-bloque
+enunciado:
+  es: Los bloques son de 256 bytes. ¿En qué bloque está la dirección 0xF30 y en qué desplazamiento? Escríbelos
+    en decimal.
+  en: Blocks are 256 bytes. Which block is address 0xF30 in, and at which offset? Write them in decimal.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Bloque
+    en: Block
+  - ?15
+- - es: Desplazamiento
+    en: Offset
+  - ?48
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Divide la dirección entre el tamaño del bloque.
+  en: Divide the address by the block size.
+explicacion:
+  es: 3888 = 15 · 256 + 48. Ver [[numero-de-bloque]].
+  en: 3888 = 15 · 256 + 48. See [[numero-de-bloque]].

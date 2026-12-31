@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mas-vias
+enunciado:
+  es: ¿Por qué no se hacen todas las cachés L1 totalmente asociativas?
+  en: Why are not all L1 caches made fully associative?
+opciones:
+- texto:
+    es: Solo podrían guardar un bloque a la vez
+    en: They could hold only one block at a time
+  porque:
+    es: Guardan los mismos.
+    en: They hold the same number.
+- texto:
+    es: Tendrían más conflictos que una directa
+    en: They would have more conflicts than a direct-mapped one
+  porque:
+    es: No tienen ninguno.
+    en: They have none.
+- texto:
+    es: Sus etiquetas serían más cortas y habría errores
+    en: Their tags would be shorter and there would be errors
+  porque:
+    es: Son más largas.
+    en: They are longer.
+- texto:
+    es: Haría falta un comparador por cada línea
+    en: One comparator per line would be needed
+  correcta: true
+  porque:
+    es: Son cientos, y elegir entre ellos lleva tiempo.
+    en: There are hundreds, and choosing among them takes time.
+pistas:
+- es: ¿Con cuántas etiquetas hay que comparar?
+  en: How many tags have to be compared?
+explicacion:
+  es: Ver [[mas-vias]].
+  en: See [[mas-vias]].

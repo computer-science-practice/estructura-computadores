@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- acierto-y-fallo
+enunciado:
+  es: De 2000 accesos, 1880 están en la caché. ¿Cuál es la tasa de fallos, en porcentaje?
+  en: Out of 2000 accesses, 1880 are in the cache. What is the miss rate, as a percentage?
+casillas:
+- respuesta: 6
+pistas:
+- es: Cuenta los que no están.
+  en: Count those that are not.
+explicacion:
+  es: 120 / 2000 = 6 %. Ver [[acierto-y-fallo]].
+  en: 120 / 2000 = 6%. See [[acierto-y-fallo]].

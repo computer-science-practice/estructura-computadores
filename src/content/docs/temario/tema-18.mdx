@@ -1,0 +1,222 @@
+---
+title: 'Tema 18. La caché: dónde se guarda cada bloque'
+description: 'Cómo sabe el procesador si un dato está en la caché y dónde: líneas, etiquetas, conjuntos y vías, y por qué recorrer una matriz por filas es más rápido.'
+sidebar:
+  label: '18. La caché: dónde se guarda cada bloque'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+La caché guarda copias de unos pocos bloques de la memoria. En cada acceso hay que contestar en un nanosegundo a dos preguntas: ¿está aquí lo que busco? Si no está, ¿dónde lo pongo cuando llegue?
+
+## Qué guarda
+
+<Explica concepto="bloque-y-linea">
+
+
+La memoria se divide en **bloques** del mismo tamaño, numerados desde 0. La caché se divide en huecos de ese tamaño, las **líneas**. Un bloque entra siempre entero en una línea.
+
+Son tantas como bloques caben: una caché de 32 KiB con bloques de 64 bytes tiene 32 768 / 64 = **512** líneas.
+
+
+</Explica>
+
+<Explica concepto="acierto-y-fallo">
+
+
+- **Acierto** (*hit*): el dato está en la caché y se usa.
+- **Fallo** (*miss*): no está. Se trae su bloque de la memoria, se guarda en una línea y se usa.
+
+La **tasa de fallos** es los fallos entre los accesos. Una caché L1 suele fallar menos de 1 de cada 20 veces.
+
+
+</Explica>
+
+<Explica concepto="dos-caches">
+
+
+La L1 está partida en dos: una de **instrucciones** y otra de **datos**, para leer una instrucción y un dato en el mismo ciclo. Son las dos memorias que tenía el camino de datos del tema 12. Los niveles siguientes son comunes.
+
+
+</Explica>
+
+## Partir la dirección
+
+<Explica concepto="numero-de-bloque">
+
+
+La dirección de un byte dice en qué bloque está y en qué sitio del bloque:
+
+- **número de bloque** = dirección / tamaño del bloque, sin decimales;
+- **desplazamiento** = el resto.
+
+Como el tamaño es una potencia de 2, no hay que dividir: el desplazamiento son los bits de la derecha, y el número de bloque, los demás.
+
+**Ejemplo.** Con bloques de 16 bytes, el desplazamiento son 4 bits, una cifra hexadecimal. La dirección 0x1A4 es el byte 4 del bloque **0x1A**, que es el 26.
+
+
+</Explica>
+
+## Un solo sitio posible
+
+<Explica concepto="correspondencia-directa">
+
+
+En una caché de **correspondencia directa** cada bloque solo puede ir a una línea:
+
+**línea = número de bloque mod número de líneas**
+
+**Ejemplo.** Con 8 líneas, el bloque 26 va a la línea 26 mod 8 = **2**. También van a ella el 2, el 10, el 18, el 34…
+
+
+</Explica>
+
+<Explica concepto="etiqueta">
+
+
+Como muchos bloques comparten línea, hay que apuntar cuál está. Eso es la **etiqueta** (*tag*): lo que queda del número de bloque al quitarle la línea.
+
+**etiqueta = número de bloque / número de líneas**, sin decimales
+
+**Ejemplo.** El bloque 26 lleva la etiqueta 26 / 8 = **3**. El 10, que va a la misma línea, la 1.
+
+
+</Explica>
+
+<Explica concepto="campos-de-la-direccion">
+
+
+En binario, los tres datos salen de cortar la dirección. Con bloques de 16 bytes y 8 líneas, 0x1A4 se parte así:
+
+<Diagrama nombre="tema-18/partes" />
+
+- **Desplazamiento**: log₂ del tamaño del bloque.
+- **Línea**: log₂ del número de líneas.
+- **Etiqueta**: los bits que sobran.
+
+
+</Explica>
+
+<Explica concepto="bit-de-validez">
+
+
+Al encender, las líneas tienen basura que parece una etiqueta. El **bit de validez** (V) vale 0 mientras la línea esté vacía, y 1 cuando se guarda en ella un bloque.
+
+
+</Explica>
+
+<Explica concepto="buscar-en-la-cache">
+
+
+Para buscar una dirección:
+
+1. se cortan sus tres partes;
+2. se mira **solo** la línea que toca;
+3. si V vale 1 y la etiqueta coincide, **acierto**: el desplazamiento dice qué byte es;
+4. si no, **fallo**: se trae el bloque y se apunta su etiqueta.
+
+<Diagrama nombre="tema-18/cache-directa" />
+
+**Ejemplo.** Son las cuatro primeras líneas de la caché de 8. Buscar 0x1A4 (línea 2, etiqueta 3) es un acierto. Buscar 0x0A4 (línea 2, etiqueta 1) es un fallo: el bloque 10 entra y el 26 se va.
+
+
+</Explica>
+
+<Explica concepto="tamano-real">
+
+
+Cuando se dice que una caché es de 32 KiB, se cuentan solo los **datos**. Además hay que guardar la etiqueta y el bit V de cada línea.
+
+**Ejemplo.** 512 líneas de 64 bytes, con direcciones de 32 bits: 6 de desplazamiento, 9 de línea y 17 de etiqueta. Cada línea guarda 512 + 17 + 1 = 530 bits: un **3,5 %** más que los datos.
+
+
+</Explica>
+
+## Cuando dos bloques se pelean
+
+<Explica concepto="conflicto">
+
+
+Si un programa usa por turnos dos bloques de la misma línea, cada uno echa al otro: **todos** los accesos fallan, aunque el resto de la caché esté vacío. Es un **conflicto**.
+
+**Ejemplo.** Con 8 líneas, los accesos a los bloques 2, 10, 2, 10, 2, 10 son 6 fallos.
+
+
+</Explica>
+
+<Explica concepto="asociativa-por-conjuntos">
+
+
+La solución es dar a elegir. En una caché **asociativa por conjuntos** las líneas se agrupan en **conjuntos** de varias **vías**. Un bloque va a un conjunto fijo, pero dentro de él puede ocupar cualquier vía:
+
+**conjunto = número de bloque mod número de conjuntos**
+
+**Ejemplo.** Las mismas 8 líneas en 4 conjuntos de 2 vías. Los bloques 2 y 10 van los dos al conjunto 2, y caben a la vez: 2 fallos y 4 aciertos.
+
+<Diagrama nombre="tema-18/dos-vias" />
+
+
+</Explica>
+
+<Explica concepto="totalmente-asociativa">
+
+
+En una caché **totalmente asociativa** hay un solo conjunto: un bloque puede ir a **cualquier** línea. No hay conflictos, pero para buscar hay que comparar la etiqueta con las de todas las líneas a la vez.
+
+Las tres son la misma idea con distinto número de vías: directa, 1; asociativa por conjuntos, unas cuantas; totalmente asociativa, todas.
+
+
+</Explica>
+
+<Explica concepto="mas-vias">
+
+
+Al doblar las vías sin cambiar el tamaño, los conjuntos son la mitad: la dirección usa **un bit menos** para el conjunto y **uno más** para la etiqueta.
+
+Se necesita un comparador por vía, todos trabajando a la vez, y un multiplexor que elija. Eso cuesta tiempo, así que las L1 suelen quedarse entre 8 y 12 vías.
+
+| 512 líneas, bloques de 64 bytes, 32 bits | Conjuntos | Etiqueta | Conjunto | Despl. |
+|---|---|---|---|---|
+| Directa | 512 | 17 | 9 | 6 |
+| 8 vías | 64 | 20 | 6 | 6 |
+| Totalmente asociativa | 1 | 26 | 0 | 6 |
+
+
+</Explica>
+
+## Lo que nota el programa
+
+<Explica concepto="recorrer-por-filas">
+
+
+En C una matriz se guarda por filas (tema 7). Con `int m[64][64]` y bloques de 64 bytes:
+
+```c
+for (f = 0; f < 64; f++)          // por filas
+    for (c = 0; c < 64; c++)
+        suma += m[f][c];
+```
+
+- **Por filas**, cada acceso está 4 bytes después del anterior. Falla uno de cada 16: el **6,25 %**.
+- **Por columnas** (los dos `for` cambiados de orden), cada acceso está 256 bytes después: un bloque distinto cada vez. En una caché directa de 4 KiB, cuando toca volver a un bloque ya se ha ido: falla el **100 %**.
+
+El programa hace las mismas sumas, y tarda varias veces más.
+
+
+</Explica>
+
+<Explica concepto="cuando-cabe-todo">
+
+
+Si la matriz cabe entera en la caché, solo falla la primera vez que se toca cada bloque, y el orden casi no importa. Por eso un programa puede ir bien con datos pequeños y hundirse al crecer: ha dejado de caber.
+
+**Ejemplo.** El tablero de la consola, de 8 × 8 enteros, son 256 bytes: 4 bloques. Se recorra como se recorra, 4 fallos.
+
+
+</Explica>
+
+## Para practicar
+
+Escribe en C los dos recorridos de una matriz de 4000 × 4000 y mide los tiempos. Para ver el tamaño de tus cachés: `lscpu` en Linux y `sysctl hw` en Mac.

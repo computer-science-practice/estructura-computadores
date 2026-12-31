@@ -1,0 +1,9 @@
+nombre: { es: "Buscar una dirección en la caché", en: "Looking up an address in the cache" }
+tipo: metodo
+definicion:
+  es: "Se mira la línea que toca. Si es válida y la etiqueta coincide, acierto; si no, se trae el bloque y se apunta su etiqueta."
+  en: "The corresponding line is looked at. If it is valid and the tag matches, hit; if not, the block is brought and its tag noted down."
+relacionados: [campos-de-la-direccion, bit-de-validez, acierto-y-fallo]
+errores:
+  - es: "Dar por acierto que la línea esté ocupada, sin mirar la etiqueta."
+    en: "Taking an occupied line as a hit, without looking at the tag."

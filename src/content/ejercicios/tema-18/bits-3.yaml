@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tamano-real
+- campos-de-la-direccion
+- asociativa-por-conjuntos
+enunciado:
+  es: Una caché de 8 vías guarda 128 KiB de datos en bloques de 64 bytes. Las direcciones son de 48 bits
+    y cada línea tiene un bit de validez. ¿Qué porcentaje añaden las etiquetas y los bits de validez a
+    los datos?
+  en: A 8-way cache holds 128 KiB of data in 64-byte blocks. Addresses are 48 bits and each line has a
+    valid bit. What percentage do the tags and valid bits add to the data?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Conjuntos
+    en: Sets
+  - ?256
+- - es: Bits de etiqueta
+    en: Tag bits
+  - ?34
+- - es: KiB de más
+    en: Extra KiB
+  - es: ?8,75
+    en: ?8.75
+- - es: '% de más'
+    en: Extra %
+  - es: ?6,84
+    en: ?6.84
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Compara los bits de más de una línea con sus datos.
+  en: Compare the extra bits of a line with its data.
+explicacion:
+  es: 2048 líneas · 35 bits; cada línea tiene 512 bits de datos. Ver [[tamano-real]].
+  en: 2048 lines · 35 bits; each line has 512 data bits. See [[tamano-real]].

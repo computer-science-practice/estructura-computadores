@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- correspondencia-directa
+- etiqueta
+enunciado:
+  es: Una caché directa tiene 16 líneas. ¿A qué línea va el bloque 45 y con qué etiqueta?
+  en: A direct-mapped cache has 16 lines. Which line does block 45 go to and with what tag?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Línea
+    en: Line
+  - ?13
+- - es: Etiqueta
+    en: Tag
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Divide 45 entre 16: cociente y resto.'
+  en: 'Divide 45 by 16: quotient and remainder.'
+explicacion:
+  es: 45 = 2 · 16 + 13. Ver [[correspondencia-directa]].
+  en: 45 = 2 · 16 + 13. See [[correspondencia-directa]].

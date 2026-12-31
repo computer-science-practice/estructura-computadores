@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- campos-de-la-direccion
+- etiqueta
+- numero-de-bloque
+enunciado:
+  es: En una caché directa de 32 líneas con bloques de 16 bytes, la línea 11 es válida y tiene la etiqueta
+    5. ¿Qué dirección de memoria tiene el byte 6 de esa línea? Escríbela en hexadecimal.
+  en: In a direct-mapped cache with 32 lines and 16-byte blocks, line 11 is valid and has tag 5. What
+    memory address does byte 6 of that line have? Write it in hexadecimal.
+base: 16
+solucion: AB6
+pistas:
+- es: 'Primero, el número de bloque: etiqueta · líneas + línea.'
+  en: 'First, the block number: tag · lines + line.'
+explicacion:
+  es: Bloque 5 · 32 + 11 = 171. Dirección 171 · 16 + 6 = 2742. Ver [[campos-de-la-direccion]].
+  en: Block 5 · 32 + 11 = 171. Address 171 · 16 + 6 = 2742. See [[campos-de-la-direccion]].

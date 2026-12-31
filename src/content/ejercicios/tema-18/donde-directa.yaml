@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- correspondencia-directa
+enunciado:
+  es: En una caché de correspondencia directa, ¿en cuántas líneas puede estar un bloque dado?
+  en: In a direct-mapped cache, how many lines can a given block be in?
+opciones:
+- texto:
+    es: En dos
+    en: Two
+  porque:
+    es: Eso sería con dos vías.
+    en: That would be with two ways.
+- texto:
+    es: En cualquiera
+    en: Any
+  porque:
+    es: Eso es totalmente asociativa.
+    en: That is fully associative.
+- texto:
+    es: En una
+    en: One
+  correcta: true
+  porque:
+    es: La que sale del resto.
+    en: The one given by the remainder.
+- texto:
+    es: En ninguna
+    en: None
+  porque:
+    es: Entonces no serviría.
+    en: Then it would be useless.
+pistas:
+- es: Línea = bloque mod líneas.
+  en: Line = block mod lines.
+explicacion:
+  es: Ver [[correspondencia-directa]].
+  en: See [[correspondencia-directa]].

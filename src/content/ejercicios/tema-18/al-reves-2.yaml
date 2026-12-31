@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- campos-de-la-direccion
+- etiqueta
+- numero-de-bloque
+enunciado:
+  es: En una caché directa de 8 líneas con bloques de 64 bytes, la línea 3 es válida y tiene la etiqueta
+    27. ¿Qué dirección de memoria tiene el byte 40 de esa línea? Escríbela en hexadecimal.
+  en: In a direct-mapped cache with 8 lines and 64-byte blocks, line 3 is valid and has tag 27. What memory
+    address does byte 40 of that line have? Write it in hexadecimal.
+base: 16
+solucion: '36E8'
+pistas:
+- es: 'Primero, el número de bloque: etiqueta · líneas + línea.'
+  en: 'First, the block number: tag · lines + line.'
+explicacion:
+  es: Bloque 27 · 8 + 3 = 219. Dirección 219 · 64 + 40 = 14056. Ver [[campos-de-la-direccion]].
+  en: Block 27 · 8 + 3 = 219. Address 219 · 64 + 40 = 14056. See [[campos-de-la-direccion]].

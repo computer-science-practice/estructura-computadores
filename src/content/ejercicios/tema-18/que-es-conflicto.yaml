@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- conflicto
+enunciado:
+  es: Una caché tiene líneas vacías y aun así un bloque echa a otro. ¿Cómo puede ser?
+  en: A cache has empty lines and still one block throws another out. How can that be?
+opciones:
+- texto:
+    es: La caché está averiada
+    en: The cache is faulty
+  porque:
+    es: Es lo normal en una directa.
+    en: It is normal in a direct-mapped one.
+- texto:
+    es: A los dos les toca el mismo sitio
+    en: Both belong in the same place
+  correcta: true
+  porque:
+    es: Es un conflicto.
+    en: It is a conflict.
+- texto:
+    es: Los dos tienen la misma etiqueta
+    en: Both have the same tag
+  porque:
+    es: Con la misma línea y etiqueta serían el mismo bloque.
+    en: With the same line and tag they would be the same block.
+- texto:
+    es: Uno de los dos es de instrucciones
+    en: One of the two is for instructions
+  porque:
+    es: La L1 los guarda aparte.
+    en: L1 keeps them apart.
+pistas:
+- es: ¿Se puede elegir línea en una caché directa?
+  en: Can the line be chosen in a direct-mapped cache?
+explicacion:
+  es: Ver [[conflicto]].
+  en: See [[conflicto]].

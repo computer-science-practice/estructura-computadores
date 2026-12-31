@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- bloque-y-linea
+enunciado:
+  es: Una caché de 256 bytes tiene bloques de 16 bytes. ¿Cuántas líneas tiene?
+  en: A 256 bytes cache has 16-byte blocks. How many lines does it have?
+base: 10
+solucion: '16'
+pistas:
+- es: Tamaño entre tamaño del bloque.
+  en: Size divided by block size.
+explicacion:
+  es: 256 / 16 = 16. Ver [[bloque-y-linea]].
+  en: 256 / 16 = 16. See [[bloque-y-linea]].

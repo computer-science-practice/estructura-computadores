@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrer-por-filas
+- numero-de-bloque
+enunciado:
+  es: 'Dos matrices grandes se suman en una tercera: `c[i][j] = a[i][j] + b[i][j]`. En una caché directa
+    las tres empiezan en la misma línea. ¿Qué arreglo quita **la mayoría** de los fallos?'
+  en: 'Two large matrices are added into a third: `c[i][j] = a[i][j] + b[i][j]`. In a direct-mapped cache
+    all three start at the same line. Which change removes **most** of the misses?'
+opciones:
+- texto:
+    es: Separarlas para que caigan en líneas distintas
+    en: Moving them apart so that they fall in different lines
+  correcta: true
+  porque:
+    es: Cada bloque servirá para varios elementos.
+    en: Each block will serve several elements.
+- texto:
+    es: Recorrerlas por columnas en lugar de por filas
+    en: Going through them by columns instead of rows
+  porque:
+    es: Además se perdería la localidad espacial.
+    en: Spatial locality would be lost as well.
+- texto:
+    es: Hacer primero la resta y después la suma
+    en: Doing the subtraction first and then the addition
+  porque:
+    es: Se leen los mismos datos.
+    en: The same data is read.
+- texto:
+    es: Usar bloques de un solo elemento en la caché
+    en: Using blocks of a single element in the cache
+  porque:
+    es: Se perdería la localidad espacial.
+    en: Spatial locality would be lost.
+pistas:
+- es: ¿Qué pasa en cada vuelta con las tres?
+  en: What happens to all three on each pass?
+explicacion:
+  es: Ver [[conflicto]].
+  en: See [[conflicto]].

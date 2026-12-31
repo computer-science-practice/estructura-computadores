@@ -1,0 +1,9 @@
+nombre: { es: "Línea de caché", en: "Cache line" }
+tipo: definicion
+definicion:
+  es: "Hueco de la caché donde cabe un bloque. Hay tantas como el tamaño de la caché entre el del bloque."
+  en: "Slot in the cache where one block fits. There are as many as the cache size divided by the block size."
+ejemplo:
+  es: "32 KiB con bloques de 64 bytes: 512 líneas."
+  en: "32 KiB with 64-byte blocks: 512 lines."
+relacionados: [bloques-entre-niveles, acierto-y-fallo]

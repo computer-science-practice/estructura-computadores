@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- numero-de-bloque
+enunciado:
+  es: Los bloques son de 64 bytes. ¿En qué bloque está la dirección 200 y en qué desplazamiento? Escríbelos
+    en decimal.
+  en: Blocks are 64 bytes. Which block is address 200 in, and at which offset? Write them in decimal.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Bloque
+    en: Block
+  - ?3
+- - es: Desplazamiento
+    en: Offset
+  - ?8
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Divide la dirección entre el tamaño del bloque.
+  en: Divide the address by the block size.
+explicacion:
+  es: 200 = 3 · 64 + 8. Ver [[numero-de-bloque]].
+  en: 200 = 3 · 64 + 8. See [[numero-de-bloque]].
