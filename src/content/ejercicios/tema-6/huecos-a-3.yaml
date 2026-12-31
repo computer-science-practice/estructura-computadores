@@ -1,0 +1,45 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-for
+enunciado:
+  es: Completa la inversión de un vector de 6 `int`, con dos índices que se acercan.
+  en: Complete the reversal of an array of 6 `int`, with two indices closing in.
+codigo: "section .data\nv: dd 1, 2, 3, 4, 5, 6\nsection .text\n        xor esi, esi\n        mov edi,\
+  \ <<5>>\notra:   cmp esi, edi\n        <<jge>> fin\n        mov eax, [v + rsi*4]\n        xchg eax,\
+  \ <<[v + rdi*4]>>\n        mov <<[v + rsi*4]>>, eax\n        <<inc>> esi\n        <<dec>> edi\n    \
+  \    jmp otra\nfin:"
+c: "for (i = 0, j = 5; i < j; i++, j--) {\n    t = v[i];\n    v[i] = v[j];\n    v[j] = t;\n}"
+casos:
+- espera:
+    datos:
+      v:
+      - 6
+      - 5
+      - 4
+      - 3
+      - 2
+      - 1
+- datos:
+    v:
+    - 0
+    - 0
+    - 7
+    - 8
+    - 0
+    - 9
+  espera:
+    datos:
+      v:
+      - 9
+      - 0
+      - 8
+      - 7
+      - 0
+      - 0
+pistas:
+- es: Se para cuando se cruzan.
+  en: Stop when they cross.
+explicacion:
+  es: Un índice sube y el otro baja. Ver [[traducir-for]].
+  en: One index goes up and the other goes down. See [[traducir-for]].

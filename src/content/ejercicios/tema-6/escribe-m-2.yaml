@@ -1,0 +1,53 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: 'Los puntos de una jugada están en `rax`. Deja en `rbx` el bono: 0 si son menos de 10, 5 si van
+    de 10 a 49 y 20 si son 50 o más.'
+  en: 'The points of a move are in `rax`. Leave the bonus in `rbx`: 0 if below 10, 5 if from 10 to 49
+    and 20 if 50 or more.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        xor ebx, ebx\n        cmp rax, 10\n        jl  fin\n        mov ebx, 5\n        cmp rax,\
+    \ 50\n        jl  fin\n        mov ebx, 20\nfin:\n"
+  en: "        xor ebx, ebx\n        cmp rax, 10\n        jl  fin\n        mov ebx, 5\n        cmp rax,\
+    \ 50\n        jl  fin\n        mov ebx, 20\nfin:\n"
+casos:
+- registros:
+    rax: 9
+  espera:
+    registros:
+      rbx: 0
+- registros:
+    rax: 10
+  espera:
+    registros:
+      rbx: 5
+- registros:
+    rax: 49
+  espera:
+    registros:
+      rbx: 5
+- registros:
+    rax: 50
+  espera:
+    registros:
+      rbx: 20
+- registros:
+    rax: 300
+  espera:
+    registros:
+      rbx: 20
+pistas:
+- es: Pon un valor y cámbialo si hace falta.
+  en: Set a value and change it if needed.
+explicacion:
+  es: Poner primero el valor más corriente ahorra algún `jmp fin`. Ver [[traducir-if]].
+  en: Setting the most common value first saves a `jmp fin` or two. See [[traducir-if]].

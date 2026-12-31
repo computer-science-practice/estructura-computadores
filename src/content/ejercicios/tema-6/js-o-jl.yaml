@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condicion-e-indicadores
+enunciado:
+  es: Tras `cmp al, cl` alguien usa `js` en lugar de `jl`. ¿Cuándo se equivoca?
+  en: After `cmp al, cl`, someone uses `js` instead of `jl`. When does it go wrong?
+opciones:
+- texto:
+    es: Nunca
+    en: Never
+  porque:
+    es: Prueba con 100 y −100.
+    en: Try with 100 and −100.
+- texto:
+    es: Cuando la resta se desborda
+    en: When the subtraction overflows
+  correcta: true
+  porque:
+    es: Entonces SF está al revés, y `jl` lo corrige con OF.
+    en: Then SF is reversed, and `jl` corrects it with OF.
+- texto:
+    es: Cuando los dos son negativos
+    en: When both are negative
+  porque:
+    es: Su diferencia siempre cabe.
+    en: Their difference always fits.
+- texto:
+    es: Cuando los dos son iguales
+    en: When both are equal
+  porque:
+    es: SF = 0 y ninguno salta.
+    en: SF = 0 and neither jumps.
+pistas:
+- es: '`jl` mira SF y otro más.'
+  en: '`jl` looks at SF and one more.'
+explicacion:
+  es: Ver [[condicion-e-indicadores]].
+  en: See [[condicion-e-indicadores]].

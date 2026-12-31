@@ -1,0 +1,52 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: Convierte a mayúscula la letra de `al` si es minúscula (de 'a' a 'z'); si no, déjala igual.
+  en: Convert the letter in `al` to a capital if it is lower case ('a' to 'z'); if not, leave it as it
+    is.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        cmp al, 'a'\n        jb  fin\n        cmp al, 'z'\n        ja  fin\n        sub al, 32\n\
+    fin:\n"
+  en: "        cmp al, 'a'\n        jb  fin\n        cmp al, 'z'\n        ja  fin\n        sub al, 32\n\
+    fin:\n"
+casos:
+- registros:
+    rax: 97
+  espera:
+    registros:
+      al: 65
+- registros:
+    rax: 122
+  espera:
+    registros:
+      al: 90
+- registros:
+    rax: 65
+  espera:
+    registros:
+      al: 65
+- registros:
+    rax: 123
+  espera:
+    registros:
+      al: 123
+- registros:
+    rax: 32
+  espera:
+    registros:
+      al: 32
+pistas:
+- es: Entre 'a' y 'A' hay 32.
+  en: There is 32 between 'a' and 'A'.
+explicacion:
+  es: Los caracteres se comparan sin signo. Ver [[condiciones-compuestas]].
+  en: Characters are compared as unsigned. See [[condiciones-compuestas]].

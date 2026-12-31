@@ -1,0 +1,59 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-do-while
+- condicion-e-indicadores
+enunciado:
+  es: Completa los registros y SF después de cada instrucción ejecutada.
+  en: Complete the registers and SF after each instruction executed.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`eax`'
+- '`ecx`'
+- SF
+filas:
+- - 1. `mov ecx, 2`
+  - '0'
+  - '2'
+  - '0'
+- - 2. `mov eax, 7`
+  - '7'
+  - '2'
+  - '0'
+- - 3. `sub eax, 4`
+  - ?3
+  - ?2
+  - ?0
+- - 4. `dec ecx`
+  - ?3
+  - ?1
+  - ?0
+- - 5. `jnz otra`
+  - ?3
+  - ?1
+  - ?0
+- - 6. `sub eax, 4`
+  - ?-1
+  - ?1
+  - ?1
+- - 7. `dec ecx`
+  - ?-1
+  - ?0
+  - ?0
+- - 8. `jnz otra`
+  - ?-1
+  - ?0
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+- bit
+titulos: true
+pistas:
+- es: Un salto no cambia nada, salvo por dónde se sigue.
+  en: A jump changes nothing, except where it continues.
+explicacion:
+  es: '`dec` cambia SF, así que lo que deje `sub` se pierde. Ver [[condicion-e-indicadores]].'
+  en: '`dec` changes SF, so whatever `sub` leaves is lost. See [[condicion-e-indicadores]].'

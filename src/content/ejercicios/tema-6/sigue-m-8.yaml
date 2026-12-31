@@ -1,0 +1,39 @@
+tipo: numero
+dificultad: media
+conceptos:
+- guardar-una-condicion
+enunciado:
+  es: Al empezar, `rcx` = 60. ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: At the start, `rcx` = 60. What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'xor eax, eax
+
+      xor ebx, ebx
+
+      cmp rcx, 100
+
+      setge al
+
+      setl bl
+
+      lea eax, [rax + rbx*2]'
+    en: 'xor eax, eax
+
+      xor ebx, ebx
+
+      cmp rcx, 100
+
+      setge al
+
+      setl bl
+
+      lea eax, [rax + rbx*2]'
+base: 10
+solucion: '2'
+pistas:
+- es: Uno de los dos vale 1 y el otro, 0.
+  en: One of them is 1 and the other, 0.
+explicacion:
+  es: '60 < 100: `al` = 0 y `bl` = 1, así que queda 2. Ver [[guardar-una-condicion]].'
+  en: '60 < 100: `al` = 0 and `bl` = 1, so 2 is left. See [[guardar-una-condicion]].'

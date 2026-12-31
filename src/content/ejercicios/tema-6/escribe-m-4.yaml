@@ -1,0 +1,78 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- copiar-con-condicion
+enunciado:
+  es: Limita `rax` al rango de 0 a `rbx` (con signo) **sin saltos**.
+  en: Limit `rax` to the range from 0 to `rbx` (signed) **without jumps**.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'xor ecx, ecx
+
+    test rax, rax
+
+    cmovs rax, rcx
+
+    cmp rax, rbx
+
+    cmovg rax, rbx
+
+    '
+  en: 'xor ecx, ecx
+
+    test rax, rax
+
+    cmovs rax, rcx
+
+    cmp rax, rbx
+
+    cmovg rax, rbx
+
+    '
+casos:
+- registros:
+    rax: -5
+    rbx: 100
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rax: 50
+    rbx: 100
+  espera:
+    registros:
+      rax: 50
+- registros:
+    rax: 300
+    rbx: 100
+  espera:
+    registros:
+      rax: 100
+sin:
+- jmp
+- jl
+- jle
+- jg
+- jge
+- js
+- jns
+- jb
+- ja
+- jbe
+- jae
+- je
+- jne
+- jz
+- jnz
+pistas:
+- es: El origen de `cmov` no puede ser un número.
+  en: The source of `cmov` cannot be a number.
+explicacion:
+  es: Dos copias con condición. Ver [[copiar-con-condicion]].
+  en: Two conditional copies. See [[copiar-con-condicion]].

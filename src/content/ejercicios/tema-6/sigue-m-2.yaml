@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- traducir-while
+enunciado:
+  es: Al empezar, `rax` = 36, `rbx` = 24. ¿Qué número queda en `rax` al final? En decimal, con signo.
+  en: At the start, `rax` = 36, `rbx` = 24. What number is left in `rax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "otra:   cmp rax, rbx\n        je  fin\n        jl  menor\n        sub rax, rbx\n        jmp otra\n\
+      menor:  sub rbx, rax\n        jmp otra\nfin:"
+    en: "otra:   cmp rax, rbx\n        je  fin\n        jl  menor\n        sub rax, rbx\n        jmp otra\n\
+      menor:  sub rbx, rax\n        jmp otra\nfin:"
+base: 10
+solucion: '12'
+pistas:
+- es: Al mayor se le resta el menor hasta que son iguales.
+  en: The smaller is subtracted from the larger until they are equal.
+explicacion:
+  es: 'Es el máximo común divisor de 36 y 24: 12. Ver [[traducir-while]].'
+  en: 'It is the greatest common divisor of 36 and 24: 12. See [[traducir-while]].'

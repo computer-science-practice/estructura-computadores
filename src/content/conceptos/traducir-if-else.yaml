@@ -1,0 +1,9 @@
+nombre: { es: "Traducir un if con else", en: "Translating an if with else" }
+tipo: metodo
+definicion:
+  es: "Un salto al else si no se cumple, y otro al final al acabar el primer bloque."
+  en: "One jump to the else if it does not hold, and another to the end after the first block."
+relacionados: [traducir-if]
+errores:
+  - es: "Olvidar el jmp al final: se ejecutan los dos bloques."
+    en: "Forgetting the jmp to the end: both blocks run."

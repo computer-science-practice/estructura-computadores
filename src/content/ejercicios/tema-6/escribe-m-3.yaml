@@ -1,0 +1,44 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- traducir-while
+enunciado:
+  es: Calcula en `rax` la potencia `rdi` elevado a `rsi` (`rsi` ≥ 0).
+  en: Work out in `rax` the power `rdi` to the `rsi` (`rsi` ≥ 0).
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        mov eax, 1\notra:   test rsi, rsi\n        jz  fin\n        imul rax, rdi\n        dec\
+    \ rsi\n        jmp otra\nfin:\n"
+  en: "        mov eax, 1\notra:   test rsi, rsi\n        jz  fin\n        imul rax, rdi\n        dec\
+    \ rsi\n        jmp otra\nfin:\n"
+casos:
+- registros:
+    rdi: 2
+    rsi: 10
+  espera:
+    registros:
+      rax: 1024
+- registros:
+    rdi: -3
+    rsi: 3
+  espera:
+    registros:
+      rax: -27
+- registros:
+    rdi: 7
+    rsi: 0
+  espera:
+    registros:
+      rax: 1
+pistas:
+- es: Con exponente 0 el resultado es 1.
+  en: With exponent 0 the result is 1.
+explicacion:
+  es: La condición arriba permite dar 0 vueltas. Ver [[traducir-while]].
+  en: The condition at the top allows 0 iterations. See [[traducir-while]].

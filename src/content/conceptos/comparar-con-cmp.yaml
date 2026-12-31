@@ -1,0 +1,9 @@
+nombre: { es: "cmp", en: "cmp" }
+tipo: definicion
+definicion:
+  es: "cmp a, b calcula a − b y solo deja los indicadores: a y b no cambian."
+  en: "cmp a, b works out a − b and only leaves the flags: a and b do not change."
+relacionados: [indicadores, saltos-condicionales]
+errores:
+  - es: "Poner un número como primer operando."
+    en: "Writing a number as the first operand."

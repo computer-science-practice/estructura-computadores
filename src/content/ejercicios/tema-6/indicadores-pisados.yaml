@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-con-cmp
+enunciado:
+  es: Entre `cmp rax, rbx` y `jl menor` hay que preparar `rcx` = 0. ¿Con qué instrucción?
+  en: Between `cmp rax, rbx` and `jl menor`, `rcx` = 0 has to be set. With which instruction?
+opciones:
+- texto:
+    es: '`mov ecx, 0`'
+    en: '`mov ecx, 0`'
+  correcta: true
+  porque:
+    es: No toca los indicadores.
+    en: It does not touch the flags.
+- texto:
+    es: Cualquiera de las tres
+    en: Any of the three
+  porque:
+    es: Dos estropean la comparación.
+    en: Two of them spoil the comparison.
+- texto:
+    es: '`and ecx, 0`'
+    en: '`and ecx, 0`'
+  porque:
+    es: También los cambia.
+    en: It changes them too.
+- texto:
+    es: '`xor ecx, ecx`'
+    en: '`xor ecx, ecx`'
+  porque:
+    es: 'Los cambia: el salto miraría otra cosa.'
+    en: 'It changes them: the jump would look at something else.'
+pistas:
+- es: ¿Cuál no hace cuentas?
+  en: Which one does no calculation?
+explicacion:
+  es: Ver [[comparar-con-cmp]].
+  en: See [[comparar-con-cmp]].

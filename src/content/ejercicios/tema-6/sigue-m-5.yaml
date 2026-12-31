@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- instruccion-loop
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov ecx, 5\n        mov eax, 1\notra:   add eax, eax\n        loop otra"
+    en: "        mov ecx, 5\n        mov eax, 1\notra:   add eax, eax\n        loop otra"
+base: 10
+solucion: '32'
+pistas:
+- es: '`loop` repite `rcx` veces.'
+  en: '`loop` repeats `rcx` times.'
+explicacion:
+  es: 2⁵ = 32. Ver [[instruccion-loop]].
+  en: 2⁵ = 32. See [[instruccion-loop]].

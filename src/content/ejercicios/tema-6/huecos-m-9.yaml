@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- condicion-e-indicadores
+enunciado:
+  es: Completa la suma de dos `unsigned int` que se queda en el máximo si no cabe.
+  en: Complete the sum of two `unsigned int` that stays at the maximum if it does not fit.
+codigo: "        add eax, ecx\n        <<jnc|jae>> fin\n        mov eax, <<-1|0xFFFFFFFF>>\nfin:"
+casos:
+- registros:
+    rax: 5
+    rcx: 6
+  espera:
+    registros:
+      rax: 11
+- registros:
+    rax: 4294967295
+    rcx: 1
+  espera:
+    registros:
+      rax: 4294967295
+- registros:
+    rax: 2147483648
+    rcx: 2147483657
+  espera:
+    registros:
+      rax: 4294967295
+pistas:
+- es: Sin signo, el aviso es CF.
+  en: Unsigned, the warning is CF.
+explicacion:
+  es: Se salta si no ha habido acarreo. Ver [[condicion-e-indicadores]].
+  en: Jump if there has been no carry. See [[condicion-e-indicadores]].

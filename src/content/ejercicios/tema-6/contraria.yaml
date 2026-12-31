@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traducir-if
+enunciado:
+  es: Para traducir `if (a > b) { … }` se salta por encima del cuerpo. Tras `cmp a, b` (con signo), ¿con
+    qué salto?
+  en: To translate `if (a > b) { … }`, you jump over the body. After `cmp a, b` (signed), with which jump?
+opciones:
+- texto:
+    es: '`jg`'
+    en: '`jg`'
+  porque:
+    es: Saltaría justo cuando hay que ejecutar el cuerpo.
+    en: It would jump exactly when the body has to run.
+- texto:
+    es: '`jl`'
+    en: '`jl`'
+  porque:
+    es: Con `a` = `b` entraría en el cuerpo, y no debe.
+    en: With `a` = `b` it would enter the body, and it should not.
+- texto:
+    es: '`jge`'
+    en: '`jge`'
+  porque:
+    es: Con `a` > `b` se saltaría el cuerpo.
+    en: With `a` > `b` it would skip the body.
+- texto:
+    es: '`jle`'
+    en: '`jle`'
+  correcta: true
+  porque:
+    es: Se salta cuando **no** se cumple `a > b`.
+    en: You jump when `a > b` does **not** hold.
+pistas:
+- es: ¿Cuál es el contrario de `>`?
+  en: What is the opposite of `>`?
+explicacion:
+  es: Ver [[traducir-if]].
+  en: See [[traducir-if]].

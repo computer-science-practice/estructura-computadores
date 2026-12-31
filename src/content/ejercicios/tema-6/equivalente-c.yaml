@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- traducir-while
+enunciado:
+  es: ¿A qué código de C equivale? `i` está en `ecx` y `n`, en `edx`.
+  en: Which C code is this equivalent to? `i` is in `ecx` and `n`, in `edx`.
+figura:
+  codigo:
+    es: "        jmp prueba\notra:   add eax, ecx\n        add ecx, 2\nprueba: cmp ecx, edx\n        jl\
+      \  otra"
+    en: "        jmp prueba\notra:   add eax, ecx\n        add ecx, 2\nprueba: cmp ecx, edx\n        jl\
+      \  otra"
+opciones:
+- texto:
+    es: '`while (i <= n) { a += i; i += 2; }`'
+    en: '`while (i <= n) { a += i; i += 2; }`'
+  porque:
+    es: Con `i` = `n` ya no salta.
+    en: With `i` = `n` it no longer jumps.
+- texto:
+    es: '`while (i < n) { a += i; i += 2; }`'
+    en: '`while (i < n) { a += i; i += 2; }`'
+  correcta: true
+  porque:
+    es: 'Salta primero a la condición: puede dar 0 vueltas.'
+    en: 'It jumps to the condition first: it may go round 0 times.'
+- texto:
+    es: '`do { a += i; i += 2; } while (i < n);`'
+    en: '`do { a += i; i += 2; } while (i < n);`'
+  porque:
+    es: El primer `jmp` evita la vuelta obligatoria.
+    en: The first `jmp` avoids the compulsory iteration.
+- texto:
+    es: '`while (i >= n) { a += i; i += 2; }`'
+    en: '`while (i >= n) { a += i; i += 2; }`'
+  porque:
+    es: Se repite mientras `i < n`.
+    en: It repeats while `i < n`.
+pistas:
+- es: ¿Qué se ejecuta primero, el cuerpo o la condición?
+  en: What runs first, the body or the condition?
+explicacion:
+  es: Es un `while` con la condición abajo y un solo salto por vuelta. Ver [[traducir-while]].
+  en: It is a `while` with the condition at the bottom and a single jump per iteration. See [[traducir-while]].

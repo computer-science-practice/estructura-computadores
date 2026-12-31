@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- rango-con-una-comparacion
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd -3, 5, 8, 0, 12\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   cmp dword [v + rcx*4], 8\n        jae paso\n        inc eax\npaso:   inc ecx\n        cmp\
+      \ ecx, 5\n        jl  otra"
+    en: "section .data\nv: dd -3, 5, 8, 0, 12\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   cmp dword [v + rcx*4], 8\n        jae paso\n        inc eax\npaso:   inc ecx\n        cmp\
+      \ ecx, 5\n        jl  otra"
+base: 10
+solucion: '2'
+pistas:
+- es: '`jae` es sin signo: ¿qué pasa con −3?'
+  en: '`jae` is unsigned: what happens with −3?'
+explicacion:
+  es: 'Cuenta los que están de 0 a 7: 5 y 0, o sea 2. Ver [[rango-con-una-comparacion]].'
+  en: 'It counts those from 0 to 7: 5 and 0, that is 2. See [[rango-con-una-comparacion]].'

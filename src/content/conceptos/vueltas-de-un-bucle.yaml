@@ -1,0 +1,6 @@
+nombre: { es: "Cuántas vueltas da un bucle", en: "How many times a loop goes round" }
+tipo: regla
+definicion:
+  es: "De a a b, los dos incluidos, b − a + 1. La condición de un while se mira una vez más que el cuerpo."
+  en: "From a to b, both included, b − a + 1. The condition of a while is checked once more than the body."
+relacionados: [traducir-for]

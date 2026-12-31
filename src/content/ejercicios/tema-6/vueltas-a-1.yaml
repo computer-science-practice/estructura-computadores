@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- instruccion-loop
+enunciado:
+  es: Un bucle con `loop` empieza por error con `rcx` = 0. A mil millones de vueltas por segundo, ¿cuántos
+    **años** tardaría, más o menos? Redondea al entero.
+  en: A loop with `loop` starts by mistake with `rcx` = 0. At a billion iterations per second, how many
+    **years** would it take, roughly? Round to a whole number.
+base: 10
+solucion: '585'
+pistas:
+- es: 2⁶⁴ vueltas; un año son unos 3,156 · 10⁷ s.
+  en: 2⁶⁴ iterations; a year is about 3.156 · 10⁷ s.
+explicacion:
+  es: 'Resta 1 antes de mirar: pasa a 2⁶⁴ − 1. Son unos 585 años. Ver [[instruccion-loop]].'
+  en: 'It subtracts 1 before looking: it becomes 2⁶⁴ − 1. That is about 585 years. See [[instruccion-loop]].'

@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-while
+enunciado:
+  es: Completa el paso de texto a número. El texto acaba en 0 y solo tiene cifras.
+  en: Complete the conversion from text to number. The text ends in 0 and holds only digits.
+codigo: "section .data\nt: db '1984', 0, 0\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+  otra:   <<movzx>> edx, byte [t + rcx]\n        test edx, edx\n        <<jz|je>> fin\n        imul eax,\
+  \ eax, <<10>>\n        sub edx, <<'0'|48|0x30>>\n        add eax, edx\n        <<inc>> ecx\n       \
+  \ jmp otra\nfin:"
+c: "n = 0;\nfor (i = 0; t[i] != 0; i++)\n    n = n * 10 + (t[i] - '0');"
+casos:
+- espera:
+    registros:
+      eax: 1984
+- datos:
+    t:
+    - 55
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 7
+- datos:
+    t:
+    - 48
+    - 53
+    - 48
+    - 48
+    - 48
+    - 0
+  espera:
+    registros:
+      eax: 5000
+pistas:
+- es: Cada cifra nueva multiplica por 10 lo anterior.
+  en: Each new digit multiplies what came before by 10.
+explicacion:
+  es: 1 → 19 → 198 → 1984. Ver [[traducir-while]].
+  en: 1 → 19 → 198 → 1984. See [[traducir-while]].

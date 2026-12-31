@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- salto-incondicional
+- traducir-for
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: db 5, 0, 9, 255, 4\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   movzx edx, byte [v + rcx]\n        inc ecx\n        cmp edx, 255\n        je  fin\n    \
+      \    test edx, edx\n        jz  otra\n        inc eax\n        jmp otra\nfin:"
+    en: "section .data\nv: db 5, 0, 9, 255, 4\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   movzx edx, byte [v + rcx]\n        inc ecx\n        cmp edx, 255\n        je  fin\n    \
+      \    test edx, edx\n        jz  otra\n        inc eax\n        jmp otra\nfin:"
+base: 10
+solucion: '2'
+pistas:
+- es: El 255 acaba el bucle. ¿Y el 0?
+  en: 255 ends the loop. And 0?
+explicacion:
+  es: 'El 0 hace de `continue` y el 255, de `break`: cuenta 2. Ver [[traducir-for]].'
+  en: '0 acts as `continue` and 255, as `break`: it counts 2. See [[traducir-for]].'

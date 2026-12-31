@@ -42,7 +42,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 3. [Registers, memory and the first program](temario/tema-3/) · [summary](resumen/tema-3/) · [exercises](ejercicios/tema-3/) · [exam](ejercicios/tema-3/examen/)
 4. [Moving data: addressing modes](temario/tema-4/) · [summary](resumen/tema-4/) · [exercises](ejercicios/tema-4/) · [exam](ejercicios/tema-4/examen/)
 5. [Arithmetic and bitwise operations](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
-6. Decisions and loops
+6. [Decisions and loops](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. Arrays, matrices and structures
 8. The stack and subroutines
 9. Joining C and assembly, and calling the system

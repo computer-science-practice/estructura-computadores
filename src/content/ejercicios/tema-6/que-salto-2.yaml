@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- con-signo-o-sin-signo
+enunciado:
+  es: Tras `cmp rax, rbx`, ¿qué salto se da si `rax` es mayor o igual que `rbx`, dos números **sin signo**?
+  en: After `cmp rax, rbx`, which jump is taken if `rax` is greater than or equal to `rbx`, two **unsigned**
+    numbers?
+opciones:
+- texto:
+    es: '`ja`'
+    en: '`ja`'
+  porque:
+    es: No salta si son iguales.
+    en: It does not jump if they are equal.
+- texto:
+    es: '`jge`'
+    en: '`jge`'
+  porque:
+    es: Es el de los números con signo.
+    en: It is the one for signed numbers.
+- texto:
+    es: '`jbe`'
+    en: '`jbe`'
+  porque:
+    es: Salta si es menor o igual.
+    en: It jumps if below or equal.
+- texto:
+    es: '`jae`'
+    en: '`jae`'
+  correcta: true
+  porque:
+    es: Es justo esa condición.
+    en: It is exactly that condition.
+pistas:
+- es: l y g, con signo; b y a, sin signo.
+  en: l and g, signed; b and a, unsigned.
+explicacion:
+  es: Ver [[saltos-condicionales]].
+  en: See [[saltos-condicionales]].

@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- traducir-while
+enunciado:
+  es: ¿Qué número queda en `r8d` al final? En decimal, con signo.
+  en: What number is left in `r8d` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 2, 5, 8, 12, 16, 23, 38, 56\nsection .text\n        xor eax, eax\n     \
+      \   mov ecx, 8\n        xor r8d, r8d\notra:   cmp eax, ecx\n        jge fin\n        inc r8d\n \
+      \       lea edx, [rax + rcx]\n        shr edx, 1\n        cmp dword [v + rdx*4], 23\n        jl\
+      \  sube\n        mov ecx, edx\n        jmp otra\nsube:   lea eax, [rdx + 1]\n        jmp otra\n\
+      fin:"
+    en: "section .data\nv: dd 2, 5, 8, 12, 16, 23, 38, 56\nsection .text\n        xor eax, eax\n     \
+      \   mov ecx, 8\n        xor r8d, r8d\notra:   cmp eax, ecx\n        jge fin\n        inc r8d\n \
+      \       lea edx, [rax + rcx]\n        shr edx, 1\n        cmp dword [v + rdx*4], 23\n        jl\
+      \  sube\n        mov ecx, edx\n        jmp otra\nsube:   lea eax, [rdx + 1]\n        jmp otra\n\
+      fin:"
+base: 10
+solucion: '3'
+pistas:
+- es: Es una búsqueda por mitades.
+  en: It is a search by halves.
+- es: Apunta `eax`, `ecx` y `edx` en cada vuelta.
+  en: Write down `eax`, `ecx` and `edx` on each iteration.
+explicacion:
+  es: '[0, 8) → medio 4 (16) → [5, 8) → medio 6 (38) → [5, 6) → medio 5 (23) → [5, 5): 3 vueltas. Ver
+    [[traducir-while]].'
+  en: '[0, 8) → middle 4 (16) → [5, 8) → middle 6 (38) → [5, 6) → middle 5 (23) → [5, 5): 3 iterations.
+    See [[traducir-while]].'

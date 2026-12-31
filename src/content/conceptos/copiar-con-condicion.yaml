@@ -1,0 +1,6 @@
+nombre: { es: "cmovcc", en: "cmovcc" }
+tipo: definicion
+definicion:
+  es: "Copia el origen en el destino solo si se cumple la condición, sin saltar."
+  en: "It copies the source into the destination only if the condition holds, without jumping."
+relacionados: [guardar-una-condicion]

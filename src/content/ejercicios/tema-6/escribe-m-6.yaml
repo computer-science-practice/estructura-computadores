@@ -1,0 +1,61 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- tabla-de-saltos
+- salto-incondicional
+enunciado:
+  es: 'Suma a `rbx` los puntos de limpiar `rax` filas a la vez: 1 fila, 100; 2 filas, 300; 3 filas, 700;
+    con otro número, nada. Hazlo como quieras.'
+  en: 'Add to `rbx` the points for clearing `rax` rows at once: 1 row, 100; 2 rows, 300; 3 rows, 700;
+    with any other number, nothing. Do it as you like.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        cmp rax, 1\n        je  una\n        cmp rax, 2\n        je  dos\n        cmp rax, 3\n\
+    \        jne fin\n        add rbx, 700\n        jmp fin\nuna:    add rbx, 100\n        jmp fin\ndos:\
+    \    add rbx, 300\nfin:\n"
+  en: "        cmp rax, 1\n        je  una\n        cmp rax, 2\n        je  dos\n        cmp rax, 3\n\
+    \        jne fin\n        add rbx, 700\n        jmp fin\nuna:    add rbx, 100\n        jmp fin\ndos:\
+    \    add rbx, 300\nfin:\n"
+casos:
+- registros:
+    rax: 1
+    rbx: 5
+  espera:
+    registros:
+      rbx: 105
+- registros:
+    rax: 2
+    rbx: 5
+  espera:
+    registros:
+      rbx: 305
+- registros:
+    rax: 3
+    rbx: 0
+  espera:
+    registros:
+      rbx: 700
+- registros:
+    rax: 0
+    rbx: 9
+  espera:
+    registros:
+      rbx: 9
+- registros:
+    rax: 4
+    rbx: 9
+  espera:
+    registros:
+      rbx: 9
+pistas:
+- es: Una cadena de `cmp` y `je`, o una tabla de puntos.
+  en: A chain of `cmp` and `je`, or a table of points.
+explicacion:
+  es: 'También vale una tabla con los puntos: `add rbx, [tabla + rax*8]`, comprobando el rango. Ver [[tabla-de-saltos]].'
+  en: 'A table with the points also works: `add rbx, [tabla + rax*8]`, checking the range. See [[tabla-de-saltos]].'

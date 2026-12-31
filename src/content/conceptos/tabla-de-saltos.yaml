@@ -1,0 +1,9 @@
+nombre: { es: "Tabla de saltos", en: "Jump table" }
+tipo: metodo
+definicion:
+  es: "Un vector con las direcciones de los casos: se comprueba el rango y se salta con jmp [tabla + rax*8]."
+  en: "An array with the addresses of the cases: check the range and jump with jmp [tabla + rax*8]."
+relacionados: [salto-incondicional, rango-con-una-comparacion]
+errores:
+  - es: "No comprobar el rango: se salta a una dirección cualquiera."
+    en: "Not checking the range: it jumps to any old address."

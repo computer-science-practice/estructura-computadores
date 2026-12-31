@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- vueltas-de-un-bucle
+- traducir-for
+enunciado:
+  es: Un `for` de `n` vueltas ejecuta 2 instrucciones antes de empezar, 7 en cada vuelta (con su condición)
+    y 2 más al fallar la condición. A 2 GHz y CPI 1, ¿cuántos **microsegundos** tarda con `n` = 1 000
+    000? Redondea al entero.
+  en: A `for` of `n` iterations runs 2 instructions before starting, 7 per iteration (with its condition)
+    and 2 more when the condition fails. At 2 GHz and CPI 1, how many **microseconds** does it take with
+    `n` = 1,000,000? Round to a whole number.
+base: 10
+solucion: '3500'
+pistas:
+- es: A 2 GHz caben 2000 ciclos en un microsegundo.
+  en: At 2 GHz, 2000 cycles fit in a microsecond.
+explicacion:
+  es: 7 000 004 ciclos ÷ 2000 = 3500. Lo de fuera del bucle no se nota. Ver [[vueltas-de-un-bucle]].
+  en: 7,000,004 cycles ÷ 2000 = 3500. What is outside the loop is not noticeable. See [[vueltas-de-un-bucle]].

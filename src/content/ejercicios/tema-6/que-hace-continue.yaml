@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- traducir-for
+enunciado:
+  es: En un `for` traducido, ¿a qué instrucción tiene que saltar `continue`?
+  en: In a translated `for`, to which instruction must `continue` jump?
+opciones:
+- texto:
+    es: A la salida
+    en: To the exit
+  porque:
+    es: Eso es `break`.
+    en: That is `break`.
+- texto:
+    es: Al paso, `i++`
+    en: To the step, `i++`
+  correcta: true
+  porque:
+    es: Si no, `i` no cambia y el bucle no acaba.
+    en: Otherwise `i` does not change and the loop never ends.
+- texto:
+    es: A la condición
+    en: To the condition
+  porque:
+    es: Se saltaría el paso.
+    en: The step would be skipped.
+- texto:
+    es: Al inicio, `i = 0`
+    en: To the start, `i = 0`
+  porque:
+    es: Empezaría de nuevo.
+    en: It would start again.
+pistas:
+- es: ¿Qué hace C con `i` tras un `continue`?
+  en: What does C do with `i` after a `continue`?
+explicacion:
+  es: Ver [[traducir-for]].
+  en: See [[traducir-for]].

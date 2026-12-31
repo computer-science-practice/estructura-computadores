@@ -1,0 +1,49 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- traducir-for
+enunciado:
+  es: Cuenta en `eax` cuántos elementos de `v` son **negativos**. Son 6 `int`.
+  en: Count in `eax` how many elements of `v` are **negative**. There are 6 `int`.
+inicio:
+  es: "section .data\nv: dd 3, -1, 0, -7, 8, -2\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 3, -1, 0, -7, 8, -2\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 3, -1, 0, -7, 8, -2\nsection .text\n        xor eax, eax\n        xor ecx,\
+    \ ecx\notra:   cmp dword [v + rcx*4], 0\n        jge paso\n        inc eax\npaso:   inc ecx\n    \
+    \    cmp ecx, 6\n        jl  otra\n"
+  en: "section .data\nv: dd 3, -1, 0, -7, 8, -2\nsection .text\n        xor eax, eax\n        xor ecx,\
+    \ ecx\notra:   cmp dword [v + rcx*4], 0\n        jge paso\n        inc eax\npaso:   inc ecx\n    \
+    \    cmp ecx, 6\n        jl  otra\n"
+casos:
+- espera:
+    registros:
+      eax: 3
+- datos:
+    v:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - -6
+  espera:
+    registros:
+      eax: 1
+- datos:
+    v:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Un bucle con un `if` dentro.
+  en: A loop with an `if` inside.
+explicacion:
+  es: 'Falta `dword`: el 0 no dice el tamaño. Ver [[traducir-for]].'
+  en: '`dword` is needed: the 0 does not give the size. See [[traducir-for]].'

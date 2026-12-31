@@ -1,0 +1,37 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: Completa. `x` está en `rdi` y `ok`, en `rax`.
+  en: Complete it. `x` is in `rdi` and `ok`, in `rax`.
+codigo: "        xor eax, eax\n        cmp rdi, 10\n        <<jl>> fin\n        cmp rdi, 20\n        <<jg>>\
+  \ fin\n        mov eax, 1\nfin:"
+c: "ok = 0;\nif (x >= 10 && x <= 20)\n    ok = 1;"
+casos:
+- registros:
+    rdi: 10
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 20
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 9
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rdi: 21
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: Se sale en cuanto falla una.
+  en: Leave as soon as one fails.
+explicacion:
+  es: Las dos, invertidas. Ver [[condiciones-compuestas]].
+  en: Both of them reversed. See [[condiciones-compuestas]].

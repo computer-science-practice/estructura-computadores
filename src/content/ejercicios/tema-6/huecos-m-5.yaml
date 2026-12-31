@@ -1,0 +1,30 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- copiar-con-condicion
+enunciado:
+  es: La misma búsqueda, con `cmov` y contando hacia abajo. Complétala.
+  en: The same search, with `cmov` and counting down. Complete it.
+codigo: "section .data\nv: dd 4, 15, 8, 23, 16\nsection .text\n        mov eax, [v]\n        mov ecx,\
+  \ <<4>>\notra:   cmp [v + rcx*4], eax\n        <<cmovg|cmovge>> eax, [v + rcx*4]\n        <<dec>> ecx\n\
+  \        <<jnz|jne>> otra"
+casos:
+- espera:
+    registros:
+      eax: 23
+- datos:
+    v:
+    - -9
+    - -2
+    - -7
+    - -4
+    - -1
+  espera:
+    registros:
+      eax: -1
+pistas:
+- es: '`cmov` puede leer de memoria.'
+  en: '`cmov` can read from memory.'
+explicacion:
+  es: Un solo salto por vuelta, y muy fácil de predecir. Ver [[copiar-con-condicion]].
+  en: A single jump per iteration, and very easy to predict. See [[copiar-con-condicion]].

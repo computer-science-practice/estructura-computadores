@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- traducir-if
+enunciado:
+  es: Completa el `if`. `puntos` está en `rax` y `nivel`, en `rbx`, los dos `long`.
+  en: Complete the `if`. `puntos` is in `rax` and `nivel`, in `rbx`, both `long`.
+codigo: "        cmp rax, <<1000>>\n        <<jl>> sigue\n        inc <<rbx>>\nsigue:"
+c: "if (puntos >= 1000)\n    nivel++;"
+casos:
+- registros:
+    rax: 1000
+    rbx: 1
+  espera:
+    registros:
+      rbx: 2
+- registros:
+    rax: 999
+    rbx: 1
+  espera:
+    registros:
+      rbx: 1
+- registros:
+    rax: -5
+    rbx: 3
+  espera:
+    registros:
+      rbx: 3
+pistas:
+- es: La condición contraria a `>=`.
+  en: The opposite condition of `>=`.
+explicacion:
+  es: Se salta el cuerpo si `puntos < 1000`. Ver [[traducir-if]].
+  en: The body is skipped if `puntos < 1000`. See [[traducir-if]].

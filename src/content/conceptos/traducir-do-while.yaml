@@ -1,0 +1,6 @@
+nombre: { es: "Traducir un do-while", en: "Translating a do-while" }
+tipo: metodo
+definicion:
+  es: "El cuerpo y, al final, un salto hacia atrás con la condición sin invertir."
+  en: "The body and, at the end, a backward jump with the condition not reversed."
+relacionados: [traducir-while]

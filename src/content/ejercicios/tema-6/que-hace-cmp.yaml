@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- comparar-con-cmp
+enunciado:
+  es: ¿Qué cambia `cmp rax, rbx`?
+  en: What does `cmp rax, rbx` change?
+opciones:
+- texto:
+    es: El contador de programa
+    en: The program counter
+  porque:
+    es: Eso lo hace el salto de después.
+    en: That is done by the jump afterwards.
+- texto:
+    es: Solo los indicadores
+    en: Only the flags
+  correcta: true
+  porque:
+    es: Resta y tira el resultado.
+    en: It subtracts and throws the result away.
+- texto:
+    es: '`rax`, que queda con la resta'
+    en: '`rax`, which ends up with the difference'
+  porque:
+    es: Eso lo hace `sub`.
+    en: That is what `sub` does.
+- texto:
+    es: Los dos registros
+    en: Both registers
+  porque:
+    es: No cambia ninguno.
+    en: It changes neither.
+pistas:
+- es: Es como `sub`, pero…
+  en: It is like `sub`, but…
+explicacion:
+  es: Ver [[comparar-con-cmp]].
+  en: See [[comparar-con-cmp]].

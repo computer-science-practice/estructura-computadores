@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- guardar-una-condicion
+enunciado:
+  es: ¿De qué tamaño es el registro donde escribe `setl`?
+  en: What is the size of the register where `setl` writes?
+opciones:
+- texto:
+    es: 1 bit
+    en: 1 bit
+  porque:
+    es: No hay registros de un bit; guarda un 0 o un 1 en un byte.
+    en: There are no one-bit registers; it stores a 0 or a 1 in a byte.
+- texto:
+    es: 64 bits
+    en: 64 bits
+  porque:
+    es: Hay que ampliarlo aparte.
+    en: It has to be extended separately.
+- texto:
+    es: 8 bits
+    en: 8 bits
+  correcta: true
+  porque:
+    es: Por eso después se amplía con `movzx`.
+    en: That is why it is then extended with `movzx`.
+- texto:
+    es: 32 bits
+    en: 32 bits
+  porque:
+    es: Hay que ampliarlo aparte.
+    en: It has to be extended separately.
+pistas:
+- es: Es lo mínimo que se puede direccionar.
+  en: It is the smallest thing that can be addressed.
+explicacion:
+  es: Ver [[guardar-una-condicion]].
+  en: See [[guardar-una-condicion]].

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- traducir-while
+enunciado:
+  es: Al empezar, `rax` = 50. ¿Qué número queda en `rcx` al final? En decimal, con signo.
+  en: At the start, `rax` = 50. What number is left in `rcx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        xor ecx, ecx\notra:   cmp rax, 1\n        jle fin\n        shr rax, 1\n        inc rcx\n\
+      \        jmp otra\nfin:"
+    en: "        xor ecx, ecx\notra:   cmp rax, 1\n        jle fin\n        shr rax, 1\n        inc rcx\n\
+      \        jmp otra\nfin:"
+base: 10
+solucion: '5'
+pistas:
+- es: Apunta `rax` en cada vuelta.
+  en: Write down `rax` on each iteration.
+explicacion:
+  es: '50, 25, 12, 6, 3, 1: 5 vueltas. Es el logaritmo en base 2, hacia abajo. Ver [[traducir-while]].'
+  en: '50, 25, 12, 6, 3, 1: 5 iterations. It is the base-2 logarithm, rounded down. See [[traducir-while]].'

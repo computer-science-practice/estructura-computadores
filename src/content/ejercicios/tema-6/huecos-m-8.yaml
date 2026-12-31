@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- traducir-do-while
+enunciado:
+  es: Completa el factorial de `rdi` (de 1 en adelante).
+  en: Complete the factorial of `rdi` (from 1 on).
+codigo: "        mov eax, <<1>>\notra:   imul rax, <<rdi>>\n        <<dec>> rdi\n        <<jnz|jne|jg>>\
+  \ otra"
+c: "f = 1;\ndo {\n    f = f * n;\n    n--;\n} while (n != 0);"
+casos:
+- registros:
+    rdi: 1
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 5
+  espera:
+    registros:
+      rax: 120
+- registros:
+    rdi: 10
+  espera:
+    registros:
+      rax: 3628800
+pistas:
+- es: Se multiplica y se cuenta hacia abajo.
+  en: Multiply and count down.
+explicacion:
+  es: El salto usa los indicadores de `dec`. Ver [[traducir-do-while]].
+  en: The jump uses the flags of `dec`. See [[traducir-do-while]].

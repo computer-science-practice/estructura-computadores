@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: La tecla está en `al`. Completa para poner `ebx` a 1 si es 'q' o 'Q'.
+  en: The key is in `al`. Complete it to set `ebx` to 1 if it is 'q' or 'Q'.
+codigo: "        xor ebx, ebx\n        cmp al, 'q'\n        <<je>> salir\n        cmp al, 'Q'\n      \
+  \  <<jne>> fin\nsalir:  mov ebx, 1\nfin:"
+c: "salir = 0;\nif (tecla == 'q' || tecla == 'Q')\n    salir = 1;"
+casos:
+- registros:
+    rax: 113
+  espera:
+    registros:
+      rbx: 1
+- registros:
+    rax: 81
+  espera:
+    registros:
+      rbx: 1
+- registros:
+    rax: 65
+  espera:
+    registros:
+      rbx: 0
+pistas:
+- es: Con la primera que se cumpla ya se entra.
+  en: The first one that holds is enough to enter.
+explicacion:
+  es: La primera va tal cual y la última, invertida. Ver [[condiciones-compuestas]].
+  en: The first one as it is and the last one reversed. See [[condiciones-compuestas]].

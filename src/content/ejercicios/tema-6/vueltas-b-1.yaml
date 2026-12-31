@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- vueltas-de-un-bucle
+enunciado:
+  es: ¿Cuántas vueltas da `for (i = 5; i <= 20; i++)`?
+  en: How many times does `for (i = 5; i <= 20; i++)` go round?
+base: 10
+solucion: '16'
+pistas:
+- es: Los dos extremos cuentan.
+  en: Both ends count.
+explicacion:
+  es: 20 − 5 + 1 = 16. Ver [[vueltas-de-un-bucle]].
+  en: 20 − 5 + 1 = 16. See [[vueltas-de-un-bucle]].

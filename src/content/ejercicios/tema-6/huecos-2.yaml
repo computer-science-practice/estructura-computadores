@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- traducir-if-else
+enunciado:
+  es: Completa. `a` está en `rdi`, `b` en `rsi` y `menor` en `rax` (con signo).
+  en: Complete it. `a` is in `rdi`, `b` in `rsi` and `menor` in `rax` (signed).
+codigo: "        cmp rdi, rsi\n        <<jge>> otro\n        mov rax, <<rdi>>\n        <<jmp>> fin\notro:\
+  \   mov rax, <<rsi>>\nfin:"
+c: "if (a < b)\n    menor = a;\nelse\n    menor = b;"
+casos:
+- registros:
+    rdi: 3
+    rsi: 8
+  espera:
+    registros:
+      rax: 3
+- registros:
+    rdi: 8
+    rsi: 3
+  espera:
+    registros:
+      rax: 3
+- registros:
+    rdi: -4
+    rsi: 2
+  espera:
+    registros:
+      rax: -4
+pistas:
+- es: Al `else` se va cuando no se cumple `a < b`.
+  en: You go to the `else` when `a < b` does not hold.
+explicacion:
+  es: 'Dos saltos: al `else` y al final. Ver [[traducir-if-else]].'
+  en: 'Two jumps: to the `else` and to the end. See [[traducir-if-else]].'

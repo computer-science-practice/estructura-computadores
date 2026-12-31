@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- traducir-for
+enunciado:
+  es: Completa la búsqueda del mayor de `v`.
+  en: Complete the search for the largest of `v`.
+codigo: "section .data\nv: dd 4, 15, 8, 23, 16\nn equ 5\nsection .text\n        mov eax, [v]\n       \
+  \ mov ecx, <<1>>\notra:   cmp ecx, n\n        <<jge>> fin\n        cmp [v + rcx*4], eax\n        <<jle>>\
+  \ paso\n        mov eax, <<[v + rcx*4]>>\npaso:   inc ecx\n        jmp <<otra>>\nfin:"
+c: "mayor = v[0];\nfor (i = 1; i < n; i++)\n    if (v[i] > mayor)\n        mayor = v[i];"
+casos:
+- espera:
+    registros:
+      eax: 23
+- datos:
+    v:
+    - -9
+    - -2
+    - -7
+    - -4
+    - -8
+  espera:
+    registros:
+      eax: -2
+pistas:
+- es: Las dos condiciones van invertidas.
+  en: Both conditions are reversed.
+explicacion:
+  es: 'Se empieza con el primero, y no con 0: si todos fueran negativos, saldría mal. Ver [[traducir-for]].'
+  en: 'Start with the first one, not with 0: if all were negative it would come out wrong. See [[traducir-for]].'

@@ -1,0 +1,68 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- condicion-e-indicadores
+- con-signo-o-sin-signo
+enunciado:
+  es: 'Completa los indicadores de `cmp al, cl` y cómo es `al` respecto a `cl`: <, = o >.'
+  en: 'Complete the flags of `cmp al, cl` and how `al` compares to `cl`: <, = or >.'
+columnas:
+- '`al`'
+- '`cl`'
+- ZF
+- SF
+- CF
+- OF
+- es: Con signo
+  en: Signed
+- es: Sin signo
+  en: Unsigned
+filas:
+- - '0x80'
+  - '0x01'
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+  - ?<
+  - ?>
+- - '0x05'
+  - '0xFB'
+  - ?0
+  - ?0
+  - ?1
+  - ?0
+  - ?>
+  - ?<
+- - '0xF0'
+  - '0x0F'
+  - ?0
+  - ?1
+  - ?0
+  - ?0
+  - ?<
+  - ?>
+- - '0x7F'
+  - '0x7F'
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?=
+  - ?=
+casillas:
+- texto
+- texto
+- bit
+- bit
+- bit
+- bit
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Menor con signo: SF ≠ OF. Menor sin signo: CF = 1.'
+  en: 'Less, signed: SF ≠ OF. Below, unsigned: CF = 1.'
+explicacion:
+  es: Los dos últimos salen de los indicadores. Ver [[condicion-e-indicadores]].
+  en: The last two come from the flags. See [[condicion-e-indicadores]].

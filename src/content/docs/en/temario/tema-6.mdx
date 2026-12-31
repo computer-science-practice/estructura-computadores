@@ -1,0 +1,295 @@
+---
+title: 'Topic 6. Decisions and loops'
+description: 'Comparing and jumping in x86-64: signed and unsigned conditions, if, while, for and switch translated into assembly, and how to avoid jumps with setcc and cmovcc.'
+sidebar:
+  label: '6. Decisions and loops'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In assembly there is no `if` or `while`. There is only **comparing** and **jumping** to another instruction. With those two pieces everything else is built.
+
+## Jumping
+
+<Explica concepto="salto-incondicional">
+
+
+**`jmp label`** carries on at the instruction of the label, always. What is in between is not executed. It is `goto` in C.
+
+A label does nothing: it only names an address. If the program reaches it without jumping, it goes straight on to the instruction below.
+
+
+</Explica>
+
+<Explica concepto="comparar-con-cmp">
+
+
+**`cmp a, b`** works out `a − b`, throws the result away and leaves the **flags**. A jump that looks at them goes after it.
+
+```asm
+cmp rax, 10
+je diez            ; jumps if rax == 10
+```
+
+The first operand cannot be a number. And between the `cmp` and the jump there must be nothing that changes the flags.
+
+
+</Explica>
+
+<Explica concepto="saltos-condicionales">
+
+
+**`jcc label`** jumps if the condition holds; if not, it carries on with the instruction below. The condition is read in the order of the `cmp`: after `cmp a, b`, `jl` jumps if `a` is less than `b`.
+
+| Jumps if | Signed | Unsigned |
+|---|---|---|
+| a = b | `je` | `je` |
+| a ≠ b | `jne` | `jne` |
+| a \< b | `jl` | `jb` |
+| a ≤ b | `jle` | `jbe` |
+| a > b | `jg` | `ja` |
+| a ≥ b | `jge` | `jae` |
+
+The letters stand for *less* and *greater* with signed numbers, *below* and *above* with unsigned numbers.
+
+
+</Explica>
+
+<Explica concepto="con-signo-o-sin-signo">
+
+
+The processor does not know whether data is signed: **you decide it when choosing the jump**. With `al` = 0xFF and `cmp al, 1`:
+
+- `jg` does not jump: −1 is not greater than 1.
+- `ja` jumps: 255 is greater than 1.
+
+`int`, `short` and `long` are signed. Sizes, addresses and `unsigned` are not.
+
+
+</Explica>
+
+<Explica concepto="condicion-e-indicadores">
+
+
+Each jump looks at certain flags:
+
+| Jump | Jumps if |
+|---|---|
+| `je` / `jz` | ZF = 1 |
+| `jb` / `jc` | CF = 1 |
+| `ja` | CF = 0 and ZF = 0 |
+| `jl` | SF ≠ OF |
+| `jg` | ZF = 0 and SF = OF |
+| `js` | SF = 1 |
+| `jo` | OF = 1 |
+
+That is why we can also jump after a `sub`, a `dec` or a `test`, without `cmp`: `dec ecx` and `jnz otra` repeats until `ecx` reaches 0.
+
+
+</Explica>
+
+## Decisions
+
+<Explica concepto="traducir-if">
+
+
+To translate `if (condition) { body }`, jump over the body when the condition does **not** hold. That is, write the **opposite** condition:
+
+```asm
+        cmp rax, 100       ; if (puntos >= 100)
+        jl  sigue
+        inc rbx            ;     nivel++;
+sigue:
+```
+
+The opposite of `>=` is `<`; that of `>`, `<=`; and that of `==`, `!=`.
+
+
+</Explica>
+
+<Explica concepto="traducir-if-else">
+
+
+With `else` two jumps are needed: one to go to the `else` and another, at the end of the first block, so as not to fall into it.
+
+```asm
+        cmp rax, rbx       ; if (a > b)
+        jle otro
+        mov rcx, rax       ;     mayor = a;
+        jmp fin
+otro:   mov rcx, rbx       ; else mayor = b;
+fin:
+```
+
+Forgetting `jmp fin` makes both blocks run.
+
+
+</Explica>
+
+<Explica concepto="condiciones-compuestas">
+
+
+- **`a && b`**: if the first fails, jump to the end already. If not, look at the second.
+- **`a || b`**: if the first holds, enter the body already. If not, look at the second.
+
+```asm
+        cmp rax, 0         ; if (x >= 0 && x < 8)
+        jl  fuera
+        cmp rax, 8
+        jge fuera
+        inc rbx            ; inside++;
+fuera:
+```
+
+So, just as in C, the second condition is only evaluated if needed.
+
+
+</Explica>
+
+<Explica concepto="rango-con-una-comparacion">
+
+
+`x >= 0 && x < n` can be checked with **a single** unsigned comparison: `cmp x, n` and `jae fuera`. A negative number, read as unsigned, is huge, so it is left out as well.
+
+
+</Explica>
+
+## Loops
+
+<Explica concepto="traducir-while">
+
+
+The condition is checked **before** each iteration and, at the end of the body, we go back to it:
+
+```asm
+otra:   cmp rax, 1         ; while (x > 1)
+        jle fin
+        shr rax, 1         ;     x = x / 2;
+        inc rcx            ; times++;
+        jmp otra
+fin:
+```
+
+
+</Explica>
+
+<Explica concepto="traducir-do-while">
+
+
+In `do … while` the body runs at least once and the condition goes at the end. One backward jump is enough, with the condition **as it is**, not reversed:
+
+```asm
+otra:   add rax, rcx       ; do { suma += i; i--; do { sum += i; i--; }
+        dec rcx
+        jnz otra           ; while (i != 0);
+```
+
+It has one jump fewer per iteration than the `while`. Compilers usually turn `while` loops into this, with a check beforehand.
+
+
+</Explica>
+
+<Explica concepto="traducir-for">
+
+
+`for (start; condition; step)` is a `while` with the start in front and the step at the end of the body:
+
+```asm
+        xor eax, eax       ; sum = 0;
+        mov ecx, 1         ; for (i = 1; i <= n; i++)
+otra:   cmp rcx, rdi
+        jg  fin
+        add rax, rcx       ; sum += i;
+        inc rcx
+        jmp otra
+fin:
+```
+
+`break` is a jump to `fin` and `continue`, a jump to the **step** (here, to `inc rcx`), not to the condition.
+
+
+</Explica>
+
+<Explica concepto="instruccion-loop">
+
+
+**`loop otra`** subtracts 1 from `rcx` and jumps if it has not reached 0. It is short, but on current processors it is usually slower than `dec rcx` and `jnz`. If `rcx` starts at 0, it goes round 2⁶⁴ times.
+
+
+</Explica>
+
+<Explica concepto="vueltas-de-un-bucle">
+
+
+To know how many times something runs, count the iterations. In a `for` from `a` to `b` inclusive there are `b − a + 1`, and the condition is checked **once more** than the body. Being off by one iteration is the most common mistake: it is worth trying with 0 iterations and with 1.
+
+
+</Explica>
+
+## Choosing among many cases
+
+<Explica concepto="tabla-de-saltos">
+
+
+A `switch` with consecutive cases (0, 1, 2…) is translated with a **table of addresses**. Check that the value is inside, and jump to the address at that position:
+
+```asm
+section .data
+tabla:  dq uno, dos, tres         ; the addresses of the cases
+section .text
+        cmp rax, 3
+        jae otro                  ; outside the table: default
+        jmp [tabla + rax*8]
+uno:    mov ebx, 10
+        jmp fin                   ; break
+dos:    mov ebx, 20
+        jmp fin
+tres:   mov ebx, 30
+        jmp fin
+otro:   mov ebx, 0
+fin:
+```
+
+It takes the same time with 3 cases as with 300. With few cases, or very spread out, a chain of `cmp` and `je` is better.
+
+
+</Explica>
+
+## Deciding without jumping
+
+<Explica concepto="guardar-una-condicion">
+
+
+**`setcc`** stores a condition as 0 or 1 in an **8-bit** register. Then it is extended:
+
+```asm
+cmp rdi, rsi
+setl al            ; al = (a < b)
+movzx eax, al      ; int
+```
+
+The endings are those of the jumps: `sete`, `setb`, `setg`…
+
+
+</Explica>
+
+<Explica concepto="copiar-con-condicion">
+
+
+**`cmovcc destination, source`** copies only if the condition holds. The larger of two numbers, without jumps:
+
+```asm
+mov rax, rdi
+cmp rsi, rax
+cmovg rax, rsi     ; if b > a, rax = b
+```
+
+The source has to be a register or memory, not a number. It is used because jumps that the processor fails to predict cost many cycles, as topic 16 will show.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 6 exercises](../../ejercicios/tema-6/) you decide which jump is right, follow loops and write your own.

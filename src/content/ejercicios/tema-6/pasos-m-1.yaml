@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- vueltas-de-un-bucle
+enunciado:
+  es: Contando todas las que se ejecutan, ¿cuántas instrucciones son?
+  en: Counting every one that is executed, how many instructions are there?
+figura:
+  codigo:
+    es: "        mov ecx, 3\n        xor eax, eax\notra:   add eax, ecx\n        dec ecx\n        jnz\
+      \ otra"
+    en: "        mov ecx, 3\n        xor eax, eax\notra:   add eax, ecx\n        dec ecx\n        jnz\
+      \ otra"
+base: 10
+solucion: '11'
+pistas:
+- es: Dos antes del bucle y tres en cada vuelta.
+  en: Two before the loop and three per iteration.
+explicacion:
+  es: 2 + 3 · 3 = 11. Ver [[vueltas-de-un-bucle]].
+  en: 2 + 3 · 3 = 11. See [[vueltas-de-un-bucle]].

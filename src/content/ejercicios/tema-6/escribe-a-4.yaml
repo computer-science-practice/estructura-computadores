@@ -1,0 +1,50 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-for
+- traducir-do-while
+enunciado:
+  es: Ordena de menor a mayor los 5 `int` de `v`.
+  en: Sort the 5 `int` of `v` from smallest to largest.
+inicio:
+  es: "section .data\nv: dd 5, 1, 4, 2, 3\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 5, 1, 4, 2, 3\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 5, 1, 4, 2, 3\nsection .text\n        mov edx, 4              ; cuatro pasadas\n\
+    pasada: xor ecx, ecx\notra:   mov eax, [v + rcx*4]\n        cmp eax, [v + rcx*4 + 4]\n        jle\
+    \ paso\n        xchg eax, [v + rcx*4 + 4]\n        mov [v + rcx*4], eax\npaso:   inc ecx\n       \
+    \ cmp ecx, 4\n        jl  otra\n        dec edx\n        jnz pasada\n"
+  en: "section .data\nv: dd 5, 1, 4, 2, 3\nsection .text\n        mov edx, 4              ; four passes\n\
+    pasada: xor ecx, ecx\notra:   mov eax, [v + rcx*4]\n        cmp eax, [v + rcx*4 + 4]\n        jle\
+    \ paso\n        xchg eax, [v + rcx*4 + 4]\n        mov [v + rcx*4], eax\npaso:   inc ecx\n       \
+    \ cmp ecx, 4\n        jl  otra\n        dec edx\n        jnz pasada\n"
+casos:
+- espera:
+    datos:
+      v:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+- datos:
+    v:
+    - 9
+    - 9
+    - -1
+    - 0
+    - -7
+  espera:
+    datos:
+      v:
+      - -7
+      - -1
+      - 0
+      - 9
+      - 9
+pistas:
+- es: Repite cuatro veces la pasada de la burbuja.
+  en: Repeat the bubble pass four times.
+explicacion:
+  es: Dos bucles, uno dentro de otro. Se puede acortar cada pasada una vuelta. Ver [[traducir-for]].
+  en: Two loops, one inside the other. Each pass can be one iteration shorter. See [[traducir-for]].

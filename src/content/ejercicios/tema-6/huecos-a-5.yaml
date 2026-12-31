@@ -1,0 +1,43 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-for
+- traducir-if
+enunciado:
+  es: 'Completa una pasada de ordenar por la burbuja: cada pareja mal puesta se intercambia.'
+  en: 'Complete one pass of bubble sort: every pair in the wrong order is swapped.'
+codigo: "section .data\nv: dd 5, 1, 4, 2, 3\nsection .text\n        xor ecx, ecx\notra:   mov eax, [v\
+  \ + rcx*4]\n        cmp eax, [v + rcx*4 + <<4>>]\n        <<jle>> paso\n        xchg eax, <<[v + rcx*4\
+  \ + 4]>>\n        mov [v + rcx*4], eax\npaso:   inc ecx\n        cmp ecx, <<4>>\n        <<jl|jne|jb>>\
+  \ otra"
+c: "for (i = 0; i < 4; i++)\n    if (v[i] > v[i + 1])\n        cambia(v, i, i + 1);"
+casos:
+- espera:
+    datos:
+      v:
+      - 1
+      - 4
+      - 2
+      - 3
+      - 5
+- datos:
+    v:
+    - -1
+    - -5
+    - 9
+    - 9
+    - 0
+  espera:
+    datos:
+      v:
+      - -5
+      - -1
+      - 9
+      - 0
+      - 9
+pistas:
+- es: Con cinco elementos hay cuatro parejas.
+  en: With five elements there are four pairs.
+explicacion:
+  es: Tras la pasada, el mayor queda el último. Ver [[traducir-if]].
+  en: After the pass, the largest is last. See [[traducir-if]].

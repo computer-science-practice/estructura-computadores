@@ -1,0 +1,12 @@
+nombre: { es: "Comparar con signo o sin signo", en: "Signed or unsigned comparison" }
+tipo: regla
+definicion:
+  es: "El procesador no sabe si un dato tiene signo: se elige con el salto. l y g son con signo; b y a, sin signo."
+  en: "The processor does not know whether data is signed: it is chosen with the jump. l and g are signed; b and a, unsigned."
+ejemplo:
+  es: "0xFF es mayor que 1 con ja, y menor con jl."
+  en: "0xFF is above 1 with ja, and less with jl."
+relacionados: [saltos-condicionales]
+errores:
+  - es: "Comparar tamaños o direcciones con jl."
+    en: "Comparing sizes or addresses with jl."

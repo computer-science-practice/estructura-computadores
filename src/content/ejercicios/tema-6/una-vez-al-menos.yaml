@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traducir-do-while
+enunciado:
+  es: ¿Qué bucle ejecuta el cuerpo al menos una vez, aunque la condición sea falsa desde el principio?
+  en: Which loop runs the body at least once, even if the condition is false from the start?
+opciones:
+- texto:
+    es: '`do … while`'
+    en: '`do … while`'
+  correcta: true
+  porque:
+    es: Mira la condición al final.
+    en: It checks the condition at the end.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Uno de los tres la mira después.
+    en: One of the three checks it afterwards.
+- texto:
+    es: '`for`'
+    en: '`for`'
+  porque:
+    es: También la mira antes.
+    en: It also checks it before.
+- texto:
+    es: '`while`'
+    en: '`while`'
+  porque:
+    es: La mira antes de entrar.
+    en: It checks it before entering.
+pistas:
+- es: ¿Dónde está el salto?
+  en: Where is the jump?
+explicacion:
+  es: Ver [[traducir-do-while]].
+  en: See [[traducir-do-while]].

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- salto-incondicional
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov eax, 1\n        jmp dos\nuno:    add eax, 10\ndos:    add eax, 20\ntres:   add eax,\
+      \ 30"
+    en: "        mov eax, 1\n        jmp dos\nuno:    add eax, 10\ndos:    add eax, 20\ntres:   add eax,\
+      \ 30"
+base: 10
+solucion: '51'
+pistas:
+- es: '`jmp` se salta lo que hay entre medias.'
+  en: '`jmp` skips what is in between.'
+explicacion:
+  es: '1 + 20 + 30 = 51: solo se salta el `add` de 10. Ver [[salto-incondicional]].'
+  en: '1 + 20 + 30 = 51: only the `add` of 10 is skipped. See [[salto-incondicional]].'

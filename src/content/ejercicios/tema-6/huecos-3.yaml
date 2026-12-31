@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- traducir-while
+enunciado:
+  es: 'Completa: cuenta cuántas veces se puede quitar 7 a `rax`.'
+  en: 'Complete it: count how many times 7 can be taken from `rax`.'
+codigo: "        xor ecx, ecx\notra:   cmp rax, 7\n        <<jl>> fin\n        sub rax, 7\n        inc\
+  \ rcx\n        jmp <<otra>>\nfin:"
+c: "n = 0;\nwhile (a >= 7) {\n    a -= 7;\n    n++;\n}"
+casos:
+- registros:
+    rax: 30
+  espera:
+    registros:
+      rax: 2
+      rcx: 4
+- registros:
+    rax: 6
+  espera:
+    registros:
+      rax: 6
+      rcx: 0
+- registros:
+    rax: 7
+  espera:
+    registros:
+      rax: 0
+      rcx: 1
+pistas:
+- es: Se sale si ya no se cumple la condición.
+  en: Leave when the condition no longer holds.
+explicacion:
+  es: Condición arriba y vuelta abajo. Ver [[traducir-while]].
+  en: Condition at the top and return at the bottom. See [[traducir-while]].

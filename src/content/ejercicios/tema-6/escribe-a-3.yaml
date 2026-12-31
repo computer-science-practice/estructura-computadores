@@ -1,0 +1,79 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-while
+- condiciones-compuestas
+enunciado:
+  es: Deja en `eax` un 1 si el texto `t` (acabado en 0) se lee igual al revés y un 0 si no.
+  en: Leave in `eax` a 1 if the text `t` (ending in 0) reads the same backwards and a 0 if not.
+inicio:
+  es: "section .data\nt: db 'reconocer', 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt: db 'reconocer', 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt: db 'reconocer', 0\nsection .text\n        xor edi, edi\nlargo:  cmp byte [t +\
+    \ rdi], 0\n        je  mide\n        inc rdi\n        jmp largo\nmide:   dec rdi               ; la\
+    \ última letra\n        xor esi, esi\n        mov eax, 1\notra:   cmp rsi, rdi\n        jge fin\n\
+    \        mov dl, [t + rsi]\n        cmp dl, [t + rdi]\n        jne no\n        inc rsi\n        dec\
+    \ rdi\n        jmp otra\nno:     xor eax, eax\nfin:\n"
+  en: "section .data\nt: db 'reconocer', 0\nsection .text\n        xor edi, edi\nlargo:  cmp byte [t +\
+    \ rdi], 0\n        je  mide\n        inc rdi\n        jmp largo\nmide:   dec rdi               ; the\
+    \ last letter\n        xor esi, esi\n        mov eax, 1\notra:   cmp rsi, rdi\n        jge fin\n \
+    \       mov dl, [t + rsi]\n        cmp dl, [t + rdi]\n        jne no\n        inc rsi\n        dec\
+    \ rdi\n        jmp otra\nno:     xor eax, eax\nfin:\n"
+casos:
+- espera:
+    registros:
+      eax: 1
+- datos:
+    t:
+    - 97
+    - 98
+    - 98
+    - 97
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 1
+- datos:
+    t:
+    - 97
+    - 98
+    - 99
+    - 97
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 0
+- datos:
+    t:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 1
+pistas:
+- es: Primero busca dónde acaba.
+  en: First find where it ends.
+- es: Después, un índice desde cada extremo.
+  en: Then, one index from each end.
+explicacion:
+  es: 'Con signo en `cmp rsi, rdi`: en un texto vacío, `rdi` queda en −1. Ver [[traducir-while]].'
+  en: 'Signed in `cmp rsi, rdi`: with an empty text, `rdi` ends up at −1. See [[traducir-while]].'

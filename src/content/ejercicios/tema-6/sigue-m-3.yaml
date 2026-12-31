@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- traducir-for
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 4, 9, 2, 7, 1\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   cmp ecx, 5\n        jge fin\n        cmp dword [v + rcx*4], 3\n        jl  paso\n      \
+      \  add eax, [v + rcx*4]\npaso:   inc ecx\n        jmp otra\nfin:"
+    en: "section .data\nv: dd 4, 9, 2, 7, 1\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   cmp ecx, 5\n        jge fin\n        cmp dword [v + rcx*4], 3\n        jl  paso\n      \
+      \  add eax, [v + rcx*4]\npaso:   inc ecx\n        jmp otra\nfin:"
+base: 10
+solucion: '20'
+pistas:
+- es: ¿Qué elementos se suman?
+  en: Which elements are added?
+explicacion:
+  es: 'Los que son 3 o más: 4 + 9 + 7 = 20. `jl paso` hace de `continue`. Ver [[traducir-for]].'
+  en: 'Those that are 3 or more: 4 + 9 + 7 = 20. `jl paso` acts as `continue`. See [[traducir-for]].'

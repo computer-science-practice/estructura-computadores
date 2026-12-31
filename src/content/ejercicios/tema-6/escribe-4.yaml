@@ -1,0 +1,55 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- copiar-con-condicion
+- saltos-condicionales
+enunciado:
+  es: Deja en `rax` el **menor** de `rdi` y `rsi`, sin signo.
+  en: Leave in `rax` the **smaller** of `rdi` and `rsi`, unsigned.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rdi
+
+    cmp rsi, rax
+
+    cmovb rax, rsi
+
+    '
+  en: 'mov rax, rdi
+
+    cmp rsi, rax
+
+    cmovb rax, rsi
+
+    '
+casos:
+- registros:
+    rdi: 3
+    rsi: 9
+  espera:
+    registros:
+      rax: 3
+- registros:
+    rdi: 9
+    rsi: 3
+  espera:
+    registros:
+      rax: 3
+- registros:
+    rdi: -1
+    rsi: 5
+  espera:
+    registros:
+      rax: 5
+pistas:
+- es: 'Sin signo: b y a.'
+  en: 'Unsigned: b and a.'
+explicacion:
+  es: Con un salto, `jbe` o `jae`, también sale. Ver [[copiar-con-condicion]].
+  en: With a jump, `jbe` or `jae`, it also works. See [[copiar-con-condicion]].

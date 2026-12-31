@@ -1,0 +1,41 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- guardar-una-condicion
+enunciado:
+  es: 'Completa sin saltos `s = (x > 0) - (x < 0);`: da 1, 0 o −1 según el signo de `rdi`.'
+  en: 'Complete without jumps `s = (x > 0) - (x < 0);`: it gives 1, 0 or −1 according to the sign of `rdi`.'
+codigo: 'xor eax, eax
+
+  xor ecx, ecx
+
+  test rdi, rdi
+
+  <<setg>> al
+
+  <<setl|sets>> cl
+
+  <<sub>> eax, <<ecx>>'
+c: s = (x > 0) - (x < 0);
+casos:
+- registros:
+    rdi: 9
+  espera:
+    registros:
+      eax: 1
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      eax: 0
+- registros:
+    rdi: -9
+  espera:
+    registros:
+      eax: -1
+pistas:
+- es: Las dos condiciones salen del mismo `test`.
+  en: Both conditions come from the same `test`.
+explicacion:
+  es: '`setcc` y `mov` no cambian los indicadores: se pueden usar dos veces. Ver [[guardar-una-condicion]].'
+  en: '`setcc` and `mov` do not change the flags: they can be used twice. See [[guardar-una-condicion]].'

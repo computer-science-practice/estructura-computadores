@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- traducir-if
+enunciado:
+  es: Al empezar, `rax` = 12. ¿Qué número queda en `rbx` al final? En decimal, con signo.
+  en: At the start, `rax` = 12. What number is left in `rbx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov rbx, 5\n        cmp rax, 10\n        jl  sigue\n        add rbx, 100\nsigue:  inc\
+      \ rbx"
+    en: "        mov rbx, 5\n        cmp rax, 10\n        jl  sigue\n        add rbx, 100\nsigue:  inc\
+      \ rbx"
+base: 10
+solucion: '106'
+pistas:
+- es: ¿Es 12 menor que 10?
+  en: Is 12 less than 10?
+explicacion:
+  es: 'No salta: 5 + 100 + 1 = 106. Ver [[traducir-if]].'
+  en: 'It does not jump: 5 + 100 + 1 = 106. See [[traducir-if]].'

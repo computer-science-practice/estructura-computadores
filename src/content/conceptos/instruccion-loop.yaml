@@ -1,0 +1,9 @@
+nombre: { es: "loop", en: "loop" }
+tipo: definicion
+definicion:
+  es: "Resta 1 a rcx y salta si no es 0. No cambia los indicadores."
+  en: "It subtracts 1 from rcx and jumps if it is not 0. It does not change the flags."
+relacionados: [traducir-do-while]
+errores:
+  - es: "Empezar con rcx = 0."
+    en: "Starting with rcx = 0."

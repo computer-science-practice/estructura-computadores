@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- tabla-de-saltos
+enunciado:
+  es: Al empezar, `rax` = 1, `rbx` = 0. ¿Qué número queda en `ebx` al final? En decimal, con signo.
+  en: At the start, `rax` = 1, `rbx` = 0. What number is left in `ebx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\ntabla:  dq uno, dos, tres\nsection .text\n        jmp [tabla + rax*8]\nuno:  \
+      \  add ebx, 1\ndos:    add ebx, 10\ntres:   add ebx, 100"
+    en: "section .data\ntabla:  dq uno, dos, tres\nsection .text\n        jmp [tabla + rax*8]\nuno:  \
+      \  add ebx, 1\ndos:    add ebx, 10\ntres:   add ebx, 100"
+base: 10
+solucion: '110'
+pistas:
+- es: ¿Hay algún `jmp fin` entre los casos?
+  en: Is there any `jmp fin` between the cases?
+explicacion:
+  es: 'Entra en `dos` y, sin `break`, sigue por `tres`: 110. Ver [[tabla-de-saltos]].'
+  en: 'It enters `dos` and, without `break`, carries on into `tres`: 110. See [[tabla-de-saltos]].'

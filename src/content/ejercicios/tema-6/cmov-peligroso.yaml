@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- copiar-con-condicion
+enunciado:
+  es: ¿Por qué no se puede traducir `if (p != 0) a = *p;` con `cmovne rax, [rbx]`?
+  en: Why can `if (p != 0) a = *p;` not be translated with `cmovne rax, [rbx]`?
+opciones:
+- texto:
+    es: Habría que usar `cmove`
+    en: '`cmove` should be used'
+  porque:
+    es: La condición es "distinto de 0".
+    en: The condition is "different from 0".
+- texto:
+    es: '`cmov` no puede leer de memoria'
+    en: '`cmov` cannot read from memory'
+  porque:
+    es: Puede, y ese es el problema.
+    en: It can, and that is the problem.
+- texto:
+    es: '`cmov` no puede comparar con 0'
+    en: '`cmov` cannot compare with 0'
+  porque:
+    es: Compara el `test` de antes.
+    en: The `test` before it does the comparing.
+- texto:
+    es: Lee la memoria aunque no copie
+    en: It reads memory even if it does not copy
+  correcta: true
+  porque:
+    es: Con `p` = 0, la lectura falla.
+    en: With `p` = 0, the read crashes.
+pistas:
+- es: ¿Qué hace el procesador antes de decidir si copia?
+  en: What does the processor do before deciding whether to copy?
+explicacion:
+  es: Aquí hace falta un salto. Ver [[copiar-con-condicion]].
+  en: A jump is needed here. See [[copiar-con-condicion]].

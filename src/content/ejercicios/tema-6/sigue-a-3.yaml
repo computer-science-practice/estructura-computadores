@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nt: db 'a1 Bz-9', 0\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   movzx edx, byte [t + rcx]\n        inc ecx\n        test edx, edx\n        jz  fin\n   \
+      \     sub edx, '0'\n        cmp edx, 9\n        ja  otra\n        add eax, edx\n        jmp otra\n\
+      fin:"
+    en: "section .data\nt: db 'a1 Bz-9', 0\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   movzx edx, byte [t + rcx]\n        inc ecx\n        test edx, edx\n        jz  fin\n   \
+      \     sub edx, '0'\n        cmp edx, 9\n        ja  otra\n        add eax, edx\n        jmp otra\n\
+      fin:"
+base: 10
+solucion: '10'
+pistas:
+- es: ¿Qué caracteres quedan entre 0 y 9 al restarles '0'?
+  en: Which characters are between 0 and 9 after subtracting '0'?
+explicacion:
+  es: 'Solo las cifras: 1 + 9 = 10. Ver [[rango-con-una-comparacion]].'
+  en: 'Only the digits: 1 + 9 = 10. See [[rango-con-una-comparacion]].'

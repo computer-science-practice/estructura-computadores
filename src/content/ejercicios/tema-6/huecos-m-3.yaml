@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- rango-con-una-comparacion
+enunciado:
+  es: '`c` es un `int` en `ecx` y el tablero tiene 8 columnas. Completa con **una** comparación.'
+  en: '`c` is an `int` in `ecx` and the board has 8 columns. Complete it with **one** comparison.'
+codigo: "        xor eax, eax\n        cmp ecx, <<8>>\n        <<jae>> fuera\n        inc eax\nfuera:"
+c: dentro = c >= 0 && c < 8;
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rcx: 7
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rcx: 8
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rcx: 4294967295
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: Sin signo, un negativo es enorme.
+  en: Unsigned, a negative is huge.
+explicacion:
+  es: −1 se lee como 4294967295, que no es menor que 8. Ver [[rango-con-una-comparacion]].
+  en: −1 is read as 4294967295, which is not below 8. See [[rango-con-una-comparacion]].

@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traducir-if
+- saltos-condicionales
+enunciado:
+  es: Completa el salto que hay que poner para **saltarse** el cuerpo de cada `if`, con números con signo.
+  en: Complete the jump needed to **skip** the body of each `if`, with signed numbers.
+columnas:
+- es: Condición
+  en: Condition
+- es: Salto
+  en: Jump
+filas:
+- - '`a == b`'
+  - ?jne|jnz
+- - '`a < b`'
+  - ?jge|jnl
+- - '`a <= b`'
+  - ?jg|jnle
+- - '`a >= b`'
+  - ?jl|jnge
+casillas: texto
+titulos: true
+pistas:
+- es: Busca la condición contraria.
+  en: Look for the opposite condition.
+explicacion:
+  es: El contrario de `<` es `>=`, no `>`. Ver [[traducir-if]].
+  en: The opposite of `<` is `>=`, not `>`. See [[traducir-if]].

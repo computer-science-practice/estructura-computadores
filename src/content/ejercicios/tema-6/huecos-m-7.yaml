@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- guardar-una-condicion
+enunciado:
+  es: Completa el recuento de los elementos mayores que 10, sin saltos en el `if`.
+  en: Complete the count of the elements greater than 10, without jumps in the `if`.
+codigo: "section .data\nv: dd 12, 3, 40, 10, 11\nsection .text\n        xor eax, eax\n        xor ecx,\
+  \ ecx\notra:   xor edx, edx\n        cmp dword [v + rcx*4], <<10>>\n        <<setg>> <<dl>>\n      \
+  \  add eax, edx\n        inc ecx\n        cmp ecx, 5\n        <<jne|jl|jb>> otra"
+c: "n = 0;\nfor (i = 0; i < 5; i++)\n    n += v[i] > 10;"
+casos:
+- espera:
+    registros:
+      eax: 3
+- datos:
+    v:
+    - -1
+    - 0
+    - 10
+    - 9
+    - 8
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: '`setcc` escribe en la parte de 8 bits de `edx`.'
+  en: '`setcc` writes in the 8-bit part of `edx`.'
+explicacion:
+  es: Se suma directamente el 0 o el 1. Ver [[guardar-una-condicion]].
+  en: The 0 or the 1 is added directly. See [[guardar-una-condicion]].

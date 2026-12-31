@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- con-signo-o-sin-signo
+enunciado:
+  es: Tras `cmp al, cl`, ¿salta (1) o no (0)?
+  en: After `cmp al, cl`, does it jump (1) or not (0)?
+columnas:
+- '`al`'
+- '`cl`'
+- '`jl`'
+- '`jb`'
+- '`jg`'
+- '`ja`'
+filas:
+- - '0x10'
+  - '0xF0'
+  - ?0
+  - ?1
+  - ?1
+  - ?0
+- - '0x80'
+  - '0x7F'
+  - ?1
+  - ?0
+  - ?0
+  - ?1
+- - '0xFE'
+  - '0xFF'
+  - ?1
+  - ?1
+  - ?0
+  - ?0
+- - '0x33'
+  - '0x33'
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+casillas:
+- texto
+- texto
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Lee cada número de las dos formas.
+  en: Read each number both ways.
+explicacion:
+  es: Si los dos tienen el mismo bit de signo, los saltos coinciden; si no, se contradicen. Ver [[con-signo-o-sin-signo]].
+  en: If both have the same sign bit, the jumps agree; if not, they contradict each other. See [[con-signo-o-sin-signo]].

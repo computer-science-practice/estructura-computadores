@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- instruccion-loop
+- traducir-for
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 6, 1, 8, 3\nsection .text\n        xor eax, eax\n        mov ecx, 4\nfuera:\
+      \  mov ebx, ecx\n        mov ecx, 4\ndentro: mov edx, [v + rcx*4 - 4]\n        cmp edx, [v + rbx*4\
+      \ - 4]\n        jle paso\n        inc eax\npaso:   loop dentro\n        mov ecx, ebx\n        loop\
+      \ fuera"
+    en: "section .data\nv: dd 6, 1, 8, 3\nsection .text\n        xor eax, eax\n        mov ecx, 4\nfuera:\
+      \  mov ebx, ecx\n        mov ecx, 4\ndentro: mov edx, [v + rcx*4 - 4]\n        cmp edx, [v + rbx*4\
+      \ - 4]\n        jle paso\n        inc eax\npaso:   loop dentro\n        mov ecx, ebx\n        loop\
+      \ fuera"
+base: 10
+solucion: '6'
+pistas:
+- es: Compara cada elemento con todos.
+  en: It compares each element with all of them.
+explicacion:
+  es: 'Cuenta las parejas en las que uno es mayor que otro: con 4 distintos, 4 · 3 / 2 = 6. `loop` usa
+    siempre `rcx`, y por eso se guarda en `ebx`. Ver [[instruccion-loop]].'
+  en: 'It counts the pairs where one is greater than the other: with 4 different ones, 4 · 3 / 2 = 6.
+    `loop` always uses `rcx`, which is why it is saved in `ebx`. See [[instruccion-loop]].'

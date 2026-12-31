@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- tabla-de-saltos
+enunciado:
+  es: La tabla está en 0x402000. ¿De qué dirección lee `jmp [tabla + rax*8]` con `rax` = 6? En hexadecimal.
+  en: The table is at 0x402000. Which address does `jmp [tabla + rax*8]` read from with `rax` = 6? In
+    hexadecimal.
+base: 16
+solucion: '402030'
+pistas:
+- es: Índice por 8 bytes.
+  en: Index times 8 bytes.
+explicacion:
+  es: 48 = 0x30. Salta a la dirección **que está guardada** ahí. Ver [[tabla-de-saltos]].
+  en: 48 = 0x30. It jumps to the address **that is stored** there. See [[tabla-de-saltos]].

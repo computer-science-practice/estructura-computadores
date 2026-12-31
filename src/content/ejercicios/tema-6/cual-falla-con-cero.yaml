@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- traducir-do-while
+enunciado:
+  es: ¿Qué bucle da un resultado equivocado si `rcx` = 0? Tienen que sumar 3 `rcx` veces.
+  en: Which loop gives a wrong result if `rcx` = 0? They have to add 3 `rcx` times.
+opciones:
+- texto:
+    es: '`jmp prueba` · `otra: add rax, 3` · `prueba: dec rcx` · `jns otra`'
+    en: '`jmp prueba` · `otra: add rax, 3` · `prueba: dec rcx` · `jns otra`'
+  porque:
+    es: Con 0, `dec` da −1 y no salta.
+    en: With 0, `dec` gives −1 and it does not jump.
+- texto:
+    es: '`otra: cmp rcx, 0` · `je fin` · `add rax, 3` · `dec rcx` · `jmp otra`'
+    en: '`otra: cmp rcx, 0` · `je fin` · `add rax, 3` · `dec rcx` · `jmp otra`'
+  porque:
+    es: Mira antes de sumar.
+    en: It checks before adding.
+- texto:
+    es: '`otra: add rax, 3` · `dec rcx` · `jnz otra`'
+    en: '`otra: add rax, 3` · `dec rcx` · `jnz otra`'
+  correcta: true
+  porque:
+    es: Suma antes de mirar, y después `rcx` pasa a −1 y sigue.
+    en: It adds before checking, and then `rcx` becomes −1 and it goes on.
+- texto:
+    es: '`lea rdx, [rcx + rcx*2]` · `add rax, rdx`'
+    en: '`lea rdx, [rcx + rcx*2]` · `add rax, rdx`'
+  porque:
+    es: Suma 3 · 0.
+    en: It adds 3 · 0.
+pistas:
+- es: Busca el que no mira nada antes de la primera vuelta.
+  en: Look for the one that checks nothing before the first iteration.
+explicacion:
+  es: Un `do-while` necesita una comprobación previa si puede haber 0 vueltas. Ver [[traducir-do-while]].
+  en: A `do-while` needs a check beforehand if there can be 0 iterations. See [[traducir-do-while]].

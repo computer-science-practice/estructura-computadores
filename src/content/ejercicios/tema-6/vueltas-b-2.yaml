@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- vueltas-de-un-bucle
+enunciado:
+  es: En `while (i < 8) i++;`, con `i` = 0, ¿cuántas veces se mira la **condición**?
+  en: In `while (i < 8) i++;`, with `i` = 0, how many times is the **condition** checked?
+base: 10
+solucion: '9'
+pistas:
+- es: También se mira la vez que falla.
+  en: It is also checked the time it fails.
+explicacion:
+  es: Ocho veces que se cumple y una que no. Ver [[vueltas-de-un-bucle]].
+  en: Eight times it holds and once it does not. See [[vueltas-de-un-bucle]].

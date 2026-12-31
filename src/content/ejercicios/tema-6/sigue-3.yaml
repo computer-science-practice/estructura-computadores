@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- traducir-do-while
+- condicion-e-indicadores
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov ecx, 4\n        xor eax, eax\notra:   add eax, 3\n        dec ecx\n        jnz otra"
+    en: "        mov ecx, 4\n        xor eax, eax\notra:   add eax, 3\n        dec ecx\n        jnz otra"
+base: 10
+solucion: '12'
+pistas:
+- es: ¿Cuántas veces se ejecuta el `add`?
+  en: How many times does the `add` run?
+explicacion:
+  es: 'Cuatro vueltas de 3: 12. Ver [[traducir-do-while]].'
+  en: 'Four iterations of 3: 12. See [[traducir-do-while]].'

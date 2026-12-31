@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- guardar-una-condicion
+enunciado:
+  es: Completa `r = (a == b);`, con `a` en `rdi` y `b` en `rsi`.
+  en: Complete `r = (a == b);`, with `a` in `rdi` and `b` in `rsi`.
+codigo: '<<cmp>> rdi, rsi
+
+  <<sete>> al
+
+  <<movzx>> eax, al'
+c: int r = (a == b);
+casos:
+- registros:
+    rdi: 4
+    rsi: 4
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 4
+    rsi: 5
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: La terminación es la del salto `je`.
+  en: The ending is that of the jump `je`.
+explicacion:
+  es: Compara, guarda y amplía. Ver [[guardar-una-condicion]].
+  en: Compare, store and extend. See [[guardar-una-condicion]].

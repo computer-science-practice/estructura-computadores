@@ -1,0 +1,9 @@
+nombre: { es: "Traducir un if", en: "Translating an if" }
+tipo: metodo
+definicion:
+  es: "Se compara y se salta por encima del cuerpo con la condición contraria."
+  en: "Compare and jump over the body with the opposite condition."
+relacionados: [traducir-if-else, saltos-condicionales]
+errores:
+  - es: "Poner la condición tal cual y ejecutar el cuerpo al revés."
+    en: "Writing the condition as it is and running the body the wrong way round."

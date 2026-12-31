@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- traducir-if-else
+enunciado:
+  es: Al empezar, `rax` = 9, `rbx` = 4. ¿Qué número queda en `rcx` al final? En decimal, con signo.
+  en: At the start, `rax` = 9, `rbx` = 4. What number is left in `rcx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        cmp rax, rbx\n        jge otro\n        mov rcx, 1\n        jmp fin\notro:   mov rcx,\
+      \ 2\nfin:    add rcx, rcx"
+    en: "        cmp rax, rbx\n        jge otro\n        mov rcx, 1\n        jmp fin\notro:   mov rcx,\
+      \ 2\nfin:    add rcx, rcx"
+base: 10
+solucion: '4'
+pistas:
+- es: Decide primero si salta.
+  en: First decide whether it jumps.
+explicacion:
+  es: '9 ≥ 4: salta a `otro` y queda 2 + 2 = 4. Ver [[traducir-if-else]].'
+  en: '9 ≥ 4: it jumps to `otro` and 2 + 2 = 4 is left. See [[traducir-if-else]].'

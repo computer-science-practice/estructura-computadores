@@ -1,0 +1,295 @@
+---
+title: 'Tema 6. Decisiones y bucles'
+description: 'Comparar y saltar en x86-64: condiciones con y sin signo, if, while, for y switch traducidos a ensamblador, y cómo evitar saltos con setcc y cmovcc.'
+sidebar:
+  label: '6. Decisiones y bucles'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En ensamblador no hay `if` ni `while`. Solo hay **comparar** y **saltar** a otra instrucción. Con esas dos piezas se construye todo lo demás.
+
+## Saltar
+
+<Explica concepto="salto-incondicional">
+
+
+**`jmp etiqueta`** sigue por la instrucción de la etiqueta, siempre. Lo que hay entre medias no se ejecuta. Es el `goto` de C.
+
+Una etiqueta no hace nada: solo da nombre a una dirección. Si el programa llega a ella sin saltar, sigue de largo hacia la instrucción de debajo.
+
+
+</Explica>
+
+<Explica concepto="comparar-con-cmp">
+
+
+**`cmp a, b`** calcula `a − b`, tira el resultado y deja los **indicadores**. Detrás va un salto que los mira.
+
+```asm
+cmp rax, 10
+je diez            ; salta si rax == 10
+```
+
+El primer operando no puede ser un número. Y entre el `cmp` y el salto no debe haber nada que cambie los indicadores.
+
+
+</Explica>
+
+<Explica concepto="saltos-condicionales">
+
+
+**`jcc etiqueta`** salta si se cumple la condición; si no, sigue por la instrucción de debajo. La condición se lee en el orden del `cmp`: tras `cmp a, b`, `jl` salta si `a` es menor que `b`.
+
+| Salta si | Con signo | Sin signo |
+|---|---|---|
+| a = b | `je` | `je` |
+| a ≠ b | `jne` | `jne` |
+| a \< b | `jl` | `jb` |
+| a ≤ b | `jle` | `jbe` |
+| a > b | `jg` | `ja` |
+| a ≥ b | `jge` | `jae` |
+
+Las letras vienen del inglés: *less* y *greater* para números con signo, *below* y *above* para números sin signo.
+
+
+</Explica>
+
+<Explica concepto="con-signo-o-sin-signo">
+
+
+El procesador no sabe si un dato tiene signo: **lo decides tú al elegir el salto**. Con `al` = 0xFF y `cmp al, 1`:
+
+- `jg` no salta: −1 no es mayor que 1.
+- `ja` salta: 255 sí es mayor que 1.
+
+`int`, `short` y `long` llevan signo. Los tamaños, las direcciones y `unsigned`, no.
+
+
+</Explica>
+
+<Explica concepto="condicion-e-indicadores">
+
+
+Cada salto mira unos indicadores concretos:
+
+| Salto | Salta si |
+|---|---|
+| `je` / `jz` | ZF = 1 |
+| `jb` / `jc` | CF = 1 |
+| `ja` | CF = 0 y ZF = 0 |
+| `jl` | SF ≠ OF |
+| `jg` | ZF = 0 y SF = OF |
+| `js` | SF = 1 |
+| `jo` | OF = 1 |
+
+Por eso también se puede saltar tras un `sub`, un `dec` o un `test`, sin `cmp`: `dec ecx` y `jnz otra` repite hasta que `ecx` llega a 0.
+
+
+</Explica>
+
+## Decisiones
+
+<Explica concepto="traducir-if">
+
+
+Para traducir `if (condición) { cuerpo }` se salta por encima del cuerpo cuando la condición **no** se cumple. Es decir, se pone la condición **contraria**:
+
+```asm
+        cmp rax, 100       ; if (puntos >= 100)
+        jl  sigue
+        inc rbx            ;     nivel++;
+sigue:
+```
+
+El contrario de `>=` es `<`; el de `>`, `<=`; y el de `==`, `!=`.
+
+
+</Explica>
+
+<Explica concepto="traducir-if-else">
+
+
+Con `else` hacen falta dos saltos: uno para ir al `else` y otro, al acabar el primer bloque, para no caer en él.
+
+```asm
+        cmp rax, rbx       ; if (a > b)
+        jle otro
+        mov rcx, rax       ;     mayor = a;
+        jmp fin
+otro:   mov rcx, rbx       ; else mayor = b;
+fin:
+```
+
+Olvidar el `jmp fin` hace que se ejecuten los dos bloques.
+
+
+</Explica>
+
+<Explica concepto="condiciones-compuestas">
+
+
+- **`a && b`**: si falla la primera, se salta ya al final. Si no, se mira la segunda.
+- **`a || b`**: si se cumple la primera, se entra ya en el cuerpo. Si no, se mira la segunda.
+
+```asm
+        cmp rax, 0         ; if (x >= 0 && x < 8)
+        jl  fuera
+        cmp rax, 8
+        jge fuera
+        inc rbx            ;     dentro++;
+fuera:
+```
+
+Así, igual que en C, la segunda condición solo se evalúa si hace falta.
+
+
+</Explica>
+
+<Explica concepto="rango-con-una-comparacion">
+
+
+`x >= 0 && x < n` se puede mirar con **una sola** comparación sin signo: `cmp x, n` y `jae fuera`. Un negativo, leído sin signo, es un número enorme, así que también se queda fuera.
+
+
+</Explica>
+
+## Bucles
+
+<Explica concepto="traducir-while">
+
+
+La condición se mira **antes** de cada vuelta y, al final del cuerpo, se vuelve a ella:
+
+```asm
+otra:   cmp rax, 1         ; while (x > 1)
+        jle fin
+        shr rax, 1         ;     x = x / 2;
+        inc rcx            ;     veces++;
+        jmp otra
+fin:
+```
+
+
+</Explica>
+
+<Explica concepto="traducir-do-while">
+
+
+En `do … while` el cuerpo se ejecuta al menos una vez y la condición va al final. Basta un salto hacia atrás, con la condición **tal cual**, sin darle la vuelta:
+
+```asm
+otra:   add rax, rcx       ; do { suma += i; i--; }
+        dec rcx
+        jnz otra           ; while (i != 0);
+```
+
+Tiene un salto menos por vuelta que el `while`. Los compiladores suelen convertir los `while` en esto, con una comprobación previa.
+
+
+</Explica>
+
+<Explica concepto="traducir-for">
+
+
+`for (inicio; condición; paso)` es un `while` con el inicio delante y el paso al final del cuerpo:
+
+```asm
+        xor eax, eax       ; suma = 0;
+        mov ecx, 1         ; for (i = 1; i <= n; i++)
+otra:   cmp rcx, rdi
+        jg  fin
+        add rax, rcx       ;     suma += i;
+        inc rcx
+        jmp otra
+fin:
+```
+
+`break` es un salto a `fin` y `continue`, un salto al **paso** (aquí, al `inc rcx`), no a la condición.
+
+
+</Explica>
+
+<Explica concepto="instruccion-loop">
+
+
+**`loop otra`** resta 1 a `rcx` y salta si no ha llegado a 0. Es corta, pero en los procesadores actuales suele ser más lenta que `dec rcx` y `jnz`. Si `rcx` empieza en 0, da 2⁶⁴ vueltas.
+
+
+</Explica>
+
+<Explica concepto="vueltas-de-un-bucle">
+
+
+Para saber cuántas veces se ejecuta algo, se cuentan las vueltas. En un `for` de `a` a `b` incluido hay `b − a + 1`, y la condición se mira **una vez más** que el cuerpo. Los fallos por una vuelta de más o de menos son los más corrientes: conviene probar con 0 vueltas y con 1.
+
+
+</Explica>
+
+## Elegir entre muchos casos
+
+<Explica concepto="tabla-de-saltos">
+
+
+Un `switch` con casos seguidos (0, 1, 2…) se traduce con una **tabla de direcciones**. Se comprueba que el valor está dentro, y se salta a la dirección que hay en esa posición:
+
+```asm
+section .data
+tabla:  dq uno, dos, tres         ; las direcciones de los casos
+section .text
+        cmp rax, 3
+        jae otro                  ; fuera de la tabla: default
+        jmp [tabla + rax*8]
+uno:    mov ebx, 10
+        jmp fin                   ; break
+dos:    mov ebx, 20
+        jmp fin
+tres:   mov ebx, 30
+        jmp fin
+otro:   mov ebx, 0
+fin:
+```
+
+Tarda lo mismo con 3 casos que con 300. Con pocos casos, o muy separados, es mejor una cadena de `cmp` y `je`.
+
+
+</Explica>
+
+## Decidir sin saltar
+
+<Explica concepto="guardar-una-condicion">
+
+
+**`setcc`** guarda una condición como 0 o 1 en un registro de **8 bits**. Después se amplía:
+
+```asm
+cmp rdi, rsi
+setl al            ; al = (a < b)
+movzx eax, al      ; int
+```
+
+Las terminaciones son las de los saltos: `sete`, `setb`, `setg`…
+
+
+</Explica>
+
+<Explica concepto="copiar-con-condicion">
+
+
+**`cmovcc destino, origen`** copia solo si se cumple la condición. El mayor de dos números, sin saltos:
+
+```asm
+mov rax, rdi
+cmp rsi, rax
+cmovg rax, rsi     ; si b > a, rax = b
+```
+
+El origen tiene que ser un registro o memoria, no un número. Se usa porque los saltos que el procesador no acierta a predecir cuestan muchos ciclos, como se verá en el tema 16.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 6](../../ejercicios/tema-6/) decides qué salto toca, sigues bucles y escribes los tuyos.

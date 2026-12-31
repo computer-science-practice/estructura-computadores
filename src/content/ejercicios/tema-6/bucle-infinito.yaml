@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- con-signo-o-sin-signo
+enunciado:
+  es: Este bucle no acaba nunca. ¿Por qué?
+  en: This loop never ends. Why?
+figura:
+  codigo:
+    es: "        mov rcx, 9\notra:   ; … usa v[rcx] …\n        dec rcx\n        cmp rcx, 0\n        jae\
+      \ otra"
+    en: "        mov rcx, 9\notra:   ; … uses v[rcx] …\n        dec rcx\n        cmp rcx, 0\n        jae\
+      \ otra"
+opciones:
+- texto:
+    es: '`dec` no cambia los indicadores'
+    en: '`dec` does not change the flags'
+  porque:
+    es: Los cambia, y además hay un `cmp`.
+    en: It does, and besides there is a `cmp`.
+- texto:
+    es: Falta un `jmp` al final
+    en: A `jmp` is missing at the end
+  porque:
+    es: Al no saltar, saldría sin más.
+    en: When not jumping, it would simply leave.
+- texto:
+    es: '`jae` es sin signo: todo número es ≥ 0'
+    en: '`jae` is unsigned: every number is ≥ 0'
+  correcta: true
+  porque:
+    es: −1 se lee como 2⁶⁴ − 1.
+    en: −1 is read as 2⁶⁴ − 1.
+- texto:
+    es: '`rcx` tendría que empezar en 0'
+    en: '`rcx` should start at 0'
+  porque:
+    es: Entonces fallaría igual.
+    en: Then it would fail just the same.
+pistas:
+- es: ¿Hay algún número sin signo menor que 0?
+  en: Is there any unsigned number below 0?
+explicacion:
+  es: Con `jge` (o `jns` tras el `dec`) acaba. Ver [[con-signo-o-sin-signo]].
+  en: With `jge` (or `jns` after the `dec`) it ends. See [[con-signo-o-sin-signo]].

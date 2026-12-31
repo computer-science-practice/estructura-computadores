@@ -1,0 +1,9 @@
+nombre: { es: "Traducir un for", en: "Translating a for" }
+tipo: metodo
+definicion:
+  es: "Inicio, condición, cuerpo, paso y vuelta a la condición. break salta al final y continue, al paso."
+  en: "Start, condition, body, step and back to the condition. break jumps to the end and continue, to the step."
+relacionados: [traducir-while, vueltas-de-un-bucle]
+errores:
+  - es: "Que continue salte a la condición y se olvide el paso."
+    en: "Making continue jump to the condition, so the step is skipped."

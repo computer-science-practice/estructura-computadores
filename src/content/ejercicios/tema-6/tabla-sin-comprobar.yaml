@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- tabla-de-saltos
+enunciado:
+  es: En un `switch` con tabla de 5 casos se olvida comprobar el rango, y llega un 9. ¿Qué pasa?
+  en: In a `switch` with a table of 5 cases, the range check is forgotten and a 9 arrives. What happens?
+opciones:
+- texto:
+    es: Salta a una dirección cualquiera
+    en: It jumps to any old address
+  correcta: true
+  porque:
+    es: Lee como dirección lo que haya detrás de la tabla.
+    en: It reads whatever is after the table as an address.
+- texto:
+    es: No salta y sigue por debajo
+    en: It does not jump and goes on below
+  porque:
+    es: '`jmp` salta siempre.'
+    en: '`jmp` always jumps.'
+- texto:
+    es: Va al último caso
+    en: It goes to the last case
+  porque:
+    es: No hay nada que lo limite.
+    en: There is nothing to limit it.
+- texto:
+    es: Va al `default`
+    en: It goes to the `default`
+  porque:
+    es: El `default` es justo lo que hace la comprobación.
+    en: The `default` is exactly what the check does.
+pistas:
+- es: ¿Qué hay en `tabla + 9 · 8`?
+  en: What is at `tabla + 9 · 8`?
+explicacion:
+  es: Ver [[tabla-de-saltos]].
+  en: See [[tabla-de-saltos]].

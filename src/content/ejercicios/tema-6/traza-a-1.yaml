@@ -1,0 +1,71 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- traducir-while
+- condicion-e-indicadores
+enunciado:
+  es: Completa los registros y ZF después de cada instrucción ejecutada (`ecx` empieza a 0).
+  en: Complete the registers and ZF after each instruction executed (`ecx` starts at 0).
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`ebx`'
+- '`ecx`'
+- ZF
+filas:
+- - 1. `mov eax, 5`
+  - '0'
+  - '0'
+  - '0'
+- - 2. `mov ebx, 3`
+  - '3'
+  - '0'
+  - '0'
+- - 3. `test ebx, ebx`
+  - ?3
+  - ?0
+  - ?0
+- - 4. `jz fin`
+  - ?3
+  - ?0
+  - ?0
+- - 5. `and ecx, 0`
+  - ?3
+  - ?0
+  - ?1
+- - 6. `add ecx, eax`
+  - ?3
+  - ?5
+  - ?0
+- - 7. `shr ebx, 2`
+  - ?0
+  - ?5
+  - ?1
+- - 8. `jmp otra`
+  - ?0
+  - ?5
+  - ?1
+- - 9. `test ebx, ebx`
+  - ?0
+  - ?5
+  - ?1
+- - 10. `jz fin`
+  - ?0
+  - ?5
+  - ?1
+- - 11. `sub ecx, 6`
+  - ?0
+  - ?-1
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+- bit
+titulos: true
+pistas:
+- es: Un salto no cambia registros ni indicadores.
+  en: A jump does not change registers or flags.
+explicacion:
+  es: '`shr ebx, 2` deja 0 y ZF = 1; el segundo `test`, también. Ver [[condicion-e-indicadores]].'
+  en: '`shr ebx, 2` leaves 0 and ZF = 1; so does the second `test`. See [[condicion-e-indicadores]].'

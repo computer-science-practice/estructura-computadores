@@ -1,0 +1,79 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- traducir-for
+- copiar-con-condicion
+enunciado:
+  es: Completa los registros después de cada instrucción ejecutada.
+  en: Complete the registers after each instruction executed.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`eax`'
+- '`ecx`'
+- '`edx`'
+filas:
+- - 1. `mov eax, 3`
+  - '3'
+  - '0'
+  - '0'
+- - 2. `mov ecx, 2`
+  - '3'
+  - '2'
+  - '0'
+- - 3. `mov edx, 9`
+  - '3'
+  - '2'
+  - '9'
+- - 4. `sub edx, eax`
+  - ?3
+  - ?2
+  - ?6
+- - 5. `cmp edx, eax`
+  - ?3
+  - ?2
+  - ?6
+- - 6. `cmovl eax, ecx`
+  - ?3
+  - ?2
+  - ?6
+- - 7. `dec ecx`
+  - ?3
+  - ?1
+  - ?6
+- - 8. `jnz otra`
+  - ?3
+  - ?1
+  - ?6
+- - 9. `sub edx, eax`
+  - ?3
+  - ?1
+  - ?3
+- - 10. `cmp edx, eax`
+  - ?3
+  - ?1
+  - ?3
+- - 11. `cmovl eax, ecx`
+  - ?3
+  - ?1
+  - ?3
+- - 12. `dec ecx`
+  - ?3
+  - ?0
+  - ?3
+- - 13. `jnz otra`
+  - ?3
+  - ?0
+  - ?3
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: ¿Se cumple `edx` < `eax` en cada vuelta?
+  en: Does `edx` < `eax` hold on each iteration?
+explicacion:
+  es: En la primera vuelta 6 no es menor que 3; en la segunda, 3 tampoco. Ver [[copiar-con-condicion]].
+  en: On the first iteration 6 is not less than 3; on the second, neither is 3. See [[copiar-con-condicion]].

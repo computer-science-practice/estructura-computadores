@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- traducir-while
+enunciado:
+  es: Completa la longitud de un texto acabado en 0.
+  en: Complete the length of a text that ends in 0.
+codigo: "section .data\ntexto: db 'tablero', 0\nsection .text\n        xor eax, eax\notra:   cmp <<byte>>\
+  \ [texto + rax], <<0>>\n        <<je|jz>> fin\n        inc rax\n        jmp otra\nfin:"
+c: "n = 0;\nwhile (texto[n] != 0)\n    n++;"
+casos:
+- espera:
+    registros:
+      rax: 7
+- datos:
+    texto:
+    - 65
+    - 66
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  espera:
+    registros:
+      rax: 2
+pistas:
+- es: Se sale al encontrar el 0.
+  en: Leave on finding the 0.
+explicacion:
+  es: El 0 del final no se cuenta. Ver [[traducir-while]].
+  en: The final 0 is not counted. See [[traducir-while]].

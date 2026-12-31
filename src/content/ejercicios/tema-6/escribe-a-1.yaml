@@ -1,0 +1,62 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-while
+enunciado:
+  es: Deja en `eax` un 1 si `edi` (2 o más) es **primo** y un 0 si no.
+  en: Leave in `eax` a 1 if `edi` (2 or more) is **prime** and a 0 if not.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        mov ecx, 2\notra:   mov eax, ecx\n        imul eax, ecx\n        cmp eax, edi\n       \
+    \ jg  primo             ; c * c > n: no hay más que mirar\n        mov eax, edi\n        xor edx,\
+    \ edx\n        div ecx\n        test edx, edx\n        jz  no\n        inc ecx\n        jmp otra\n\
+    primo:  mov eax, 1\n        jmp fin\nno:     xor eax, eax\nfin:\n"
+  en: "        mov ecx, 2\notra:   mov eax, ecx\n        imul eax, ecx\n        cmp eax, edi\n       \
+    \ jg  primo             ; c * c > n: nothing else to check\n        mov eax, edi\n        xor edx,\
+    \ edx\n        div ecx\n        test edx, edx\n        jz  no\n        inc ecx\n        jmp otra\n\
+    primo:  mov eax, 1\n        jmp fin\nno:     xor eax, eax\nfin:\n"
+casos:
+- registros:
+    rdi: 2
+  espera:
+    registros:
+      eax: 1
+- registros:
+    rdi: 3
+  espera:
+    registros:
+      eax: 1
+- registros:
+    rdi: 4
+  espera:
+    registros:
+      eax: 0
+- registros:
+    rdi: 25
+  espera:
+    registros:
+      eax: 0
+- registros:
+    rdi: 97
+  espera:
+    registros:
+      eax: 1
+- registros:
+    rdi: 91
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Prueba divisores desde 2.
+  en: Try divisors from 2 on.
+- es: Basta con llegar a los que cumplen c · c ≤ n.
+  en: It is enough to reach those with c · c ≤ n.
+explicacion:
+  es: Si algún resto es 0, no es primo. Ver [[traducir-while]].
+  en: If any remainder is 0, it is not prime. See [[traducir-while]].

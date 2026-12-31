@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- traducir-while
+enunciado:
+  es: 'Completa el máximo común divisor con divisiones: `a` en `rax`, `b` en `rbx`.'
+  en: 'Complete the greatest common divisor with divisions: `a` in `rax`, `b` in `rbx`.'
+codigo: "otra:   test rbx, rbx\n        <<jz|je>> fin\n        xor <<edx>>, edx\n        div rbx\n   \
+  \     mov rax, <<rbx>>\n        mov rbx, <<rdx>>\n        jmp otra\nfin:"
+c: "while (b != 0) {\n    r = a % b;\n    a = b;\n    b = r;\n}"
+casos:
+- registros:
+    rax: 84
+    rbx: 36
+  espera:
+    registros:
+      rax: 12
+- registros:
+    rax: 17
+    rbx: 5
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rax: 9
+    rbx: 0
+  espera:
+    registros:
+      rax: 9
+pistas:
+- es: El resto queda en `rdx`.
+  en: The remainder is left in `rdx`.
+explicacion:
+  es: Mucho más rápido que restando. Ver [[traducir-while]].
+  en: Much faster than by subtracting. See [[traducir-while]].

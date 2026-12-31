@@ -1,0 +1,41 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- traducir-if-else
+enunciado:
+  es: Deja en `rcx` un 1 si `rax` es **par** y un 0 si es impar.
+  en: Leave in `rcx` a 1 if `rax` is **even** and a 0 if it is odd.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        test rax, 1\n        jnz impar\n        mov ecx, 1\n        jmp fin\nimpar:  xor ecx, ecx\n\
+    fin:\n"
+  en: "        test rax, 1\n        jnz impar\n        mov ecx, 1\n        jmp fin\nimpar:  xor ecx, ecx\n\
+    fin:\n"
+casos:
+- registros:
+    rax: 4
+  espera:
+    registros:
+      rcx: 1
+- registros:
+    rax: 7
+  espera:
+    registros:
+      rcx: 0
+- registros:
+    rax: 0
+  espera:
+    registros:
+      rcx: 1
+pistas:
+- es: El bit de menor peso dice si es impar.
+  en: The lowest bit tells whether it is odd.
+explicacion:
+  es: También vale con `sete`. Ver [[traducir-if-else]].
+  en: '`sete` works too. See [[traducir-if-else]].'

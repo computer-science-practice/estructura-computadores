@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- condicion-e-indicadores
+enunciado:
+  es: ¿Qué número queda en `ecx` al final? En decimal, con signo.
+  en: What number is left in `ecx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        xor ecx, ecx\n        mov al, 90\n        add al, 50\n        jo  uno\n        jmp tres\n\
+      uno:    or  ecx, 1\n        add al, 116\n        jc  dos\n        jmp tres\ndos:    or  ecx, 2\n\
+      \        jnz fin\ntres:   or  ecx, 4\nfin:"
+    en: "        xor ecx, ecx\n        mov al, 90\n        add al, 50\n        jo  uno\n        jmp tres\n\
+      uno:    or  ecx, 1\n        add al, 116\n        jc  dos\n        jmp tres\ndos:    or  ecx, 2\n\
+      \        jnz fin\ntres:   or  ecx, 4\nfin:"
+base: 10
+solucion: '3'
+pistas:
+- es: 90 + 50 = 140 no cabe con signo en 8 bits. ¿Y 140 + 116?
+  en: 90 + 50 = 140 does not fit signed in 8 bits. And 140 + 116?
+explicacion:
+  es: 'OF = 1 y después CF = 1 (256): 1 + 2 = 3. El último `jnz` mira el `or`. Ver [[condicion-e-indicadores]].'
+  en: 'OF = 1 and then CF = 1 (256): 1 + 2 = 3. The last `jnz` looks at the `or`. See [[condicion-e-indicadores]].'

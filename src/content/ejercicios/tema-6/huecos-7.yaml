@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- copiar-con-condicion
+enunciado:
+  es: Completa para que `rax` no pase de `rbx` (con signo).
+  en: Complete it so that `rax` does not go above `rbx` (signed).
+codigo: 'cmp rax, <<rbx>>
+
+  <<cmovg|cmovge>> rax, rbx'
+c: "if (a > maximo)\n    a = maximo;"
+casos:
+- registros:
+    rax: 120
+    rbx: 99
+  espera:
+    registros:
+      rax: 99
+- registros:
+    rax: 50
+    rbx: 99
+  espera:
+    registros:
+      rax: 50
+- registros:
+    rax: -3
+    rbx: 0
+  espera:
+    registros:
+      rax: -3
+pistas:
+- es: Se copia solo si se ha pasado.
+  en: Copy only if it has gone over.
+explicacion:
+  es: Un `if` de una sola copia no necesita saltar. Ver [[copiar-con-condicion]].
+  en: An `if` with a single copy does not need to jump. See [[copiar-con-condicion]].

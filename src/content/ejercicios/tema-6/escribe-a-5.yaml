@@ -1,0 +1,83 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-do-while
+enunciado:
+  es: Escribe el número `eax` (sin signo) en decimal en `res`, acabado en 0. Por ejemplo, 407 deja "407"
+    y un 0.
+  en: Write the number `eax` (unsigned) in decimal in `res`, ending in 0. For example, 407 leaves "407"
+    and a 0.
+inicio:
+  es: "section .bss\nres: resb 12\nsection .text\n        ; escribe aquí\n"
+  en: "section .bss\nres: resb 12\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .bss\nres: resb 12\nsection .text\n        mov ecx, 10\n        mov ebx, eax\n        xor\
+    \ esi, esi           ; cuántas cifras\ncuenta: inc esi\n        xor edx, edx\n        div ecx\n  \
+    \      test eax, eax\n        jnz cuenta\n        mov byte [res + rsi], 0\n        mov eax, ebx\n\
+    otra:   xor edx, edx\n        div ecx\n        add dl, '0'\n        dec esi\n        mov [res + rsi],\
+    \ dl    ; de derecha a izquierda\n        jnz otra\n"
+  en: "section .bss\nres: resb 12\nsection .text\n        mov ecx, 10\n        mov ebx, eax\n        xor\
+    \ esi, esi           ; how many digits\ncuenta: inc esi\n        xor edx, edx\n        div ecx\n \
+    \       test eax, eax\n        jnz cuenta\n        mov byte [res + rsi], 0\n        mov eax, ebx\n\
+    otra:   xor edx, edx\n        div ecx\n        add dl, '0'\n        dec esi\n        mov [res + rsi],\
+    \ dl    ; from right to left\n        jnz otra\n"
+casos:
+- registros:
+    rax: 407
+  espera:
+    datos:
+      res:
+      - 52
+      - 48
+      - 55
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+- registros:
+    rax: 0
+  espera:
+    datos:
+      res:
+      - 48
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+- registros:
+    rax: 98765
+  espera:
+    datos:
+      res:
+      - 57
+      - 56
+      - 55
+      - 54
+      - 53
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+pistas:
+- es: Las cifras salen de la última a la primera.
+  en: The digits come out from last to first.
+- es: Cuenta antes cuántas hay, o dales la vuelta al final.
+  en: Count them first, or reverse them at the end.
+explicacion:
+  es: Un `do-while` hace que el 0 escriba una cifra. `mov` no cambia los indicadores de `dec`. Ver [[traducir-do-while]].
+  en: A `do-while` makes 0 write one digit. `mov` does not change the flags of `dec`. See [[traducir-do-while]].

@@ -1,0 +1,6 @@
+nombre: { es: "Condiciones compuestas: y, o", en: "Compound conditions: and, or" }
+tipo: metodo
+definicion:
+  es: "Con un y, se salta fuera en cuanto falla una. Con un o, se entra en cuanto se cumple una."
+  en: "With an and, jump out as soon as one fails. With an or, enter as soon as one holds."
+relacionados: [rango-con-una-comparacion, traducir-if]

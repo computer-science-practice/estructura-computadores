@@ -1,0 +1,50 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- traducir-for
+enunciado:
+  es: Deja en `eax` el elemento que está en la posición de la **primera** aparición del mayor de `v`,
+    es decir, su **índice**. Son 6 `int`.
+  en: Leave in `eax` the **index** of the **first** appearance of the largest of `v`. There are 6 `int`.
+inicio:
+  es: "section .data\nv: dd 3, 9, 2, 9, 1, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 3, 9, 2, 9, 1, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 3, 9, 2, 9, 1, 0\nsection .text\n        xor eax, eax\n        mov ecx, 1\n\
+    otra:   mov edx, [v + rcx*4]\n        cmp edx, [v + rax*4]\n        cmovg eax, ecx\n        inc ecx\n\
+    \        cmp ecx, 6\n        jl  otra\n"
+  en: "section .data\nv: dd 3, 9, 2, 9, 1, 0\nsection .text\n        xor eax, eax\n        mov ecx, 1\n\
+    otra:   mov edx, [v + rcx*4]\n        cmp edx, [v + rax*4]\n        cmovg eax, ecx\n        inc ecx\n\
+    \        cmp ecx, 6\n        jl  otra\n"
+casos:
+- espera:
+    registros:
+      eax: 1
+- datos:
+    v:
+    - -5
+    - -4
+    - -3
+    - -2
+    - -1
+    - -1
+  espera:
+    registros:
+      eax: 4
+- datos:
+    v:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Guarda el índice del mayor, no su valor.
+  en: Keep the index of the largest, not its value.
+explicacion:
+  es: 'Solo se cambia si es **mayor**: así queda el primero. Ver [[traducir-for]].'
+  en: 'Only change if it is **greater**: that keeps the first one. See [[traducir-for]].'

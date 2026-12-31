@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- condicion-e-indicadores
+- traducir-do-while
+enunciado:
+  es: Completa para repetir el cuerpo exactamente `rcx` veces, sin `cmp`.
+  en: Complete it to repeat the body exactly `rcx` times, without `cmp`.
+codigo: "        xor eax, eax\notra:   add eax, 5\n        <<dec>> rcx\n        <<jnz|jne>> otra"
+c: "do {\n    a += 5;\n    c--;\n} while (c != 0);"
+casos:
+- registros:
+    rcx: 1
+  espera:
+    registros:
+      rax: 5
+- registros:
+    rcx: 6
+  espera:
+    registros:
+      rax: 30
+pistas:
+- es: '`dec` ya deja ZF.'
+  en: '`dec` already leaves ZF.'
+explicacion:
+  es: Se vuelve mientras no sea 0. Ver [[condicion-e-indicadores]].
+  en: It goes back while it is not 0. See [[condicion-e-indicadores]].

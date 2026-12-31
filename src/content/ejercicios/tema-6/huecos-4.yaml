@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- traducir-for
+enunciado:
+  es: Completa la suma de 1 a `n` (en `rdi`).
+  en: Complete the sum from 1 to `n` (in `rdi`).
+codigo: "        xor eax, eax\n        mov ecx, <<1>>\notra:   cmp rcx, rdi\n        <<jg>> fin\n    \
+  \    add rax, <<rcx>>\n        <<inc rcx|add rcx, 1>>\n        jmp otra\nfin:"
+c: "suma = 0;\nfor (i = 1; i <= n; i++)\n    suma += i;"
+casos:
+- registros:
+    rdi: 5
+  espera:
+    registros:
+      rax: 15
+- registros:
+    rdi: 1
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: Inicio, condición, cuerpo y paso.
+  en: Start, condition, body and step.
+explicacion:
+  es: Se sale cuando `i > n`. Ver [[traducir-for]].
+  en: It leaves when `i > n`. See [[traducir-for]].

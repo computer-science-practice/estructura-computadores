@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- condicion-e-indicadores
+enunciado:
+  es: Con estos indicadores, ¿salta (1) o no (0)?
+  en: With these flags, does it jump (1) or not (0)?
+columnas:
+- ZF
+- SF
+- CF
+- OF
+- '`je`'
+- '`jl`'
+- '`jb`'
+- '`jg`'
+- '`ja`'
+filas:
+- - '0'
+  - '1'
+  - '1'
+  - '0'
+  - ?0
+  - ?1
+  - ?1
+  - ?0
+  - ?0
+- - '0'
+  - '1'
+  - '0'
+  - '1'
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+  - ?1
+- - '1'
+  - '0'
+  - '0'
+  - '0'
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+- - '0'
+  - '0'
+  - '1'
+  - '0'
+  - ?0
+  - ?0
+  - ?1
+  - ?1
+  - ?0
+casillas: bit
+titulos: true
+pistas:
+- es: '`jl`: SF y OF distintos. `jb`: CF.'
+  en: '`jl`: SF and OF different. `jb`: CF.'
+explicacion:
+  es: Los de signo miran SF y OF; los de sin signo, CF. Ver [[condicion-e-indicadores]].
+  en: The signed ones look at SF and OF; the unsigned ones, CF. See [[condicion-e-indicadores]].

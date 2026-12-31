@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- vueltas-de-un-bucle
+enunciado:
+  es: Un bucle exterior da 6 vueltas y uno interior, 4 por cada una. El cuerpo interior tiene 5 instrucciones,
+    contando su salto. ¿Cuántas instrucciones del cuerpo interior se ejecutan?
+  en: An outer loop goes round 6 times and an inner one, 4 times for each. The inner body has 5 instructions,
+    counting its jump. How many instructions of the inner body are executed?
+base: 10
+solucion: '120'
+pistas:
+- es: Vueltas por vueltas por instrucciones.
+  en: Iterations times iterations times instructions.
+explicacion:
+  es: 6 · 4 · 5 = 120. Ver [[vueltas-de-un-bucle]].
+  en: 6 · 4 · 5 = 120. See [[vueltas-de-un-bucle]].

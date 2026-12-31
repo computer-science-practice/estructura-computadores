@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- tabla-de-saltos
+- traducir-while
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\ntabla:  dq suma, dobla, resta, fin\nplan:   db 0, 1, 1, 2, 0, 3\nsection .text\n\
+      \        mov eax, 1\n        xor ecx, ecx\notra:   movzx edx, byte [plan + rcx]\n        inc ecx\n\
+      \        jmp [tabla + rdx*8]\nsuma:   add eax, 3\n        jmp otra\ndobla:  add eax, eax\n     \
+      \   jmp otra\nresta:  sub eax, 5\n        jmp otra\nfin:"
+    en: "section .data\ntabla:  dq suma, dobla, resta, fin\nplan:   db 0, 1, 1, 2, 0, 3\nsection .text\n\
+      \        mov eax, 1\n        xor ecx, ecx\notra:   movzx edx, byte [plan + rcx]\n        inc ecx\n\
+      \        jmp [tabla + rdx*8]\nsuma:   add eax, 3\n        jmp otra\ndobla:  add eax, eax\n     \
+      \   jmp otra\nresta:  sub eax, 5\n        jmp otra\nfin:"
+base: 10
+solucion: '14'
+pistas:
+- es: Cada byte de `plan` es una orden.
+  en: Each byte of `plan` is a command.
+explicacion:
+  es: 1 → 4 → 8 → 16 → 11 → 14. Así funciona por dentro un intérprete sencillo. Ver [[tabla-de-saltos]].
+  en: 1 → 4 → 8 → 16 → 11 → 14. That is how a simple interpreter works inside. See [[tabla-de-saltos]].

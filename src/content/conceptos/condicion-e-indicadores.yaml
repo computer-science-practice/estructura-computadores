@@ -1,0 +1,6 @@
+nombre: { es: "Qué mira cada salto", en: "What each jump looks at" }
+tipo: regla
+definicion:
+  es: "je, ZF = 1; jb, CF = 1; ja, CF = 0 y ZF = 0; jl, SF distinto de OF; jg, ZF = 0 y SF = OF."
+  en: "je, ZF = 1; jb, CF = 1; ja, CF = 0 and ZF = 0; jl, SF different from OF; jg, ZF = 0 and SF = OF."
+relacionados: [indicadores, acarreo-y-desbordamiento]

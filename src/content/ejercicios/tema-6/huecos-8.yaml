@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- con-signo-o-sin-signo
+enunciado:
+  es: '`a` y `b` son `unsigned long`. Completa.'
+  en: '`a` and `b` are `unsigned long`. Complete it.'
+codigo: "        xor ecx, ecx\n        cmp rax, rbx\n        <<jbe>> fin\n        mov ecx, 1\nfin:"
+c: "c = 0;\nif (a > b)\n    c = 1;"
+casos:
+- registros:
+    rax: 5
+    rbx: 3
+  espera:
+    registros:
+      rcx: 1
+- registros:
+    rax: 3
+    rbx: 3
+  espera:
+    registros:
+      rcx: 0
+- registros:
+    rax: -1
+    rbx: 3
+  espera:
+    registros:
+      rcx: 1
+pistas:
+- es: La contraria de "mayor", sin signo.
+  en: The opposite of "greater", unsigned.
+explicacion:
+  es: Con `jle`, un número muy grande parecería negativo. Ver [[con-signo-o-sin-signo]].
+  en: With `jle`, a very large number would look negative. See [[con-signo-o-sin-signo]].

@@ -1,0 +1,9 @@
+nombre: { es: "setcc", en: "setcc" }
+tipo: definicion
+definicion:
+  es: "Guarda en un registro de 8 bits un 1 si se cumple la condición y un 0 si no."
+  en: "It stores in an 8-bit register a 1 if the condition holds and a 0 if not."
+ejemplo:
+  es: "cmp rdi, rsi y setl al dan al = (a < b)."
+  en: "cmp rdi, rsi and setl al give al = (a < b)."
+relacionados: [copiar-con-condicion, ampliar-sin-signo]

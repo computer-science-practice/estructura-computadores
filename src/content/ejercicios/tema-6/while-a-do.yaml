@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- traducir-do-while
+enunciado:
+  es: Al pasar un `while` a la forma con la condición abajo, ¿qué hay que añadir?
+  en: When turning a `while` into the form with the condition at the bottom, what has to be added?
+opciones:
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: Con 0 vueltas haría una de más.
+    en: With 0 iterations it would do one too many.
+- texto:
+    es: La condición contraria al final
+    en: The opposite condition at the end
+  porque:
+    es: Abajo se pone tal cual.
+    en: At the bottom it is written as it is.
+- texto:
+    es: Una comprobación antes de entrar
+    en: A check before entering
+  correcta: true
+  porque:
+    es: El `while` puede dar 0 vueltas.
+    en: The `while` may go round 0 times.
+- texto:
+    es: Un salto más en cada vuelta
+    en: One more jump per iteration
+  porque:
+    es: 'Es al revés: se ahorra uno.'
+    en: 'It is the other way round: one is saved.'
+pistas:
+- es: Prueba con la condición falsa desde el principio.
+  en: Try with the condition false from the start.
+explicacion:
+  es: Ver [[traducir-do-while]].
+  en: See [[traducir-do-while]].

@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- traducir-do-while
+- vueltas-de-un-bucle
+enunciado:
+  es: Contando todas las que se ejecutan, ¿cuántas instrucciones son?
+  en: Counting every one that is executed, how many instructions are there?
+figura:
+  codigo:
+    es: "        xor eax, eax\n        mov ecx, 1000\notra:   add eax, ecx\n        sub ecx, 10\n    \
+      \    jnz otra"
+    en: "        xor eax, eax\n        mov ecx, 1000\notra:   add eax, ecx\n        sub ecx, 10\n    \
+      \    jnz otra"
+base: 10
+solucion: '302'
+pistas:
+- es: ¿Cuántas veces hay que restar 10 a 1000?
+  en: How many times must 10 be subtracted from 1000?
+explicacion:
+  es: 2 + 100 · 3 = 302. Con `while` y dos saltos por vuelta serían unas 400. Ver [[vueltas-de-un-bucle]].
+  en: 2 + 100 · 3 = 302. With a `while` and two jumps per iteration it would be about 400. See [[vueltas-de-un-bucle]].

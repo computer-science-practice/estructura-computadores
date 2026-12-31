@@ -1,0 +1,63 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-while
+enunciado:
+  es: Completa `rax` y SF después de cada instrucción ejecutada.
+  en: Complete `rax` and SF after each instruction executed.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- SF
+filas:
+- - 1. `mov rax, 13`
+  - '13'
+  - '0'
+- - 2. `mov rbx, 5`
+  - '13'
+  - '0'
+- - 3. `cmp rax, rbx`
+  - ?13
+  - ?0
+- - 4. `jl fin`
+  - ?13
+  - ?0
+- - 5. `sub rax, rbx`
+  - ?8
+  - ?0
+- - 6. `jmp otra`
+  - ?8
+  - ?0
+- - 7. `cmp rax, rbx`
+  - ?8
+  - ?0
+- - 8. `jl fin`
+  - ?8
+  - ?0
+- - 9. `sub rax, rbx`
+  - ?3
+  - ?0
+- - 10. `jmp otra`
+  - ?3
+  - ?0
+- - 11. `cmp rax, rbx`
+  - ?3
+  - ?1
+- - 12. `jl fin`
+  - ?3
+  - ?1
+- - 13. `neg rax`
+  - ?-3
+  - ?1
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: '`cmp` cambia SF, pero no `rax`.'
+  en: '`cmp` changes SF, but not `rax`.'
+explicacion:
+  es: '13, 8 y 3: al salir, 3 < 5 y SF = 1. Ver [[traducir-while]].'
+  en: '13, 8 and 3: on leaving, 3 < 5 and SF = 1. See [[traducir-while]].'

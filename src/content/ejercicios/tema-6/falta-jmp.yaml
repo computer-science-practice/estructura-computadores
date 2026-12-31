@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traducir-if-else
+enunciado:
+  es: En un `if` con `else` se olvida el `jmp fin` del primer bloque. ¿Qué pasa si la condición se cumple?
+  en: In an `if` with `else`, the `jmp fin` of the first block is forgotten. What happens if the condition
+    holds?
+opciones:
+- texto:
+    es: Solo se ejecuta el primero
+    en: Only the first one runs
+  porque:
+    es: Nada impide seguir.
+    en: Nothing stops it from going on.
+- texto:
+    es: El programa se queda en un bucle
+    en: The program gets stuck in a loop
+  porque:
+    es: No hay ningún salto hacia atrás.
+    en: There is no backward jump.
+- texto:
+    es: Solo se ejecuta el `else`
+    en: Only the `else` runs
+  porque:
+    es: Antes ha pasado por el primero.
+    en: It has been through the first one before.
+- texto:
+    es: Se ejecutan los dos bloques
+    en: Both blocks run
+  correcta: true
+  porque:
+    es: Al acabar el primero, sigue por el de debajo.
+    en: After the first one, it goes on to the one below.
+pistas:
+- es: Una etiqueta no detiene nada.
+  en: A label stops nothing.
+explicacion:
+  es: Ver [[traducir-if-else]].
+  en: See [[traducir-if-else]].

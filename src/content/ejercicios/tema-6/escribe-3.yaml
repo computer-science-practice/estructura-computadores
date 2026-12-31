@@ -1,0 +1,39 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- traducir-for
+enunciado:
+  es: Suma los números **pares** de 2 a `rdi` (que es par y mayor que 0) y déjalo en `rax`.
+  en: Add the **even** numbers from 2 to `rdi` (which is even and greater than 0) and leave it in `rax`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        xor eax, eax\notra:   add rax, rdi\n        sub rdi, 2\n        jnz otra\n"
+  en: "        xor eax, eax\notra:   add rax, rdi\n        sub rdi, 2\n        jnz otra\n"
+casos:
+- registros:
+    rdi: 2
+  espera:
+    registros:
+      rax: 2
+- registros:
+    rdi: 10
+  espera:
+    registros:
+      rax: 30
+- registros:
+    rdi: 100
+  espera:
+    registros:
+      rax: 2550
+pistas:
+- es: Puedes contar hacia abajo, de dos en dos.
+  en: You can count downwards, in twos.
+explicacion:
+  es: Contando hacia abajo, `sub` ya deja la condición. Ver [[traducir-do-while]].
+  en: Counting down, `sub` already leaves the condition. See [[traducir-do-while]].

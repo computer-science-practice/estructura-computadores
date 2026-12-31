@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- instruccion-loop
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov ecx, 6\n        xor eax, eax\notra:   add eax, 2\n        loop otra"
+    en: "        mov ecx, 6\n        xor eax, eax\notra:   add eax, 2\n        loop otra"
+base: 10
+solucion: '12'
+pistas:
+- es: ¿Cuántas vueltas da?
+  en: How many times does it go round?
+explicacion:
+  es: 'Seis vueltas de 2: 12. Ver [[instruccion-loop]].'
+  en: 'Six iterations of 2: 12. See [[instruccion-loop]].'

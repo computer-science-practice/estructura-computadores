@@ -1,0 +1,6 @@
+nombre: { es: "jmp: salto incondicional", en: "jmp: unconditional jump" }
+tipo: definicion
+definicion:
+  es: "Sigue la ejecución por la instrucción de una etiqueta, siempre."
+  en: "It carries on at the instruction of a label, always."
+relacionados: [saltos-condicionales]

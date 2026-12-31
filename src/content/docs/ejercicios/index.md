@@ -20,3 +20,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 3. [Registros, memoria y el primer programa](tema-3/) · [examen](tema-3/examen/)
 4. [Mover datos: los modos de direccionamiento](tema-4/) · [examen](tema-4/examen/)
 5. [Operaciones aritméticas y con bits](tema-5/) · [examen](tema-5/examen/)
+6. [Decisiones y bucles](tema-6/) · [examen](tema-6/examen/)

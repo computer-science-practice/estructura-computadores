@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- vueltas-de-un-bucle
+- traducir-while
+enunciado:
+  es: Contando todas las que se ejecutan, ¿cuántas instrucciones son?
+  en: Counting every one that is executed, how many instructions are there?
+figura:
+  codigo:
+    es: "        mov eax, 10\notra:   cmp eax, 4\n        jl  fin\n        sub eax, 4\n        jmp otra\n\
+      fin:"
+    en: "        mov eax, 10\notra:   cmp eax, 4\n        jl  fin\n        sub eax, 4\n        jmp otra\n\
+      fin:"
+base: 10
+solucion: '11'
+pistas:
+- es: La última vez solo se ejecutan el `cmp` y el `jl`.
+  en: The last time only `cmp` and `jl` run.
+explicacion:
+  es: 1 + 2 · 4 + 2 = 11. Ver [[vueltas-de-un-bucle]].
+  en: 1 + 2 · 4 + 2 = 11. See [[vueltas-de-un-bucle]].

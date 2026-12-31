@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- traducir-if-else
+- condiciones-compuestas
+enunciado:
+  es: Al empezar, `rax` = 1, `rbx` = 5, `rcx` = 7. ¿Qué número queda en `rcx` al final? En decimal, con
+    signo.
+  en: At the start, `rax` = 1, `rbx` = 5, `rcx` = 7. What number is left in `rcx` at the end? In decimal,
+    signed.
+figura:
+  codigo:
+    es: "        cmp rax, 5\n        je  ya\n        cmp rbx, 5\n        jne no\nya:     add rcx, 10\n\
+      \        jmp fin\nno:     sub rcx, 10\nfin:"
+    en: "        cmp rax, 5\n        je  ya\n        cmp rbx, 5\n        jne no\nya:     add rcx, 10\n\
+      \        jmp fin\nno:     sub rcx, 10\nfin:"
+base: 10
+solucion: '17'
+pistas:
+- es: ¿Qué condición compuesta es?
+  en: Which compound condition is it?
+explicacion:
+  es: 'Es un "o": basta con que uno valga 5. Se suma 10: 17. Ver [[condiciones-compuestas]].'
+  en: 'It is an "or": it is enough for one of them to be 5. 10 is added: 17. See [[condiciones-compuestas]].'

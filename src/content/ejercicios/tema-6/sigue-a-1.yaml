@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- traducir-for
+- vueltas-de-un-bucle
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        xor eax, eax\n        mov ecx, 1\nfuera:  mov edx, ecx\ndentro: add eax, edx\n      \
+      \  dec edx\n        jnz dentro\n        inc ecx\n        cmp ecx, 5\n        jle fuera"
+    en: "        xor eax, eax\n        mov ecx, 1\nfuera:  mov edx, ecx\ndentro: add eax, edx\n      \
+      \  dec edx\n        jnz dentro\n        inc ecx\n        cmp ecx, 5\n        jle fuera"
+base: 10
+solucion: '35'
+pistas:
+- es: El bucle interior suma de `ecx` a 1.
+  en: The inner loop adds from `ecx` down to 1.
+explicacion:
+  es: 1 + 3 + 6 + 10 + 15 = 35. Ver [[vueltas-de-un-bucle]].
+  en: 1 + 3 + 6 + 10 + 15 = 35. See [[vueltas-de-un-bucle]].

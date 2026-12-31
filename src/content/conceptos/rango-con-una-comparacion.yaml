@@ -1,0 +1,6 @@
+nombre: { es: "Un rango con una comparación", en: "A range with one comparison" }
+tipo: metodo
+definicion:
+  es: "x >= 0 && x < n es cmp x, n y jae fuera, sin signo: un negativo se lee como un número enorme."
+  en: "x >= 0 && x < n is cmp x, n and jae out, unsigned: a negative is read as a huge number."
+relacionados: [condiciones-compuestas, con-signo-o-sin-signo]

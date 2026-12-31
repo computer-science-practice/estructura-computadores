@@ -1,0 +1,6 @@
+nombre: { es: "Traducir un while", en: "Translating a while" }
+tipo: metodo
+definicion:
+  es: "La condición arriba, con un salto a la salida si no se cumple, y un jmp hacia ella al final del cuerpo."
+  en: "The condition at the top, with a jump to the exit if it does not hold, and a jmp to it at the end of the body."
+relacionados: [traducir-do-while, traducir-for]

@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- vueltas-de-un-bucle
+- traducir-while
+enunciado:
+  es: ¿Qué número queda en `ecx` al final? En decimal, con signo.
+  en: What number is left in `ecx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "        mov eax, 6\n        xor ecx, ecx\notra:   cmp eax, 1\n        je  fin\n        inc ecx\n\
+      \        test eax, 1\n        jz  par\n        lea eax, [rax + rax*2 + 1]\n        jmp otra\npar:\
+      \    shr eax, 1\n        jmp otra\nfin:"
+    en: "        mov eax, 6\n        xor ecx, ecx\notra:   cmp eax, 1\n        je  fin\n        inc ecx\n\
+      \        test eax, 1\n        jz  par\n        lea eax, [rax + rax*2 + 1]\n        jmp otra\npar:\
+      \    shr eax, 1\n        jmp otra\nfin:"
+base: 10
+solucion: '8'
+pistas:
+- es: Si es par, la mitad; si es impar, el triple más 1.
+  en: If even, half; if odd, triple plus 1.
+explicacion:
+  es: '6, 3, 10, 5, 16, 8, 4, 2, 1: 8 pasos. Ver [[traducir-while]].'
+  en: '6, 3, 10, 5, 16, 8, 4, 2, 1: 8 steps. See [[traducir-while]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- condiciones-compuestas
+enunciado:
+  es: '`if (a > 0 && b > 0) c++;`, con `a`, `b` y `c` en `eax`, `ebx` y `ecx`. ¿Qué traducción es correcta?
+    Se da con las instrucciones seguidas.'
+  en: '`if (a > 0 && b > 0) c++;`, with `a`, `b` and `c` in `eax`, `ebx` and `ecx`. Which translation
+    is correct? The instructions are given in a row.'
+opciones:
+- texto:
+    es: '`cmp eax, 0` · `jg si` · `cmp ebx, 0` · `jle fin` · `si: inc ecx`'
+    en: '`cmp eax, 0` · `jg si` · `cmp ebx, 0` · `jle fin` · `si: inc ecx`'
+  porque:
+    es: Eso es un "o".
+    en: That is an "or".
+- texto:
+    es: '`cmp eax, 0` · `jle fin` · `cmp ebx, 0` · `jle fin` · `inc ecx`'
+    en: '`cmp eax, 0` · `jle fin` · `cmp ebx, 0` · `jle fin` · `inc ecx`'
+  correcta: true
+  porque:
+    es: Se sale si falla una de las dos.
+    en: Leave if either of them fails.
+- texto:
+    es: '`cmp eax, 0` · `jl fin` · `cmp ebx, 0` · `jl fin` · `inc ecx`'
+    en: '`cmp eax, 0` · `jl fin` · `cmp ebx, 0` · `jl fin` · `inc ecx`'
+  porque:
+    es: Con un 0 entraría, y no debe.
+    en: With a 0 it would enter, and it should not.
+- texto:
+    es: '`cmp eax, ebx` · `jle fin` · `cmp ebx, 0` · `inc ecx`'
+    en: '`cmp eax, ebx` · `jle fin` · `cmp ebx, 0` · `inc ecx`'
+  porque:
+    es: Eso compara `a` con `b`.
+    en: That compares `a` with `b`.
+pistas:
+- es: Busca la que se va con cualquiera de las dos falsa.
+  en: Look for the one that leaves if either is false.
+explicacion:
+  es: Con un "y", las dos condiciones van invertidas y al mismo sitio. Ver [[condiciones-compuestas]].
+  en: With an "and", both conditions are reversed and go to the same place. See [[condiciones-compuestas]].

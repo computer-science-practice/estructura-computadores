@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- con-signo-o-sin-signo
+enunciado:
+  es: Un programa comprueba `if (indice < n)` con `jl`, y `indice` llega de fuera como `unsigned`. Alguien
+    envía 0xFFFFFFFF. ¿Qué pasa?
+  en: A program checks `if (index < n)` with `jl`, and `index` comes from outside as `unsigned`. Someone
+    sends 0xFFFFFFFF. What happens?
+opciones:
+- texto:
+    es: El programa falla en el `cmp`
+    en: The program crashes at the `cmp`
+  porque:
+    es: Comparar nunca falla.
+    en: Comparing never crashes.
+- texto:
+    es: Pasa la comprobación como −1
+    en: It passes the check as −1
+  correcta: true
+  porque:
+    es: Y lee antes del principio del vector.
+    en: And it reads before the start of the array.
+- texto:
+    es: Se lee el elemento 0
+    en: Element 0 is read
+  porque:
+    es: Se lee `v[−1]`.
+    en: '`v[−1]` is read.'
+- texto:
+    es: 'No la pasa: es un número enorme'
+    en: 'It does not pass: it is a huge number'
+  porque:
+    es: Lo sería con `jb`.
+    en: It would be with `jb`.
+pistas:
+- es: ¿Cómo lee `jl` ese número?
+  en: How does `jl` read that number?
+explicacion:
+  es: Es un fallo de seguridad clásico. Ver [[con-signo-o-sin-signo]].
+  en: It is a classic security flaw. See [[con-signo-o-sin-signo]].

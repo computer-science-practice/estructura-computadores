@@ -1,0 +1,50 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- tabla-de-saltos
+enunciado:
+  es: Completa el `switch`. La tecla, ya convertida a número, está en `rax`.
+  en: Complete the `switch`. The key, already converted to a number, is in `rax`.
+codigo: "section .data\ntabla:  dq arriba, abajo, giro\nsection .text\n        cmp rax, <<3>>\n      \
+  \  <<jae>> fin\n        jmp [tabla + rax*<<8>>]\narriba: dec ebx\n        jmp <<fin>>\nabajo:  inc ebx\n\
+  \        jmp fin\ngiro:   neg ebx\nfin:"
+c: 'switch (tecla) {
+
+  case 0: y--; break;
+
+  case 1: y++; break;
+
+  case 2: y = -y;
+
+  }'
+casos:
+- registros:
+    rax: 0
+    rbx: 5
+  espera:
+    registros:
+      ebx: 4
+- registros:
+    rax: 1
+    rbx: 5
+  espera:
+    registros:
+      ebx: 6
+- registros:
+    rax: 2
+    rbx: 5
+  espera:
+    registros:
+      ebx: -5
+- registros:
+    rax: 3
+    rbx: 5
+  espera:
+    registros:
+      ebx: 5
+pistas:
+- es: Cada dirección ocupa 8 bytes.
+  en: Each address takes 8 bytes.
+explicacion:
+  es: 'Tres casos: 0, 1 y 2. Ver [[tabla-de-saltos]].'
+  en: 'Three cases: 0, 1 and 2. See [[tabla-de-saltos]].'

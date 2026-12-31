@@ -1,0 +1,39 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- traducir-if
+enunciado:
+  es: Si `rax` es negativo, ponlo a 0.
+  en: If `rax` is negative, set it to 0.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: "        cmp rax, 0\n        jge fin\n        xor eax, eax\nfin:\n"
+  en: "        cmp rax, 0\n        jge fin\n        xor eax, eax\nfin:\n"
+casos:
+- registros:
+    rax: -8
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rax: 0
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rax: 25
+  espera:
+    registros:
+      rax: 25
+pistas:
+- es: Salta por encima si es 0 o más.
+  en: Jump over if it is 0 or more.
+explicacion:
+  es: Es `if (a < 0) a = 0;`. Ver [[traducir-if]].
+  en: It is `if (a < 0) a = 0;`. See [[traducir-if]].

@@ -1,0 +1,9 @@
+nombre: { es: "Saltos condicionales", en: "Conditional jumps" }
+tipo: definicion
+definicion:
+  es: "Saltan si se cumple una condición. Tras cmp a, b: je, jne; con signo jl, jle, jg, jge; sin signo jb, jbe, ja, jae."
+  en: "They jump if a condition holds. After cmp a, b: je, jne; signed jl, jle, jg, jge; unsigned jb, jbe, ja, jae."
+relacionados: [con-signo-o-sin-signo, condicion-e-indicadores]
+errores:
+  - es: "Leer la condición con los operandos al revés."
+    en: "Reading the condition with the operands swapped."
