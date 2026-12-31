@@ -10,10 +10,12 @@ export default defineSubject({
 		{ label: { es: 'La memoria', en: 'Memory' }, topics: [17, 18, 19, 20] },
 		{ label: { es: 'Entrada y salida', en: 'Input and output' }, topics: [21, 22, 23] },
 	],
+	figures: '@computer-science-practice/toolkit/figures/redes/figure.js',
 	digital: true,
 	name: { es: 'Estructura de Computadores', en: 'Computer Organisation' },
 	starlight: {
 		customCss: [
+			'@computer-science-practice/toolkit/styles/figures.css',
 			'./src/styles/estructura-computadores.css',
 		],
 	},
