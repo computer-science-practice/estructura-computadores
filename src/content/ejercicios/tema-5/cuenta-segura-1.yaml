@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- producto-completo
+- fallos-al-dividir
+enunciado:
+  es: Sin signo, `mul rbx` y después `div rcx`. ¿Cuándo falla seguro?
+  en: Unsigned, `mul rbx` and then `div rcx`. When does it surely crash?
+opciones:
+- texto:
+    es: Si `rdx` ≥ `rcx` tras `mul`
+    en: If `rdx` ≥ `rcx` after `mul`
+  correcta: true
+  porque:
+    es: El cociente tendría más de 64 bits.
+    en: The quotient would have more than 64 bits.
+- texto:
+    es: Si `rdx` no es 0 tras `mul`
+    en: If `rdx` is not 0 after `mul`
+  porque:
+    es: Puede ser mayor que 0 y caber el cociente.
+    en: It can be above 0 and the quotient still fit.
+- texto:
+    es: Si CF = 1 tras `mul`
+    en: If CF = 1 after `mul`
+  porque:
+    es: Solo dice que `rdx` no es 0.
+    en: It only says that `rdx` is not 0.
+- texto:
+    es: Si `rax` < `rcx` tras `mul`
+    en: If `rax` < `rcx` after `mul`
+  porque:
+    es: Lo que decide es la parte alta.
+    en: What decides is the high part.
+pistas:
+- es: El cociente es, más o menos, `rdx` · 2⁶⁴ / `rcx`.
+  en: The quotient is, roughly, `rdx` · 2⁶⁴ / `rcx`.
+explicacion:
+  es: Con `rdx` < `rcx`, el cociente es menor que 2⁶⁴ y cabe. Ver [[fallos-al-dividir]].
+  en: With `rdx` < `rcx`, the quotient is below 2⁶⁴ and fits. See [[fallos-al-dividir]].

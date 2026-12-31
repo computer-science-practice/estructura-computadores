@@ -1,0 +1,56 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: Cambia el campo de los bits 4 a 7 de `al` por el valor de `cl` (de 0 a 15), sin tocar los otros
+    cuatro bits.
+  en: Change the field in bits 4 to 7 of `al` to the value of `cl` (from 0 to 15), without touching the
+    other four bits.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'and al, 0x0F
+
+    shl cl, 4
+
+    or al, cl
+
+    '
+  en: 'and al, 0x0F
+
+    shl cl, 4
+
+    or al, cl
+
+    '
+casos:
+- registros:
+    rax: 90
+    rcx: 3
+  espera:
+    registros:
+      al: 58
+- registros:
+    rax: 255
+    rcx: 0
+  espera:
+    registros:
+      al: 15
+- registros:
+    rax: 7
+    rcx: 15
+  espera:
+    registros:
+      al: 247
+pistas:
+- es: Borra el hueco, desplaza y junta.
+  en: Clear the gap, shift and join.
+explicacion:
+  es: Sin borrar antes, `or` mezclaría el valor viejo con el nuevo. Ver [[empaquetar-campos]].
+  en: Without clearing first, `or` would mix the old value with the new one. See [[empaquetar-campos]].

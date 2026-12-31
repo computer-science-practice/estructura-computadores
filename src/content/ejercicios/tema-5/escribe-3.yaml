@@ -1,0 +1,38 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- mascaras
+enunciado:
+  es: Cambia el bit 0 de `al` (de 0 a 1 o de 1 a 0) y deja los demás igual.
+  en: Flip bit 0 of `al` (from 0 to 1 or from 1 to 0) and leave the rest the same.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'xor al, 1
+
+    '
+  en: 'xor al, 1
+
+    '
+casos:
+- registros:
+    rax: 64
+  espera:
+    registros:
+      al: 65
+- registros:
+    rax: 123
+  espera:
+    registros:
+      al: 122
+pistas:
+- es: Una de las tres operaciones cambia bits.
+  en: One of the three operations flips bits.
+explicacion:
+  es: '`xor` con 1 cambia el bit. Ver [[mascaras]].'
+  en: '`xor` with 1 flips the bit. See [[mascaras]].'

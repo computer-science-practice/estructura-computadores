@@ -1,0 +1,9 @@
+nombre: { es: "Indicadores: ZF, SF, CF y OF", en: "Flags: ZF, SF, CF and OF" }
+tipo: definicion
+definicion:
+  es: "Bits que dicen cómo ha salido la última cuenta: cero, negativo, no cabe sin signo y no cabe con signo."
+  en: "Bits that tell how the last calculation went: zero, negative, does not fit unsigned and does not fit signed."
+relacionados: [acarreo-y-desbordamiento, mirar-un-bit]
+errores:
+  - es: "Creer que mov o lea los cambian."
+    en: "Thinking that mov or lea change them."

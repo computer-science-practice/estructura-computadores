@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- poner-a-cero-con-xor
+enunciado:
+  es: ¿Qué deja `xor eax, eax` en `rax`?
+  en: What does `xor eax, eax` leave in `rax`?
+opciones:
+- texto:
+    es: Lo mismo que tenía
+    en: The same as it had
+  porque:
+    es: Eso lo haría `or eax, eax`.
+    en: '`or eax, eax` would do that.'
+- texto:
+    es: 1 en todos los bits
+    en: 1 in every bit
+  porque:
+    es: Un bit con él mismo da 0.
+    en: A bit with itself gives 0.
+- texto:
+    es: 0 solo en la mitad baja
+    en: 0 only in the low half
+  porque:
+    es: Escribir en 32 bits borra los altos.
+    en: Writing 32 bits clears the high ones.
+- texto:
+    es: '0'
+    en: '0'
+  correcta: true
+  porque:
+    es: Todos los bits de `eax` a 0, y los altos también.
+    en: All the bits of `eax` at 0, and the high ones too.
+pistas:
+- es: 1 xor 1 = 0 y 0 xor 0 = 0.
+  en: 1 xor 1 = 0 and 0 xor 0 = 0.
+explicacion:
+  es: Ver [[poner-a-cero-con-xor]].
+  en: See [[poner-a-cero-con-xor]].

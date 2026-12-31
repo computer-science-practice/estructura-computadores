@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- mascaras
+enunciado:
+  es: El bit 5 de `al` dice si el sonido está encendido. Completa para encenderlo.
+  en: Bit 5 of `al` says whether the sound is on. Complete it to switch it on.
+codigo: <<or>> al, <<0x20|32|100000b|00100000b>>
+casos:
+- registros:
+    rax: 65
+  espera:
+    registros:
+      al: 97
+- registros:
+    rax: 127
+  espera:
+    registros:
+      al: 127
+pistas:
+- es: El bit 5 vale 2⁵.
+  en: Bit 5 is worth 2⁵.
+explicacion:
+  es: '`or` pone a 1 los bits de la máscara. Ver [[mascaras]].'
+  en: '`or` sets the bits of the mask to 1. See [[mascaras]].'

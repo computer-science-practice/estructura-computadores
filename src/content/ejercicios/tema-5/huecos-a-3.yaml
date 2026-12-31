@@ -1,0 +1,41 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- empaquetar-campos
+- mascaras
+enunciado:
+  es: Completa el intercambio de los bits pares e impares de `al`.
+  en: Complete the swap of the even and odd bits of `al`.
+codigo: 'mov cl, al
+
+  and al, <<0x55|01010101b|85>>
+
+  and cl, <<0xAA|10101010b|170>>
+
+  shl al, <<1>>
+
+  shr cl, <<1>>
+
+  <<or>> al, cl'
+casos:
+- registros:
+    rax: 1
+  espera:
+    registros:
+      al: 2
+- registros:
+    rax: 198
+  espera:
+    registros:
+      al: 201
+- registros:
+    rax: 127
+  espera:
+    registros:
+      al: 191
+pistas:
+- es: Sepáralos con dos máscaras.
+  en: Split them with two masks.
+explicacion:
+  es: Los pares suben y los impares bajan. Ver [[empaquetar-campos]].
+  en: The even ones go up and the odd ones go down. See [[empaquetar-campos]].

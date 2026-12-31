@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- dividir
+- fallos-al-dividir
+enunciado:
+  es: Se quiere dividir 100 entre 7, pero se olvida poner `edx` a 0 y vale 1. ¿Qué queda en `eax` tras
+    `div ecx` (32 bits)?
+  en: We want to divide 100 by 7, but forget to set `edx` to 0 and it is 1. What is left in `eax` after
+    `div ecx` (32 bits)?
+base: 10
+solucion: '613566770'
+pistas:
+- es: Se divide `edx:eax` = 2³² + 100.
+  en: '`edx:eax` = 2³² + 100 is divided.'
+explicacion:
+  es: (4294967296 + 100) ÷ 7 = 613566770. No falla, pero el resultado no tiene sentido. Ver [[fallos-al-dividir]].
+  en: (4294967296 + 100) ÷ 7 = 613566770. It does not crash, but the result makes no sense. See [[fallos-al-dividir]].

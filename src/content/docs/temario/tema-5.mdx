@@ -1,0 +1,252 @@
+---
+title: 'Tema 5. Operaciones aritméticas y con bits'
+description: 'Cuentas en x86-64: indicadores, acarreo y desbordamiento, multiplicar y dividir, máscaras, desplazamientos y rotaciones.'
+sidebar:
+  label: '5. Operaciones aritméticas y con bits'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Sumar, restar, multiplicar, dividir y trabajar bit a bit. Además del resultado, casi todas estas instrucciones dejan **señales** que dicen cómo ha salido la cuenta, y que en el tema siguiente servirán para decidir.
+
+## Los indicadores
+
+<Explica concepto="indicadores">
+
+
+El procesador tiene un registro especial, `rflags`, con bits sueltos llamados **indicadores**. Los que más se usan:
+
+| Indicador | Vale 1 cuando el resultado… |
+|---|---|
+| **ZF** (cero) | es 0 |
+| **SF** (signo) | tiene a 1 el bit más alto: es negativo |
+| **CF** (acarreo) | no cabe **sin signo** |
+| **OF** (desbordamiento) | no cabe **con signo** |
+
+`add`, `sub`, `neg` y las operaciones de bits los cambian. `mov`, `lea`, `movzx`, `movsx` y `xchg`, **no**.
+
+
+</Explica>
+
+<Explica concepto="acarreo-y-desbordamiento">
+
+
+El procesador suma igual los números con y sin signo. Lo que cambia es cuándo está mal el resultado, y por eso hay dos indicadores. Con 8 bits:
+
+| Suma | Resultado | Sin signo | Con signo | CF | OF |
+|---|---|---|---|---|---|
+| 200 + 100 | 0x2C = 44 | mal: no cabe 300 | −56 + 100 = 44, bien | 1 | 0 |
+| 100 + 50 | 0x96 | 150, bien | −106, mal: no cabe 150 | 0 | 1 |
+
+- **CF** se mira si los datos son **sin signo**.
+- **OF** se mira si los datos son **con signo**. Solo puede pasar al sumar dos del mismo signo, si sale del otro.
+
+En una resta, CF = 1 quiere decir que el primero era **menor** que el segundo, sin signo: se ha pedido "una que me llevo".
+
+
+</Explica>
+
+<Explica concepto="inc-y-dec-no-cambian-cf">
+
+
+`inc` y `dec` cambian ZF, SF y OF, pero **dejan CF como estaba**. Si hace falta el acarreo, hay que usar `add x, 1`.
+
+
+</Explica>
+
+## Sumar y restar más
+
+<Explica concepto="cambiar-de-signo">
+
+
+**`neg a`** hace `a = −a`: cambia todos los bits y suma 1. **`not a`** solo cambia los bits, y no toca los indicadores.
+
+Si el número es el más negativo que cabe, su opuesto no existe: `neg` lo deja igual y pone OF a 1.
+
+
+</Explica>
+
+<Explica concepto="sumar-con-acarreo">
+
+
+Para sumar números que no caben en un registro, se suman por partes, como en papel: primero la parte baja y después la alta **con lo que se lleva**. **`adc a, b`** hace `a + b + CF`, y **`sbb a, b`**, `a − b − CF`.
+
+```asm
+add rax, rcx       ; parte baja: deja el acarreo en CF
+adc rdx, rbx       ; parte alta, más el acarreo
+```
+
+Así `rdx:rax` es un número de 128 bits. Entre las dos no puede haber nada que cambie CF.
+
+
+</Explica>
+
+## Multiplicar y dividir
+
+<Explica concepto="multiplicar-con-imul">
+
+
+Lo habitual es **`imul`** con dos o tres operandos:
+
+```asm
+imul rax, rbx          ; rax = rax * rbx
+imul rax, rbx, 40      ; rax = rbx * 40
+```
+
+El resultado se guarda en un registro del mismo tamaño. Si no cabe, se pierde la parte alta y quedan CF y OF a 1.
+
+
+</Explica>
+
+<Explica concepto="producto-completo">
+
+
+El producto de dos números de 64 bits puede ocupar 128. Con **un** operando, el otro es `rax` y el resultado va a **`rdx:rax`**, la parte alta en `rdx`:
+
+- **`mul rbx`**: sin signo.
+- **`imul rbx`**: con signo.
+
+Con 32 bits, el resultado va a `edx:eax`. Hay que recordar que `rdx` se pierde.
+
+
+</Explica>
+
+<Explica concepto="dividir">
+
+
+**`div`** (sin signo) e **`idiv`** (con signo) dividen `rdx:rax` entre el operando:
+
+- El **cociente** queda en `rax`.
+- El **resto**, en `rdx`.
+
+Antes hay que preparar `rdx`, que es la parte alta de lo que se divide:
+
+```asm
+mov rax, -17
+cqo                    ; copia el signo de rax en todo rdx
+mov rcx, 5
+idiv rcx               ; rax = -3, rdx = -2
+```
+
+Sin signo, en lugar de `cqo` se pone `rdx` a 0. Con 32 bits es `edx:eax` y `cdq`.
+
+
+</Explica>
+
+<Explica concepto="signo-del-resto">
+
+
+`idiv` redondea el cociente **hacia el cero**, y el resto tiene el signo del **dividendo**. Es lo mismo que hacen `/` y `%` en C: −17 / 5 es −3 y −17 % 5 es −2.
+
+
+</Explica>
+
+<Explica concepto="fallos-al-dividir">
+
+
+Una división puede hacer que el programa falle en dos casos:
+
+- El **divisor es 0**.
+- El **cociente no cabe** en el registro. Pasa sobre todo cuando se olvida preparar `rdx` y tiene restos de otra cuenta.
+
+
+</Explica>
+
+## Operaciones bit a bit
+
+<Explica concepto="mascaras">
+
+
+`and`, `or` y `xor` trabajan con cada pareja de bits. El segundo operando hace de **máscara**: dice qué bits se tocan.
+
+| Para… | Se usa | Porque |
+|---|---|---|
+| **borrar** bits | `and` con 0 en ellos | x y 0 = 0; x y 1 = x |
+| **poner a 1** | `or` con 1 en ellos | x o 1 = 1; x o 0 = x |
+| **cambiar** | `xor` con 1 en ellos | x xor 1 cambia x |
+
+**Ejemplo.** En un byte, `and al, 0x0F` deja solo los cuatro bits bajos y `or al, 0x80` pone a 1 el más alto.
+
+Las tres dejan CF y OF a 0.
+
+
+</Explica>
+
+<Explica concepto="poner-a-cero-con-xor">
+
+
+**`xor eax, eax`** deja `rax` a 0: un número con él mismo da 0 en todos los bits. Ocupa menos que `mov eax, 0`, y es la forma habitual. Un detalle: cambia los indicadores.
+
+
+</Explica>
+
+<Explica concepto="mirar-un-bit">
+
+
+**`test a, b`** hace el `and` y tira el resultado: solo deja los indicadores. Sirve para mirar un bit sin estropear el dato: si está a 0, ZF = 1.
+
+```asm
+test al, 0x08          ; ¿está a 1 el bit 3?
+test rax, rax          ; ¿es 0? ¿es negativo?
+```
+
+
+</Explica>
+
+## Desplazar y rotar
+
+<Explica concepto="desplazamientos">
+
+
+Mueven los bits a un lado. La cantidad es un número o el registro **`cl`**:
+
+| Instrucción | Mueve hacia | Entran por el hueco |
+|---|---|---|
+| `shl a, n` | la izquierda | ceros |
+| `shr a, n` | la derecha | ceros |
+| `sar a, n` | la derecha | copias del bit de signo |
+
+El último bit que sale queda en CF.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-desplazando">
+
+
+Desplazar *n* a la izquierda **multiplica por 2ⁿ**. A la derecha, **divide entre 2ⁿ**: `shr` si es sin signo y `sar` si es con signo.
+
+Ojo con los negativos: `sar` redondea **hacia abajo** y la división de C, hacia el cero. −7 desplazado 1 con `sar` da −4; −7 / 2 en C da −3.
+
+
+</Explica>
+
+<Explica concepto="rotaciones">
+
+
+**`rol`** y **`ror`** mueven los bits en círculo: los que salen por un lado entran por el otro, y no se pierde ninguno.
+
+**Ejemplo.** Con `al` = 0x81, `rol al, 1` deja 0x03 y `shl al, 1` deja 0x02.
+
+
+</Explica>
+
+<Explica concepto="empaquetar-campos">
+
+
+En un registro caben varios datos pequeños. Para **sacar** uno: desplazar hasta que quede abajo y quitar el resto con una máscara. Para **meterlo**: borrar su sitio, desplazar el dato y juntar con `or`.
+
+**Ejemplo.** Un color de 16 bits guarda el rojo en los bits 11 a 15, el verde en 5 a 10 y el azul en 0 a 4. El verde se saca así:
+
+```asm
+shr eax, 5             ; el verde queda abajo
+and eax, 0x3F          ; seis bits
+```
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 5](../../ejercicios/tema-5/) calculas indicadores, usas máscaras y escribes las cuentas de un programa.

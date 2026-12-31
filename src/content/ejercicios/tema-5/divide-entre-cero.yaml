@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fallos-al-dividir
+enunciado:
+  es: ¿Qué pasa al ejecutar `div rcx` con `rcx` = 0?
+  en: What happens when `div rcx` runs with `rcx` = 0?
+opciones:
+- texto:
+    es: No pasa nada y CF = 1
+    en: Nothing happens and CF = 1
+  porque:
+    es: '`div` no avisa con indicadores.'
+    en: '`div` does not warn with flags.'
+- texto:
+    es: '`rax` queda a 0'
+    en: '`rax` becomes 0'
+  porque:
+    es: No se escribe ningún resultado.
+    en: No result is written.
+- texto:
+    es: '`rax` queda con el mayor número posible'
+    en: '`rax` becomes the largest possible number'
+  porque:
+    es: Con enteros no existe el infinito.
+    en: There is no infinity with integers.
+- texto:
+    es: El programa falla
+    en: The program crashes
+  correcta: true
+  porque:
+    es: El procesador no puede dar un resultado y avisa al sistema.
+    en: The processor cannot give a result and warns the system.
+pistas:
+- es: ¿Cuánto es 5 entre 0?
+  en: How much is 5 over 0?
+explicacion:
+  es: Ver [[fallos-al-dividir]].
+  en: See [[fallos-al-dividir]].

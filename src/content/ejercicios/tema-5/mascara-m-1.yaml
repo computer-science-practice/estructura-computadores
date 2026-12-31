@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mascaras
+enunciado:
+  es: ¿Qué máscara, en hexadecimal con 2 cifras, borra con `and` solo los bits 2 y 6 de un byte?
+  en: Which mask, in hexadecimal with 2 digits, clears with `and` only bits 2 and 6 of a byte?
+base: 16
+solucion: BB
+cifras: 2
+pistas:
+- es: Ceros en esos dos bits y unos en los demás.
+  en: Zeros in those two bits and ones in the rest.
+explicacion:
+  es: 10111011 = 0xBB. Ver [[mascaras]].
+  en: 10111011 = 0xBB. See [[mascaras]].

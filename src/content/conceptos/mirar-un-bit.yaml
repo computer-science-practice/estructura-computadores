@@ -1,0 +1,9 @@
+nombre: { es: "Mirar un bit con test", en: "Looking at a bit with test" }
+tipo: metodo
+definicion:
+  es: "test a, b hace el and sin guardar el resultado: solo cambia los indicadores. Si el bit está a 0, ZF = 1."
+  en: "test a, b does the and without storing the result: it only changes the flags. If the bit is 0, ZF = 1."
+relacionados: [indicadores, mascaras]
+errores:
+  - es: "Leer ZF al revés: ZF = 1 es que el bit está a 0."
+    en: "Reading ZF the wrong way round: ZF = 1 means the bit is 0."

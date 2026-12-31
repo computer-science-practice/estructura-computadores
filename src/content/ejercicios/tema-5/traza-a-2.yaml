@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sumar-con-acarreo
+enunciado:
+  es: Completa `ax`, en hexadecimal, y CF después de cada instrucción. Las dos primeras filas ya están.
+  en: Complete `ax`, in hexadecimal, and CF after each instruction. The first two rows are given.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`ax`'
+- CF
+filas:
+- - 1. `mov al, 0xF0`
+  - '0xF0'
+  - '0'
+- - 2. `mov ah, 0x12`
+  - '0x12F0'
+  - '0'
+- - 3. `add al, 0x25`
+  - ?0x1215
+  - ?1
+- - 4. `adc ah, 0`
+  - ?0x1315
+  - ?0
+- - 5. `sub al, 0x20`
+  - ?0x13F5
+  - ?1
+- - 6. `sbb ah, 0`
+  - ?0x12F5
+  - ?0
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: '`ah:al` hace de número de 16 bits.'
+  en: '`ah:al` acts as a 16-bit number.'
+explicacion:
+  es: 0x12F0 + 0x25 = 0x1315, y menos 0x20, 0x12F5. Ver [[sumar-con-acarreo]].
+  en: 0x12F0 + 0x25 = 0x1315, and minus 0x20, 0x12F5. See [[sumar-con-acarreo]].

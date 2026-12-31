@@ -1,0 +1,6 @@
+nombre: { es: "Rotaciones: rol y ror", en: "Rotates: rol and ror" }
+tipo: definicion
+definicion:
+  es: "Mueven los bits en círculo: los que salen por un lado entran por el otro."
+  en: "They move the bits in a circle: those that leave on one side enter on the other."
+relacionados: [desplazamientos]

@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- multiplicar-con-imul
+- multiplicar-desplazando
+enunciado:
+  es: Completa `r = (a * b) / 4`, con números sin signo y `a` en `rdi`, `b` en `rsi`.
+  en: Complete `r = (a * b) / 4`, with unsigned numbers and `a` in `rdi`, `b` in `rsi`.
+codigo: 'mov rax, <<rdi>>
+
+  <<imul>> rax, <<rsi>>
+
+  <<shr>> rax, <<2>>'
+c: r = (a * b) / 4;
+casos:
+- registros:
+    rdi: 6
+    rsi: 7
+  espera:
+    registros:
+      rax: 10
+- registros:
+    rdi: 100
+    rsi: 9
+  espera:
+    registros:
+      rax: 225
+pistas:
+- es: 4 = 2².
+  en: 4 = 2².
+explicacion:
+  es: Sin signo se divide con `shr`. Ver [[multiplicar-desplazando]].
+  en: Unsigned division is done with `shr`. See [[multiplicar-desplazando]].

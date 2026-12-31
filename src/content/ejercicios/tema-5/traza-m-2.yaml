@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- dividir
+- signo-del-resto
+enunciado:
+  es: Completa los registros después de cada instrucción, en decimal. `rdx` empieza a 0.
+  en: Complete the registers after each instruction, in decimal. `rdx` starts at 0.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rdx`'
+filas:
+- - 1. `mov rax, 1000`
+  - ?1000
+  - ?0
+- - 2. `xor edx, edx`
+  - ?1000
+  - ?0
+- - 3. `mov rcx, 60`
+  - ?1000
+  - ?0
+- - 4. `div rcx`
+  - ?16
+  - ?40
+- - 5. `xchg rax, rdx`
+  - ?40
+  - ?16
+- - 6. `add rax, rdx`
+  - ?56
+  - ?16
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: 1000 segundos son 16 minutos y pico.
+  en: 1000 seconds is 16 minutes and a bit.
+explicacion:
+  es: Cociente 16 y resto 40. Ver [[dividir]].
+  en: Quotient 16 and remainder 40. See [[dividir]].

@@ -1,0 +1,6 @@
+nombre: { es: "Desplazamientos: shl, shr y sar", en: "Shifts: shl, shr and sar" }
+tipo: definicion
+definicion:
+  es: "Mueven los bits: shl a la izquierda y shr a la derecha, con ceros; sar a la derecha, repitiendo el signo. La cantidad es un número o cl."
+  en: "They move the bits: shl to the left and shr to the right, with zeros; sar to the right, repeating the sign. The amount is a number or cl."
+relacionados: [multiplicar-desplazando, rotaciones]

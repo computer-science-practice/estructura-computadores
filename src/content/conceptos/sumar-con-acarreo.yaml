@@ -1,0 +1,9 @@
+nombre: { es: "Sumar y restar con acarreo", en: "Adding and subtracting with carry" }
+tipo: metodo
+definicion:
+  es: "adc suma también CF y sbb lo resta: así se hacen cuentas de 128 bits o más, por partes, empezando por la baja."
+  en: "adc also adds CF and sbb subtracts it: this is how calculations of 128 bits or more are done, in parts, starting with the low one."
+relacionados: [acarreo-y-desbordamiento]
+errores:
+  - es: "Poner entre add y adc una instrucción que cambie CF."
+    en: "Putting an instruction that changes CF between add and adc."

@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: 'El color está en `eax`: rojo en los bits 11 a 15. Completa para dejar solo el rojo.'
+  en: 'The colour is in `eax`: red in bits 11 to 15. Complete it to leave only the red.'
+codigo: '<<shr>> eax, <<11>>
+
+  and eax, <<0x1F|31|11111b>>'
+c: r = (color >> 11) & 0x1F;
+casos:
+- registros:
+    rax: 63519
+  espera:
+    registros:
+      eax: 31
+- registros:
+    rax: 23210
+  espera:
+    registros:
+      eax: 11
+pistas:
+- es: Cinco bits a 1 son…
+  en: Five bits set to 1 are…
+explicacion:
+  es: Bajar el campo y quitar lo que quede encima. Ver [[empaquetar-campos]].
+  en: Bring the field down and remove what is left above. See [[empaquetar-campos]].

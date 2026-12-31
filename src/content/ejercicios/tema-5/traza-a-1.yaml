@@ -1,0 +1,69 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- acarreo-y-desbordamiento
+- inc-y-dec-no-cambian-cf
+enunciado:
+  es: Completa `al`, en hexadecimal, y los indicadores después de cada instrucción.
+  en: Complete `al`, in hexadecimal, and the flags after each instruction.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`al`'
+- ZF
+- SF
+- CF
+- OF
+filas:
+- - 1. `mov al, 0x7F`
+  - '0x7F'
+  - '0'
+  - '0'
+  - '0'
+  - '0'
+- - 2. `inc al`
+  - ?0x80
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+- - 3. `add al, 0x80`
+  - ?0x0
+  - ?1
+  - ?0
+  - ?1
+  - ?1
+- - 4. `dec al`
+  - ?0xFF
+  - ?0
+  - ?1
+  - ?1
+  - ?0
+- - 5. `neg al`
+  - ?0x1
+  - ?0
+  - ?0
+  - ?1
+  - ?0
+- - 6. `sub al, 2`
+  - ?0xFF
+  - ?0
+  - ?1
+  - ?1
+  - ?0
+casillas:
+- texto
+- valor
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: '`inc` y `dec` no tocan CF, pero sí OF.'
+  en: '`inc` and `dec` do not touch CF, but they do change OF.'
+- es: '`neg` pone CF a 1 si el número no era 0.'
+  en: '`neg` sets CF to 1 if the number was not 0.'
+explicacion:
+  es: '`neg al` es 0 − `al`, y sus indicadores son los de esa resta. Ver [[acarreo-y-desbordamiento]].'
+  en: '`neg al` is 0 − `al`, and its flags are those of that subtraction. See [[acarreo-y-desbordamiento]].'

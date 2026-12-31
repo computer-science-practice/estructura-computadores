@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- indicadores
+enunciado:
+  es: ¿Cuál de estas instrucciones **no** cambia los indicadores?
+  en: Which of these instructions does **not** change the flags?
+opciones:
+- texto:
+    es: '`sub rax, 0`'
+    en: '`sub rax, 0`'
+  porque:
+    es: Los deja según el resultado, aunque no cambie el número.
+    en: It sets them from the result, even if the number does not change.
+- texto:
+    es: '`xor rax, rax`'
+    en: '`xor rax, rax`'
+  porque:
+    es: Pone ZF a 1 y los demás a 0.
+    en: It sets ZF to 1 and the others to 0.
+- texto:
+    es: '`mov rax, 0`'
+    en: '`mov rax, 0`'
+  correcta: true
+  porque:
+    es: Mover no es hacer una cuenta.
+    en: Moving is not doing a calculation.
+- texto:
+    es: '`and rax, rbx`'
+    en: '`and rax, rbx`'
+  porque:
+    es: Deja ZF y SF según el resultado.
+    en: It sets ZF and SF from the result.
+pistas:
+- es: ¿Cuál no calcula nada?
+  en: Which one calculates nothing?
+explicacion:
+  es: Ver [[indicadores]].
+  en: See [[indicadores]].

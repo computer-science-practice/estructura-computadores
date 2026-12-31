@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- desplazamientos
+enunciado:
+  es: Completa para poner a 1 el bit número `n` (en `ecx`) de `eax`.
+  en: Complete it to set bit number `n` (in `ecx`) of `eax` to 1.
+codigo: 'mov edx, <<1>>
+
+  shl edx, <<cl>>
+
+  <<or>> eax, edx'
+c: a = a | (1 << n);
+casos:
+- registros:
+    rax: 0
+    rcx: 4
+  espera:
+    registros:
+      eax: 16
+- registros:
+    rax: 129
+    rcx: 1
+  espera:
+    registros:
+      eax: 131
+- registros:
+    rax: 7
+    rcx: 2
+  espera:
+    registros:
+      eax: 7
+pistas:
+- es: La cantidad variable va en un registro de 8 bits.
+  en: The variable amount goes in an 8-bit register.
+explicacion:
+  es: Los desplazamientos solo admiten un número o `cl`. Ver [[desplazamientos]].
+  en: Shifts only accept a number or `cl`. See [[desplazamientos]].

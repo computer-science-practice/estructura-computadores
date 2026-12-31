@@ -1,0 +1,9 @@
+nombre: { es: "Máscaras de bits", en: "Bit masks" }
+tipo: metodo
+definicion:
+  es: "and borra los bits que tienen 0 en la máscara; or pone a 1 los que tienen 1, y xor los cambia."
+  en: "and clears the bits that have 0 in the mask; or sets to 1 those that have 1, and xor flips them."
+ejemplo:
+  es: "and al, 0x0F deja los cuatro bits bajos."
+  en: "and al, 0x0F keeps the low four bits."
+relacionados: [mirar-un-bit, empaquetar-campos]

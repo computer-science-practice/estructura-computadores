@@ -1,0 +1,61 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- signo-del-resto
+- dividir
+enunciado:
+  es: 'Calcula la media de `a` y `b`, dos `long` con signo en `rdi` y `rsi`, como en C: `(a + b) / 2`.
+    Déjala en `rax`.'
+  en: 'Work out the average of `a` and `b`, two signed `long` in `rdi` and `rsi`, as in C: `(a + b) /
+    2`. Leave it in `rax`.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'lea rax, [rdi + rsi]
+
+    cqo
+
+    mov ecx, 2
+
+    idiv rcx
+
+    '
+  en: 'lea rax, [rdi + rsi]
+
+    cqo
+
+    mov ecx, 2
+
+    idiv rcx
+
+    '
+casos:
+- registros:
+    rdi: 10
+    rsi: 20
+  espera:
+    registros:
+      rax: 15
+- registros:
+    rdi: -3
+    rsi: -4
+  espera:
+    registros:
+      rax: -3
+- registros:
+    rdi: 7
+    rsi: 8
+  espera:
+    registros:
+      rax: 7
+pistas:
+- es: Con `sar`, −7 daría −4 y no −3.
+  en: With `sar`, −7 would give −4 and not −3.
+explicacion:
+  es: C redondea hacia el cero, como `idiv`. Ver [[signo-del-resto]].
+  en: C rounds towards zero, like `idiv`. See [[signo-del-resto]].

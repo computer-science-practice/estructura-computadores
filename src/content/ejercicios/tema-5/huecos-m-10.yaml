@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- rotaciones
+enunciado:
+  es: Completa para intercambiar los dos bytes de `ax` en una instrucción.
+  en: Complete it to swap the two bytes of `ax` in one instruction.
+codigo: <<rol|ror>> ax, <<8>>
+casos:
+- registros:
+    rax: 4660
+  espera:
+    registros:
+      ax: 13330
+- registros:
+    rax: 254
+  espera:
+    registros:
+      ax: 65024
+pistas:
+- es: Sin perder ningún bit.
+  en: Without losing any bit.
+explicacion:
+  es: Con 8 de 16 da igual el lado. Ver [[rotaciones]].
+  en: With 8 out of 16 the side does not matter. See [[rotaciones]].

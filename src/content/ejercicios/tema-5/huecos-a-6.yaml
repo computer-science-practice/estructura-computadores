@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- sumar-con-acarreo
+- desplazamientos
+enunciado:
+  es: Completa el desplazamiento de `rdx:rax` (128 bits) un lugar a la izquierda.
+  en: Complete the shift of `rdx:rax` (128 bits) one place to the left.
+codigo: '<<add>> rax, <<rax>>
+
+  <<adc>> rdx, <<rdx>>'
+casos:
+- registros:
+    rax: -1
+    rdx: 1
+  espera:
+    registros:
+      rax: -2
+      rdx: 3
+- registros:
+    rax: 5
+    rdx: 7
+  espera:
+    registros:
+      rax: 10
+      rdx: 14
+pistas:
+- es: Desplazar uno es sumar el número consigo mismo.
+  en: Shifting by one is adding the number to itself.
+explicacion:
+  es: El bit que sale de `rax` entra en `rdx` por el acarreo. Ver [[sumar-con-acarreo]].
+  en: The bit that leaves `rax` enters `rdx` through the carry. See [[sumar-con-acarreo]].

@@ -1,0 +1,79 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- mascaras
+enunciado:
+  es: 'En `ax` hay cuatro cifras hexadecimales. Deja en `eax` su **suma**: con 0x1234, 10.'
+  en: '`ax` holds four hexadecimal digits. Leave their **sum** in `eax`: with 0x1234, 10.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'movzx eax, ax
+
+    mov ecx, eax
+
+    and eax, 0x0F0F       ; dos cifras, separadas
+
+    shr ecx, 4
+
+    and ecx, 0x0F0F       ; las otras dos
+
+    add eax, ecx          ; una suma en cada byte
+
+    mov ecx, eax
+
+    shr ecx, 8
+
+    and eax, 0xFF
+
+    add eax, ecx
+
+    '
+  en: 'movzx eax, ax
+
+    mov ecx, eax
+
+    and eax, 0x0F0F       ; two digits, spaced out
+
+    shr ecx, 4
+
+    and ecx, 0x0F0F       ; the other two
+
+    add eax, ecx          ; one sum in each byte
+
+    mov ecx, eax
+
+    shr ecx, 8
+
+    and eax, 0xFF
+
+    add eax, ecx
+
+    '
+casos:
+- registros:
+    rax: 4660
+  espera:
+    registros:
+      eax: 10
+- registros:
+    rax: 65535
+  espera:
+    registros:
+      eax: 60
+- registros:
+    rax: 36864
+  espera:
+    registros:
+      eax: 9
+pistas:
+- es: Saca cada cifra con un desplazamiento y `and … 0xF`.
+  en: Extract each digit with a shift and `and … 0xF`.
+explicacion:
+  es: Con dos cifras a la vez se ahorran instrucciones, pero de una en una también vale. Ver [[empaquetar-campos]].
+  en: Handling two digits at a time saves instructions, but one by one also works. See [[empaquetar-campos]].

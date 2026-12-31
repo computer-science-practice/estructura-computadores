@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- poner-a-cero-con-xor
+enunciado:
+  es: Entre un `add` y un `adc` hace falta poner `rbx` a 0. ¿Cómo?
+  en: Between an `add` and an `adc`, `rbx` has to be set to 0. How?
+opciones:
+- texto:
+    es: '`mov ebx, 0`'
+    en: '`mov ebx, 0`'
+  correcta: true
+  porque:
+    es: '`mov` no toca CF.'
+    en: '`mov` does not touch CF.'
+- texto:
+    es: '`xor ebx, ebx`'
+    en: '`xor ebx, ebx`'
+  porque:
+    es: Pone CF a 0 y se pierde el acarreo.
+    en: It sets CF to 0 and the carry is lost.
+- texto:
+    es: '`and ebx, 0`'
+    en: '`and ebx, 0`'
+  porque:
+    es: Las operaciones de bits dejan CF a 0.
+    en: Bit operations leave CF at 0.
+- texto:
+    es: '`sub ebx, ebx`'
+    en: '`sub ebx, ebx`'
+  porque:
+    es: También cambia CF.
+    en: It also changes CF.
+pistas:
+- es: ¿Qué indicador necesita `adc`?
+  en: Which flag does `adc` need?
+explicacion:
+  es: Ver [[sumar-con-acarreo]].
+  en: See [[sumar-con-acarreo]].

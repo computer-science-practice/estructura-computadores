@@ -1,0 +1,40 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- dividir
+enunciado:
+  es: Completa el paso de segundos (`rax`) a minutos (`rax`) y segundos sueltos (`rdx`).
+  en: Complete the conversion of seconds (`rax`) to minutes (`rax`) and leftover seconds (`rdx`).
+codigo: '<<xor>> edx, edx
+
+  mov <<ecx>>, <<60>>
+
+  <<div>> rcx'
+c: 'min = t / 60;
+
+  seg = t % 60;'
+casos:
+- registros:
+    rax: 135
+  espera:
+    registros:
+      rax: 2
+      rdx: 15
+- registros:
+    rax: 59
+  espera:
+    registros:
+      rax: 0
+      rdx: 59
+- registros:
+    rax: 3600
+  espera:
+    registros:
+      rax: 60
+      rdx: 0
+pistas:
+- es: Un solo `div` da los dos resultados.
+  en: A single `div` gives both results.
+explicacion:
+  es: Cociente y resto salen a la vez. Ver [[dividir]].
+  en: Quotient and remainder come out together. See [[dividir]].

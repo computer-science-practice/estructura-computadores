@@ -1,0 +1,72 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: 'Una fecha está en `ax`: año desde 2000 en los 7 bits altos, mes en los 4 siguientes y día en los
+    5 bajos. Deja el año completo (por ejemplo, 2026) en `ecx`, el mes en `edx` y el día en `ebx`.'
+  en: 'A date is in `ax`: year since 2000 in the high 7 bits, month in the next 4 and day in the low 5.
+    Leave the full year (for example, 2026) in `ecx`, the month in `edx` and the day in `ebx`.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'movzx ecx, ax
+
+    mov edx, ecx
+
+    mov ebx, ecx
+
+    shr ecx, 9
+
+    add ecx, 2000
+
+    shr edx, 5
+
+    and edx, 15
+
+    and ebx, 31
+
+    '
+  en: 'movzx ecx, ax
+
+    mov edx, ecx
+
+    mov ebx, ecx
+
+    shr ecx, 9
+
+    add ecx, 2000
+
+    shr edx, 5
+
+    and edx, 15
+
+    and ebx, 31
+
+    '
+casos:
+- registros:
+    rax: 13673
+  espera:
+    registros:
+      ecx: 2026
+      edx: 11
+      ebx: 9
+- registros:
+    rax: 51103
+  espera:
+    registros:
+      ecx: 2099
+      edx: 12
+      ebx: 31
+pistas:
+- es: Haz tres copias y saca un campo de cada una.
+  en: Make three copies and extract one field from each.
+explicacion:
+  es: El de arriba no necesita máscara, y el de abajo no necesita desplazarse. Ver [[empaquetar-campos]].
+  en: The top one needs no mask, and the bottom one needs no shift. See [[empaquetar-campos]].

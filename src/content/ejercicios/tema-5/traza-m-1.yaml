@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- indicadores
+- inc-y-dec-no-cambian-cf
+enunciado:
+  es: 'Completa los indicadores después de cada instrucción. Los de la primera fila ya están: eran los
+    de antes.'
+  en: 'Complete the flags after each instruction. Those in the first row are given: they are the earlier
+    ones.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- ZF
+- SF
+- CF
+filas:
+- - 1. `mov al, 250`
+  - '0'
+  - '0'
+  - '0'
+- - 2. `add al, 10`
+  - ?0
+  - ?0
+  - ?1
+- - 3. `inc al`
+  - ?0
+  - ?0
+  - ?1
+- - 4. `sub al, 5`
+  - ?1
+  - ?0
+  - ?0
+- - 5. `and al, al`
+  - ?1
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Calcula `al` en cada paso.
+  en: Work out `al` at each step.
+explicacion:
+  es: '`al`: 4 (con acarreo), 5, 0 y 0. `mov` e `inc` no tocan CF. Ver [[indicadores]].'
+  en: '`al`: 4 (with carry), 5, 0 and 0. `mov` and `inc` do not touch CF. See [[indicadores]].'

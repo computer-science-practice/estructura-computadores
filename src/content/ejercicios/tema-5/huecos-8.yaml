@@ -1,0 +1,14 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- mirar-un-bit
+enunciado:
+  es: Completa para saber si `rax` es 0 sin cambiarlo.
+  en: Complete it to know whether `rax` is 0 without changing it.
+codigo: <<test>> rax, <<rax>>
+pistas:
+- es: Hace el `and` y tira el resultado.
+  en: It does the `and` and throws the result away.
+explicacion:
+  es: 'Un número `and` él mismo es él mismo: ZF = 1 solo si es 0. Ver [[mirar-un-bit]].'
+  en: 'A number `and` itself is itself: ZF = 1 only if it is 0. See [[mirar-un-bit]].'

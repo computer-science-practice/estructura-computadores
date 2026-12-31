@@ -1,0 +1,6 @@
+nombre: { es: "Poner a cero con xor", en: "Setting to zero with xor" }
+tipo: metodo
+definicion:
+  es: "xor eax, eax deja rax a 0. Es la forma habitual, y cambia los indicadores."
+  en: "xor eax, eax leaves rax at 0. It is the usual way, and it changes the flags."
+relacionados: [mascaras, escribir-en-32-bits]

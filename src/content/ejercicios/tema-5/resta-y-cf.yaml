@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- acarreo-y-desbordamiento
+enunciado:
+  es: Después de `sub rax, rbx`, CF = 1. ¿Qué se sabe?
+  en: After `sub rax, rbx`, CF = 1. What do we know?
+opciones:
+- texto:
+    es: '`rax` era menor que `rbx`, sin signo'
+    en: '`rax` was lower than `rbx`, unsigned'
+  correcta: true
+  porque:
+    es: Ha hecho falta pedir una que me llevo.
+    en: A borrow was needed.
+- texto:
+    es: '`rax` era menor que `rbx`, con signo'
+    en: '`rax` was lower than `rbx`, signed'
+  porque:
+    es: Para eso hacen falta SF y OF.
+    en: That needs SF and OF.
+- texto:
+    es: '`rax` y `rbx` eran iguales'
+    en: '`rax` and `rbx` were equal'
+  porque:
+    es: Eso es ZF = 1.
+    en: That is ZF = 1.
+- texto:
+    es: El resultado es negativo
+    en: The result is negative
+  porque:
+    es: Eso es SF = 1.
+    en: That is SF = 1.
+pistas:
+- es: Piensa en 3 − 5 con números sin signo.
+  en: Think of 3 − 5 with unsigned numbers.
+explicacion:
+  es: Ver [[acarreo-y-desbordamiento]].
+  en: See [[acarreo-y-desbordamiento]].

@@ -1,0 +1,39 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- sumar-con-acarreo
+enunciado:
+  es: '`a` y `b` son números de 128 bits, con la parte baja primero. Haz `a = a + b`.'
+  en: '`a` and `b` are 128-bit numbers, with the low part first. Do `a = a + b`.'
+inicio:
+  es: "section .data\na: dq -1, 0\nb: dq 1, 5\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\na: dq -1, 0\nb: dq 1, 5\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\na: dq -1, 0\nb: dq 1, 5\nsection .text\n        mov rax, [b]\n        add [a], rax\n\
+    \        mov rax, [b + 8]\n        adc [a + 8], rax\n"
+  en: "section .data\na: dq -1, 0\nb: dq 1, 5\nsection .text\n        mov rax, [b]\n        add [a], rax\n\
+    \        mov rax, [b + 8]\n        adc [a + 8], rax\n"
+casos:
+- espera:
+    datos:
+      a:
+      - 0
+      - 6
+- datos:
+    a:
+    - 3
+    - 4
+    b:
+    - 5
+    - 6
+  espera:
+    datos:
+      a:
+      - 8
+      - 10
+pistas:
+- es: '`mov` entre `add` y `adc` no estorba.'
+  en: '`mov` between `add` and `adc` does no harm.'
+explicacion:
+  es: '`mov` no cambia CF. Ver [[sumar-con-acarreo]].'
+  en: '`mov` does not change CF. See [[sumar-con-acarreo]].'

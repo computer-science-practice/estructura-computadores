@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acarreo-y-desbordamiento
+enunciado:
+  es: En 8 bits, 100 − (−100) da SF = 1. ¿Es 100 menor que −100?
+  en: In 8 bits, 100 − (−100) gives SF = 1. Is 100 less than −100?
+opciones:
+- texto:
+    es: 'Sí: SF = 1 significa que el primero es menor'
+    en: 'Yes: SF = 1 means that the first is lower'
+  porque:
+    es: Solo si no hay desbordamiento.
+    en: Only if there is no overflow.
+- texto:
+    es: 'No: CF = 0 lo descarta'
+    en: 'No: CF = 0 rules it out'
+  porque:
+    es: CF aquí vale 1, y habla de números sin signo.
+    en: CF is 1 here, and it is about unsigned numbers.
+- texto:
+    es: No se puede saber
+    en: It cannot be known
+  porque:
+    es: SF y OF juntos lo dicen.
+    en: SF and OF together tell.
+- texto:
+    es: 'No: OF = 1 dice que el signo está equivocado'
+    en: 'No: OF = 1 says that the sign is wrong'
+  correcta: true
+  porque:
+    es: '200 no cabe: por eso sale negativo.'
+    en: '200 does not fit: that is why it comes out negative.'
+pistas:
+- es: Mira también OF.
+  en: Look at OF as well.
+explicacion:
+  es: Es menor, con signo, cuando SF y OF son **distintos**. Ver [[acarreo-y-desbordamiento]].
+  en: It is lower, as signed, when SF and OF are **different**. See [[acarreo-y-desbordamiento]].

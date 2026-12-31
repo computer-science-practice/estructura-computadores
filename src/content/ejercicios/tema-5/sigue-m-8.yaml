@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- multiplicar-con-imul
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nf: dd 3\nc: dd 5\nsection .text\n        imul eax, [f], 16\n        add eax, [c]\n\
+      \        imul eax, eax, 4"
+    en: "section .data\nf: dd 3\nc: dd 5\nsection .text\n        imul eax, [f], 16\n        add eax, [c]\n\
+      \        imul eax, eax, 4"
+base: 10
+solucion: '212'
+pistas:
+- es: La forma de tres operandos también lee de memoria.
+  en: The three-operand form also reads from memory.
+explicacion:
+  es: '(3 · 16 + 5) · 4 = 212: son los bytes hasta la fila 3, columna 5 de un tablero de `int` de 16 columnas.
+    Ver [[multiplicar-con-imul]].'
+  en: '(3 · 16 + 5) · 4 = 212: the bytes to row 3, column 5 of a board of `int` with 16 columns. See [[multiplicar-con-imul]].'

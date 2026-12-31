@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- mascaras
+enunciado:
+  es: '`al` = 1100 1100 en binario. ¿Qué deja `xor al, 1111 0000b`? En binario, con 8 cifras.'
+  en: '`al` = 1100 1100 in binary. What does `xor al, 1111 0000b` leave? In binary, with 8 digits.'
+base: 2
+solucion: 0011 1100
+cifras: 8
+pistas:
+- es: Bit a bit, uno debajo de otro.
+  en: Bit by bit, one below the other.
+explicacion:
+  es: Con esa máscara cambian los cuatro bits altos. Ver [[mascaras]].
+  en: With that mask the high four bits are flipped. See [[mascaras]].

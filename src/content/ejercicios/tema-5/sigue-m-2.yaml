@@ -1,0 +1,27 @@
+tipo: numero
+dificultad: media
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov eax, 0x7B3F
+
+      shr eax, 5
+
+      and eax, 0x3F'
+    en: 'mov eax, 0x7B3F
+
+      shr eax, 5
+
+      and eax, 0x3F'
+base: 10
+solucion: '25'
+pistas:
+- es: Pásalo a binario.
+  en: Convert it to binary.
+explicacion:
+  es: '0x7B3F = 01111 011001 11111: el campo del medio vale 25. Ver [[empaquetar-campos]].'
+  en: '0x7B3F = 01111 011001 11111: the middle field is 25. See [[empaquetar-campos]].'

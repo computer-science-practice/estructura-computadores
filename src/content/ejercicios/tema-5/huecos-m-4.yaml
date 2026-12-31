@@ -1,0 +1,30 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- producto-completo
+enunciado:
+  es: Completa el producto **sin signo** de `rax` y `rbx` con sus 128 bits.
+  en: Complete the **unsigned** product of `rax` and `rbx` with all its 128 bits.
+codigo: "section .bss\nbajo: resq 1\nalto: resq 1\nsection .text\n        <<mul>> <<rbx>>\n        mov\
+  \ [bajo], <<rax>>\n        mov [alto], <<rdx>>"
+casos:
+- registros:
+    rax: -1
+    rbx: 2
+  espera:
+    datos:
+      bajo: -2
+      alto: 1
+- registros:
+    rax: 6
+    rbx: 7
+  espera:
+    datos:
+      bajo: 42
+      alto: 0
+pistas:
+- es: 'Un solo operando: el otro es `rax`.'
+  en: 'A single operand: the other is `rax`.'
+explicacion:
+  es: La parte alta queda en `rdx`. Ver [[producto-completo]].
+  en: The high part is left in `rdx`. See [[producto-completo]].

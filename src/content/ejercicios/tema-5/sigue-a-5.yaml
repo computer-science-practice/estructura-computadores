@@ -1,0 +1,47 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- rotaciones
+- mascaras
+enunciado:
+  es: ¿Qué queda en `eax` al final? En hexadecimal, con 8 cifras.
+  en: What is left in `eax` at the end? In hexadecimal, with 8 digits.
+figura:
+  codigo:
+    es: 'mov eax, 0x12345678
+
+      rol eax, 8
+
+      mov ecx, eax
+
+      and ecx, 0x00FF00FF
+
+      ror eax, 16
+
+      and eax, 0xFF00FF00
+
+      or eax, ecx'
+    en: 'mov eax, 0x12345678
+
+      rol eax, 8
+
+      mov ecx, eax
+
+      and ecx, 0x00FF00FF
+
+      ror eax, 16
+
+      and eax, 0xFF00FF00
+
+      or eax, ecx'
+base: 16
+solucion: '78563412'
+cifras: 8
+pistas:
+- es: 'Sigue los bytes: cada uno son dos cifras.'
+  en: 'Follow the bytes: each one is two digits.'
+- es: Tras el `rol` queda 0x34567812.
+  en: After `rol`, 0x34567812 is left.
+explicacion:
+  es: 'Queda 0x78563412: los cuatro bytes, en orden contrario. Ver [[rotaciones]].'
+  en: '0x78563412 is left: the four bytes, in reverse order. See [[rotaciones]].'

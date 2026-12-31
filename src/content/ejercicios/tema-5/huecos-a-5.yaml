@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- mascaras
+enunciado:
+  es: Completa para que `rax` quede redondeado **hacia arriba** al múltiplo de 8.
+  en: Complete it so that `rax` is rounded **up** to the multiple of 8.
+codigo: '<<add>> rax, <<7>>
+
+  and rax, <<-8|0xFFFFFFFFFFFFFFF8>>'
+c: a = (a + 7) & -8;
+casos:
+- registros:
+    rax: 1
+  espera:
+    registros:
+      rax: 8
+- registros:
+    rax: 8
+  espera:
+    registros:
+      rax: 8
+- registros:
+    rax: 61
+  espera:
+    registros:
+      rax: 64
+pistas:
+- es: Pásate y después redondea hacia abajo.
+  en: Go over and then round down.
+explicacion:
+  es: Se usa para colocar los datos en direcciones múltiplas de 8. Ver [[mascaras]].
+  en: It is used to place data at addresses that are multiples of 8. See [[mascaras]].

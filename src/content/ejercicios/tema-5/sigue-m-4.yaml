@@ -1,0 +1,27 @@
+tipo: numero
+dificultad: media
+conceptos:
+- producto-completo
+enunciado:
+  es: ¿Qué número queda en `edx` al final? En decimal, con signo.
+  en: What number is left in `edx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov eax, 0x80000000
+
+      mov ecx, 6
+
+      mul ecx'
+    en: 'mov eax, 0x80000000
+
+      mov ecx, 6
+
+      mul ecx'
+base: 10
+solucion: '3'
+pistas:
+- es: El resultado ocupa 64 bits, repartidos en `edx:eax`.
+  en: The result takes 64 bits, split into `edx:eax`.
+explicacion:
+  es: '2³¹ · 6 = 3 · 2³²: la parte alta es 3 y la baja, 0. Ver [[producto-completo]].'
+  en: '2³¹ · 6 = 3 · 2³²: the high part is 3 and the low one, 0. See [[producto-completo]].'

@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- multiplicar-con-imul
+enunciado:
+  es: Completa `a = b * 25;`.
+  en: Complete `a = b * 25;`.
+codigo: <<imul>> rax, <<rbx>>, <<25>>
+c: a = b * 25;
+casos:
+- registros:
+    rbx: 4
+  espera:
+    registros:
+      rax: 100
+- registros:
+    rbx: -3
+  espera:
+    registros:
+      rax: -75
+pistas:
+- es: La forma de tres operandos.
+  en: The three-operand form.
+explicacion:
+  es: Destino, origen y constante. Ver [[multiplicar-con-imul]].
+  en: Destination, source and constant. See [[multiplicar-con-imul]].

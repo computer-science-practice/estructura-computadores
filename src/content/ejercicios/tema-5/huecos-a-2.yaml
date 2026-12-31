@@ -1,0 +1,55 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- multiplicar-desplazando
+- desplazamientos
+enunciado:
+  es: Completa `a = a / 16` **con signo**, redondeando hacia el cero como C.
+  en: Complete `a = a / 16` as **signed**, rounding towards zero like C.
+codigo:
+  es: 'mov rcx, rax
+
+    <<sar>> rcx, <<63>>      ; -1 si es negativo
+
+    and rcx, <<15>>
+
+    add rax, rcx
+
+    <<sar>> rax, <<4>>'
+  en: 'mov rcx, rax
+
+    <<sar>> rcx, <<63>>      ; -1 if negative
+
+    and rcx, <<15>>
+
+    add rax, rcx
+
+    <<sar>> rax, <<4>>'
+c: a = a / 16;
+casos:
+- registros:
+    rax: 100
+  espera:
+    registros:
+      rax: 6
+- registros:
+    rax: -100
+  espera:
+    registros:
+      rax: -6
+- registros:
+    rax: -16
+  espera:
+    registros:
+      rax: -1
+- registros:
+    rax: -1
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: A los negativos se les suma 15 antes.
+  en: 15 is added to negatives first.
+explicacion:
+  es: Es lo que escriben los compiladores en lugar de `idiv`. Ver [[multiplicar-desplazando]].
+  en: It is what compilers write instead of `idiv`. See [[multiplicar-desplazando]].

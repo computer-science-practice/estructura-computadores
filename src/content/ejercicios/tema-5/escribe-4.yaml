@@ -1,0 +1,55 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- dividir
+enunciado:
+  es: Deja en `rax` el **resto** de dividir `rax` entre 10 (sin signo).
+  en: Leave in `rax` the **remainder** of dividing `rax` by 10 (unsigned).
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'xor edx, edx
+
+    mov ecx, 10
+
+    div rcx
+
+    mov rax, rdx
+
+    '
+  en: 'xor edx, edx
+
+    mov ecx, 10
+
+    div rcx
+
+    mov rax, rdx
+
+    '
+casos:
+- registros:
+    rax: 1234
+  espera:
+    registros:
+      rax: 4
+- registros:
+    rax: 50
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rax: 7
+  espera:
+    registros:
+      rax: 7
+pistas:
+- es: El divisor tiene que estar en un registro.
+  en: The divisor has to be in a register.
+explicacion:
+  es: '`div` no admite un número: hace falta un registro. El resto sale en `rdx`. Ver [[dividir]].'
+  en: '`div` does not accept a number: a register is needed. The remainder comes out in `rdx`. See [[dividir]].'

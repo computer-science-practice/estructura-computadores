@@ -1,0 +1,12 @@
+nombre: { es: "Acarreo (CF) y desbordamiento (OF)", en: "Carry (CF) and overflow (OF)" }
+tipo: regla
+definicion:
+  es: "CF avisa de que el resultado no cabe sin signo; OF, de que no cabe con signo. En una resta, CF = 1 si el primero es menor sin signo."
+  en: "CF warns that the result does not fit as unsigned; OF, that it does not fit as signed. In a subtraction, CF = 1 if the first is lower as unsigned."
+ejemplo:
+  es: "En 8 bits, 200 + 100 pone CF y 100 + 50 pone OF."
+  en: "In 8 bits, 200 + 100 sets CF and 100 + 50 sets OF."
+relacionados: [indicadores, sumar-con-acarreo]
+errores:
+  - es: "Mirar OF con datos sin signo."
+    en: "Looking at OF with unsigned data."

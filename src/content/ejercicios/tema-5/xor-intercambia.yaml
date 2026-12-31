@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mascaras
+enunciado:
+  es: '`xor rax, rbx`, `xor rbx, rax`, `xor rax, rbx`. ¿Qué hacen las tres seguidas?'
+  en: '`xor rax, rbx`, `xor rbx, rax`, `xor rax, rbx`. What do all three do in a row?'
+opciones:
+- texto:
+    es: Los intercambian
+    en: They swap them
+  correcta: true
+  porque:
+    es: a^b, después b^(a^b) = a y (a^b)^a = b.
+    en: a^b, then b^(a^b) = a and (a^b)^a = b.
+- texto:
+    es: Copian `rax` en `rbx`
+    en: They copy `rax` into `rbx`
+  porque:
+    es: '`rbx` queda con `rax`, pero `rax` también cambia.'
+    en: '`rbx` ends up with `rax`, but `rax` changes too.'
+- texto:
+    es: Dejan todo como estaba
+    en: They leave everything as it was
+  porque:
+    es: Harían falta dos iguales seguidas.
+    en: It would take two identical ones in a row.
+- texto:
+    es: Dejan los dos a 0
+    en: They leave both at 0
+  porque:
+    es: Eso pasaría con el mismo registro.
+    en: That would happen with the same register.
+pistas:
+- es: Repetir un `xor` con el mismo número lo deshace.
+  en: Repeating an `xor` with the same number undoes it.
+explicacion:
+  es: Ver [[mascaras]].
+  en: See [[mascaras]].

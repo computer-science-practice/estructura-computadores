@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- multiplicar-desplazando
+enunciado:
+  es: 'Completa sin multiplicar ni dividir: `a = a * 32` y `c = c / 8`, los dos sin signo.'
+  en: 'Complete it without multiplying or dividing: `a = a * 32` and `c = c / 8`, both unsigned.'
+codigo: '<<shl>> rax, <<5>>
+
+  <<shr>> rcx, <<3>>'
+c: 'a = a * 32;
+
+  c = c / 8;'
+casos:
+- registros:
+    rax: 3
+    rcx: 100
+  espera:
+    registros:
+      rax: 96
+      rcx: 12
+- registros:
+    rax: 10
+    rcx: 7
+  espera:
+    registros:
+      rax: 320
+      rcx: 0
+pistas:
+- es: 32 = 2⁵ y 8 = 2³.
+  en: 32 = 2⁵ and 8 = 2³.
+explicacion:
+  es: Izquierda multiplica y derecha divide. Ver [[multiplicar-desplazando]].
+  en: Left multiplies and right divides. See [[multiplicar-desplazando]].

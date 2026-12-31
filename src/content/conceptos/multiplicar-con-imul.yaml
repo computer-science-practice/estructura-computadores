@@ -1,0 +1,6 @@
+nombre: { es: "imul con dos o tres operandos", en: "imul with two or three operands" }
+tipo: definicion
+definicion:
+  es: "imul a, b hace a = a · b; imul a, b, n hace a = b · n. Si no cabe, quedan CF y OF a 1."
+  en: "imul a, b does a = a · b; imul a, b, n does a = b · n. If it does not fit, CF and OF become 1."
+relacionados: [producto-completo, multiplicar-desplazando]

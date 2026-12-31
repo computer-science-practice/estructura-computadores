@@ -1,0 +1,6 @@
+nombre: { es: "Varios datos en un registro", en: "Several pieces of data in one register" }
+tipo: metodo
+definicion:
+  es: "Para sacar un campo, desplazar y quitar el resto con and. Para meterlo, borrar su sitio, desplazar y juntar con or."
+  en: "To extract a field, shift and remove the rest with and. To insert it, clear its place, shift and join with or."
+relacionados: [mascaras, desplazamientos]

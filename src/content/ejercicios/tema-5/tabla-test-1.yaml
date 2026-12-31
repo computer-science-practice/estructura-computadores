@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mirar-un-bit
+enunciado:
+  es: '`al` = 0x9A. Completa ZF después de cada `test`.'
+  en: '`al` = 0x9A. Complete ZF after each `test`.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- ZF
+filas:
+- - '`test al, 0x01`'
+  - ?1
+- - '`test al, 0x02`'
+  - ?0
+- - '`test al, 0x80`'
+  - ?0
+- - '`test al, 0x65`'
+  - ?1
+- - '`test al, 0xF0`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 0x9A = 10011010.
+  en: 0x9A = 10011010.
+explicacion:
+  es: ZF = 1 si ningún bit de la máscara está a 1 en `al`. Ver [[mirar-un-bit]].
+  en: ZF = 1 if no bit of the mask is 1 in `al`. See [[mirar-un-bit]].

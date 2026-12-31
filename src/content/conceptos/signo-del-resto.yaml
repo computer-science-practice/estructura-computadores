@@ -1,0 +1,9 @@
+nombre: { es: "Signo del cociente y del resto", en: "Sign of the quotient and the remainder" }
+tipo: regla
+definicion:
+  es: "El cociente se redondea hacia el cero y el resto lleva el signo del dividendo, como / y % en C."
+  en: "The quotient is rounded towards zero and the remainder has the sign of the dividend, like / and % in C."
+ejemplo:
+  es: "−17 / 5 es −3 y el resto, −2."
+  en: "−17 / 5 is −3 and the remainder, −2."
+relacionados: [dividir]

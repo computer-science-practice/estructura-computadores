@@ -1,0 +1,9 @@
+nombre: { es: "Multiplicar y dividir desplazando", en: "Multiplying and dividing by shifting" }
+tipo: regla
+definicion:
+  es: "Desplazar n a la izquierda multiplica por 2ⁿ y a la derecha divide entre 2ⁿ. sar redondea hacia abajo."
+  en: "Shifting n to the left multiplies by 2ⁿ and to the right divides by 2ⁿ. sar rounds down."
+relacionados: [desplazamientos]
+errores:
+  - es: "Usar shr con números negativos."
+    en: "Using shr with negative numbers."

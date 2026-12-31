@@ -1,0 +1,39 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- mirar-un-bit
+- rotaciones
+enunciado:
+  es: Completa para que en `edx` quede un 1 si el bit `n` (en `ecx`) de `eax` está a 1.
+  en: Complete it so that `edx` is 1 if bit `n` (in `ecx`) of `eax` is 1.
+codigo: 'mov edx, eax
+
+  <<shr>> edx, <<cl>>
+
+  <<and>> edx, <<1>>'
+c: d = (a >> n) & 1;
+casos:
+- registros:
+    rax: 80
+    rcx: 4
+  espera:
+    registros:
+      edx: 1
+- registros:
+    rax: 80
+    rcx: 5
+  espera:
+    registros:
+      edx: 0
+- registros:
+    rax: 2147483647
+    rcx: 31
+  espera:
+    registros:
+      edx: 0
+pistas:
+- es: Baja el bit hasta el fondo.
+  en: Bring the bit down to the bottom.
+explicacion:
+  es: El otro camino es `test` con una máscara, si solo hace falta decidir. Ver [[mirar-un-bit]].
+  en: The other way is `test` with a mask, if only a decision is needed. See [[mirar-un-bit]].

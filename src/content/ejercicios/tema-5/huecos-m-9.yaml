@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- poner-a-cero-con-xor
+- mascaras
+enunciado:
+  es: 'Completa sin `mov`: `rbx` a 0 y `al` con solo su bit de menor peso.'
+  en: 'Complete it without `mov`: `rbx` at 0 and `al` with only its lowest bit.'
+codigo: '<<xor>> ebx, <<ebx>>
+
+  <<and>> al, <<1>>'
+casos:
+- registros:
+    rax: 85
+    rbx: 9
+  espera:
+    registros:
+      al: 1
+      rbx: 0
+- registros:
+    rax: 34
+    rbx: -1
+  espera:
+    registros:
+      al: 0
+      rbx: 0
+pistas:
+- es: El bit de menor peso dice si es impar.
+  en: The lowest bit tells whether it is odd.
+explicacion:
+  es: '`and al, 1` da 1 si el número es impar. Ver [[mascaras]].'
+  en: '`and al, 1` gives 1 if the number is odd. See [[mascaras]].'

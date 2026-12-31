@@ -1,0 +1,48 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- multiplicar-con-imul
+enunciado:
+  es: Calcula `rax = rbx · rcx + 3`.
+  en: Work out `rax = rbx · rcx + 3`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rbx
+
+    imul rax, rcx
+
+    add rax, 3
+
+    '
+  en: 'mov rax, rbx
+
+    imul rax, rcx
+
+    add rax, 3
+
+    '
+casos:
+- registros:
+    rbx: 4
+    rcx: 5
+  espera:
+    registros:
+      rax: 23
+- registros:
+    rbx: -6
+    rcx: 7
+  espera:
+    registros:
+      rax: -39
+pistas:
+- es: Copia, multiplica y suma.
+  en: Copy, multiply and add.
+explicacion:
+  es: '`imul` con dos operandos acumula en el primero. Ver [[multiplicar-con-imul]].'
+  en: Two-operand `imul` accumulates in the first. See [[multiplicar-con-imul]].

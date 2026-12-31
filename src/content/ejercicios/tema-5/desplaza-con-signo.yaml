@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- desplazamientos
+enunciado:
+  es: Para dividir entre 4 un número **con signo** desplazando se usa…
+  en: To divide a **signed** number by 4 by shifting, use…
+opciones:
+- texto:
+    es: '`sar rax, 4`'
+    en: '`sar rax, 4`'
+  porque:
+    es: Eso divide entre 16.
+    en: That divides by 16.
+- texto:
+    es: '`shr rax, 2`'
+    en: '`shr rax, 2`'
+  porque:
+    es: 'Metería ceros: un negativo pasaría a ser enorme.'
+    en: 'It would bring in zeros: a negative would become huge.'
+- texto:
+    es: '`shl rax, 2`'
+    en: '`shl rax, 2`'
+  porque:
+    es: Eso multiplica por 4.
+    en: That multiplies by 4.
+- texto:
+    es: '`sar rax, 2`'
+    en: '`sar rax, 2`'
+  correcta: true
+  porque:
+    es: Repite el bit de signo.
+    en: It repeats the sign bit.
+pistas:
+- es: 4 = 2², y hay que conservar el signo.
+  en: 4 = 2², and the sign must be kept.
+explicacion:
+  es: Ver [[multiplicar-desplazando]].
+  en: See [[multiplicar-desplazando]].

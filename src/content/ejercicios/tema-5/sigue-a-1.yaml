@@ -1,0 +1,67 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- dividir
+enunciado:
+  es: ¿Qué número queda en `rbx` al final? En decimal, con signo.
+  en: What number is left in `rbx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rax, 9731
+
+      mov ecx, 10
+
+      xor ebx, ebx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      add rbx, rax'
+    en: 'mov rax, 9731
+
+      mov ecx, 10
+
+      xor ebx, ebx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      xor edx, edx
+
+      div rcx
+
+      add rbx, rdx
+
+      add rbx, rax'
+base: 10
+solucion: '20'
+pistas:
+- es: Cada división entre 10 saca una cifra.
+  en: Each division by 10 takes out one digit.
+explicacion:
+  es: 'Suma las cifras: 1 + 3 + 7 + 9 = 20. Ver [[dividir]].'
+  en: 'It adds the digits: 1 + 3 + 7 + 9 = 20. See [[dividir]].'

@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- desplazamientos
+enunciado:
+  es: ¿Qué queda en `al` al final? En hexadecimal, con 2 cifras.
+  en: What is left in `al` at the end? In hexadecimal, with 2 digits.
+figura:
+  codigo:
+    es: 'mov al, 0x96
+
+      shr al, 4'
+    en: 'mov al, 0x96
+
+      shr al, 4'
+base: 16
+solucion: '09'
+cifras: 2
+pistas:
+- es: Cuatro lugares son una cifra hexadecimal.
+  en: Four places are one hexadecimal digit.
+explicacion:
+  es: Sale por la derecha la cifra 6 y queda 0x09. Ver [[desplazamientos]].
+  en: Digit 6 leaves on the right and 0x09 is left. See [[desplazamientos]].

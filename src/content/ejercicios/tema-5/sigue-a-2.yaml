@@ -1,0 +1,74 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- mascaras
+- desplazamientos
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov eax, 0x6D
+
+      mov ecx, eax
+
+      shr ecx, 1
+
+      and ecx, 0x55
+
+      sub eax, ecx
+
+      mov ecx, eax
+
+      shr ecx, 2
+
+      and ecx, 0x33
+
+      and eax, 0x33
+
+      add eax, ecx
+
+      mov ecx, eax
+
+      shr ecx, 4
+
+      add eax, ecx
+
+      and eax, 0x0F'
+    en: 'mov eax, 0x6D
+
+      mov ecx, eax
+
+      shr ecx, 1
+
+      and ecx, 0x55
+
+      sub eax, ecx
+
+      mov ecx, eax
+
+      shr ecx, 2
+
+      and ecx, 0x33
+
+      and eax, 0x33
+
+      add eax, ecx
+
+      mov ecx, eax
+
+      shr ecx, 4
+
+      add eax, ecx
+
+      and eax, 0x0F'
+base: 10
+solucion: '5'
+pistas:
+- es: Pasa 0x6D a binario y sigue el código.
+  en: Convert 0x6D to binary and follow the code.
+- es: Suma los bits de dos en dos, después de cuatro en cuatro…
+  en: It adds the bits in twos, then in fours…
+explicacion:
+  es: '0x6D = 01101101, con 5 unos: cuenta los bits a 1. Ver [[mascaras]].'
+  en: '0x6D = 01101101, with 5 ones: it counts the bits set to 1. See [[mascaras]].'

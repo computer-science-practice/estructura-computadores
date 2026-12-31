@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiplicar-desplazando
+enunciado:
+  es: ¿Por qué `sar rax, 1` no es siempre lo mismo que `rax / 2` en C?
+  en: Why is `sar rax, 1` not always the same as `rax / 2` in C?
+opciones:
+- texto:
+    es: C no puede dividir negativos
+    en: C cannot divide negatives
+  porque:
+    es: Puede, y redondea hacia el cero.
+    en: It can, and it rounds towards zero.
+- texto:
+    es: '`sar` no conserva el signo'
+    en: '`sar` does not keep the sign'
+  porque:
+    es: 'Sí: repite el bit de signo.'
+    en: 'It does: it repeats the sign bit.'
+- texto:
+    es: Redondea distinto los negativos
+    en: It rounds negatives differently
+  correcta: true
+  porque:
+    es: '−7: `sar` da −4 y C, −3.'
+    en: '−7: `sar` gives −4 and C, −3.'
+- texto:
+    es: '`sar` divide entre 4'
+    en: '`sar` divides by 4'
+  porque:
+    es: Un lugar es dividir entre 2.
+    en: One place is dividing by 2.
+pistas:
+- es: Prueba con −1.
+  en: Try −1.
+explicacion:
+  es: '`sar` redondea hacia abajo. Ver [[multiplicar-desplazando]].'
+  en: '`sar` rounds down. See [[multiplicar-desplazando]].'

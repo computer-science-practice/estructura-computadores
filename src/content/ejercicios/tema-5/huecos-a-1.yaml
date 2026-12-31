@@ -1,0 +1,45 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- dividir
+enunciado:
+  es: 'Completa el paso de `eax` (de 0 a 99) a dos letras: las decenas en `al` y las unidades en `ah`,
+    como caracteres.'
+  en: 'Complete the conversion of `eax` (0 to 99) to two characters: the tens in `al` and the units in
+    `ah`, as characters.'
+codigo: 'xor <<edx>>, edx
+
+  mov ecx, <<10>>
+
+  div ecx
+
+  add al, <<''0''|48|0x30>>
+
+  add <<dl>>, ''0''
+
+  mov ah, <<dl>>'
+casos:
+- registros:
+    rax: 47
+  espera:
+    registros:
+      al: 52
+      ah: 55
+- registros:
+    rax: 5
+  espera:
+    registros:
+      al: 48
+      ah: 53
+- registros:
+    rax: 90
+  espera:
+    registros:
+      al: 57
+      ah: 48
+pistas:
+- es: El carácter de la cifra 3 es '0' + 3.
+  en: The character of digit 3 is '0' + 3.
+explicacion:
+  es: Cociente, decenas; resto, unidades. Ver [[dividir]].
+  en: Quotient, tens; remainder, units. See [[dividir]].

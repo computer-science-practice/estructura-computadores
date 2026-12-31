@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- signo-del-resto
+enunciado:
+  es: Completa el cociente y el resto que da `idiv`.
+  en: Complete the quotient and the remainder given by `idiv`.
+columnas:
+- es: Dividendo
+  en: Dividend
+- Divisor
+- es: Cociente
+  en: Quotient
+- es: Resto
+  en: Remainder
+filas:
+- - '38'
+  - '5'
+  - ?7
+  - ?3
+- - −38
+  - '5'
+  - ?-7
+  - ?-3
+- - '38'
+  - −5
+  - ?-7
+  - ?3
+- - −38
+  - −5
+  - ?7
+  - ?-3
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Hacia el cero, y el resto como el dividendo.
+  en: Towards zero, and the remainder like the dividend.
+explicacion:
+  es: Siempre se cumple dividendo = divisor · cociente + resto. Ver [[signo-del-resto]].
+  en: Dividend = divisor · quotient + remainder always holds. See [[signo-del-resto]].

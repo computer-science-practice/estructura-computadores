@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- producto-completo
+- dividir
+enunciado:
+  es: Completa `r = a * b / c` sin perder bits en el producto (sin signo; `a` en `rax`, `b` en `rbx`,
+    `c` en `rcx`).
+  en: Complete `r = a * b / c` without losing bits in the product (unsigned; `a` in `rax`, `b` in `rbx`,
+    `c` in `rcx`).
+codigo: '<<mul>> <<rbx>>
+
+  <<div>> <<rcx>>'
+casos:
+- registros:
+    rax: '4611686018427387904'
+    rbx: 6
+    rcx: 8
+  espera:
+    registros:
+      rax: '3458764513820540928'
+- registros:
+    rax: 10
+    rbx: 10
+    rcx: 3
+  espera:
+    registros:
+      rax: 33
+      rdx: 1
+pistas:
+- es: '`mul` deja el resultado justo donde lo quiere `div`.'
+  en: '`mul` leaves the result just where `div` wants it.'
+explicacion:
+  es: El producto de 128 bits queda en `rdx:rax`, y ahí no hay que poner `rdx` a 0. Ver [[producto-completo]].
+  en: The 128-bit product is left in `rdx:rax`, and there `rdx` must not be set to 0. See [[producto-completo]].

@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: media
+conceptos:
+- rotaciones
+enunciado:
+  es: ¿Qué queda en `ax` al final? En hexadecimal, con 4 cifras.
+  en: What is left in `ax` at the end? In hexadecimal, with 4 digits.
+figura:
+  codigo:
+    es: 'mov ax, 0x9ABC
+
+      rol ax, 4
+
+      ror al, 4'
+    en: 'mov ax, 0x9ABC
+
+      rol ax, 4
+
+      ror al, 4'
+base: 16
+solucion: AB9C
+cifras: 4
+pistas:
+- es: La segunda rotación solo gira el byte bajo.
+  en: The second rotation only turns the low byte.
+explicacion:
+  es: 0xABC9 y, al girar C9, 0xAB9C. Ver [[rotaciones]].
+  en: 0xABC9 and, after turning C9, 0xAB9C. See [[rotaciones]].

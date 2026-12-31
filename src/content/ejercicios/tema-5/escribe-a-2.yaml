@@ -1,0 +1,49 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- multiplicar-desplazando
+enunciado:
+  es: Calcula `rax = 100 · rdi` sin `imul` ni `mul`.
+  en: Work out `rax = 100 · rdi` without `imul` or `mul`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'lea rax, [rdi + rdi*4]   ; 5
+
+    lea rax, [rax + rax*4]   ; 25
+
+    shl rax, 2               ; 100
+
+    '
+  en: 'lea rax, [rdi + rdi*4]   ; 5
+
+    lea rax, [rax + rax*4]   ; 25
+
+    shl rax, 2               ; 100
+
+    '
+casos:
+- registros:
+    rdi: 7
+  espera:
+    registros:
+      rax: 700
+- registros:
+    rdi: -3
+  espera:
+    registros:
+      rax: -300
+sin:
+- imul
+- mul
+pistas:
+- es: 100 = 5 · 5 · 4, o 64 + 32 + 4.
+  en: 100 = 5 · 5 · 4, or 64 + 32 + 4.
+explicacion:
+  es: Dos `lea` y un desplazamiento. Ver [[multiplicar-desplazando]].
+  en: Two `lea` and a shift. See [[multiplicar-desplazando]].

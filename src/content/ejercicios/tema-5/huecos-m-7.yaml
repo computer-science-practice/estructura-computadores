@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- cambiar-de-signo
+- sumar-con-acarreo
+enunciado:
+  es: Completa el cambio de signo de un número de 128 bits en `rdx:rax`.
+  en: Complete the change of sign of a 128-bit number in `rdx:rax`.
+codigo: '<<not>> rax
+
+  <<not>> rdx
+
+  add rax, <<1>>
+
+  <<adc>> rdx, 0'
+casos:
+- registros:
+    rax: 5
+    rdx: 0
+  espera:
+    registros:
+      rax: -5
+      rdx: -1
+- registros:
+    rax: 0
+    rdx: 3
+  espera:
+    registros:
+      rax: 0
+      rdx: -3
+pistas:
+- es: Cambiar los bits y sumar 1, propagando el acarreo.
+  en: Flip the bits and add 1, propagating the carry.
+explicacion:
+  es: El 1 puede llegar hasta la parte alta. Ver [[sumar-con-acarreo]].
+  en: The 1 can reach the high part. See [[sumar-con-acarreo]].

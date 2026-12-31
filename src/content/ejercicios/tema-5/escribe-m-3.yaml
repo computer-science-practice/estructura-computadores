@@ -1,0 +1,49 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- mascaras
+enunciado:
+  es: En `botones` cada bit es un botón. Deja en `eax` un 1 si están pulsados **a la vez** el bit 0 y
+    el bit 1, y un 0 si no, sin saltos.
+  en: In `botones` each bit is a button. Leave 1 in `eax` if bit 0 and bit 1 are pressed **at the same
+    time**, and 0 otherwise, without jumps.
+inicio:
+  es: "section .data\nbotones: db 3\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nbotones: db 3\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nbotones: db 3\nsection .text\n        movzx eax, byte [botones]\n        mov ecx,\
+    \ eax\n        shr ecx, 1\n        and eax, ecx\n        and eax, 1\n"
+  en: "section .data\nbotones: db 3\nsection .text\n        movzx eax, byte [botones]\n        mov ecx,\
+    \ eax\n        shr ecx, 1\n        and eax, ecx\n        and eax, 1\n"
+casos:
+- datos:
+    botones: 3
+  espera:
+    registros:
+      eax: 1
+- datos:
+    botones: 1
+  espera:
+    registros:
+      eax: 0
+- datos:
+    botones: 2
+  espera:
+    registros:
+      eax: 0
+- datos:
+    botones: 71
+  espera:
+    registros:
+      eax: 1
+- datos:
+    botones: 132
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Pon un bit encima del otro y haz el `and`.
+  en: Put one bit on top of the other and do the `and`.
+explicacion:
+  es: Al desplazar, el bit 1 cae sobre el bit 0. Ver [[mascaras]].
+  en: When shifting, bit 1 falls on bit 0. See [[mascaras]].

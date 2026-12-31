@@ -1,0 +1,9 @@
+nombre: { es: "Dividir con div e idiv", en: "Dividing with div and idiv" }
+tipo: metodo
+definicion:
+  es: "Dividen rdx:rax entre el operando: cociente en rax y resto en rdx. Antes, rdx a 0 (sin signo) o cqo (con signo)."
+  en: "They divide rdx:rax by the operand: quotient in rax and remainder in rdx. First, rdx to 0 (unsigned) or cqo (signed)."
+relacionados: [signo-del-resto, fallos-al-dividir]
+errores:
+  - es: "No preparar rdx."
+    en: "Not preparing rdx."

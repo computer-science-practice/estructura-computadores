@@ -1,0 +1,65 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- dividir
+enunciado:
+  es: La casilla `n` (en `rdi`) está en un tablero de 8 columnas. Deja la fila en `rax` y la columna en
+    `rdx`, sin dividir.
+  en: Square `n` (in `rdi`) is on a board with 8 columns. Leave the row in `rax` and the column in `rdx`,
+    without dividing.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rdi
+
+    shr rax, 3
+
+    mov rdx, rdi
+
+    and rdx, 7
+
+    '
+  en: 'mov rax, rdi
+
+    shr rax, 3
+
+    mov rdx, rdi
+
+    and rdx, 7
+
+    '
+casos:
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      rax: 0
+      rdx: 0
+- registros:
+    rdi: 13
+  espera:
+    registros:
+      rax: 1
+      rdx: 5
+- registros:
+    rdi: 63
+  espera:
+    registros:
+      rax: 7
+      rdx: 7
+sin:
+- div
+- idiv
+pistas:
+- es: Fila = n / 8 y columna = n % 8.
+  en: Row = n / 8 and column = n % 8.
+- es: El resto entre 8 son los tres bits bajos.
+  en: The remainder over 8 is the low three bits.
+explicacion:
+  es: Entre una potencia de 2, el cociente es un desplazamiento y el resto, una máscara. Ver [[multiplicar-desplazando]].
+  en: Over a power of 2, the quotient is a shift and the remainder, a mask. See [[multiplicar-desplazando]].

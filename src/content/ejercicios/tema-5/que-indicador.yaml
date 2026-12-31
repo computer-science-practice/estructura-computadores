@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acarreo-y-desbordamiento
+enunciado:
+  es: Los puntos son un número **sin signo**. ¿Qué indicador avisa de que la suma no cabe?
+  en: The points are an **unsigned** number. Which flag warns that the sum does not fit?
+opciones:
+- texto:
+    es: SF
+    en: SF
+  porque:
+    es: Solo dice cómo es el bit más alto.
+    en: It only tells what the highest bit is.
+- texto:
+    es: OF
+    en: OF
+  porque:
+    es: Ese es para números con signo.
+    en: That one is for signed numbers.
+- texto:
+    es: ZF
+    en: ZF
+  porque:
+    es: Solo dice si el resultado es 0.
+    en: It only tells whether the result is 0.
+- texto:
+    es: CF
+    en: CF
+  correcta: true
+  porque:
+    es: 'Es el del acarreo: sale del último bit.'
+    en: 'It is the carry: it leaves the last bit.'
+pistas:
+- es: Sin signo, el problema es lo que "me llevo".
+  en: When unsigned, the problem is the carry.
+explicacion:
+  es: Ver [[acarreo-y-desbordamiento]].
+  en: See [[acarreo-y-desbordamiento]].

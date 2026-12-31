@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cambiar-de-signo
+enunciado:
+  es: ¿Con qué valor de `al` deja `neg al` un resultado equivocado?
+  en: For which value of `al` does `neg al` leave a wrong result?
+opciones:
+- texto:
+    es: −128
+    en: −128
+  correcta: true
+  porque:
+    es: '128 no cabe en 8 bits con signo: queda −128.'
+    en: '128 does not fit in 8 signed bits: it stays at −128.'
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Da 0.
+    en: It gives 0.
+- texto:
+    es: −1
+    en: −1
+  porque:
+    es: Da 1.
+    en: It gives 1.
+- texto:
+    es: '127'
+    en: '127'
+  porque:
+    es: Da −127, que cabe.
+    en: It gives −127, which fits.
+pistas:
+- es: El rango con signo no es simétrico.
+  en: The signed range is not symmetrical.
+explicacion:
+  es: '`neg` avisa con OF = 1. Ver [[cambiar-de-signo]].'
+  en: '`neg` warns with OF = 1. See [[cambiar-de-signo]].'

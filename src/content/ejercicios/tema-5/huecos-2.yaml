@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- dividir
+enunciado:
+  es: Completa la división **con signo** de `rax` entre `rcx`.
+  en: Complete the **signed** division of `rax` by `rcx`.
+codigo: '<<cqo>>
+
+  <<idiv>> rcx'
+c: 'q = a / c;
+
+  r = a % c;'
+casos:
+- registros:
+    rax: 100
+    rcx: 7
+  espera:
+    registros:
+      rax: 14
+      rdx: 2
+- registros:
+    rax: -100
+    rcx: 7
+  espera:
+    registros:
+      rax: -14
+      rdx: -2
+pistas:
+- es: Hay que extender el signo de `rax` a `rdx`.
+  en: The sign of `rax` has to be extended to `rdx`.
+explicacion:
+  es: '`cqo` copia el signo en todo `rdx`. Ver [[dividir]].'
+  en: '`cqo` copies the sign all over `rdx`. See [[dividir]].'

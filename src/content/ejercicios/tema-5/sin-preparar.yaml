@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- dividir
+enunciado:
+  es: Se quiere hacer `-20 / 3` con `idiv`, pero en lugar de `cqo` se pone `rdx` a 0. ¿Qué se divide en
+    realidad?
+  en: We want `-20 / 3` with `idiv`, but instead of `cqo`, `rdx` is set to 0. What is actually divided?
+opciones:
+- texto:
+    es: Un número positivo enorme
+    en: A huge positive number
+  correcta: true
+  porque:
+    es: Con la parte alta a 0, `rdx:rax` es 2⁶⁴ − 20.
+    en: With the high part at 0, `rdx:rax` is 2⁶⁴ − 20.
+- texto:
+    es: −20, igual que con `cqo`
+    en: −20, the same as with `cqo`
+  porque:
+    es: El signo está en la parte alta, que ahora es 0.
+    en: The sign is in the high part, which is now 0.
+- texto:
+    es: '20'
+    en: '20'
+  porque:
+    es: No se cambia el signo de `rax`.
+    en: The sign of `rax` is not changed.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Solo es 0 la parte alta.
+    en: Only the high part is 0.
+pistas:
+- es: ¿Qué bit dice el signo de un número de 128 bits?
+  en: Which bit gives the sign of a 128-bit number?
+explicacion:
+  es: Ver [[dividir]].
+  en: See [[dividir]].

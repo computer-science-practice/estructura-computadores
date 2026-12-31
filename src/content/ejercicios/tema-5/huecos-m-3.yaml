@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: Completa el color a partir de rojo (`eax`), verde (`ecx`) y azul (`edx`).
+  en: Complete the colour from red (`eax`), green (`ecx`) and blue (`edx`).
+codigo: 'shl eax, <<11>>
+
+  shl ecx, <<5>>
+
+  <<or>> eax, ecx
+
+  <<or>> eax, edx'
+c: color = r << 11 | g << 5 | b;
+casos:
+- registros:
+    rax: 31
+    rcx: 0
+    rdx: 31
+  espera:
+    registros:
+      eax: 63519
+- registros:
+    rax: 10
+    rcx: 40
+    rdx: 5
+  espera:
+    registros:
+      eax: 21765
+pistas:
+- es: Cada uno a su sitio, y se juntan.
+  en: Each one to its place, and join them.
+explicacion:
+  es: Verde en 5 a 10 y rojo en 11 a 15. Ver [[empaquetar-campos]].
+  en: Green in 5 to 10 and red in 11 to 15. See [[empaquetar-campos]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- desplazamientos
+- multiplicar-desplazando
+enunciado:
+  es: Completa el resultado de desplazar cada número de 8 bits un lugar, en decimal.
+  en: Complete the result of shifting each 8-bit number by one place, in decimal.
+columnas:
+- es: Número
+  en: Number
+- es: '`shr`, sin signo'
+  en: '`shr`, unsigned'
+- es: '`sar`, con signo'
+  en: '`sar`, signed'
+filas:
+- - '100'
+  - ?50
+  - ?50
+- - '0xF0'
+  - ?120
+  - ?-8
+- - '0xFF'
+  - ?127
+  - ?-1
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: 0xF0 es 240 sin signo y −16 con él.
+  en: 0xF0 is 240 unsigned and −16 signed.
+explicacion:
+  es: Solo se distinguen si el bit más alto es 1. Ver [[desplazamientos]].
+  en: They only differ if the highest bit is 1. See [[desplazamientos]].

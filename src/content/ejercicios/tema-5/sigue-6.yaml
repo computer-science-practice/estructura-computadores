@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- signo-del-resto
+enunciado:
+  es: ¿Qué número queda en `rdx` al final? En decimal, con signo.
+  en: What number is left in `rdx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rax, -29
+
+      cqo
+
+      mov rcx, 6
+
+      idiv rcx'
+    en: 'mov rax, -29
+
+      cqo
+
+      mov rcx, 6
+
+      idiv rcx'
+base: 10
+solucion: '-5'
+pistas:
+- es: El cociente es −4. ¿Cuánto falta hasta −29?
+  en: The quotient is −4. How much is left to reach −29?
+explicacion:
+  es: '6 · (−4) = −24, y el resto es -5: lleva el signo del dividendo. Ver [[signo-del-resto]].'
+  en: '6 · (−4) = −24, and the remainder is -5: it has the sign of the dividend. See [[signo-del-resto]].'

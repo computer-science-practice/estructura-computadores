@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- sumar-con-acarreo
+enunciado:
+  es: 'Completa la suma de dos números de 128 bits: `rdx:rax` + `rbx:rcx`.'
+  en: 'Complete the addition of two 128-bit numbers: `rdx:rax` + `rbx:rcx`.'
+codigo: 'add rax, <<rcx>>
+
+  <<adc>> rdx, <<rbx>>'
+casos:
+- registros:
+    rax: -1
+    rdx: 1
+    rcx: 1
+    rbx: 2
+  espera:
+    registros:
+      rax: 0
+      rdx: 4
+- registros:
+    rax: 5
+    rdx: 0
+    rcx: 6
+    rbx: 7
+  espera:
+    registros:
+      rax: 11
+      rdx: 7
+pistas:
+- es: Primero las partes bajas.
+  en: The low parts first.
+explicacion:
+  es: '`adc` añade lo que se lleva la primera suma. Ver [[sumar-con-acarreo]].'
+  en: '`adc` adds what the first sum carries. See [[sumar-con-acarreo]].'

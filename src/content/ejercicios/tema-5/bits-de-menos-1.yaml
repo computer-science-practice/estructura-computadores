@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- empaquetar-campos
+enunciado:
+  es: 'Una fecha se guarda en 16 bits: año desde 2000 (7 bits altos), mes (4) y día (5 bajos). ¿Qué número,
+    en hexadecimal con 4 cifras, es el 9 de noviembre de 2026?'
+  en: 'A date is stored in 16 bits: year since 2000 (high 7 bits), month (4) and day (low 5). Which number,
+    in hexadecimal with 4 digits, is 9 November 2026?'
+base: 16
+solucion: '3569'
+cifras: 4
+pistas:
+- es: Escribe los tres campos en binario, uno tras otro.
+  en: Write the three fields in binary, one after another.
+explicacion:
+  es: 0011010 1011 01001 = 0x3569. Ver [[empaquetar-campos]].
+  en: 0011010 1011 01001 = 0x3569. See [[empaquetar-campos]].

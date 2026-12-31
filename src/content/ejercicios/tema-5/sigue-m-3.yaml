@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: media
+conceptos:
+- desplazamientos
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov eax, 1
+
+      mov cl, 6
+
+      shl eax, cl
+
+      dec eax'
+    en: 'mov eax, 1
+
+      mov cl, 6
+
+      shl eax, cl
+
+      dec eax'
+base: 10
+solucion: '63'
+pistas:
+- es: Un 1 desplazado 6 lugares es 2⁶.
+  en: A 1 shifted 6 places is 2⁶.
+explicacion:
+  es: '64 − 1 = 63: seis unos seguidos. Así se fabrica una máscara. Ver [[desplazamientos]].'
+  en: '64 − 1 = 63: six ones in a row. That is how a mask is made. See [[desplazamientos]].'

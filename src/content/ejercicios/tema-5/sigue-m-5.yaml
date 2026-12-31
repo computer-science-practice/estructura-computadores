@@ -1,0 +1,33 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mascaras
+- cambiar-de-signo
+enunciado:
+  es: ¿Qué queda en `al` al final? En hexadecimal, con 2 cifras.
+  en: What is left in `al` at the end? In hexadecimal, with 2 digits.
+figura:
+  codigo:
+    es: 'mov al, 0x5A
+
+      not al
+
+      and al, 0xF0
+
+      or al, 0x03'
+    en: 'mov al, 0x5A
+
+      not al
+
+      and al, 0xF0
+
+      or al, 0x03'
+base: 16
+solucion: A3
+cifras: 2
+pistas:
+- es: Una instrucción cada vez, en hexadecimal.
+  en: One instruction at a time, in hexadecimal.
+explicacion:
+  es: 0xA5, 0xA0 y 0xA3. Ver [[mascaras]].
+  en: 0xA5, 0xA0 and 0xA3. See [[mascaras]].

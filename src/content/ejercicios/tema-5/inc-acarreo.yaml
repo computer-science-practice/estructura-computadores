@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inc-y-dec-no-cambian-cf
+enunciado:
+  es: ¿Verdadero o falso? Con `al` = 255, `inc al` pone CF a 1.
+  en: True or false? With `al` = 255, `inc al` sets CF to 1.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: '`inc` tiene una rareza con un indicador.'
+  en: '`inc` has a quirk with one flag.'
+explicacion:
+  es: Pone ZF a 1, pero no toca CF. Ver [[inc-y-dec-no-cambian-cf]].
+  en: It sets ZF to 1, but it does not touch CF. See [[inc-y-dec-no-cambian-cf]].

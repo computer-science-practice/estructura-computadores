@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- producto-completo
+enunciado:
+  es: ¿Por qué `imul rax, rbx` vale para números con y sin signo, y con un solo operando hay que elegir
+    entre `mul` e `imul`?
+  en: Why does `imul rax, rbx` work for signed and unsigned numbers, while with a single operand you must
+    choose between `mul` and `imul`?
+opciones:
+- texto:
+    es: Los 64 bits bajos son iguales; los altos, no
+    en: The low 64 bits are the same; the high ones are not
+  correcta: true
+  porque:
+    es: Solo cambia la mitad que `imul rax, rbx` tira.
+    en: Only the half that `imul rax, rbx` throws away changes.
+- texto:
+    es: '`imul rax, rbx` mira el signo de los operandos'
+    en: '`imul rax, rbx` looks at the sign of the operands'
+  porque:
+    es: No hace nada distinto según el signo.
+    en: It does nothing different depending on the sign.
+- texto:
+    es: '`imul rax, rbx` solo vale con signo'
+    en: '`imul rax, rbx` only works for signed'
+  porque:
+    es: La mitad baja es buena en los dos casos.
+    en: The low half is right in both cases.
+- texto:
+    es: '`mul` es más lenta'
+    en: '`mul` is slower'
+  porque:
+    es: No es cuestión de rapidez, sino de resultado.
+    en: It is not about speed, but about the result.
+pistas:
+- es: ¿Qué parte del producto se guarda en cada caso?
+  en: Which part of the product is stored in each case?
+explicacion:
+  es: Ver [[producto-completo]].
+  en: See [[producto-completo]].

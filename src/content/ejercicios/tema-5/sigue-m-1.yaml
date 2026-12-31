@@ -1,0 +1,36 @@
+tipo: numero
+dificultad: media
+conceptos:
+- signo-del-resto
+- dividir
+enunciado:
+  es: ¿Qué número queda en `rax` al final? En decimal, con signo.
+  en: What number is left in `rax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rax, -50
+
+      cqo
+
+      mov rcx, 8
+
+      idiv rcx
+
+      add rax, rdx'
+    en: 'mov rax, -50
+
+      cqo
+
+      mov rcx, 8
+
+      idiv rcx
+
+      add rax, rdx'
+base: 10
+solucion: '-8'
+pistas:
+- es: Cociente hacia el cero y resto con el signo del dividendo.
+  en: Quotient towards zero and remainder with the sign of the dividend.
+explicacion:
+  es: '−50 / 8 = −6 y el resto, −2: suman -8. Ver [[signo-del-resto]].'
+  en: '−50 / 8 = −6 and the remainder, −2: they add up to -8. See [[signo-del-resto]].'

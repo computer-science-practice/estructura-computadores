@@ -1,0 +1,9 @@
+nombre: { es: "mul e imul con un operando", en: "mul and imul with one operand" }
+tipo: definicion
+definicion:
+  es: "Multiplican rax por el operando y dejan los 128 bits en rdx:rax. mul es sin signo e imul, con signo."
+  en: "They multiply rax by the operand and leave the 128 bits in rdx:rax. mul is unsigned and imul, signed."
+relacionados: [multiplicar-con-imul, dividir]
+errores:
+  - es: "Olvidar que rdx se pierde."
+    en: "Forgetting that rdx is lost."

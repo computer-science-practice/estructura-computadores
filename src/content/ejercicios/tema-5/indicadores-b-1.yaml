@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- indicadores
+enunciado:
+  es: Completa ZF y SF después de cada cuenta de 8 bits.
+  en: Complete ZF and SF after each 8-bit calculation.
+columnas:
+- es: Cuenta
+  en: Calculation
+- ZF
+- SF
+filas:
+- - 5 − 5
+  - ?1
+  - ?0
+- - 3 − 8
+  - ?0
+  - ?1
+- - 10 + 20
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: ¿Es 0? ¿Es negativo?
+  en: Is it 0? Is it negative?
+explicacion:
+  es: 0, −5 y 30. Ver [[indicadores]].
+  en: 0, −5 and 30. See [[indicadores]].

@@ -1,0 +1,6 @@
+nombre: { es: "neg y not", en: "neg and not" }
+tipo: definicion
+definicion:
+  es: "neg a hace a = −a; not a cambia todos sus bits y no toca los indicadores."
+  en: "neg a does a = −a; not a flips all its bits and does not touch the flags."
+relacionados: [mascaras]

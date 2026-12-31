@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- mascaras
+enunciado:
+  es: Completa para redondear `rax` **hacia abajo** al múltiplo de 16 más cercano.
+  en: Complete it to round `rax` **down** to the nearest multiple of 16.
+codigo: <<and>> rax, <<-16|0xFFFFFFFFFFFFFFF0>>
+c: a = a & -16;
+casos:
+- registros:
+    rax: 100
+  espera:
+    registros:
+      rax: 96
+- registros:
+    rax: 32
+  espera:
+    registros:
+      rax: 32
+- registros:
+    rax: 15
+  espera:
+    registros:
+      rax: 0
+pistas:
+- es: Un múltiplo de 16 acaba en 0000.
+  en: A multiple of 16 ends in 0000.
+explicacion:
+  es: '−16 es …11110000: borra los cuatro bits bajos. Ver [[mascaras]].'
+  en: '−16 is …11110000: it clears the low four bits. See [[mascaras]].'

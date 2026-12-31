@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mirar-un-bit
+enunciado:
+  es: Después de `test al, 4`, ZF = 1. ¿Qué se sabe?
+  en: After `test al, 4`, ZF = 1. What do we know?
+opciones:
+- texto:
+    es: El bit 2 de `al` está a 1
+    en: Bit 2 of `al` is 1
+  porque:
+    es: Entonces el `and` daría 4 y ZF = 0.
+    en: Then the `and` would give 4 and ZF = 0.
+- texto:
+    es: '`al` vale 0'
+    en: '`al` is 0'
+  porque:
+    es: Los demás bits pueden ser 1.
+    en: The other bits can be 1.
+- texto:
+    es: El bit 4 de `al` está a 0
+    en: Bit 4 of `al` is 0
+  porque:
+    es: '4 es el valor de la máscara: 2².'
+    en: '4 is the value of the mask: 2².'
+- texto:
+    es: El bit 2 de `al` está a 0
+    en: Bit 2 of `al` is 0
+  correcta: true
+  porque:
+    es: El `and` ha dado 0.
+    en: The `and` gave 0.
+pistas:
+- es: 4 en binario es 100.
+  en: 4 in binary is 100.
+explicacion:
+  es: Ver [[mirar-un-bit]].
+  en: See [[mirar-un-bit]].

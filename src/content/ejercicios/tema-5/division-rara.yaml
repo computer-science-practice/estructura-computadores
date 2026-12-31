@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fallos-al-dividir
+enunciado:
+  es: Una división entre 3 funciona sola, pero falla dentro del programa. Antes hay un `mul`. ¿Qué pasa?
+  en: A division by 3 works on its own, but crashes inside the program. There is a `mul` before it. What
+    is going on?
+opciones:
+- texto:
+    es: '`rdx` no está a 0 y el cociente no cabe'
+    en: '`rdx` is not 0 and the quotient does not fit'
+  correcta: true
+  porque:
+    es: '`mul` deja en `rdx` la parte alta de su resultado.'
+    en: '`mul` leaves the high part of its result in `rdx`.'
+- texto:
+    es: '`mul` ha puesto el divisor a 0'
+    en: '`mul` has set the divisor to 0'
+  porque:
+    es: No toca el divisor.
+    en: It does not touch the divisor.
+- texto:
+    es: CF está a 1 y estropea la división
+    en: CF is 1 and it spoils the division
+  porque:
+    es: '`div` no mira CF.'
+    en: '`div` does not look at CF.'
+- texto:
+    es: No se puede dividir después de multiplicar
+    en: You cannot divide after multiplying
+  porque:
+    es: Se puede, preparando `rdx`.
+    en: You can, by preparing `rdx`.
+pistas:
+- es: ¿Qué se divide exactamente?
+  en: What exactly is divided?
+explicacion:
+  es: Se divide `rdx:rax`. Ver [[fallos-al-dividir]].
+  en: '`rdx:rax` is divided. See [[fallos-al-dividir]].'

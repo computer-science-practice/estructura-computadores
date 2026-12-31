@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- mascaras
+enunciado:
+  es: '`al` = 0100 0101 en binario. ¿Qué deja `or al, 1000 0010b`? En binario, con 8 cifras.'
+  en: '`al` = 0100 0101 in binary. What does `or al, 1000 0010b` leave? In binary, with 8 digits.'
+base: 2
+solucion: 1100 0111
+cifras: 8
+pistas:
+- es: Bit a bit, uno debajo de otro.
+  en: Bit by bit, one below the other.
+explicacion:
+  es: Con esa máscara se ponen a 1 los bits 7 y 1. Ver [[mascaras]].
+  en: With that mask bits 7 and 1 are set to 1. See [[mascaras]].

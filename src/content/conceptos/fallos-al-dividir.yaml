@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo falla una división", en: "When a division crashes" }
+tipo: regla
+definicion:
+  es: "Si el divisor es 0 o si el cociente no cabe en el registro."
+  en: "If the divisor is 0 or if the quotient does not fit in the register."
+relacionados: [dividir]

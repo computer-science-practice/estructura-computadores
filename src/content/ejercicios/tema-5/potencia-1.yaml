@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- multiplicar-con-imul
+enunciado:
+  es: '`imul eax, eax` se repite con `eax` = 3 al principio. ¿Tras cuántas repeticiones da OF = 1 por
+    primera vez?'
+  en: '`imul eax, eax` is repeated with `eax` = 3 at the start. After how many repetitions is OF = 1 for
+    the first time?'
+base: 10
+solucion: '5'
+pistas:
+- es: 3², 3⁴, 3⁸… ¿cuál pasa de 2³¹ − 1?
+  en: 3², 3⁴, 3⁸… which one goes over 2³¹ − 1?
+explicacion:
+  es: '3¹⁶ = 43046721 cabe; 3³² no: es la quinta. Ver [[multiplicar-con-imul]].'
+  en: '3¹⁶ = 43046721 fits; 3³² does not: it is the fifth. See [[multiplicar-con-imul]].'

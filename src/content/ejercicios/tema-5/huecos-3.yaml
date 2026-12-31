@@ -1,0 +1,25 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- mascaras
+enunciado:
+  es: Completa para que en `al` queden a 0 los cuatro bits **altos**, sin tocar los demás.
+  en: Complete it so that the **high** four bits of `al` become 0, without touching the rest.
+codigo: <<and>> al, <<0x0F|0xF|15|1111b>>
+casos:
+- registros:
+    rax: 183
+  espera:
+    registros:
+      al: 7
+- registros:
+    rax: 240
+  espera:
+    registros:
+      al: 0
+pistas:
+- es: Para borrar, ceros en la máscara.
+  en: To clear, zeros in the mask.
+explicacion:
+  es: 0x0F = 00001111. Ver [[mascaras]].
+  en: 0x0F = 00001111. See [[mascaras]].

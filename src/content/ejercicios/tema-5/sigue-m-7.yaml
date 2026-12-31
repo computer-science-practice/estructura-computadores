@@ -1,0 +1,36 @@
+tipo: numero
+dificultad: media
+conceptos:
+- inc-y-dec-no-cambian-cf
+- sumar-con-acarreo
+enunciado:
+  es: ¿Qué número queda en `ax` al final? En decimal, con signo.
+  en: What number is left in `ax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov al, 200
+
+      add al, 100
+
+      inc al
+
+      mov ah, 0
+
+      adc ah, 0'
+    en: 'mov al, 200
+
+      add al, 100
+
+      inc al
+
+      mov ah, 0
+
+      adc ah, 0'
+base: 10
+solucion: '301'
+pistas:
+- es: ¿Sigue ahí el acarreo cuando llega `adc`?
+  en: Is the carry still there when `adc` arrives?
+explicacion:
+  es: '`al` = 45 y `ah` = 1, porque `inc` y `mov` conservan CF: 256 + 45 = 301. Ver [[inc-y-dec-no-cambian-cf]].'
+  en: '`al` = 45 and `ah` = 1, because `inc` and `mov` keep CF: 256 + 45 = 301. See [[inc-y-dec-no-cambian-cf]].'

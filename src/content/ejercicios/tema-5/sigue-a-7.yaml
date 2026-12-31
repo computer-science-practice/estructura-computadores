@@ -1,0 +1,43 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- producto-completo
+enunciado:
+  es: ¿Qué número queda en `ebx` al final? En decimal, con signo.
+  en: What number is left in `ebx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov eax, -3
+
+      mov ecx, 5
+
+      imul ecx
+
+      mov ebx, edx
+
+      mov eax, -3
+
+      mul ecx
+
+      sub ebx, edx'
+    en: 'mov eax, -3
+
+      mov ecx, 5
+
+      imul ecx
+
+      mov ebx, edx
+
+      mov eax, -3
+
+      mul ecx
+
+      sub ebx, edx'
+base: 10
+solucion: '-5'
+pistas:
+- es: Con signo, la parte alta de −15 es −1. ¿Y sin signo?
+  en: Signed, the high part of −15 is −1. And unsigned?
+explicacion:
+  es: 'Sin signo, (2³² − 3) · 5 tiene parte alta 4: −1 − 4 = -5. Ver [[producto-completo]].'
+  en: 'Unsigned, (2³² − 3) · 5 has high part 4: −1 − 4 = -5. See [[producto-completo]].'

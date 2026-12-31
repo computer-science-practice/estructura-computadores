@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- indicadores
+- acarreo-y-desbordamiento
+enunciado:
+  es: Todas las cuentas son de 8 bits. Completa el resultado, en hexadecimal, y los indicadores.
+  en: All the calculations are 8 bits. Complete the result, in hexadecimal, and the flags.
+columnas:
+- es: Cuenta
+  en: Calculation
+- es: Resultado
+  en: Result
+- ZF
+- SF
+- CF
+- OF
+filas:
+- - 100 − 200
+  - ?0x9C
+  - ?0
+  - ?1
+  - ?1
+  - ?1
+- - 255 + 1
+  - ?0x00
+  - ?1
+  - ?0
+  - ?1
+  - ?0
+- - 128 − 1
+  - ?0x7F
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+- - 112 + 32
+  - ?0x90
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+casillas:
+- texto
+- valor
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: 'CF: ¿cabe sin signo, de 0 a 255?'
+  en: 'CF: does it fit unsigned, from 0 to 255?'
+- es: 'OF: ¿cabe con signo, de −128 a 127?'
+  en: 'OF: does it fit signed, from −128 to 127?'
+explicacion:
+  es: 'CF y OF se calculan por separado: pueden salir los dos, uno o ninguno. Ver [[acarreo-y-desbordamiento]].'
+  en: 'CF and OF are worked out separately: both, one or neither can come out. See [[acarreo-y-desbordamiento]].'

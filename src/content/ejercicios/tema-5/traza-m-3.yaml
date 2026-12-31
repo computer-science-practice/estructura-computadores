@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- desplazamientos
+- rotaciones
+enunciado:
+  es: Completa `al`, en hexadecimal, y CF después de cada instrucción.
+  en: Complete `al`, in hexadecimal, and CF after each instruction.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`al`'
+- CF
+filas:
+- - 1. `mov al, 0xB1`
+  - '0xB1'
+  - '0'
+- - 2. `shr al, 1`
+  - ?0x58
+  - ?1
+- - 3. `shl al, 2`
+  - ?0x60
+  - ?1
+- - 4. `rol al, 3`
+  - ?0x3
+  - ?1
+- - 5. `sar al, 1`
+  - ?0x1
+  - ?1
+casillas:
+- texto
+- valor
+- bit
+titulos: true
+pistas:
+- es: Escríbelo en binario.
+  en: Write it in binary.
+explicacion:
+  es: 'CF es el último bit que sale: 10110001 → 01011000 → 01100000 → 00000011 → 00000001. Ver [[desplazamientos]].'
+  en: 'CF is the last bit to leave: 10110001 → 01011000 → 01100000 → 00000011 → 00000001. See [[desplazamientos]].'

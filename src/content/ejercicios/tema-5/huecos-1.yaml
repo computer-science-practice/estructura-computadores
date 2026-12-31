@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- dividir
+enunciado:
+  es: Completa la división **sin signo** de `rax` entre `rcx`.
+  en: Complete the **unsigned** division of `rax` by `rcx`.
+codigo: 'xor <<edx>>, <<edx>>
+
+  <<div>> rcx'
+c: 'q = a / c;
+
+  r = a % c;'
+casos:
+- registros:
+    rax: 100
+    rcx: 7
+  espera:
+    registros:
+      rax: 14
+      rdx: 2
+- registros:
+    rax: 5
+    rcx: 9
+  espera:
+    registros:
+      rax: 0
+      rdx: 5
+pistas:
+- es: La parte alta de lo que se divide tiene que ser 0.
+  en: The high part of what is divided must be 0.
+explicacion:
+  es: '`rdx` a 0 y `div`. Ver [[dividir]].'
+  en: '`rdx` to 0 and `div`. See [[dividir]].'

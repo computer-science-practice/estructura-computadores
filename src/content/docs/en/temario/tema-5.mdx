@@ -1,0 +1,252 @@
+---
+title: 'Topic 5. Arithmetic and bitwise operations'
+description: 'Calculations in x86-64: flags, carry and overflow, multiplying and dividing, masks, shifts and rotates.'
+sidebar:
+  label: '5. Arithmetic and bitwise operations'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Adding, subtracting, multiplying, dividing and working bit by bit. Besides the result, almost all these instructions leave **signals** that tell how the calculation went, and in the next topic they will be used to make decisions.
+
+## The flags
+
+<Explica concepto="indicadores">
+
+
+The processor has a special register, `rflags`, with separate bits called **flags**. The most used ones:
+
+| Flag | It is 1 when the result… |
+|---|---|
+| **ZF** (zero) | is 0 |
+| **SF** (sign) | has its highest bit set: it is negative |
+| **CF** (carry) | does not fit as **unsigned** |
+| **OF** (overflow) | does not fit as **signed** |
+
+`add`, `sub`, `neg` and the bit operations change them. `mov`, `lea`, `movzx`, `movsx` and `xchg` do **not**.
+
+
+</Explica>
+
+<Explica concepto="acarreo-y-desbordamiento">
+
+
+The processor adds signed and unsigned numbers in the same way. What changes is when the result is wrong, and that is why there are two flags. With 8 bits:
+
+| Sum | Result | Unsigned | Signed | CF | OF |
+|---|---|---|---|---|---|
+| 200 + 100 | 0x2C = 44 | wrong: 300 does not fit | −56 + 100 = 44, right | 1 | 0 |
+| 100 + 50 | 0x96 | 150, right | −106, wrong: 150 does not fit | 0 | 1 |
+
+- **CF** is looked at if the data are **unsigned**.
+- **OF** is looked at if the data are **signed**. It can only happen when adding two of the same sign, if the other sign comes out.
+
+In a subtraction, CF = 1 means that the first was **lower** than the second, unsigned: a "borrow" was needed.
+
+
+</Explica>
+
+<Explica concepto="inc-y-dec-no-cambian-cf">
+
+
+`inc` and `dec` change ZF, SF and OF, but they **leave CF as it was**. If the carry is needed, use `add x, 1`.
+
+
+</Explica>
+
+## More adding and subtracting
+
+<Explica concepto="cambiar-de-signo">
+
+
+**`neg a`** does `a = −a`: it flips all the bits and adds 1. **`not a`** only flips the bits, and does not touch the flags.
+
+If the number is the most negative one that fits, its opposite does not exist: `neg` leaves it the same and sets OF to 1.
+
+
+</Explica>
+
+<Explica concepto="sumar-con-acarreo">
+
+
+To add numbers that do not fit in a register, add them in parts, as on paper: first the low part and then the high one **with the carry**. **`adc a, b`** does `a + b + CF`, and **`sbb a, b`**, `a − b − CF`.
+
+```asm
+add rax, rcx       ; low part: leaves the carry in CF
+adc rdx, rbx       ; high part, plus the carry
+```
+
+This makes `rdx:rax` a 128-bit number. Nothing that changes CF can go between the two.
+
+
+</Explica>
+
+## Multiplying and dividing
+
+<Explica concepto="multiplicar-con-imul">
+
+
+The usual way is **`imul`** with two or three operands:
+
+```asm
+imul rax, rbx          ; rax = rax * rbx
+imul rax, rbx, 40      ; rax = rbx * 40
+```
+
+The result is stored in a register of the same size. If it does not fit, the high part is lost and CF and OF become 1.
+
+
+</Explica>
+
+<Explica concepto="producto-completo">
+
+
+The product of two 64-bit numbers can take 128. With **one** operand, the other is `rax` and the result goes to **`rdx:rax`**, with the high part in `rdx`:
+
+- **`mul rbx`**: unsigned.
+- **`imul rbx`**: signed.
+
+With 32 bits, the result goes to `edx:eax`. Remember that `rdx` is lost.
+
+
+</Explica>
+
+<Explica concepto="dividir">
+
+
+**`div`** (unsigned) and **`idiv`** (signed) divide `rdx:rax` by the operand:
+
+- The **quotient** is left in `rax`.
+- The **remainder**, in `rdx`.
+
+First `rdx` has to be prepared, as it is the high part of what is divided:
+
+```asm
+mov rax, -17
+cqo                    ; copies the sign of rax all over rdx
+mov rcx, 5
+idiv rcx               ; rax = -3, rdx = -2
+```
+
+For unsigned numbers, instead of `cqo`, set `rdx` to 0. With 32 bits it is `edx:eax` and `cdq`.
+
+
+</Explica>
+
+<Explica concepto="signo-del-resto">
+
+
+`idiv` rounds the quotient **towards zero**, and the remainder has the sign of the **dividend**. It is the same as `/` and `%` in C: −17 / 5 is −3 and −17 % 5 is −2.
+
+
+</Explica>
+
+<Explica concepto="fallos-al-dividir">
+
+
+A division can crash the program in two cases:
+
+- The **divisor is 0**.
+- The **quotient does not fit** in the register. It mostly happens when preparing `rdx` is forgotten and it holds leftovers from another calculation.
+
+
+</Explica>
+
+## Bitwise operations
+
+<Explica concepto="mascaras">
+
+
+`and`, `or` and `xor` work on each pair of bits. The second operand acts as a **mask**: it says which bits are touched.
+
+| To… | Use | Because |
+|---|---|---|
+| **clear** bits | `and` with 0 in them | x and 0 = 0; x and 1 = x |
+| **set to 1** | `or` with 1 in them | x or 1 = 1; x or 0 = x |
+| **flip** | `xor` with 1 in them | x xor 1 flips x |
+
+**Example.** In a byte, `and al, 0x0F` keeps only the low four bits and `or al, 0x80` sets the highest one to 1.
+
+All three leave CF and OF at 0.
+
+
+</Explica>
+
+<Explica concepto="poner-a-cero-con-xor">
+
+
+**`xor eax, eax`** leaves `rax` at 0: a number with itself gives 0 in every bit. It is shorter than `mov eax, 0`, and it is the usual way. One detail: it changes the flags.
+
+
+</Explica>
+
+<Explica concepto="mirar-un-bit">
+
+
+**`test a, b`** does the `and` and throws the result away: it only leaves the flags. It is used to look at a bit without spoiling the data: if it is 0, ZF = 1.
+
+```asm
+test al, 0x08          ; is bit 3 set to 1?
+test rax, rax          ; is it 0? is it negative?
+```
+
+
+</Explica>
+
+## Shifting and rotating
+
+<Explica concepto="desplazamientos">
+
+
+They move the bits to one side. The amount is a number or the register **`cl`**:
+
+| Instruction | Moves to the | What enters the gap |
+|---|---|---|
+| `shl a, n` | left | zeros |
+| `shr a, n` | right | zeros |
+| `sar a, n` | right | copies of the sign bit |
+
+The last bit to leave ends up in CF.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-desplazando">
+
+
+Shifting *n* to the left **multiplies by 2ⁿ**. To the right, it **divides by 2ⁿ**: `shr` if unsigned and `sar` if signed.
+
+Beware of negatives: `sar` rounds **down** and division in C, towards zero. −7 shifted by 1 with `sar` gives −4; −7 / 2 in C gives −3.
+
+
+</Explica>
+
+<Explica concepto="rotaciones">
+
+
+**`rol`** and **`ror`** move the bits in a circle: those that leave on one side enter on the other, and none is lost.
+
+**Example.** With `al` = 0x81, `rol al, 1` leaves 0x03 and `shl al, 1` leaves 0x02.
+
+
+</Explica>
+
+<Explica concepto="empaquetar-campos">
+
+
+Several small pieces of data fit in one register. To **extract** one: shift until it is at the bottom and remove the rest with a mask. To **insert** it: clear its place, shift the data and join with `or`.
+
+**Example.** A 16-bit colour stores red in bits 11 to 15, green in 5 to 10 and blue in 0 to 4. Green is extracted like this:
+
+```asm
+shr eax, 5             ; green ends up at the bottom
+and eax, 0x3F          ; six bits
+```
+
+
+</Explica>
+
+## To practise
+
+In the [topic 5 exercises](../../ejercicios/tema-5/) you work out flags, use masks and write the calculations of a program.

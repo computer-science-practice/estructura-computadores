@@ -1,0 +1,55 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- multiplicar-con-imul
+enunciado:
+  es: Calcula `rax = 3 · x² − 5`, con `x` en `rdi`.
+  en: Work out `rax = 3 · x² − 5`, with `x` in `rdi`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rdi
+
+    imul rax, rdi
+
+    imul rax, rax, 3
+
+    sub rax, 5
+
+    '
+  en: 'mov rax, rdi
+
+    imul rax, rdi
+
+    imul rax, rax, 3
+
+    sub rax, 5
+
+    '
+casos:
+- registros:
+    rdi: 4
+  espera:
+    registros:
+      rax: 43
+- registros:
+    rdi: -10
+  espera:
+    registros:
+      rax: 295
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      rax: -5
+pistas:
+- es: Primero el cuadrado.
+  en: First the square.
+explicacion:
+  es: Cuadrado, por 3 y menos 5. Ver [[multiplicar-con-imul]].
+  en: Square, times 3 and minus 5. See [[multiplicar-con-imul]].

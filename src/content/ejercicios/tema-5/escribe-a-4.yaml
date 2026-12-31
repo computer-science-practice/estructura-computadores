@@ -1,0 +1,67 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- cambiar-de-signo
+- desplazamientos
+enunciado:
+  es: Deja en `rax` el valor absoluto de `rdi`, sin saltos.
+  en: Leave in `rax` the absolute value of `rdi`, without jumps.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rdi
+
+    mov rcx, rdi
+
+    sar rcx, 63
+
+    xor rax, rcx
+
+    sub rax, rcx
+
+    '
+  en: 'mov rax, rdi
+
+    mov rcx, rdi
+
+    sar rcx, 63
+
+    xor rax, rcx
+
+    sub rax, rcx
+
+    '
+casos:
+- registros:
+    rdi: 5
+  espera:
+    registros:
+      rax: 5
+- registros:
+    rdi: -5
+  espera:
+    registros:
+      rax: 5
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      rax: 0
+- registros:
+    rdi: -1000
+  espera:
+    registros:
+      rax: 1000
+pistas:
+- es: '`sar rcx, 63` da 0 o −1 según el signo.'
+  en: '`sar rcx, 63` gives 0 or −1 depending on the sign.'
+- es: −x es cambiar los bits de x y sumar 1.
+  en: −x is flipping the bits of x and adding 1.
+explicacion:
+  es: '`xor` con −1 es `not`, y restar −1 es sumar 1. Ver [[cambiar-de-signo]].'
+  en: '`xor` with −1 is `not`, and subtracting −1 is adding 1. See [[cambiar-de-signo]].'

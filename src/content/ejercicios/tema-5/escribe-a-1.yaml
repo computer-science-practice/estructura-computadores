@@ -1,0 +1,85 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- dividir
+enunciado:
+  es: 'Deja en `rax` el número `rdi` (de tres cifras) con las cifras **al revés**: 472 pasa a 274.'
+  en: 'Leave in `rax` the number `rdi` (three digits) with its digits **reversed**: 472 becomes 274.'
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'mov rax, rdi
+
+    mov ecx, 10
+
+    xor edx, edx
+
+    div rcx              ; rdx = unidades
+
+    mov rbx, rdx
+
+    xor edx, edx
+
+    div rcx              ; rdx = decenas, rax = centenas
+
+    imul rbx, rbx, 100
+
+    imul rdx, rdx, 10
+
+    add rax, rbx
+
+    add rax, rdx
+
+    '
+  en: 'mov rax, rdi
+
+    mov ecx, 10
+
+    xor edx, edx
+
+    div rcx              ; rdx = units
+
+    mov rbx, rdx
+
+    xor edx, edx
+
+    div rcx              ; rdx = tens, rax = hundreds
+
+    imul rbx, rbx, 100
+
+    imul rdx, rdx, 10
+
+    add rax, rbx
+
+    add rax, rdx
+
+    '
+casos:
+- registros:
+    rdi: 472
+  espera:
+    registros:
+      rax: 274
+- registros:
+    rdi: 100
+  espera:
+    registros:
+      rax: 1
+- registros:
+    rdi: 999
+  espera:
+    registros:
+      rax: 999
+pistas:
+- es: Dos divisiones entre 10 dan las tres cifras.
+  en: Two divisions by 10 give the three digits.
+- es: Guarda cada resto antes de volver a dividir.
+  en: Save each remainder before dividing again.
+explicacion:
+  es: Unidades por 100, decenas por 10 y centenas. Ver [[dividir]].
+  en: Units times 100, tens times 10 and hundreds. See [[dividir]].

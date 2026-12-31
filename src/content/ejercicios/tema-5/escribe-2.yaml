@@ -1,0 +1,45 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- cambiar-de-signo
+enunciado:
+  es: Calcula `rax = rbx − rax`, en **dos** instrucciones como mucho.
+  en: Work out `rax = rbx − rax`, in **two** instructions at most.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'neg rax
+
+    add rax, rbx
+
+    '
+  en: 'neg rax
+
+    add rax, rbx
+
+    '
+casos:
+- registros:
+    rax: 3
+    rbx: 10
+  espera:
+    registros:
+      rax: 7
+- registros:
+    rax: -5
+    rbx: -9
+  espera:
+    registros:
+      rax: -4
+maximo: 2
+pistas:
+- es: b − a = −a + b.
+  en: b − a = −a + b.
+explicacion:
+  es: Se cambia el signo y se suma. Ver [[cambiar-de-signo]].
+  en: Change the sign and add. See [[cambiar-de-signo]].

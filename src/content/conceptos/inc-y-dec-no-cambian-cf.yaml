@@ -1,0 +1,6 @@
+nombre: { es: "inc y dec no cambian CF", en: "inc and dec do not change CF" }
+tipo: regla
+definicion:
+  es: "inc y dec cambian ZF, SF y OF, pero dejan el acarreo como estaba."
+  en: "inc and dec change ZF, SF and OF, but leave the carry as it was."
+relacionados: [indicadores, sumar-y-restar-en-registros]

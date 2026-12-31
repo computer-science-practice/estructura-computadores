@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- dividir
+enunciado:
+  es: ¿Qué número queda en `rdx` al final? En decimal, con signo.
+  en: What number is left in `rdx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rax, 47
+
+      xor edx, edx
+
+      mov rcx, 6
+
+      div rcx'
+    en: 'mov rax, 47
+
+      xor edx, edx
+
+      mov rcx, 6
+
+      div rcx'
+base: 10
+solucion: '5'
+pistas:
+- es: ¿Qué queda en `rdx`, el cociente o el resto?
+  en: What is left in `rdx`, the quotient or the remainder?
+explicacion:
+  es: 47 = 6 · 7 + 5. Ver [[dividir]].
+  en: 47 = 6 · 7 + 5. See [[dividir]].

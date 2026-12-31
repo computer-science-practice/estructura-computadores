@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dividir
+enunciado:
+  es: Después de `div rcx`, ¿dónde está el **resto**?
+  en: After `div rcx`, where is the **remainder**?
+opciones:
+- texto:
+    es: En `rax`
+    en: In `rax`
+  porque:
+    es: Ahí queda el cociente.
+    en: That is where the quotient is left.
+- texto:
+    es: Se pierde
+    en: It is lost
+  porque:
+    es: Se calculan los dos a la vez.
+    en: Both are worked out at once.
+- texto:
+    es: En `rdx`
+    en: In `rdx`
+  correcta: true
+  porque:
+    es: El cociente queda en `rax`.
+    en: The quotient is left in `rax`.
+- texto:
+    es: En `rcx`
+    en: In `rcx`
+  porque:
+    es: El divisor no cambia.
+    en: The divisor does not change.
+pistas:
+- es: El otro resultado está en `rax`.
+  en: The other result is in `rax`.
+explicacion:
+  es: Ver [[dividir]].
+  en: See [[dividir]].
