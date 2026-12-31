@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- multiplexores-del-camino
+enunciado:
+  es: En un ciclo, la ALU da 40, la memoria de datos da 7 y `MemToReg` = 1. ¿Qué número llega a la entrada
+    de datos de los registros?
+  en: In one cycle, the ALU gives 40, the data memory gives 7 and `MemToReg` = 1. Which number reaches
+    the data input of the registers?
+base: 10
+solucion: '7'
+pistas:
+- es: 1 elige la memoria.
+  en: 1 chooses the memory.
+explicacion:
+  es: Con 0 llegaría 40. Ver [[multiplexores-del-camino]].
+  en: With 0, 40 would arrive. See [[multiplexores-del-camino]].

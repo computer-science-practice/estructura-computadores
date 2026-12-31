@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mejorar-el-camino-critico
+enunciado:
+  es: 'Memoria, 200 ps; ALU, 150; registros, 100: `lw` tarda 750 y `add`, 550. Si la ALU baja a 90 ps,
+    ¿cuánto dura el ciclo, en picosegundos?'
+  en: 'Memory, 200 ps; ALU, 150; registers, 100: `lw` takes 750 and `add`, 550. If the ALU goes down to
+    90 ps, how long does the cycle last, in picoseconds?'
+base: 10
+solucion: '690'
+pistas:
+- es: '`lw` pasa una vez por la ALU.'
+  en: '`lw` goes through the ALU once.'
+explicacion:
+  es: 750 − 60 = 690 ps. Ver [[mejorar-el-camino-critico]].
+  en: 750 − 60 = 690 ps. See [[mejorar-el-camino-critico]].

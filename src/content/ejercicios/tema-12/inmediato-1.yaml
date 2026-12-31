@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- generador-de-inmediatos
+enunciado:
+  es: La constante de 12 bits de una instrucción de formato I es 0x7F4. ¿Qué sale del generador de inmediatos?
+    En hexadecimal, con 8 cifras.
+  en: The 12-bit constant of an I-format instruction is 0x7F4. What comes out of the immediate generator?
+    In hexadecimal, with 8 digits.
+base: 16
+solucion: 000007F4
+cifras: 8
+pistas:
+- es: Se repite el primer bit.
+  en: The first bit is repeated.
+explicacion:
+  es: 0x7F4 empieza por 0 en binario. Ver [[generador-de-inmediatos]].
+  en: 0x7F4 starts with 0 in binary. See [[generador-de-inmediatos]].

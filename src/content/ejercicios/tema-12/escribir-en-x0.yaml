@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- banco-de-registros
+enunciado:
+  es: ¿Qué pasa al ejecutar `add x0, x5, x6`?
+  en: What happens when `add x0, x5, x6` runs?
+opciones:
+- texto:
+    es: Se borran `x5` y `x6`
+    en: '`x5` and `x6` are cleared'
+  porque:
+    es: Solo se leen.
+    en: They are only read.
+- texto:
+    es: '`x0` sigue valiendo 0'
+    en: '`x0` is still 0'
+  correcta: true
+  porque:
+    es: Lo que se escribe en `x0` se pierde.
+    en: What is written to `x0` is lost.
+- texto:
+    es: '`x0` se queda con la suma'
+    en: '`x0` keeps the sum'
+  porque:
+    es: '`x0` es siempre 0.'
+    en: '`x0` is always 0.'
+- texto:
+    es: El procesador da un error
+    en: The processor gives an error
+  porque:
+    es: Es una instrucción válida.
+    en: It is a valid instruction.
+pistas:
+- es: '`x0` es especial.'
+  en: '`x0` is special.'
+explicacion:
+  es: Ver [[banco-de-registros]].
+  en: See [[banco-de-registros]].

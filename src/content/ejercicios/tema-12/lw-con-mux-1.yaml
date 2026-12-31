@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- camino-critico
+- recorrido-de-lw
+enunciado:
+  es: Memoria, 200 ps; leer registros, 100; ALU, 150; cada multiplexor, 25; escribir en el registro, 20.
+    La constante sale 60 ps después de leer la instrucción. ¿Cuánto tarda `lw`?
+  en: Memory, 200 ps; reading registers, 100; ALU, 150; each multiplexer, 25; writing to the register,
+    20. The constant comes out 60 ps after the instruction is read. How long does `lw` take?
+base: 10
+solucion: '695'
+pistas:
+- es: 'La ALU empieza cuando tiene los dos datos. ¿Cuál llega más tarde: `rs1`, o la constante tras su
+    multiplexor?'
+  en: 'The ALU starts when it has both operands. Which one arrives later: `rs1`, or the constant after
+    its multiplexer?'
+explicacion:
+  es: '`rs1` llega en 300 y la constante, en 200 + 60 + 25 = 285. Quedan 150 + 200 + 25 + 20: 695 ps.
+    Ver [[camino-critico]].'
+  en: '`rs1` arrives at 300 and the constant, at 200 + 60 + 25 = 285. That leaves 150 + 200 + 25 + 20:
+    695 ps. See [[camino-critico]].'

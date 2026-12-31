@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- piezas-que-trabajan-de-mas
+enunciado:
+  es: En un `beq`, ¿qué señal estropearía un registro si valiera 1 por error?
+  en: In a `beq`, which signal would spoil a register if it were 1 by mistake?
+opciones:
+- texto:
+    es: '`MemRead`'
+    en: '`MemRead`'
+  porque:
+    es: Leer no cambia nada.
+    en: Reading changes nothing.
+- texto:
+    es: '`MemWrite`'
+    en: '`MemWrite`'
+  porque:
+    es: Estropearía la memoria.
+    en: It would spoil memory.
+- texto:
+    es: '`RegWrite`'
+    en: '`RegWrite`'
+  correcta: true
+  porque:
+    es: Escribiría en el registro que digan los bits de `rd`.
+    en: It would write to the register given by the `rd` bits.
+- texto:
+    es: '`ALUSrc`'
+    en: '`ALUSrc`'
+  porque:
+    es: Cambiaría la comparación, pero no un registro.
+    en: It would change the comparison, but not a register.
+pistas:
+- es: ¿Cuál da permiso para escribir en los registros?
+  en: Which one gives permission to write to the registers?
+explicacion:
+  es: Ver [[piezas-que-trabajan-de-mas]].
+  en: See [[piezas-que-trabajan-de-mas]].

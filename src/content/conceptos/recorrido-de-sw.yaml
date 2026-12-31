@@ -1,0 +1,9 @@
+nombre: { es: "Recorrido de sw", en: "Route of sw" }
+tipo: metodo
+definicion:
+  es: "La ALU calcula la dirección y rs2 va directo a la memoria. RegWrite = 0 y MemToReg da igual."
+  en: "The ALU works out the address and rs2 goes straight to memory. RegWrite = 0 and MemToReg does not matter."
+relacionados: [recorrido-de-lw, formato-s]
+errores:
+  - es: "Creer que rs2 entra en la ALU: entra la constante."
+    en: "Thinking rs2 goes into the ALU: the constant does."

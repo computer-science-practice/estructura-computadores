@@ -1,0 +1,262 @@
+---
+title: 'Topic 12. The datapath'
+description: 'The pieces of the processor and how they connect to run RISC-V: the route of each instruction, the signals, the slowest path and splitting the work into several cycles.'
+sidebar:
+  label: '12. The datapath'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+In topic 11, instructions were numbers. Here we build the circuit that runs them, with six from RISC-V: `add`, `sub`, `addi`, `lw`, `sw` and `beq`. They are enough to see all the pieces.
+
+## The pieces
+
+<Explica concepto="camino-de-datos">
+
+
+The **data path** is the part of the processor the data goes through: registers, memories, arithmetic unit and the wires joining them. The other part is the **control unit**, which decides which way the data goes. That is topic 13.
+
+This is the complete data path. The names in code type are the signals sent by the control unit:
+
+<Diagrama nombre="tema-12/camino" />
+
+
+</Explica>
+
+<Explica concepto="contador-y-sumador">
+
+
+The **PC** is a register with the address of the instruction being run. In each cycle two things happen at once:
+
+- the instruction memory reads the one at that address;
+- an adder works out PC + 4, the address of the next one.
+
+At the end of the cycle, the PC keeps the new address. The adder is separate because the ALU is busy with the instruction's calculation.
+
+
+</Explica>
+
+<Explica concepto="banco-de-registros">
+
+
+The **register file** holds the 32 registers. It has:
+
+- two read outputs: it is given two 5-bit numbers, `rs1` and `rs2`, and gives both values;
+- one write input: the number `rd`, the data and the `RegWrite` signal, which says whether to write.
+
+Reading is continuous. Writing is done **at the end of the cycle**, so `add x5, x5, x6` reads the old value of `x5` and writes the new one without mixing them.
+
+`x0` always gives 0, even if something tries to write to it.
+
+
+</Explica>
+
+<Explica concepto="generador-de-inmediatos">
+
+
+The **immediate generator** takes the constant out of the instruction and extends it to 32 bits, repeating the sign bit. Depending on the format, it takes the bits from one place or another:
+
+| Format | Instruction bits |
+|---|---|
+| I | 31 to 20 |
+| S | 31 to 25 and 11 to 7 |
+| B | 31, 7, 30 to 25, 11 to 8, and a 0 at the end |
+
+**Example.** In `lw x5, −8(x6)`, the constant is 0xFF8 and the ALU receives 0xFFFFFFF8.
+
+
+</Explica>
+
+<Explica concepto="alu-del-camino">
+
+
+The **ALU** receives two pieces of data and does the operation the control asks for. Here it is used for three things:
+
+- the calculation in `add`, `sub` and `addi`;
+- the **address** in `lw` and `sw`: register plus constant;
+- the **comparison** in `beq`: it subtracts, and the **zero** output is 1 if both were equal.
+
+
+</Explica>
+
+<Explica concepto="dos-memorias">
+
+
+In this processor, the instruction memory and the data memory are two. In a single cycle, `lw` reads its instruction and also a piece of data, and a memory with a single output cannot give both.
+
+In a real processor they are two caches of the same memory (topic 18).
+
+
+</Explica>
+
+## Choosing the way
+
+<Explica concepto="multiplexores-del-camino">
+
+
+Some places can receive two pieces of data. A **multiplexer** lets one through, depending on a signal:
+
+| Signal | With 0 | With 1 |
+|---|---|---|
+| `ALUSrc` | the second operand is `rs2` | the second operand is the constant |
+| `MemToReg` | the register gets the ALU result | the register gets what was read from memory |
+| `PCSrc` | the next PC is PC + 4 | the next PC is the branch target |
+
+
+</Explica>
+
+<Explica concepto="senales-del-camino">
+
+
+Other signals say whether to write or read:
+
+- `RegWrite`: write to register `rd`.
+- `MemRead`: read the data memory.
+- `MemWrite`: write to it.
+- `Branch`: the instruction is a conditional jump.
+
+`PCSrc` does not come straight from the control: it is `Branch` **and** zero. The jump is taken if the instruction is `beq` and the registers were also equal.
+
+
+</Explica>
+
+## The route of each instruction
+
+<Explica concepto="recorrido-de-add">
+
+
+`add rd, rs1, rs2` reads two registers, adds them and writes the result. It does not go through the data memory:
+
+<Diagrama nombre="tema-12/camino-add" />
+
+`sub` takes the same route with another ALU operation. In `addi`, the second operand is the constant: `ALUSrc` = 1.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-lw">
+
+
+`lw rd, k(rs1)` has the longest route. The ALU works out the address, the memory gives the data and the data goes to the register:
+
+<Diagrama nombre="tema-12/camino-lw" />
+
+**Example.** With `x6` = 0x1000 and 25 at address 0x1008, `lw x5, 8(x6)` puts 0x1000 and 8 into the ALU, 0x1008 comes out, the memory gives 25 and `x5` = 25.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-sw">
+
+
+`sw rs2, k(rs1)` works out the address just like `lw`, but it takes the value of `rs2` to memory and writes to no register. That is why `MemToReg` does not matter, and it is marked with an **X**:
+
+<Diagrama nombre="tema-12/camino-sw" />
+
+`rs2` leaves the register file and goes straight to memory, without going through the ALU.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-beq">
+
+
+`beq rs1, rs2, k` uses two sums at once: the ALU subtracts the registers, and a separate adder works out the target, PC + k:
+
+<Diagrama nombre="tema-12/camino-beq" />
+
+**Example.** At 0x400, `beq x5, x6, −16`. If `x5` = `x6`, the zero output is 1 and the next PC is 0x3F0. Otherwise, 0x404.
+
+
+</Explica>
+
+<Explica concepto="piezas-que-trabajan-de-mas">
+
+
+All the pieces always give some result, whether it is used or not. In an `add`, the branch adder works out an address nobody wants, and the immediate generator takes out a meaningless constant.
+
+There is no harm as long as it is not **stored**. That is why the signals to watch are the write ones: a `RegWrite` or a `MemWrite` at 1 when it should not be spoils a piece of data.
+
+
+</Explica>
+
+## How long does a cycle take?
+
+<Explica concepto="camino-critico">
+
+
+With a single cycle per instruction, the cycle has to last as long as the **slowest** one takes. Its route is the **critical path**.
+
+**Example.** The memory takes 200 ps; the ALU, 150; reading or writing the registers, 100. Everything else is ignored.
+
+| | Instruction | Read registers | ALU | Data | Write register | Total |
+|---|---|---|---|---|---|---|
+| `add` | 200 | 100 | 150 | | 100 | 550 ps |
+| `lw` | 200 | 100 | 150 | 200 | 100 | **750 ps** |
+| `sw` | 200 | 100 | 150 | 200 | | 650 ps |
+| `beq` | 200 | 100 | 150 | | | 450 ps |
+
+The cycle is 750 ps, 1.33 GHz. A `beq` ends at 450 and waits the other 300 doing nothing.
+
+
+</Explica>
+
+<Explica concepto="mejorar-el-camino-critico">
+
+
+Speeding up a piece only helps if it is on the critical path, and only until another path becomes the slowest.
+
+**Example.** If in the case above the data memory went from 200 down to 20 ps, `lw` would take 570. The cycle would be 570 ps: `lw` still rules. If it went down to 0, `add` and `lw` would both rule, with 550.
+
+
+</Explica>
+
+## Splitting the work into several cycles
+
+<Explica concepto="varios-ciclos">
+
+
+The alternative is a short cycle and **several cycles per instruction**, each one as many as it needs:
+
+| Step | What it does | Used by |
+|---|---|---|
+| 1. Fetch | reads the instruction and works out PC + 4 | all |
+| 2. Decode | reads the registers and prepares the constant | all |
+| 3. Execute | the ALU does the calculation | all |
+| 4. Memory | reads or writes a piece of data | `lw`, `sw` |
+| 5. Write back | stores into the register | `add`, `addi`, `lw` |
+
+`lw` takes 5 cycles; `add` and `sw`, 4, and `beq`, 3. The cycle lasts as long as the slowest step.
+
+
+</Explica>
+
+<Explica concepto="registros-intermedios">
+
+
+What comes out of one step is needed in the next, so it is kept in **intermediate registers**: the instruction read, the two register values, the ALU result and the data from memory. Whoever writes programs does not see them.
+
+In exchange, the pieces can be **reused**, because each step is in a different cycle: a single memory is enough, and the ALU can also work out PC + 4.
+
+
+</Explica>
+
+<Explica concepto="uno-o-varios-ciclos">
+
+
+**Example.** With the times above, the slowest step is 200 ps. A program with 25% `lw`, 10% `sw`, 45% calculations and 20% `beq` has:
+
+CPI = 0.25 · 5 + 0.10 · 4 + 0.45 · 4 + 0.20 · 3 = 4.05
+
+and each instruction takes 4.05 · 200 = 810 ps on average. **More** than the 750 of a single cycle.
+
+With such uneven steps it is not worth it: reading the registers takes a whole 200 ps cycle and only needs 100. It pays off when some instructions are much longer than the others, such as a division, which with a single cycle would lengthen everyone's. What really speeds things up is starting an instruction without waiting for the previous one to finish: pipelining (topic 15).
+
+
+</Explica>
+
+## To practise
+
+Follow `addi x5, x6, −3` with your finger through the figure at the start and say which value goes through each wire if `x6` = 10. Then write the six signals and compare with the figure for `add`.

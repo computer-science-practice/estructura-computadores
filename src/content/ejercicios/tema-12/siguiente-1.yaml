@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- contador-y-sumador
+enunciado:
+  es: Se está ejecutando un `add` en la dirección 0x40FC. ¿Qué valor toma el PC al acabar el ciclo? En
+    hexadecimal.
+  en: An `add` at address 0x40FC is running. What value does the PC take when the cycle ends? In hexadecimal.
+base: 16
+solucion: '4100'
+pistas:
+- es: Cada instrucción mide 4 bytes.
+  en: Each instruction takes 4 bytes.
+explicacion:
+  es: 0x40FC + 4 = 0x4100. Ver [[contador-y-sumador]].
+  en: 0x40FC + 4 = 0x4100. See [[contador-y-sumador]].

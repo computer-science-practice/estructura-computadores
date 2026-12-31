@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- alu-del-camino
+- recorrido-de-sw
+enunciado:
+  es: Con `x8` = 0x1010, ¿qué sale de la ALU en `sw x7, −4(x8)`? En hexadecimal.
+  en: With `x8` = 0x1010, what comes out of the ALU in `sw x7, −4(x8)`? In hexadecimal.
+base: 16
+solucion: 100C
+pistas:
+- es: Registro más constante.
+  en: Register plus constant.
+explicacion:
+  es: 0x1010 − 4 = 0x100C. Ver [[recorrido-de-sw]].
+  en: 0x1010 − 4 = 0x100C. See [[recorrido-de-sw]].

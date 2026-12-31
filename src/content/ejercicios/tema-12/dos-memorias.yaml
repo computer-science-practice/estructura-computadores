@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-memorias
+enunciado:
+  es: ¿Por qué hay una memoria de instrucciones y otra de datos en el procesador de un ciclo?
+  en: Why are there an instruction memory and a data memory in the single-cycle processor?
+opciones:
+- texto:
+    es: Porque `lw` lee su instrucción y un dato en el mismo ciclo
+    en: Because `lw` reads its instruction and data in the same cycle
+  correcta: true
+  porque:
+    es: Una sola memoria con una salida no da las dos cosas.
+    en: A single memory with one output cannot give both.
+- texto:
+    es: Porque un programa no puede leer constantes
+    en: Because a program cannot read constants
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Porque las instrucciones tienen más bits que los datos
+    en: Because instructions have more bits than data
+  porque:
+    es: Las dos cosas miden 32 bits.
+    en: Both take 32 bits.
+- texto:
+    es: Porque los datos no se pueden guardar en binario
+    en: Because data cannot be stored in binary
+  porque:
+    es: Todo se guarda en binario.
+    en: Everything is stored in binary.
+pistas:
+- es: ¿Qué instrucción necesita la memoria dos veces?
+  en: Which instruction needs memory twice?
+explicacion:
+  es: Ver [[dos-memorias]].
+  en: See [[dos-memorias]].

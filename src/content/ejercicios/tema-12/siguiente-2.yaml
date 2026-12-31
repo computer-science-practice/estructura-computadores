@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- recorrido-de-beq
+enunciado:
+  es: En 0x120 está `beq x5, x6, 24`, con `x5` = `x6` = 9. ¿Cuál es el siguiente PC? En hexadecimal.
+  en: At 0x120 there is `beq x5, x6, 24`, with `x5` = `x6` = 9. What is the next PC? In hexadecimal.
+base: 16
+solucion: '138'
+pistas:
+- es: 24 = 0x18.
+  en: 24 = 0x18.
+explicacion:
+  es: 'Son iguales, y salta: 0x120 + 0x18 = 0x138. Ver [[recorrido-de-beq]].'
+  en: 'They are equal, so it jumps: 0x120 + 0x18 = 0x138. See [[recorrido-de-beq]].'

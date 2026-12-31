@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-lw
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x204 está `lw x9, 16(x8)`, con `x8` = 0x3000 y 77 en la dirección 0x3010. ¿Qué
+    valor pasa por cada sitio?
+  en: At address 0x204 there is `lw x9, 16(x8)`, with `x8` = 0x3000 and 77 at address 0x3010. Which value
+    goes through each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: lw
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?0x3000
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?16
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x3010
+- - es: Dato leído en memoria
+    en: Data read from memory
+  - ?77
+- - es: Dato que va al registro
+    en: Data that goes to the register
+  - ?77
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La ALU suma la base y la constante.
+  en: The ALU adds the base and the constant.
+explicacion:
+  es: El PC siguiente es 0x208. Ver [[recorrido-de-lw]].
+  en: The next PC is 0x208. See [[recorrido-de-lw]].

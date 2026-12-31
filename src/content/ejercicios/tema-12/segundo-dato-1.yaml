@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- multiplexores-del-camino
+- alu-del-camino
+enunciado:
+  es: En un ciclo, `rs1` vale 15; `rs2`, 4; la constante, −6, y `ALUSrc` = 1. Si la ALU suma, ¿cuánto
+    da?
+  en: In one cycle, `rs1` is 15; `rs2`, 4; the constant, −6, and `ALUSrc` = 1. If the ALU adds, what does
+    it give?
+base: 10
+solucion: '9'
+pistas:
+- es: 1 elige la constante.
+  en: 1 chooses the constant.
+explicacion:
+  es: 15 − 6 = 9. Ver [[multiplexores-del-camino]].
+  en: 15 − 6 = 9. See [[multiplexores-del-camino]].

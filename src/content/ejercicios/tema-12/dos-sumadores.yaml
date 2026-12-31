@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrido-de-beq
+- contador-y-sumador
+enunciado:
+  es: ¿Cuántas sumas o restas distintas necesita un `beq` en el procesador de un ciclo?
+  en: How many different additions or subtractions does a `beq` need in the single-cycle processor?
+opciones:
+- texto:
+    es: 'Ninguna: solo compara'
+    en: 'None: it only compares'
+  porque:
+    es: Se compara restando.
+    en: Comparing is done by subtracting.
+- texto:
+    es: 'Dos: la resta y PC + k'
+    en: 'Two: the subtraction and PC + k'
+  porque:
+    es: Si no salta, hace falta PC + 4.
+    en: If it does not jump, PC + 4 is needed.
+- texto:
+    es: 'Una: la resta de los registros'
+    en: 'One: the subtraction of the registers'
+  porque:
+    es: Faltan las dos direcciones posibles.
+    en: The two possible addresses are missing.
+- texto:
+    es: 'Tres: PC + 4, PC + k y la resta'
+    en: 'Three: PC + 4, PC + k and the subtraction'
+  correcta: true
+  porque:
+    es: Cada una en su pieza, a la vez.
+    en: Each one in its own piece, at the same time.
+pistas:
+- es: Hay dos PC posibles y una comparación.
+  en: There are two possible PCs and one comparison.
+explicacion:
+  es: Ver [[recorrido-de-beq]].
+  en: See [[recorrido-de-beq]].

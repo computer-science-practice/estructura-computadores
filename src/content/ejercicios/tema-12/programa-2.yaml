@@ -1,0 +1,65 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recorrido-de-beq
+- contador-y-sumador
+enunciado:
+  es: Este programa empieza en 0x0, con `x6` = 0; y en la memoria, 0 en 0x1000. Completa la tabla, en
+    el orden en que se ejecuta.
+  en: This program starts at 0x0, with `x6` = 0; and in memory, 0 at 0x1000. Complete the table, in the
+    order in which it runs.
+columnas:
+- es: Dirección
+  en: Address
+- es: Instrucción
+  en: Instruction
+- es: Resultado de la ALU
+  en: ALU result
+- es: Salida cero
+  en: Zero output
+- es: PC siguiente
+  en: Next PC
+filas:
+- - '0x0'
+  - '`addi x5, x0, 2`'
+  - ?2
+  - ?0
+  - ?4
+- - '0x4'
+  - '`addi x5, x5, −1`'
+  - ?1
+  - ?0
+  - ?8
+- - '0x8'
+  - '`beq x5, x0, 8`'
+  - ?1
+  - ?0
+  - ?12
+- - '0xC'
+  - '`beq x0, x0, −8`'
+  - ?0
+  - ?1
+  - ?4
+- - '0x4'
+  - '`addi x5, x5, −1`'
+  - ?0
+  - ?1
+  - ?8
+- - '0x8'
+  - '`beq x5, x0, 8`'
+  - ?0
+  - ?1
+  - ?16
+casillas:
+- texto
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`beq x0, x0` salta siempre.'
+  en: '`beq x0, x0` always jumps.'
+explicacion:
+  es: El primer `beq` salta la segunda vez, cuando `x5` llega a 0. Ver [[camino-de-datos]].
+  en: The first `beq` jumps the second time, when `x5` reaches 0. See [[camino-de-datos]].

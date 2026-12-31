@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- mejorar-el-camino-critico
+enunciado:
+  es: Las dos memorias pasan de 200 a 130 ps. ¿Cuántos picosegundos se ahorra el recorrido de `lw`?
+  en: Both memories go from 200 to 130 ps. How many picoseconds does the route of `lw` save?
+base: 10
+solucion: '140'
+pistas:
+- es: Pasa por las dos.
+  en: It goes through both.
+explicacion:
+  es: 2 · 70 = 140 ps. Ver [[mejorar-el-camino-critico]].
+  en: 2 · 70 = 140 ps. See [[mejorar-el-camino-critico]].

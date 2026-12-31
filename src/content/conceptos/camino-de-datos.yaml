@@ -1,0 +1,6 @@
+nombre: { es: "Camino de datos", en: "Data path" }
+tipo: definicion
+definicion:
+  es: "La parte del procesador por la que pasan los datos: registros, memorias, ALU y los cables que los unen."
+  en: "The part of the processor the data goes through: registers, memories, ALU and the wires joining them."
+relacionados: [senales-del-camino, partes-del-procesador]

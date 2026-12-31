@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- camino-critico
+- recorrido-de-beq
+enunciado:
+  es: Cada memoria tarda 180 ps; la ALU, 110; leer o escribir registros, 60. ¿Cuánto tarda el recorrido
+    de `beq`, en picosegundos?
+  en: Each memory takes 180 ps; the ALU, 110; reading or writing registers, 60. How long does the route
+    of `beq` take, in picoseconds?
+base: 10
+solucion: '350'
+pistas:
+- es: Suma las piezas por las que pasa, una detrás de otra.
+  en: Add up the pieces it goes through, one after another.
+explicacion:
+  es: 180 + 60 + 110 = 350 ps. Ver [[camino-critico]].
+  en: 180 + 60 + 110 = 350 ps. See [[camino-critico]].

@@ -29,3 +29,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 
 10. [Juegos de instrucciones: x86-64, ARM y RISC-V](tema-10/) · [examen](tema-10/examen/)
 11. [Codificar instrucciones](tema-11/) · [examen](tema-11/examen/)
+12. [El camino de datos](tema-12/) · [examen](tema-12/examen/)

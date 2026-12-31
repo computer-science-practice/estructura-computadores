@@ -1,0 +1,6 @@
+nombre: { es: "Multiplexores del camino de datos", en: "Multiplexers in the data path" }
+tipo: regla
+definicion:
+  es: "ALUSrc elige rs2 (0) o la constante (1); MemToReg, el resultado de la ALU (0) o el dato leído (1); PCSrc, PC + 4 (0) o el destino del salto (1)."
+  en: "ALUSrc chooses rs2 (0) or the constant (1); MemToReg, the ALU result (0) or the data read (1); PCSrc, PC + 4 (0) or the branch target (1)."
+relacionados: [senales-del-camino]

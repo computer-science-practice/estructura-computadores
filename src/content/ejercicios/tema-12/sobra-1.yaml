@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- camino-critico
+enunciado:
+  es: El ciclo dura 800 ps y un `beq` acaba su recorrido en 480. ¿Cuántos picosegundos espera sin hacer
+    nada?
+  en: The cycle lasts 800 ps and a `beq` finishes its route in 480. How many picoseconds does it wait
+    doing nothing?
+base: 10
+solucion: '320'
+pistas:
+- es: El ciclo es igual para todas.
+  en: The cycle is the same for all.
+explicacion:
+  es: 800 − 480 = 320 ps. Ver [[camino-critico]].
+  en: 800 − 480 = 320 ps. See [[camino-critico]].

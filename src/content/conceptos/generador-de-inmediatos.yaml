@@ -1,0 +1,6 @@
+nombre: { es: "Generador de inmediatos", en: "Immediate generator" }
+tipo: definicion
+definicion:
+  es: "Saca la constante de la instrucción, según el formato, y la amplía a 32 bits con su signo."
+  en: "It takes the constant out of the instruction, depending on the format, and extends it to 32 bits with its sign."
+relacionados: [constante-con-signo, formato-s, formato-b]

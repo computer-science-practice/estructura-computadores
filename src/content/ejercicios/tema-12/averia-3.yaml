@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-sw
+enunciado:
+  es: Por una avería, `RegWrite` vale siempre 1. Se ejecuta `sw x7, 8(x6)` en 0x100, con `x6` = 0x1000,
+    `x7` = 3, `x8` = 1. ¿Qué queda en `x8`, con la avería y sin ella?
+  en: Because of a fault, `RegWrite` is always 1. `sw x7, 8(x6)` runs at 0x100, with `x6` = 0x1000, `x7`
+    = 3, `x8` = 1. What is left in `x8`, with the fault and without it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?4104
+- - es: Bueno
+    en: Good
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: En `sw`, los bits de `rd` son los 5 bajos de la constante.
+  en: In `sw`, the `rd` bits are the 5 low ones of the constant.
+explicacion:
+  es: Los bits de `rd` valen 8, así que la dirección 0x1008 acaba en `x8`. (`MemToReg` se ha puesto a
+    0 donde daba igual.) Ver [[multiplexores-del-camino]].
+  en: The `rd` bits are 8, so address 0x1008 ends up in `x8`. (`MemToReg` is 0 where it did not matter.)
+    See [[multiplexores-del-camino]].

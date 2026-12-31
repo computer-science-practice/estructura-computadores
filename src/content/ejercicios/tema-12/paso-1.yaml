@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- varios-ciclos
+enunciado:
+  es: ¿En qué paso, del 1 al 5, se hace cada cosa en el procesador de varios ciclos?
+  en: In which step, from 1 to 5, is each thing done in the multi-cycle processor?
+columnas:
+- es: Qué
+  en: What
+- es: Paso
+  en: Step
+filas:
+- - es: Calcular la dirección de un `sw`
+    en: Working out the address of an `sw`
+  - ?3
+- - es: Leer `x5` y `x6`
+    en: Reading `x5` and `x6`
+  - ?2
+- - es: Guardar en `x7` lo leído con `lw`
+    en: Storing in `x7` what `lw` read
+  - ?5
+- - es: Leer la instrucción
+    en: Reading the instruction
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Leer, descodificar, ejecutar, memoria y escribir.
+  en: Fetch, decode, execute, memory and write back.
+explicacion:
+  es: Las direcciones las calcula la ALU, en el paso 3. Ver [[varios-ciclos]].
+  en: Addresses are worked out by the ALU, in step 3. See [[varios-ciclos]].

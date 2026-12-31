@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- camino-critico
+- recorrido-de-beq
+enunciado:
+  es: 'Memoria, 200 ps; registros, 100; ALU, 150; generador de inmediatos, 40; sumadores, 90; multiplexores,
+    30. En `beq` hay dos caminos hasta el PC: el de la comparación (memoria, registros, multiplexor de
+    `ALUSrc`, ALU y multiplexor del PC) y el del destino (memoria, inmediatos, sumador y multiplexor del
+    PC). Completa.'
+  en: 'Memory, 200 ps; registers, 100; ALU, 150; immediate generator, 40; adders, 90; multiplexers, 30.
+    In `beq` there are two ways to the PC: the comparison (memory, registers, `ALUSrc` multiplexer, ALU
+    and PC multiplexer) and the target (memory, immediates, adder and PC multiplexer). Complete it.'
+columnas:
+- es: Camino
+  en: Path
+- ps
+filas:
+- - es: Comparación
+    en: Comparison
+  - ?510
+- - es: Destino
+    en: Target
+  - ?360
+- - '`beq`'
+  - ?510
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Van a la vez: manda el más largo.'
+  en: 'They run at the same time: the longest rules.'
+explicacion:
+  es: 200 + 100 + 30 + 150 + 30 = 510 y 200 + 40 + 90 + 30 = 360. Ver [[camino-critico]].
+  en: 200 + 100 + 30 + 150 + 30 = 510 and 200 + 40 + 90 + 30 = 360. See [[camino-critico]].

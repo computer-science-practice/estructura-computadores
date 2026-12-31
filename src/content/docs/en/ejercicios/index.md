@@ -29,3 +29,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 
 10. [Instruction sets: x86-64, ARM and RISC-V](tema-10/) · [exam](tema-10/examen/)
 11. [Encoding instructions](tema-11/) · [exam](tema-11/examen/)
+12. [The datapath](tema-12/) · [exam](tema-12/examen/)

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-intermedios
+- dos-memorias
+enunciado:
+  es: ¿Por qué al procesador de varios ciclos le basta una sola memoria?
+  en: Why is a single memory enough for the multi-cycle processor?
+opciones:
+- texto:
+    es: Lee la instrucción y el dato en ciclos distintos
+    en: It reads the instruction and the data in different cycles
+  correcta: true
+  porque:
+    es: La instrucción se queda en un registro intermedio.
+    en: The instruction stays in an intermediate register.
+- texto:
+    es: Las instrucciones van siempre en registros
+    en: Instructions are always in registers
+  porque:
+    es: Vienen de la memoria.
+    en: They come from memory.
+- texto:
+    es: Su memoria tiene dos salidas
+    en: Its memory has two outputs
+  porque:
+    es: No le hacen falta.
+    en: It does not need them.
+- texto:
+    es: Ninguna instrucción lee datos
+    en: No instruction reads data
+  porque:
+    es: '`lw` lee uno.'
+    en: '`lw` reads one.'
+pistas:
+- es: ¿En qué paso se usa cada vez?
+  en: In which step is it used each time?
+explicacion:
+  es: Ver [[registros-intermedios]].
+  en: See [[registros-intermedios]].

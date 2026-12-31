@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-add
+enunciado:
+  es: Por una avería, `ALUSrc` vale siempre 0. Se ejecuta `addi x5, x6, 10` en 0x100, con `x6` = 4, `x10`
+    = 100. ¿Qué queda en `x5`, con la avería y sin ella?
+  en: Because of a fault, `ALUSrc` is always 0. `addi x5, x6, 10` runs at 0x100, with `x6` = 4, `x10`
+    = 100. What is left in `x5`, with the fault and without it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?104
+- - es: Bueno
+    en: Good
+  - ?14
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Los bits 24 a 20 de la constante son los de `rs2`: 10 es `x10`.'
+  en: 'Bits 24 to 20 of the constant are those of `rs2`: 10 is `x10`.'
+explicacion:
+  es: La ALU suma `x6` y `x10`, porque los bits de la constante se leen como `rs2`. Ver [[multiplexores-del-camino]].
+  en: The ALU adds `x6` and `x10`, because the bits of the constant are read as `rs2`. See [[multiplexores-del-camino]].

@@ -1,0 +1,48 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- camino-de-datos
+- recorrido-de-lw
+enunciado:
+  es: Este programa empieza en 0x0, con `x5` = 0x2000; y en la memoria, 8196 en 0x2008, 48 en 0x2004.
+    Completa la tabla, en el orden en que se ejecuta.
+  en: This program starts at 0x0, with `x5` = 0x2000; and in memory, 8196 at 0x2008, 48 at 0x2004. Complete
+    the table, in the order in which it runs.
+columnas:
+- es: Dirección
+  en: Address
+- es: Instrucción
+  en: Instruction
+- es: Resultado de la ALU
+  en: ALU result
+- es: Dato que va al registro
+  en: Data that goes to the register
+filas:
+- - '0x0'
+  - '`lw x6, 8(x5)`'
+  - ?0x2008
+  - ?0x2004
+- - '0x4'
+  - '`lw x7, 0(x6)`'
+  - ?0x2004
+  - ?48
+- - '0x8'
+  - '`add x8, x7, x6`'
+  - ?0x2034
+  - ?0x2034
+- - '0xC'
+  - '`sw x8, 0(x5)`'
+  - ?0x2000
+  - ?0x2000
+casillas:
+- texto
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: En `sw`, por ese cable pasa el resultado de la ALU aunque no se guarde (`MemToReg` = 0).
+  en: In `sw`, the ALU result goes through that wire even though it is not stored (`MemToReg` = 0).
+explicacion:
+  es: 'El primer `lw` trae una dirección, y el segundo la usa: es un puntero. Ver [[camino-de-datos]].'
+  en: 'The first `lw` brings an address, and the second one uses it: it is a pointer. See [[camino-de-datos]].'

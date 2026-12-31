@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- senales-del-camino
+- recorrido-de-sw
+enunciado:
+  es: Completa las señales de `sw`. Escribe X si da igual.
+  en: Complete the signals for `sw`. Write X if it does not matter.
+columnas:
+- es: Instrucción
+  en: Instruction
+- RegWrite
+- ALUSrc
+- MemRead
+- MemWrite
+- MemToReg
+- Branch
+filas:
+- - '`sw`'
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+  - ?X
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: ¿Escribe en un registro? ¿Usa la constante en la ALU? ¿Toca la memoria?
+  en: Does it write to a register? Does the ALU use the constant? Does it touch memory?
+explicacion:
+  es: '`sw` y `beq` no escriben en registros: `MemToReg` da igual. Ver [[senales-del-camino]].'
+  en: '`sw` and `beq` write to no register: `MemToReg` does not matter. See [[senales-del-camino]].'

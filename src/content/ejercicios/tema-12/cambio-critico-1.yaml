@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mejorar-el-camino-critico
+- camino-critico
+enunciado:
+  es: Memoria de instrucciones, 200 ps; ALU, 150; registros, 100; memoria de datos, 200. Con 100 `lw`
+    y 900 cuentas, ¿cuántos picosegundos se tarda en total en un ciclo por instrucción? ¿Y si se quitara
+    `lw` del procesador y cada una se cambiara por dos cuentas que hicieran lo mismo?
+  en: Instruction memory, 200 ps; ALU, 150; registers, 100; data memory, 200. With 100 `lw` and 900 calculations,
+    how many picoseconds does it take in total with one cycle per instruction? And if `lw` were removed
+    from the processor and each one were replaced by two calculations that did the same?
+columnas:
+- es: Procesador
+  en: Processor
+- ps
+filas:
+- - es: Con `lw`
+    en: With `lw`
+  - ?750000
+- - es: Sin `lw`
+    en: Without `lw`
+  - ?605000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Sin `lw` manda `add`, 550 ps, pero hay 1100 instrucciones. (Es solo una cuenta: nada sustituye
+    a `lw`.)'
+  en: 'Without `lw`, `add` rules, 550 ps, but there are 1100 instructions. (It is only a calculation:
+    nothing replaces `lw`.)'
+explicacion:
+  es: 1000 · 750 frente a 1100 · 550. Ver [[camino-critico]].
+  en: 1000 · 750 against 1100 · 550. See [[camino-critico]].

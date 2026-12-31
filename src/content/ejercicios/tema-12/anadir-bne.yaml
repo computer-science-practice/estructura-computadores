@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- senales-del-camino
+- recorrido-de-beq
+enunciado:
+  es: Para añadir `bne` basta con cambiar cómo se calcula `PCSrc`. ¿Con qué señal nueva `Bne`?
+  en: To add `bne` it is enough to change how `PCSrc` is worked out. With which new signal `Bne`?
+opciones:
+- texto:
+    es: '`PCSrc` = (`Branch` o `Bne`) y la salida cero'
+    en: '`PCSrc` = (`Branch` or `Bne`) and the zero output'
+  porque:
+    es: '`bne` saltaría con los registros iguales.'
+    en: '`bne` would jump with equal registers.'
+- texto:
+    es: '`PCSrc` = (`Branch` y cero) o (`Bne` y no cero)'
+    en: '`PCSrc` = (`Branch` and zero) or (`Bne` and not zero)'
+  correcta: true
+  porque:
+    es: Cada salto mira la salida cero a su manera.
+    en: Each jump looks at the zero output its own way.
+- texto:
+    es: '`PCSrc` = `Branch` y `Bne` y la salida cero'
+    en: '`PCSrc` = `Branch` and `Bne` and the zero output'
+  porque:
+    es: Nunca están las dos a 1.
+    en: Both are never 1.
+- texto:
+    es: '`PCSrc` = `Bne` o no cero, sin usar `Branch`'
+    en: '`PCSrc` = `Bne` or not zero, without `Branch`'
+  porque:
+    es: Cualquier `add` distinto de 0 saltaría.
+    en: Any non-zero `add` would jump.
+pistas:
+- es: '`beq` salta con cero = 1; `bne`, con cero = 0.'
+  en: '`beq` jumps with zero = 1; `bne`, with zero = 0.'
+explicacion:
+  es: Ver [[senales-del-camino]].
+  en: See [[senales-del-camino]].

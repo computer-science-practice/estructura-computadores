@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- alu-del-camino
+- recorrido-de-lw
+enunciado:
+  es: ¿Qué calcula la ALU en `lw x5, 8(x6)`?
+  en: What does the ALU work out in `lw x5, 8(x6)`?
+opciones:
+- texto:
+    es: El valor que va a `x5`
+    en: The value that goes to `x5`
+  porque:
+    es: Ese sale de la memoria.
+    en: That one comes out of memory.
+- texto:
+    es: La dirección del dato
+    en: The address of the data
+  correcta: true
+  porque:
+    es: Suma `x6` y 8.
+    en: It adds `x6` and 8.
+- texto:
+    es: Nada, en un `lw` no trabaja
+    en: Nothing, it does not work in an `lw`
+  porque:
+    es: Hay una suma que hacer.
+    en: There is a sum to do.
+- texto:
+    es: La dirección de la siguiente instrucción
+    en: The address of the next instruction
+  porque:
+    es: Lo hace otro sumador.
+    en: Another adder does that.
+pistas:
+- es: ¿De dónde sale la dirección?
+  en: Where does the address come from?
+explicacion:
+  es: Ver [[recorrido-de-lw]].
+  en: See [[recorrido-de-lw]].

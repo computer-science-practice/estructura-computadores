@@ -1,0 +1,64 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recorrido-de-sw
+- recorrido-de-lw
+enunciado:
+  es: Este programa empieza en 0x0, con `x5` = 0x3000; y en la memoria, 14 en 0x3000, 31 en 0x3004. Completa
+    la tabla, en el orden en que se ejecuta.
+  en: This program starts at 0x0, with `x5` = 0x3000; and in memory, 14 at 0x3000, 31 at 0x3004. Complete
+    the table, in the order in which it runs.
+columnas:
+- es: Dirección
+  en: Address
+- es: Instrucción
+  en: Instruction
+- es: Resultado de la ALU
+  en: ALU result
+- es: Dato que va a la memoria
+  en: Data that goes to memory
+- es: Dato que va al registro
+  en: Data that goes to the register
+filas:
+- - '0x0'
+  - '`lw x6, 0(x5)`'
+  - ?0x3000
+  - ?0
+  - ?14
+- - '0x4'
+  - '`lw x7, 4(x5)`'
+  - ?0x3004
+  - ?0
+  - ?31
+- - '0x8'
+  - '`sw x7, 0(x5)`'
+  - ?0x3000
+  - ?31
+  - ?0x3000
+- - '0xC'
+  - '`sw x6, 4(x5)`'
+  - ?0x3004
+  - ?14
+  - ?0x3004
+- - '0x10'
+  - '`lw x8, 0(x5)`'
+  - ?0x3000
+  - ?0
+  - ?31
+casillas:
+- texto
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: 'En `lw`, el cable de `rs2` lleva el registro que digan esos bits de la constante: `x0` o `x4`,
+    que valen 0.'
+  en: 'In `lw`, the `rs2` wire carries the register given by those bits of the constant: `x0` or `x4`,
+    which are 0.'
+explicacion:
+  es: Se intercambian los dos valores. En `sw`, `MemToReg` = 0 y por el último cable pasa la dirección.
+    Ver [[camino-de-datos]].
+  en: Both values are swapped. In `sw`, `MemToReg` = 0 and the address goes through the last wire. See
+    [[camino-de-datos]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrido-de-sw
+- senales-del-camino
+enunciado:
+  es: ¿Por qué `MemToReg` vale X en `sw`?
+  en: Why is `MemToReg` X in `sw`?
+opciones:
+- texto:
+    es: Porque `sw` no usa la memoria de datos
+    en: Because `sw` does not use the data memory
+  porque:
+    es: La escribe.
+    en: It writes to it.
+- texto:
+    es: Porque no se escribe en ningún registro
+    en: Because no register is written
+  correcta: true
+  porque:
+    es: Da igual qué dato llegue si no se guarda.
+    en: It does not matter which data arrives if it is not stored.
+- texto:
+    es: Porque todavía no se sabe cuánto vale
+    en: Because its value is not known yet
+  porque:
+    es: Se sabe, pero no importa.
+    en: It is known, but it does not matter.
+- texto:
+    es: Porque vale 0 y 1 a la vez
+    en: Because it is 0 and 1 at once
+  porque:
+    es: X quiere decir "da igual".
+    en: X means "it does not matter".
+pistas:
+- es: ¿Adónde lleva ese multiplexor?
+  en: Where does that multiplexer lead?
+explicacion:
+  es: Ver [[recorrido-de-sw]].
+  en: See [[recorrido-de-sw]].

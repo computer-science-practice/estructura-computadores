@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- alu-del-camino
+- recorrido-de-lw
+enunciado:
+  es: Con `x6` = 0x2000, ¿qué sale de la ALU en `lw x5, 12(x6)`? En hexadecimal.
+  en: With `x6` = 0x2000, what comes out of the ALU in `lw x5, 12(x6)`? In hexadecimal.
+base: 16
+solucion: 200C
+pistas:
+- es: Registro más constante.
+  en: Register plus constant.
+explicacion:
+  es: 0x2000 + 12 = 0x200C. Ver [[recorrido-de-lw]].
+  en: 0x2000 + 12 = 0x200C. See [[recorrido-de-lw]].

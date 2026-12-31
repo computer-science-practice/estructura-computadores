@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mejorar-el-camino-critico
+enunciado:
+  es: ¿Qué pieza conviene **menos** acelerar para acortar el ciclo del procesador de este tema?
+  en: Which piece is **least** worth speeding up to shorten the cycle of this topic's processor?
+opciones:
+- texto:
+    es: La memoria de datos
+    en: The data memory
+  porque:
+    es: '`lw` pasa por ella.'
+    en: '`lw` goes through it.'
+- texto:
+    es: La ALU
+    en: The ALU
+  porque:
+    es: '`lw` la usa para la dirección.'
+    en: '`lw` uses it for the address.'
+- texto:
+    es: El sumador del destino del salto
+    en: The branch target adder
+  correcta: true
+  porque:
+    es: No está en el camino de `lw`.
+    en: It is not on the route of `lw`.
+- texto:
+    es: La memoria de instrucciones
+    en: The instruction memory
+  porque:
+    es: Está en el camino de todas.
+    en: It is on everyone's route.
+pistas:
+- es: ¿Cuál no usa `lw`?
+  en: Which one does `lw` not use?
+explicacion:
+  es: Ver [[mejorar-el-camino-critico]].
+  en: See [[mejorar-el-camino-critico]].

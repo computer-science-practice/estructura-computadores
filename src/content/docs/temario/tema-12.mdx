@@ -1,0 +1,262 @@
+---
+title: 'Tema 12. El camino de datos'
+description: 'Las piezas del procesador y cómo se conectan para ejecutar RISC-V: el recorrido de cada instrucción, las señales, el camino más lento y el reparto en varios ciclos.'
+sidebar:
+  label: '12. El camino de datos'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En el tema 11 las instrucciones eran números. Aquí se monta el circuito que las ejecuta, con seis de RISC-V: `add`, `sub`, `addi`, `lw`, `sw` y `beq`. Bastan para ver todas las piezas.
+
+## Las piezas
+
+<Explica concepto="camino-de-datos">
+
+
+El **camino de datos** es la parte del procesador por la que pasan los datos: registros, memorias, unidad aritmética y los cables que los unen. La otra parte es la **unidad de control**, que decide por dónde pasan. Es el tema 13.
+
+Este es el camino de datos completo. Los nombres con letra de código son las señales que manda la unidad de control:
+
+<Diagrama nombre="tema-12/camino" />
+
+
+</Explica>
+
+<Explica concepto="contador-y-sumador">
+
+
+El **PC** es un registro con la dirección de la instrucción que se ejecuta. En cada ciclo se hacen dos cosas a la vez:
+
+- la memoria de instrucciones lee la que está en esa dirección;
+- un sumador calcula PC + 4, la dirección de la siguiente.
+
+Al final del ciclo, el PC se queda con la dirección nueva. El sumador es aparte porque la ALU está ocupada con la cuenta de la instrucción.
+
+
+</Explica>
+
+<Explica concepto="banco-de-registros">
+
+
+El **banco de registros** guarda los 32 registros. Tiene:
+
+- dos salidas de lectura: se le dan dos números de 5 bits, `rs1` y `rs2`, y da los dos valores;
+- una entrada de escritura: el número `rd`, el dato y la señal `RegWrite`, que dice si se escribe.
+
+La lectura es continua. La escritura se hace **al final del ciclo**, así que `add x5, x5, x6` lee el valor viejo de `x5` y escribe el nuevo sin mezclarlos.
+
+`x0` siempre da 0, aunque se intente escribir en él.
+
+
+</Explica>
+
+<Explica concepto="generador-de-inmediatos">
+
+
+El **generador de inmediatos** saca la constante de la instrucción y la amplía a 32 bits, repitiendo el bit del signo. Según el formato, coge los bits de un sitio o de otro:
+
+| Formato | Bits de la instrucción |
+|---|---|
+| I | 31 a 20 |
+| S | 31 a 25 y 11 a 7 |
+| B | 31, 7, 30 a 25, 11 a 8, y un 0 al final |
+
+**Ejemplo.** En `lw x5, −8(x6)`, la constante es 0xFF8 y a la ALU le llega 0xFFFFFFF8.
+
+
+</Explica>
+
+<Explica concepto="alu-del-camino">
+
+
+La **ALU** recibe dos datos y hace la operación que le pide el control. Aquí sirve para tres cosas:
+
+- la cuenta de `add`, `sub` y `addi`;
+- la **dirección** de `lw` y `sw`: registro más constante;
+- la **comparación** de `beq`: resta, y la salida **cero** vale 1 si los dos eran iguales.
+
+
+</Explica>
+
+<Explica concepto="dos-memorias">
+
+
+En este procesador, la memoria de instrucciones y la de datos son dos. En un solo ciclo, `lw` lee su instrucción y también un dato, y una memoria con una sola salida no puede dar las dos cosas.
+
+En un procesador real son dos cachés de una misma memoria (tema 18).
+
+
+</Explica>
+
+## Elegir por dónde
+
+<Explica concepto="multiplexores-del-camino">
+
+
+Hay sitios a los que pueden llegar dos datos. Un **multiplexor** deja pasar uno, según una señal:
+
+| Señal | Con 0 | Con 1 |
+|---|---|---|
+| `ALUSrc` | el segundo dato es `rs2` | el segundo dato es la constante |
+| `MemToReg` | al registro va el resultado de la ALU | al registro va lo leído en memoria |
+| `PCSrc` | el siguiente PC es PC + 4 | el siguiente PC es el destino del salto |
+
+
+</Explica>
+
+<Explica concepto="senales-del-camino">
+
+
+Otras señales dicen si se escribe o se lee:
+
+- `RegWrite`: se escribe en el registro `rd`.
+- `MemRead`: se lee la memoria de datos.
+- `MemWrite`: se escribe en ella.
+- `Branch`: la instrucción es un salto con condición.
+
+`PCSrc` no la da el control directamente: es `Branch` **y** cero. Se salta si la instrucción es `beq` y, además, los registros eran iguales.
+
+
+</Explica>
+
+## El recorrido de cada instrucción
+
+<Explica concepto="recorrido-de-add">
+
+
+`add rd, rs1, rs2` lee dos registros, los suma y escribe el resultado. No pasa por la memoria de datos:
+
+<Diagrama nombre="tema-12/camino-add" />
+
+`sub` hace el mismo camino con otra operación en la ALU. En `addi`, el segundo dato es la constante: `ALUSrc` = 1.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-lw">
+
+
+`lw rd, k(rs1)` es la que más camino recorre. La ALU calcula la dirección, la memoria da el dato y el dato va al registro:
+
+<Diagrama nombre="tema-12/camino-lw" />
+
+**Ejemplo.** Con `x6` = 0x1000 y 25 en la dirección 0x1008, `lw x5, 8(x6)` pone en la ALU 0x1000 y 8, sale 0x1008, la memoria da 25 y `x5` = 25.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-sw">
+
+
+`sw rs2, k(rs1)` calcula la dirección igual que `lw`, pero lleva el valor de `rs2` a la memoria y no escribe en ningún registro. Por eso da igual `MemToReg`, y se marca con una **X**:
+
+<Diagrama nombre="tema-12/camino-sw" />
+
+`rs2` sale del banco y va directo a la memoria, sin pasar por la ALU.
+
+
+</Explica>
+
+<Explica concepto="recorrido-de-beq">
+
+
+`beq rs1, rs2, k` usa a la vez dos sumas: la ALU resta los registros, y un sumador aparte calcula el destino, PC + k:
+
+<Diagrama nombre="tema-12/camino-beq" />
+
+**Ejemplo.** En 0x400, `beq x5, x6, −16`. Si `x5` = `x6`, la salida cero vale 1 y el PC siguiente es 0x3F0. Si no, 0x404.
+
+
+</Explica>
+
+<Explica concepto="piezas-que-trabajan-de-mas">
+
+
+Todas las piezas dan siempre algún resultado, se use o no. En un `add`, el sumador del salto calcula una dirección que nadie quiere, y el generador de inmediatos saca una constante sin sentido.
+
+No pasa nada mientras no se **guarde**. Por eso las señales que hay que cuidar son las de escribir: un `RegWrite` o un `MemWrite` a 1 cuando no toca estropea un dato.
+
+
+</Explica>
+
+## ¿Cuánto tarda un ciclo?
+
+<Explica concepto="camino-critico">
+
+
+Con un solo ciclo por instrucción, el ciclo tiene que durar lo que tarda la **más lenta**. Su recorrido es el **camino crítico**.
+
+**Ejemplo.** La memoria tarda 200 ps; la ALU, 150; leer o escribir en los registros, 100. Lo demás se desprecia.
+
+| | Instrucción | Leer registros | ALU | Datos | Escribir registro | Total |
+|---|---|---|---|---|---|---|
+| `add` | 200 | 100 | 150 | | 100 | 550 ps |
+| `lw` | 200 | 100 | 150 | 200 | 100 | **750 ps** |
+| `sw` | 200 | 100 | 150 | 200 | | 650 ps |
+| `beq` | 200 | 100 | 150 | | | 450 ps |
+
+El ciclo es de 750 ps, 1,33 GHz. Un `beq` acaba en 450 y espera los otros 300 sin hacer nada.
+
+
+</Explica>
+
+<Explica concepto="mejorar-el-camino-critico">
+
+
+Acelerar una pieza solo ayuda si está en el camino crítico, y solo hasta que otro camino pase a ser el más lento.
+
+**Ejemplo.** Si en el caso anterior la memoria de datos bajara de 200 a 20 ps, `lw` tardaría 570. El ciclo sería de 570 ps: todavía manda `lw`. Si bajara a 0, mandarían `add` y `lw`, con 550.
+
+
+</Explica>
+
+## Repartir el trabajo en varios ciclos
+
+<Explica concepto="varios-ciclos">
+
+
+La alternativa es un ciclo corto y **varios ciclos por instrucción**, cada una los que necesite:
+
+| Paso | Qué hace | Lo usan |
+|---|---|---|
+| 1. Leer | lee la instrucción y calcula PC + 4 | todas |
+| 2. Descodificar | lee los registros y prepara la constante | todas |
+| 3. Ejecutar | la ALU hace la cuenta | todas |
+| 4. Memoria | lee o escribe un dato | `lw`, `sw` |
+| 5. Escribir | guarda en el registro | `add`, `addi`, `lw` |
+
+`lw` tarda 5 ciclos; `add` y `sw`, 4, y `beq`, 3. El ciclo dura lo que el paso más lento.
+
+
+</Explica>
+
+<Explica concepto="registros-intermedios">
+
+
+Lo que sale de un paso hace falta en el siguiente, así que se guarda en **registros intermedios**: la instrucción leída, los dos valores de los registros, el resultado de la ALU y el dato de la memoria. No los ve quien programa.
+
+A cambio, las piezas se pueden **reutilizar**, porque cada paso es en un ciclo distinto: basta una sola memoria, y la ALU también puede calcular PC + 4.
+
+
+</Explica>
+
+<Explica concepto="uno-o-varios-ciclos">
+
+
+**Ejemplo.** Con los tiempos de antes, el paso más lento es de 200 ps. Un programa con un 25 % de `lw`, un 10 % de `sw`, un 45 % de cuentas y un 20 % de `beq` tiene:
+
+CPI = 0,25 · 5 + 0,10 · 4 + 0,45 · 4 + 0,20 · 3 = 4,05
+
+y cada instrucción tarda de media 4,05 · 200 = 810 ps. **Más** que los 750 de un solo ciclo.
+
+Con pasos tan desiguales no compensa: leer los registros ocupa un ciclo entero de 200 ps y solo necesita 100. Compensa cuando hay instrucciones mucho más largas que las demás, como una división, que con un solo ciclo alargarían el de todas. Lo que de verdad acelera es empezar una instrucción sin esperar a que acabe la anterior: la segmentación (tema 15).
+
+
+</Explica>
+
+## Para practicar
+
+Sigue `addi x5, x6, −3` por la figura del principio con el dedo y di qué valor pasa por cada cable si `x6` = 10. Después, escribe las seis señales y compara con la figura de `add`.

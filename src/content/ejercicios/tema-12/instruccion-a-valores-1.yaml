@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recorrido-de-sw
+- generador-de-inmediatos
+enunciado:
+  es: 'La memoria de instrucciones da 0xFE732623, con `x6` = 0x4000 y `x7` = 9. El código 0100011 es `sw`,
+    de formato S: constante (7) · rs2 (5) · rs1 (5) · funct3 (3) · constante (5) · código (7). Completa.'
+  en: 'The instruction memory gives 0xFE732623, with `x6` = 0x4000 and `x7` = 9. Opcode 0100011 is `sw`,
+    of S format: constant (7) · rs2 (5) · rs1 (5) · funct3 (3) · constant (5) · opcode (7). Complete it.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Constante
+    en: Constant
+  - ?-20
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x3FEC
+- - es: Dato que se guarda
+    en: Data stored
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Junta los 7 primeros bits y los 5 anteriores al código.
+  en: Join the first 7 bits and the 5 before the opcode.
+explicacion:
+  es: La constante es 1111111 01100 = −20, y 0x4000 − 20 = 0x3FEC. Ver [[generador-de-inmediatos]].
+  en: The constant is 1111111 01100 = −20, and 0x4000 − 20 = 0x3FEC. See [[generador-de-inmediatos]].

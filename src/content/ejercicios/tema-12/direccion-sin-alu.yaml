@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mejorar-el-camino-critico
+- camino-critico
+enunciado:
+  es: Si `lw` y `sw` no tuvieran constante (la dirección, tal cual en `rs1`), ¿qué se podría hacer para
+    acortar el ciclo?
+  en: If `lw` and `sw` had no constant (the address, just as it is in `rs1`), what could be done to shorten
+    the cycle?
+opciones:
+- texto:
+    es: Quitar la memoria de instrucciones
+    en: Remove the instruction memory
+  porque:
+    es: Hace falta para todas.
+    en: It is needed for all of them.
+- texto:
+    es: Leer los registros después de la memoria
+    en: Read the registers after the memory
+  porque:
+    es: La dirección sale de un registro.
+    en: The address comes from a register.
+- texto:
+    es: Poner la ALU y la memoria de datos en paralelo
+    en: Put the ALU and the data memory in parallel
+  correcta: true
+  porque:
+    es: Ninguna instrucción usaría las dos.
+    en: No instruction would use both.
+- texto:
+    es: 'Nada: `lw` seguiría pasando por la ALU'
+    en: 'Nothing: `lw` would still go through the ALU'
+  porque:
+    es: Ya no tendría cuenta que hacer.
+    en: It would no longer have a calculation to do.
+pistas:
+- es: ¿Quién usaría entonces la ALU y la memoria a la vez?
+  en: Who would then use both the ALU and the memory?
+explicacion:
+  es: 'El precio: hacen falta más instrucciones para calcular direcciones. Ver [[camino-critico]].'
+  en: 'The price: more instructions are needed to work out addresses. See [[camino-critico]].'

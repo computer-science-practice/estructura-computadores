@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- camino-de-datos
+- varios-ciclos
+enunciado:
+  es: Se ejecutan 10 `lw`, 5 `sw`, 20 `add` y 5 `beq` en el procesador de un ciclo. ¿En cuántas instrucciones
+    se usa **de verdad** cada pieza?
+  en: 10 `lw`, 5 `sw`, 20 `add` and 5 `beq` run in the single-cycle processor. In how many instructions
+    is each piece **really** used?
+columnas:
+- es: Pieza
+  en: Piece
+- es: Instrucciones
+  en: Instructions
+filas:
+- - es: Memoria de datos
+    en: Data memory
+  - ?15
+- - ALU
+  - ?40
+- - es: Escribir en registros
+    en: Writing to registers
+  - ?30
+- - es: Generador de inmediatos
+    en: Immediate generator
+  - ?20
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`beq` usa la constante para el destino.'
+  en: '`beq` uses the constant for the target.'
+explicacion:
+  es: 'La constante la usan `lw`, `sw` y `beq`: 10 + 5 + 5. Ver [[camino-de-datos]].'
+  en: 'The constant is used by `lw`, `sw` and `beq`: 10 + 5 + 5. See [[camino-de-datos]].'

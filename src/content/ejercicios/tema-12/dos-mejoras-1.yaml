@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mejorar-el-camino-critico
+enunciado:
+  es: Memoria de instrucciones y de datos, 200 ps; ALU, 150; registros, 100. Con el mismo dinero se puede
+    bajar la ALU a 100 ps, o la memoria de datos a 120. Completa el ciclo en cada caso.
+  en: Instruction and data memory, 200 ps; ALU, 150; registers, 100. With the same money, the ALU can
+    go down to 100 ps, or the data memory to 120. Complete the cycle in each case.
+columnas:
+- es: Mejora
+  en: Improvement
+- ps
+filas:
+- - es: Ninguna
+    en: None
+  - ?750
+- - ALU
+  - ?700
+- - es: Memoria de datos
+    en: Data memory
+  - ?670
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`lw` sigue siendo la más lenta en los tres casos.'
+  en: '`lw` is still the slowest in all three cases.'
+explicacion:
+  es: 'Se ahorran 50 u 80 ps: gana la memoria. Ver [[mejorar-el-camino-critico]].'
+  en: '50 or 80 ps are saved: the memory wins. See [[mejorar-el-camino-critico]].'

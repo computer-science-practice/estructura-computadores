@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-beq
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x800 está `beq x10, x11, −32`, con `x10` = 6, `x11` = 7. ¿Qué valor pasa por cada
+    sitio?
+  en: At address 0x800 there is `beq x10, x11, −32`, with `x10` = 6, `x11` = 7. Which value goes through
+    each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: beq
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?6
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?7
+- - es: Salida cero
+    en: Zero output
+  - ?0
+- - es: Salida del sumador del salto
+    en: Output of the branch adder
+  - ?0x7E0
+- - es: PC siguiente
+    en: Next PC
+  - ?0x804
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El destino se calcula aunque no se salte.
+  en: The target is worked out even if there is no jump.
+explicacion:
+  es: El PC siguiente es 0x804. Ver [[recorrido-de-beq]].
+  en: The next PC is 0x804. See [[recorrido-de-beq]].

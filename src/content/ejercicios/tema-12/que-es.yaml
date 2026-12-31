@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- camino-de-datos
+enunciado:
+  es: ¿Cuál de estas piezas **no** es del camino de datos?
+  en: Which of these pieces is **not** part of the data path?
+opciones:
+- texto:
+    es: La ALU
+    en: The ALU
+  porque:
+    es: Hace las cuentas con los datos.
+    en: It does the calculations with the data.
+- texto:
+    es: La memoria de datos
+    en: The data memory
+  porque:
+    es: Guarda datos.
+    en: It stores data.
+- texto:
+    es: La unidad de control
+    en: The control unit
+  correcta: true
+  porque:
+    es: Manda las señales, pero los datos no pasan por ella.
+    en: It sends the signals, but the data does not go through it.
+- texto:
+    es: El banco de registros
+    en: The register file
+  porque:
+    es: De ahí salen y ahí vuelven los datos.
+    en: The data leaves from there and comes back there.
+pistas:
+- es: El camino de datos es por donde pasan los datos.
+  en: The data path is where the data goes through.
+explicacion:
+  es: Ver [[camino-de-datos]].
+  en: See [[camino-de-datos]].

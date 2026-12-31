@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- uno-o-varios-ciclos
+- mejorar-el-camino-critico
+enunciado:
+  es: 'Con un ciclo por instrucción de 900 ps, se parte la memoria de datos en dos ciclos: todos los `lw`
+    y `sw` tardan 2 ciclos y el resto, 1, y el ciclo baja a 650 ps. Si un 35 % son `lw` o `sw`, ¿cuántas
+    veces más rápido va el programa?'
+  en: 'With one 900 ps cycle per instruction, the data memory access is moved to a second cycle: all `lw`
+    and `sw` take 2 cycles and the rest, 1, and the cycle goes down to 650 ps. If 35% are `lw` or `sw`,
+    how many times faster does the program run?'
+casillas:
+- respuesta: 1.02564103
+pistas:
+- es: CPI = 1,35.
+  en: CPI = 1.35.
+explicacion:
+  es: 900 / (1,35 · 650) = 900 / 877,5 ≈ 1,03. Ver [[uno-o-varios-ciclos]].
+  en: 900 / (1.35 · 650) = 900 / 877.5 ≈ 1.03. See [[uno-o-varios-ciclos]].

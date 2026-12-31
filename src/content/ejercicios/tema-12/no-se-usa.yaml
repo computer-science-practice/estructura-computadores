@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- piezas-que-trabajan-de-mas
+enunciado:
+  es: Durante un `add`, el generador de inmediatos saca un número sin sentido. ¿Por qué no estropea nada?
+  en: During an `add`, the immediate generator outputs a meaningless number. Why does it spoil nothing?
+opciones:
+- texto:
+    es: Porque siempre da 0 si no hay constante
+    en: Because it always gives 0 without a constant
+  porque:
+    es: Da lo que salga de esos bits.
+    en: It gives whatever those bits produce.
+- texto:
+    es: Porque la ALU resta ese número al final
+    en: Because the ALU subtracts that number at the end
+  porque:
+    es: La ALU ni lo ve.
+    en: The ALU does not even see it.
+- texto:
+    es: Porque `ALUSrc` = 0 no lo deja pasar
+    en: Because `ALUSrc` = 0 does not let it through
+  correcta: true
+  porque:
+    es: Se calcula, pero nadie lo guarda.
+    en: It is worked out, but nobody stores it.
+- texto:
+    es: Porque se apaga en las instrucciones sin constante
+    en: Because it is switched off without a constant
+  porque:
+    es: En este procesador trabaja siempre.
+    en: In this processor it always works.
+pistas:
+- es: ¿Quién elige el segundo dato de la ALU?
+  en: Who chooses the second ALU operand?
+explicacion:
+  es: Ver [[piezas-que-trabajan-de-mas]].
+  en: See [[piezas-que-trabajan-de-mas]].

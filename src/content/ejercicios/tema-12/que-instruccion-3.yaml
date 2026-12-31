@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- senales-del-camino
+- recorrido-de-add
+enunciado:
+  es: ¿Qué instrucción da estas señales? RegWrite = 1, ALUSrc = 1, MemRead = 0, MemWrite = 0, MemToReg
+    = 0, Branch = 0.
+  en: Which instruction gives these signals? RegWrite = 1, ALUSrc = 1, MemRead = 0, MemWrite = 0, MemToReg
+    = 0, Branch = 0.
+opciones:
+- texto:
+    es: '`addi`'
+    en: '`addi`'
+  correcta: true
+  porque:
+    es: Son las suyas.
+    en: They are its own.
+- texto:
+    es: '`add`'
+    en: '`add`'
+  porque:
+    es: Tendría `ALUSrc` = 0 y `RegWrite` = 1.
+    en: It would have `ALUSrc` = 0 and `RegWrite` = 1.
+- texto:
+    es: '`sw`'
+    en: '`sw`'
+  porque:
+    es: Tendría `MemWrite` = 1.
+    en: It would have `MemWrite` = 1.
+- texto:
+    es: '`lw`'
+    en: '`lw`'
+  porque:
+    es: Tendría `MemRead` = 1.
+    en: It would have `MemRead` = 1.
+pistas:
+- es: Mira primero si toca la memoria y si escribe en un registro.
+  en: First look at whether it touches memory and whether it writes to a register.
+explicacion:
+  es: Cada fila de señales es distinta. Ver [[senales-del-camino]].
+  en: Each row of signals is different. See [[senales-del-camino]].

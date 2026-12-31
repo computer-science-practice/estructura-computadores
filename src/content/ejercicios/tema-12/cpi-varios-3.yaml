@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- uno-o-varios-ciclos
+- varios-ciclos
+enunciado:
+  es: En un procesador de varios ciclos, un programa tiene un 25 % de `lw` (5 ciclos), un 15 % de `sw`
+    (4), un 45 % de cuentas (4) y un 15 % de `beq` (3). ¿Cuál es su CPI medio?
+  en: In a multi-cycle processor, a program has 25% `lw` (5 cycles), 15% `sw` (4), 45% calculations (4)
+    and 15% `beq` (3). What is its average CPI?
+casillas:
+- respuesta: 4.1
+pistas:
+- es: Cada tanto por ciento, por sus ciclos.
+  en: Each percentage times its cycles.
+explicacion:
+  es: (25 · 5 + 15 · 4 + 45 · 4 + 15 · 3) / 100 = 4,1. Ver [[uno-o-varios-ciclos]].
+  en: (25 · 5 + 15 · 4 + 45 · 4 + 15 · 3) / 100 = 4.1. See [[uno-o-varios-ciclos]].

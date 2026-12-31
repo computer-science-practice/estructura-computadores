@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-lw
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x444 está `lw x5, −12(x5)`, con `x5` = 0x7000 y −5 en la dirección 0x6FF4. ¿Qué
+    valor pasa por cada sitio?
+  en: At address 0x444 there is `lw x5, −12(x5)`, with `x5` = 0x7000 and −5 at address 0x6FF4. Which value
+    goes through each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: lw
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?0x7000
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?-12
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x6FF4
+- - es: Dato leído en memoria
+    en: Data read from memory
+  - ?-5
+- - es: Dato que va al registro
+    en: Data that goes to the register
+  - ?-5
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Se lee el valor viejo de `x5` y se escribe el nuevo.
+  en: The old value of `x5` is read and the new one is written.
+explicacion:
+  es: El PC siguiente es 0x448. Ver [[recorrido-de-lw]].
+  en: The next PC is 0x448. See [[recorrido-de-lw]].

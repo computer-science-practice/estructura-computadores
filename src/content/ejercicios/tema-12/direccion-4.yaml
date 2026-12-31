@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- recorrido-de-sw
+- alu-del-camino
+enunciado:
+  es: Con `x5` = 0x30 y `x6` = 0x4000, ¿qué sale de la ALU en `sw x5, 0(x6)`? En hexadecimal.
+  en: With `x5` = 0x30 and `x6` = 0x4000, what comes out of the ALU in `sw x5, 0(x6)`? In hexadecimal.
+base: 16
+solucion: '4000'
+pistas:
+- es: '`x5` no pasa por la ALU.'
+  en: '`x5` does not go through the ALU.'
+explicacion:
+  es: '`x6` + 0 = 0x4000. El 0x30 va directo a la memoria. Ver [[recorrido-de-sw]].'
+  en: '`x6` + 0 = 0x4000. The 0x30 goes straight to memory. See [[recorrido-de-sw]].'

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- alu-del-camino
+enunciado:
+  es: La ALU resta en cada caso. Escribe la salida cero.
+  en: The ALU subtracts in each case. Write the zero output.
+columnas:
+- rs1
+- rs2
+- es: cero
+  en: zero
+filas:
+- - '7'
+  - '7'
+  - ?1
+- - '0'
+  - '5'
+  - ?0
+- - −3
+  - '3'
+  - ?0
+casillas:
+- texto
+- texto
+- bit
+titulos: true
+pistas:
+- es: Vale 1 solo si la resta da 0.
+  en: It is 1 only if the subtraction gives 0.
+explicacion:
+  es: −3 − 3 = −6, que no es 0. Ver [[alu-del-camino]].
+  en: −3 − 3 = −6, which is not 0. See [[alu-del-camino]].

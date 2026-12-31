@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-sw
+enunciado:
+  es: Por una avería, `ALUSrc` vale siempre 0. Se ejecuta `sw x7, 4(x6)` en 0x100, con `x6` = 0x1000,
+    `x7` = 16; en la memoria, 5 en 0x1004, 0 en 0x1010. ¿Qué queda en la dirección 0x1004, con la avería
+    y sin ella?
+  en: Because of a fault, `ALUSrc` is always 0. `sw x7, 4(x6)` runs at 0x100, with `x6` = 0x1000, `x7`
+    = 16; in memory, 5 at 0x1004, 0 at 0x1010. What is left in address 0x1004, with the fault and without
+    it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?5
+- - es: Bueno
+    en: Good
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Qué dirección sale de la ALU?
+  en: Which address comes out of the ALU?
+explicacion:
+  es: 'La ALU suma `x6` y `x7`: el 16 se guarda en 0x1010, y en 0x1004 sigue el 5. Ver [[multiplexores-del-camino]].'
+  en: 'The ALU adds `x6` and `x7`: the 16 is stored at 0x1010, and 0x1004 still holds 5. See [[multiplexores-del-camino]].'

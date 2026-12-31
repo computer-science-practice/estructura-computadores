@@ -1,0 +1,6 @@
+nombre: { es: "Contador de programa y PC + 4", en: "Program counter and PC + 4" }
+tipo: definicion
+definicion:
+  es: "El PC guarda la dirección de la instrucción que se ejecuta. Un sumador aparte calcula la de la siguiente, PC + 4."
+  en: "The PC holds the address of the instruction being run. A separate adder works out the address of the next one, PC + 4."
+relacionados: [camino-de-datos, recorrido-de-beq]

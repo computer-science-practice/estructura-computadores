@@ -27,7 +27,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 10. [Juegos de instrucciones: x86-64, ARM y RISC-V](tema-10/)
 11. [Codificar instrucciones](tema-11/)
-12. El camino de datos
+12. [El camino de datos](tema-12/)
 13. La unidad de control, cableada y microprogramada
 14. Multiplicar, dividir y calcular con decimales
 15. Segmentación

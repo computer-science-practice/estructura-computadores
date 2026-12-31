@@ -1,0 +1,6 @@
+nombre: { es: "Memoria de instrucciones y de datos", en: "Instruction memory and data memory" }
+tipo: regla
+definicion:
+  es: "Con un solo ciclo por instrucción hacen falta dos, porque lw lee en él su instrucción y un dato."
+  en: "With a single cycle per instruction two are needed, because lw reads its instruction and a piece of data in it."
+relacionados: [arquitectura-harvard, registros-intermedios]

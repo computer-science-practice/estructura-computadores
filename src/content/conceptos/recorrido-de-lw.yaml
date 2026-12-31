@@ -1,0 +1,6 @@
+nombre: { es: "Recorrido de lw", en: "Route of lw" }
+tipo: metodo
+definicion:
+  es: "Registros, ALU para la dirección, memoria de datos y vuelta a los registros."
+  en: "Registers, ALU for the address, data memory and back to the registers."
+relacionados: [recorrido-de-sw, camino-critico]

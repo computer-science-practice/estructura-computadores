@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- senales-del-camino
+- recorrido-de-add
+enunciado:
+  es: Completa las señales de `add`. Escribe X si da igual.
+  en: Complete the signals for `add`. Write X if it does not matter.
+columnas:
+- es: Instrucción
+  en: Instruction
+- RegWrite
+- ALUSrc
+- MemRead
+- MemWrite
+- MemToReg
+- Branch
+filas:
+- - '`add`'
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Lee dos registros y escribe uno; no toca la memoria de datos.
+  en: It reads two registers and writes one; it does not touch the data memory.
+explicacion:
+  es: '`MemToReg` es 0: al registro va el resultado de la ALU. Ver [[senales-del-camino]].'
+  en: '`MemToReg` is 0: the register gets the ALU result. See [[senales-del-camino]].'

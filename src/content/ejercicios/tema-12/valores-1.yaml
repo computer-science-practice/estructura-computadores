@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-add
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x200 está `add x7, x5, x6`, con `x5` = 30, `x6` = −12. ¿Qué valor pasa por cada
+    sitio?
+  en: At address 0x200 there is `add x7, x5, x6`, with `x5` = 30, `x6` = −12. Which value goes through
+    each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: add
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?30
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?-12
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?18
+- - es: Dato que va al registro
+    en: Data that goes to the register
+  - ?18
+- - es: PC siguiente
+    en: Next PC
+  - ?0x204
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`ALUSrc` = 0 y `MemToReg` = 0.'
+  en: '`ALUSrc` = 0 and `MemToReg` = 0.'
+explicacion:
+  es: El PC siguiente es 0x204. Ver [[recorrido-de-add]].
+  en: The next PC is 0x204. See [[recorrido-de-add]].

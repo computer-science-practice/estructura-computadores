@@ -1,0 +1,6 @@
+nombre: { es: "Registros intermedios", en: "Intermediate registers" }
+tipo: definicion
+definicion:
+  es: "Guardan lo que sale de un paso para el siguiente. Permiten reutilizar la memoria y la ALU en ciclos distintos."
+  en: "They keep what comes out of one step for the next. They allow the memory and the ALU to be reused in different cycles."
+relacionados: [varios-ciclos, dos-memorias]

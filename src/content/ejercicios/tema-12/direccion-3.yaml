@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- alu-del-camino
+- recorrido-de-lw
+enunciado:
+  es: Con `x2` = 0x7FE0, ¿qué sale de la ALU en `lw x9, 32(x2)`? En hexadecimal.
+  en: With `x2` = 0x7FE0, what comes out of the ALU in `lw x9, 32(x2)`? In hexadecimal.
+base: 16
+solucion: '8000'
+pistas:
+- es: Registro más constante.
+  en: Register plus constant.
+explicacion:
+  es: 0x7FE0 + 32 = 0x8000. Ver [[recorrido-de-lw]].
+  en: 0x7FE0 + 32 = 0x8000. See [[recorrido-de-lw]].

@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-sw
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x0 está `sw x0, 12(x9)`, con `x9` = 0x100. ¿Qué valor pasa por cada sitio?
+  en: At address 0x0 there is `sw x0, 12(x9)`, with `x9` = 0x100. Which value goes through each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: sw
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?0x100
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?12
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x10C
+- - es: Dato que va a la memoria
+    en: Data that goes to memory
+  - ?0
+- - es: PC siguiente
+    en: Next PC
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`x0` siempre da 0.'
+  en: '`x0` always gives 0.'
+explicacion:
+  es: El PC siguiente es 0x4. Ver [[recorrido-de-sw]].
+  en: The next PC is 0x4. See [[recorrido-de-sw]].

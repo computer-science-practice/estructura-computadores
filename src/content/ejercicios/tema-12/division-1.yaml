@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- uno-o-varios-ciclos
+- camino-critico
+enunciado:
+  es: A un procesador de un ciclo de 750 ps se le añade una división que tarda 4000 ps en total. En uno
+    de varios ciclos de 200 ps y CPI 4, la división usa 20 ciclos. Un programa tiene un 5 % de divisiones.
+    ¿Cuánto tarda de media cada instrucción, en picosegundos?
+  en: A division taking 4000 ps in total is added to a 750 ps single-cycle processor. In a multi-cycle
+    one of 200 ps and CPI 4, the division uses 20 cycles. A program has 5% divisions. How long does each
+    instruction take on average, in picoseconds?
+columnas:
+- es: Procesador
+  en: Processor
+- ps
+filas:
+- - es: Un ciclo
+    en: Single cycle
+  - ?4000
+- - es: Varios ciclos
+    en: Several cycles
+  - ?960
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Con un solo ciclo, todas duran lo que la división.
+  en: With a single cycle, all of them last as long as the division.
+explicacion:
+  es: (0,95 · 4 + 0,05 · 20) · 200 = 4,8 · 200 = 960 ps. Ver [[uno-o-varios-ciclos]].
+  en: (0.95 · 4 + 0.05 · 20) · 200 = 4.8 · 200 = 960 ps. See [[uno-o-varios-ciclos]].

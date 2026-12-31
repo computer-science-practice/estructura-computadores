@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- senales-del-camino
+enunciado:
+  es: '`MemToReg` se queda siempre a 1. ¿Con qué instrucciones se nota?'
+  en: '`MemToReg` is stuck at 1. With which instructions does it show?'
+opciones:
+- texto:
+    es: Con `add`, `sub` y `addi`
+    en: With `add`, `sub` and `addi`
+  correcta: true
+  porque:
+    es: Guardan lo que salga de la memoria en vez del resultado.
+    en: They store whatever comes out of memory instead of the result.
+- texto:
+    es: Con todas menos con `beq`
+    en: With all of them except `beq`
+  porque:
+    es: A `lw` y a `sw` no les afecta.
+    en: '`lw` and `sw` are not affected.'
+- texto:
+    es: Con `lw` y con `sw`
+    en: With `lw` and with `sw`
+  porque:
+    es: '`lw` ya la quiere a 1 y `sw` no escribe en registros.'
+    en: '`lw` already wants it at 1 and `sw` writes to no register.'
+- texto:
+    es: Solo con `beq`, que no salta
+    en: Only with `beq`, which does not jump
+  porque:
+    es: '`beq` no escribe en registros.'
+    en: '`beq` writes to no register.'
+pistas:
+- es: ¿Quién escribe en un registro sin leer la memoria?
+  en: Which ones write to a register without reading memory?
+explicacion:
+  es: Ver [[piezas-que-trabajan-de-mas]].
+  en: See [[piezas-que-trabajan-de-mas]].

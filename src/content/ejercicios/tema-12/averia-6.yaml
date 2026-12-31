@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-beq
+enunciado:
+  es: Por una avería, `ALUSrc` vale siempre 1. Se ejecuta `beq x5, x6, 32` en 0x100, con `x5` = 32, `x6`
+    = 7. ¿Qué queda en el PC siguiente, con la avería y sin ella?
+  en: Because of a fault, `ALUSrc` is always 1. `beq x5, x6, 32` runs at 0x100, with `x5` = 32, `x6` =
+    7. What is left in the next PC, with the fault and without it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?288
+- - es: Bueno
+    en: Good
+  - ?260
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La ALU resta `x5` y la constante.
+  en: The ALU subtracts `x5` and the constant.
+explicacion:
+  es: 'Compara `x5` con la constante, que vale 32: son iguales y salta sin tener que hacerlo. Ver [[multiplexores-del-camino]].'
+  en: 'It compares `x5` with the constant, which is 32: they are equal and it jumps when it should not.
+    See [[multiplexores-del-camino]].'

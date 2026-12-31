@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrido-de-sw
+enunciado:
+  es: En `sw x5, 8(x6)`, ¿por dónde llega `x5` a la memoria?
+  en: In `sw x5, 8(x6)`, how does `x5` get to memory?
+opciones:
+- texto:
+    es: Por el generador de inmediatos
+    en: Through the immediate generator
+  porque:
+    es: De ahí sale el 8.
+    en: The 8 comes out of there.
+- texto:
+    es: Por el multiplexor de `MemToReg`
+    en: Through the `MemToReg` multiplexer
+  porque:
+    es: Ese lleva a los registros.
+    en: That one leads to the registers.
+- texto:
+    es: A través de la ALU, sumado con 8
+    en: Through the ALU, added to 8
+  porque:
+    es: Lo que se suma con 8 es `x6`.
+    en: What is added to 8 is `x6`.
+- texto:
+    es: Directo desde el banco de registros
+    en: Straight from the register file
+  correcta: true
+  porque:
+    es: La ALU está ocupada con la dirección.
+    en: The ALU is busy with the address.
+pistas:
+- es: La ALU ya tiene trabajo.
+  en: The ALU already has work.
+explicacion:
+  es: Ver [[recorrido-de-sw]].
+  en: See [[recorrido-de-sw]].

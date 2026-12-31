@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- senales-del-camino
+- recorrido-de-beq
+enunciado:
+  es: ¿Cuándo vale 1 `PCSrc`?
+  en: When is `PCSrc` 1?
+opciones:
+- texto:
+    es: Cuando la ALU no da cero
+    en: When the ALU does not give zero
+  porque:
+    es: Eso sería para `bne`.
+    en: That would be for `bne`.
+- texto:
+    es: Cuando `Branch` es 1 y la ALU da cero
+    en: When `Branch` is 1 and the ALU gives zero
+  correcta: true
+  porque:
+    es: Hacen falta las dos cosas.
+    en: Both are needed.
+- texto:
+    es: Siempre que la ALU da cero
+    en: Whenever the ALU gives zero
+  porque:
+    es: Un `sub` que da 0 no salta.
+    en: A `sub` that gives 0 does not jump.
+- texto:
+    es: Siempre que la instrucción es `beq`
+    en: Whenever the instruction is `beq`
+  porque:
+    es: Si los registros son distintos, no salta.
+    en: If the registers are different, it does not jump.
+pistas:
+- es: Es una puerta Y con dos entradas.
+  en: It is an AND gate with two inputs.
+explicacion:
+  es: Ver [[senales-del-camino]].
+  en: See [[senales-del-camino]].

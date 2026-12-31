@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- banco-de-registros
+enunciado:
+  es: ¿Por qué `add x5, x5, x6` puede leer y escribir `x5` en el mismo ciclo?
+  en: Why can `add x5, x5, x6` read and write `x5` in the same cycle?
+opciones:
+- texto:
+    es: Porque la ALU guarda el valor viejo
+    en: Because the ALU keeps the old value
+  porque:
+    es: La ALU no guarda nada.
+    en: The ALU keeps nothing.
+- texto:
+    es: Porque la escritura se hace al final del ciclo
+    en: Because writing is done at the end of the cycle
+  correcta: true
+  porque:
+    es: Hasta entonces sale el valor viejo.
+    en: Until then the old value comes out.
+- texto:
+    es: Porque primero escribe y después lee
+    en: Because it writes first and then reads
+  porque:
+    es: Entonces sumaría un valor que aún no existe.
+    en: Then it would add a value that does not exist yet.
+- texto:
+    es: Porque hay dos copias de cada registro
+    en: Because there are two copies of each register
+  porque:
+    es: Solo hay una.
+    en: There is only one.
+pistas:
+- es: ¿En qué momento cambia el registro?
+  en: When does the register change?
+explicacion:
+  es: Ver [[banco-de-registros]].
+  en: See [[banco-de-registros]].

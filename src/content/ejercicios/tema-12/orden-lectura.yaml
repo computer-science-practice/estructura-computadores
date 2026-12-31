@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- varios-ciclos
+- registros-intermedios
+enunciado:
+  es: En el paso 2 se leen `rs1` y `rs2` antes de saber qué instrucción es. ¿Por qué se puede?
+  en: In step 2, `rs1` and `rs2` are read before knowing which instruction it is. Why can that be done?
+opciones:
+- texto:
+    es: Todas las instrucciones usan los dos registros
+    en: All instructions use both registers
+  porque:
+    es: '`addi` y `lw` solo usan `rs1`.'
+    en: '`addi` and `lw` only use `rs1`.'
+- texto:
+    es: El control ya ha mirado el código en el paso 1
+    en: The control has already looked at the opcode in step 1
+  porque:
+    es: En el paso 1 la instrucción está llegando.
+    en: In step 1 the instruction is arriving.
+- texto:
+    es: Están siempre en los mismos bits y leer no estropea nada
+    en: They are always in the same bits and reading spoils nothing
+  correcta: true
+  porque:
+    es: Si no hacen falta, no se usan.
+    en: If they are not needed, they are not used.
+- texto:
+    es: El ensamblador lo deja escrito en la instrucción
+    en: The assembler leaves it written in the instruction
+  porque:
+    es: No hay nada de eso en sus campos.
+    en: There is nothing like that in its fields.
+pistas:
+- es: Piensa en los formatos del tema 11.
+  en: Think of the formats in topic 11.
+explicacion:
+  es: Ver [[varios-ciclos]].
+  en: See [[varios-ciclos]].

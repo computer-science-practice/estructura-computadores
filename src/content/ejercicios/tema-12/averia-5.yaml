@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-beq
+enunciado:
+  es: Por una avería, `Branch` vale siempre 0. Se ejecuta `beq x5, x6, 32` en 0x100, con `x5` = 2, `x6`
+    = 2. ¿Qué queda en el PC siguiente, con la avería y sin ella?
+  en: Because of a fault, `Branch` is always 0. `beq x5, x6, 32` runs at 0x100, with `x5` = 2, `x6` =
+    2. What is left in the next PC, with the fault and without it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?260
+- - es: Bueno
+    en: Good
+  - ?288
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`PCSrc` = `Branch` y cero.'
+  en: '`PCSrc` = `Branch` and zero.'
+explicacion:
+  es: 'Sin `Branch` no se salta nunca: 0x104 en vez de 0x120. Ver [[multiplexores-del-camino]].'
+  en: 'Without `Branch` it never jumps: 0x104 instead of 0x120. See [[multiplexores-del-camino]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Acelerar una pieza", en: "Speeding up a piece" }
+tipo: regla
+definicion:
+  es: "Solo reduce el ciclo si está en el camino crítico, y hasta que otro camino pase a ser el más lento."
+  en: "It only shortens the cycle if it is on the critical path, and until another path becomes the slowest."
+relacionados: [camino-critico, hacer-rapido-lo-frecuente]

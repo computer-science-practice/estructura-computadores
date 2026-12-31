@@ -1,0 +1,55 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- camino-de-datos
+- recorrido-de-lw
+enunciado:
+  es: Este programa empieza en 0x0, con `x5` = 0x1000; y en la memoria, 20 en 0x1000. Completa la tabla,
+    en el orden en que se ejecuta.
+  en: This program starts at 0x0, with `x5` = 0x1000; and in memory, 20 at 0x1000. Complete the table,
+    in the order in which it runs.
+columnas:
+- es: Dirección
+  en: Address
+- es: Instrucción
+  en: Instruction
+- es: Primer dato de la ALU
+  en: First ALU operand
+- es: Segundo dato de la ALU
+  en: Second ALU operand
+- es: Resultado de la ALU
+  en: ALU result
+filas:
+- - '0x0'
+  - '`lw x6, 0(x5)`'
+  - ?0x1000
+  - ?0
+  - ?0x1000
+- - '0x4'
+  - '`addi x6, x6, 5`'
+  - ?20
+  - ?5
+  - ?25
+- - '0x8'
+  - '`sw x6, 4(x5)`'
+  - ?0x1000
+  - ?4
+  - ?0x1004
+- - '0xC'
+  - '`sub x7, x6, x5`'
+  - ?25
+  - ?0x1000
+  - ?0xFFFFF019
+casillas:
+- texto
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Cada instrucción usa lo que dejó la anterior.
+  en: Each instruction uses what the previous one left.
+explicacion:
+  es: En `lw` y `sw`, la ALU da la dirección. Ver [[camino-de-datos]].
+  en: In `lw` and `sw`, the ALU gives the address. See [[camino-de-datos]].

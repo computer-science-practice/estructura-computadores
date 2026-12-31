@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- varios-ciclos
+enunciado:
+  es: En el procesador de varios ciclos, ¿cuántos usa cada instrucción?
+  en: In the multi-cycle processor, how many does each instruction use?
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Ciclos
+  en: Cycles
+filas:
+- - '`lw`'
+  - ?5
+- - '`sw`'
+  - ?4
+- - '`add`'
+  - ?4
+- - '`beq`'
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Todas leen, descodifican y ejecutan.
+  en: They all fetch, decode and execute.
+explicacion:
+  es: '`lw` es la única que usa los cinco pasos. Ver [[varios-ciclos]].'
+  en: '`lw` is the only one that uses all five steps. See [[varios-ciclos]].'

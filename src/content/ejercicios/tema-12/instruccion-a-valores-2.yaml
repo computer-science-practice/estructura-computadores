@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recorrido-de-beq
+- generador-de-inmediatos
+enunciado:
+  es: 'En 0x1000, la memoria de instrucciones da 0xFE6282E3, un `beq` con `x5` = `x6`. ¿Cuál es el siguiente
+    PC? En hexadecimal.
+
+
+    Formato B: distancia, bits 12 y 10 a 5 · rs2 (5) · rs1 (5) · funct3 (3) · distancia, bits 4 a 1 y
+    11 · código (7).'
+  en: 'At 0x1000, the instruction memory gives 0xFE6282E3, a `beq` with `x5` = `x6`. What is the next
+    PC? In hexadecimal.
+
+
+    B format: distance, bits 12 and 10 to 5 · rs2 (5) · rs1 (5) · funct3 (3) · distance, bits 4 to 1 and
+    11 · opcode (7).'
+base: 16
+solucion: FE4
+pistas:
+- es: 'La distancia es negativa: empieza por 1.'
+  en: 'The distance is negative: it starts with 1.'
+explicacion:
+  es: La distancia es −28 y 0x1000 − 28 = 0xFE4. Ver [[recorrido-de-beq]].
+  en: The distance is −28 and 0x1000 − 28 = 0xFE4. See [[recorrido-de-beq]].

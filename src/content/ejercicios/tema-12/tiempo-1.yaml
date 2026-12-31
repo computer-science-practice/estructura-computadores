@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- camino-critico
+- recorrido-de-add
+enunciado:
+  es: Cada memoria tarda 250 ps; la ALU, 120; leer o escribir registros, 80. ¿Cuánto tarda el recorrido
+    de `add`, en picosegundos?
+  en: Each memory takes 250 ps; the ALU, 120; reading or writing registers, 80. How long does the route
+    of `add` take, in picoseconds?
+base: 10
+solucion: '530'
+pistas:
+- es: Suma las piezas por las que pasa, una detrás de otra.
+  en: Add up the pieces it goes through, one after another.
+explicacion:
+  es: 250 + 80 + 120 + 80 = 530 ps. Ver [[camino-critico]].
+  en: 250 + 80 + 120 + 80 = 530 ps. See [[camino-critico]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-intermedios
+enunciado:
+  es: En un procesador de varios ciclos, ¿para qué sirven los registros intermedios?
+  en: In a multi-cycle processor, what are the intermediate registers for?
+opciones:
+- texto:
+    es: Para que la memoria de datos sea más rápida
+    en: To make the data memory faster
+  porque:
+    es: La memoria tarda lo mismo.
+    en: The memory takes the same time.
+- texto:
+    es: Para que quien programa tenga más registros
+    en: To give whoever writes programs more registers
+  porque:
+    es: No se pueden usar desde un programa.
+    en: They cannot be used from a program.
+- texto:
+    es: Para guardar la dirección de vuelta
+    en: To keep the return address
+  porque:
+    es: Eso va en `ra`.
+    en: That goes in `ra`.
+- texto:
+    es: Para guardar lo que un paso deja al siguiente
+    en: To keep what one step leaves for the next
+  correcta: true
+  porque:
+    es: Al empezar otro ciclo, los cables llevan otras cosas.
+    en: When another cycle starts, the wires carry other things.
+pistas:
+- es: ¿Qué pasa con un resultado cuando empieza el ciclo siguiente?
+  en: What happens to a result when the next cycle starts?
+explicacion:
+  es: Ver [[registros-intermedios]].
+  en: See [[registros-intermedios]].

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- varios-ciclos
+enunciado:
+  es: Los pasos tardan 210 ps (leer), 90 (descodificar), 160 (ejecutar), 240 (memoria) y 90 (escribir).
+    ¿Cuánto dura el ciclo de un procesador de varios ciclos, en picosegundos?
+  en: The steps take 210 ps (fetch), 90 (decode), 160 (execute), 240 (memory) and 90 (write back). How
+    long is the cycle of a multi-cycle processor, in picoseconds?
+base: 10
+solucion: '240'
+pistas:
+- es: Todos los pasos duran un ciclo.
+  en: All steps last one cycle.
+explicacion:
+  es: El del paso más lento, la memoria. Ver [[varios-ciclos]].
+  en: That of the slowest step, the memory. See [[varios-ciclos]].

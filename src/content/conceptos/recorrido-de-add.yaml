@@ -1,0 +1,6 @@
+nombre: { es: "Recorrido de add, sub y addi", en: "Route of add, sub and addi" }
+tipo: metodo
+definicion:
+  es: "Registros, ALU y vuelta a los registros. RegWrite = 1; ALUSrc = 0 en add y sub, y 1 en addi."
+  en: "Registers, ALU and back to the registers. RegWrite = 1; ALUSrc = 0 in add and sub, and 1 in addi."
+relacionados: [recorrido-de-lw]

@@ -1,0 +1,6 @@
+nombre: { es: "Resultados que no se usan", en: "Results that are not used" }
+tipo: regla
+definicion:
+  es: "Todas las piezas dan un resultado en cada ciclo. Solo hace daño si se guarda, así que RegWrite y MemWrite tienen que valer 0 cuando no toca."
+  en: "All the pieces give a result in each cycle. It only does harm if it is stored, so RegWrite and MemWrite must be 0 when they should not write."
+relacionados: [senales-del-camino]

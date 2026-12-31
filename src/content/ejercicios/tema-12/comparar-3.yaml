@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- uno-o-varios-ciclos
+- camino-critico
+enunciado:
+  es: 'Memoria de instrucciones, 100 ps; de datos, 120; ALU, 100; registros, 100 por lectura o escritura.
+    El programa tiene un 20 % de `lw`, un 10 % de `sw`, un 55 % de cuentas y un 15 % de `beq`. Compara
+    los dos procesadores (en varios ciclos: 5, 4, 4 y 3).'
+  en: 'Instruction memory, 100 ps; data memory, 120; ALU, 100; registers, 100 per read or write. The program
+    has 20% `lw`, 10% `sw`, 55% calculations and 15% `beq`. Compare both processors (with several cycles:
+    5, 4, 4 and 3).'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclo largo, ps
+    en: Long cycle, ps
+  - ?520
+- - es: Ciclo corto, ps
+    en: Short cycle, ps
+  - ?120
+- - es: CPI medio con varios ciclos
+    en: Average CPI with several cycles
+  - ?4,05
+- - es: Tiempo medio por instrucción con varios ciclos, ps
+    en: Average time per instruction with several cycles, ps
+  - ?486
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: El ciclo corto, el de la pieza más lenta.
+  en: The short cycle, that of the slowest piece.
+explicacion:
+  es: '4,05 · 120 = 486 ps, frente a 520: gana el de varios ciclos. Ver [[uno-o-varios-ciclos]].'
+  en: '4.05 · 120 = 486 ps, against 520: the multi-cycle one wins. See [[uno-o-varios-ciclos]].'

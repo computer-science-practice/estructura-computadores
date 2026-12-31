@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- varios-ciclos
+enunciado:
+  es: En el procesador de varios ciclos se ejecutan, seguidas, 3 `lw`, 4 `add`, 2 `sw` y 1 `beq`. ¿Cuántos
+    ciclos son?
+  en: In the multi-cycle processor, 3 `lw`, 4 `add`, 2 `sw` and 1 `beq` run one after another. How many
+    cycles is that?
+base: 10
+solucion: '42'
+pistas:
+- es: 5, 4, 4 y 3 ciclos.
+  en: 5, 4, 4 and 3 cycles.
+explicacion:
+  es: 15 + 16 + 8 + 3 = 42. Ver [[varios-ciclos]].
+  en: 15 + 16 + 8 + 3 = 42. See [[varios-ciclos]].

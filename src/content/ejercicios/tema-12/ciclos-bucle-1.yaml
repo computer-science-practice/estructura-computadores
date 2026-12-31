@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- varios-ciclos
+- recorrido-de-beq
+enunciado:
+  es: ¿Cuántas instrucciones ejecuta este programa, y cuántos ciclos tarda en el procesador de varios
+    ciclos (`addi`, 4; `beq`, 3)?
+  en: How many instructions does this program run, and how many cycles does it take in the multi-cycle
+    processor (`addi`, 4; `beq`, 3)?
+figura:
+  codigo:
+    es: "      addi x6, x0, 3\notra: addi x5, x5, 4\n      addi x6, x6, -1\n      beq  x6, x0, fin\n \
+      \     beq  x0, x0, otra\nfin:"
+    en: "      addi x6, x0, 3\notra: addi x5, x5, 4\n      addi x6, x6, -1\n      beq  x6, x0, fin\n \
+      \     beq  x0, x0, otra\nfin:"
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Instrucciones
+    en: Instructions
+  - ?12
+- - es: Ciclos
+    en: Cycles
+  - ?43
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El bucle da tres vueltas; en la última no llega al segundo `beq`.
+  en: The loop goes round three times; in the last one it does not reach the second `beq`.
+explicacion:
+  es: '1 + 4 + 4 + 3 = 12 instrucciones: 7 `addi` y 5 `beq`. Ver [[varios-ciclos]].'
+  en: '1 + 4 + 4 + 3 = 12 instructions: 7 `addi` and 5 `beq`. See [[varios-ciclos]].'

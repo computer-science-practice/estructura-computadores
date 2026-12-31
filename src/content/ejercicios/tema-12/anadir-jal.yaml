@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- multiplexores-del-camino
+- camino-de-datos
+enunciado:
+  es: Se quiere añadir `jal rd, k`, que salta siempre a PC + k y guarda PC + 4 en `rd`. ¿Qué cable nuevo
+    hace falta?
+  en: We want to add `jal rd, k`, which always jumps to PC + k and stores PC + 4 in `rd`. Which new wire
+    is needed?
+opciones:
+- texto:
+    es: De la memoria de datos al PC
+    en: From the data memory to the PC
+  porque:
+    es: '`jal` no lee datos.'
+    en: '`jal` reads no data.'
+- texto:
+    es: De la ALU al multiplexor del PC
+    en: From the ALU to the PC multiplexer
+  porque:
+    es: El destino, PC + k, ya sale de su sumador.
+    en: The target, PC + k, already comes out of its adder.
+- texto:
+    es: De PC + 4 a la entrada de los registros
+    en: From PC + 4 to the register input
+  correcta: true
+  porque:
+    es: Con lo que hay, solo llegan la ALU y la memoria.
+    en: As it is, only the ALU and the memory reach it.
+- texto:
+    es: De `rs2` al generador de inmediatos
+    en: From `rs2` to the immediate generator
+  porque:
+    es: '`jal` no tiene `rs2`.'
+    en: '`jal` has no `rs2`.'
+pistas:
+- es: ¿Qué se guarda en `rd`? ¿Llega hoy a los registros?
+  en: What is stored in `rd`? Does it reach the registers today?
+explicacion:
+  es: El generador de inmediatos también tendría que entender el formato J. Ver [[multiplexores-del-camino]].
+  en: The immediate generator would also have to understand the J format. See [[multiplexores-del-camino]].

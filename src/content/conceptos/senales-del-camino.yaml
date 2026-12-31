@@ -1,0 +1,6 @@
+nombre: { es: "Señales de leer y escribir", en: "Read and write signals" }
+tipo: regla
+definicion:
+  es: "RegWrite escribe en un registro; MemRead y MemWrite leen y escriben la memoria de datos; Branch dice que es un salto con condición. PCSrc = Branch y cero."
+  en: "RegWrite writes to a register; MemRead and MemWrite read and write the data memory; Branch says it is a conditional jump. PCSrc = Branch and zero."
+relacionados: [multiplexores-del-camino, piezas-que-trabajan-de-mas]

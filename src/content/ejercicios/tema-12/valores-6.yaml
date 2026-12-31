@@ -1,0 +1,48 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-add
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x100 está `sub x5, x5, x7`, con `x5` = 19, `x7` = 19. ¿Qué valor pasa por cada
+    sitio?
+  en: At address 0x100 there is `sub x5, x5, x7`, with `x5` = 19, `x7` = 19. Which value goes through
+    each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: add
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?19
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?19
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0
+- - es: Salida cero
+    en: Zero output
+  - ?1
+- - es: Dato que va al registro
+    en: Data that goes to the register
+  - ?0
+- - es: PC siguiente
+    en: Next PC
+  - ?0x104
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Un `sub` que da 0 no salta: `Branch` = 0.'
+  en: 'A `sub` that gives 0 does not jump: `Branch` = 0.'
+explicacion:
+  es: El PC siguiente es 0x104. Ver [[recorrido-de-add]].
+  en: The next PC is 0x104. See [[recorrido-de-add]].

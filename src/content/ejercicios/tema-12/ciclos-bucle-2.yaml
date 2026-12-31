@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- varios-ciclos
+- uno-o-varios-ciclos
+enunciado:
+  es: Un bucle de 100 vueltas tiene en cada una 2 `lw`, 1 `sw`, 3 cuentas y 1 `beq`. En un ciclo de 750
+    ps por instrucción, o en varios ciclos de 200 ps (5, 4, 4 y 3), ¿cuánto tarda el bucle, en nanosegundos?
+  en: A loop of 100 iterations has in each one 2 `lw`, 1 `sw`, 3 calculations and 1 `beq`. With one 750
+    ps cycle per instruction, or with several 200 ps cycles (5, 4, 4 and 3), how long does the loop take,
+    in nanoseconds?
+columnas:
+- es: Procesador
+  en: Processor
+- ns
+filas:
+- - es: Un ciclo
+    en: Single cycle
+  - ?525
+- - es: Varios ciclos
+    en: Several cycles
+  - ?580
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 7 instrucciones por vuelta; 10 + 4 + 12 + 3 ciclos.
+  en: 7 instructions per iteration; 10 + 4 + 12 + 3 cycles.
+explicacion:
+  es: 700 · 750 ps = 525 ns y 2900 · 200 ps = 580 ns. Ver [[uno-o-varios-ciclos]].
+  en: 700 · 750 ps = 525 ns and 2900 · 200 ps = 580 ns. See [[uno-o-varios-ciclos]].

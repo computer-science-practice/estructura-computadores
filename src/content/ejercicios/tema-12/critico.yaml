@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- camino-critico
+enunciado:
+  es: En un procesador de un ciclo, ¿qué decide cuánto dura el ciclo?
+  en: In a single-cycle processor, what decides how long the cycle lasts?
+opciones:
+- texto:
+    es: La pieza más lenta del procesador
+    en: The slowest piece in the processor
+  porque:
+    es: Cada instrucción pasa por varias seguidas.
+    en: Each instruction goes through several in a row.
+- texto:
+    es: La instrucción más lenta
+    en: The slowest instruction
+  correcta: true
+  porque:
+    es: El ciclo tiene que valer para todas.
+    en: The cycle has to be enough for all of them.
+- texto:
+    es: La instrucción más frecuente
+    en: The most frequent instruction
+  porque:
+    es: Las lentas no acabarían.
+    en: The slow ones would not finish.
+- texto:
+    es: La media de todas las instrucciones
+    en: The average of all the instructions
+  porque:
+    es: Las que tardan más no acabarían.
+    en: Those that take longer would not finish.
+pistas:
+- es: Todas tienen que acabar dentro del ciclo.
+  en: They all have to finish within the cycle.
+explicacion:
+  es: Ver [[camino-critico]].
+  en: See [[camino-critico]].

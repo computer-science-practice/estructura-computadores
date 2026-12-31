@@ -1,0 +1,6 @@
+nombre: { es: "Procesador de varios ciclos", en: "Multi-cycle processor" }
+tipo: regla
+definicion:
+  es: "Leer, descodificar, ejecutar, memoria y escribir, un ciclo cada paso. lw usa 5; add, addi y sw, 4, y beq, 3."
+  en: "Fetch, decode, execute, memory and write back, one cycle per step. lw uses 5; add, addi and sw, 4, and beq, 3."
+relacionados: [registros-intermedios, uno-o-varios-ciclos, cpi-medio]

@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-sw
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x3FC está `sw x5, −8(x6)`, con `x5` = 41, `x6` = 0x5000. ¿Qué valor pasa por cada
+    sitio?
+  en: At address 0x3FC there is `sw x5, −8(x6)`, with `x5` = 41, `x6` = 0x5000. Which value goes through
+    each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: sw
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?0x5000
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?-8
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x4FF8
+- - es: Dato que va a la memoria
+    en: Data that goes to memory
+  - ?41
+- - es: PC siguiente
+    en: Next PC
+  - ?0x400
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`rs2` es `x5`, el que se guarda.'
+  en: '`rs2` is `x5`, the one being stored.'
+explicacion:
+  es: El PC siguiente es 0x400. Ver [[recorrido-de-sw]].
+  en: The next PC is 0x400. See [[recorrido-de-sw]].

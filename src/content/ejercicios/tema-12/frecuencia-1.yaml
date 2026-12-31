@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- camino-critico
+enunciado:
+  es: El camino crítico de un procesador de un ciclo es de 800 ps. ¿A cuántos gigahercios puede ir?
+  en: The critical path of a single-cycle processor is 800 ps. How many gigahertz can it run at?
+casillas:
+- respuesta: 1.25
+pistas:
+- es: 1 / tiempo; 1000 ps son 1 ns.
+  en: 1 / time; 1000 ps is 1 ns.
+explicacion:
+  es: 1000 / 800 = 1,25 GHz. Ver [[camino-critico]].
+  en: 1000 / 800 = 1.25 GHz. See [[camino-critico]].

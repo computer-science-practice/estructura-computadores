@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- camino-de-datos
+- generador-de-inmediatos
+enunciado:
+  es: '`lui rd, k` deja en `rd` la constante k con 12 ceros detrás. Si el generador de inmediatos ya la
+    da así, ¿cómo puede llegar a `rd` sin cables nuevos?'
+  en: '`lui rd, k` leaves the constant k followed by 12 zeros in `rd`. If the immediate generator already
+    gives it like that, how can it reach `rd` without new wires?'
+opciones:
+- texto:
+    es: '`MemToReg` = 1 y `MemRead` = 1, como en un `lw`'
+    en: '`MemToReg` = 1 and `MemRead` = 1, as in an `lw`'
+  porque:
+    es: Leería un dato de la memoria.
+    en: It would read data from memory.
+- texto:
+    es: '`ALUSrc` = 0 y una suma normal de los registros'
+    en: '`ALUSrc` = 0 and a normal sum of the registers'
+  porque:
+    es: La constante no entraría.
+    en: The constant would not get in.
+- texto:
+    es: '`Branch` = 1, para que pase por el sumador del salto'
+    en: '`Branch` = 1, to go through the branch adder'
+  porque:
+    es: Eso cambia el PC, no `rd`.
+    en: That changes the PC, not `rd`.
+- texto:
+    es: '`ALUSrc` = 1 y una ALU que deje pasar el segundo dato'
+    en: '`ALUSrc` = 1 and an ALU that lets the second operand through'
+  correcta: true
+  porque:
+    es: El resto del camino es el de `addi`.
+    en: The rest of the route is that of `addi`.
+pistas:
+- es: ¿Por dónde pasa la constante en `addi`?
+  en: Where does the constant go in `addi`?
+explicacion:
+  es: Ver [[camino-de-datos]].
+  en: See [[camino-de-datos]].

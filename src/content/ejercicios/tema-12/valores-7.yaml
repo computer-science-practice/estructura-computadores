@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrido-de-add
+- camino-de-datos
+enunciado:
+  es: En la dirección 0x10 está `addi x6, x6, −4`, con `x6` = 0x2000. ¿Qué valor pasa por cada sitio?
+  en: At address 0x10 there is `addi x6, x6, −4`, with `x6` = 0x2000. Which value goes through each place?
+figura:
+  diagrama:
+    tipo: camino
+    instruccion: addi
+columnas:
+- es: Sitio
+  en: Place
+- es: Valor
+  en: Value
+filas:
+- - es: Primer dato de la ALU
+    en: First ALU operand
+  - ?0x2000
+- - es: Segundo dato de la ALU
+    en: Second ALU operand
+  - ?-4
+- - es: Resultado de la ALU
+    en: ALU result
+  - ?0x1FFC
+- - es: Dato que va al registro
+    en: Data that goes to the register
+  - ?0x1FFC
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El segundo dato es la constante.
+  en: The second operand is the constant.
+explicacion:
+  es: El PC siguiente es 0x14. Ver [[recorrido-de-add]].
+  en: The next PC is 0x14. See [[recorrido-de-add]].

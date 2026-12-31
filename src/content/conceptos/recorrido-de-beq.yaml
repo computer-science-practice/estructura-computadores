@@ -1,0 +1,6 @@
+nombre: { es: "Recorrido de beq", en: "Route of beq" }
+tipo: metodo
+definicion:
+  es: "La ALU resta los registros y otro sumador calcula PC + k. Si son iguales, ese es el siguiente PC."
+  en: "The ALU subtracts the registers and another adder works out PC + k. If they are equal, that is the next PC."
+relacionados: [senales-del-camino, salto-relativo]

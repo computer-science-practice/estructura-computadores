@@ -1,0 +1,6 @@
+nombre: { es: "Camino crítico", en: "Critical path" }
+tipo: definicion
+definicion:
+  es: "El recorrido más lento. Con un ciclo por instrucción, decide cuánto dura el ciclo de todas."
+  en: "The slowest route. With one cycle per instruction, it decides how long everyone's cycle lasts."
+relacionados: [mejorar-el-camino-critico, ciclos-y-frecuencia]

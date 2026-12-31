@@ -1,0 +1,6 @@
+nombre: { es: "Banco de registros", en: "Register file" }
+tipo: definicion
+definicion:
+  es: "Los 32 registros, con dos lecturas y una escritura por ciclo. Se escribe al final del ciclo, si RegWrite vale 1."
+  en: "The 32 registers, with two reads and one write per cycle. It is written at the end of the cycle, if RegWrite is 1."
+relacionados: [senales-del-camino, registros-de-riscv]

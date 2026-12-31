@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- recorrido-de-beq
+enunciado:
+  es: En 0x120 está `beq x5, x6, 24`, con `x5` = 9 y `x6` = 8. ¿Cuál es el siguiente PC? En hexadecimal.
+  en: At 0x120 there is `beq x5, x6, 24`, with `x5` = 9 and `x6` = 8. What is the next PC? In hexadecimal.
+base: 16
+solucion: '124'
+pistas:
+- es: ¿Se cumple la condición?
+  en: Is the condition met?
+explicacion:
+  es: 'La resta da 1, no 0: sigue en PC + 4. Ver [[recorrido-de-beq]].'
+  en: 'The subtraction gives 1, not 0: it goes on at PC + 4. See [[recorrido-de-beq]].'

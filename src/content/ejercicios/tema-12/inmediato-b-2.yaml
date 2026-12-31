@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: media
+conceptos:
+- generador-de-inmediatos
+enunciado:
+  es: 'La instrucción 0x02A28463 es un `beq`, de formato B. ¿Qué distancia da el generador de inmediatos,
+    en decimal?
+
+
+    Formato B: distancia, bits 12 y 10 a 5 (7 bits) · rs2 (5) · rs1 (5) · funct3 (3) · distancia, bits
+    4 a 1 y 11 (5) · código (7).'
+  en: 'Instruction 0x02A28463 is a `beq`, of B format. What distance does the immediate generator give,
+    in decimal?
+
+
+    B format: distance, bits 12 and 10 to 5 (7 bits) · rs2 (5) · rs1 (5) · funct3 (3) · distance, bits
+    4 to 1 and 11 (5) · opcode (7).'
+base: 10
+solucion: '40'
+pistas:
+- es: Coge los 7 primeros bits y los 5 anteriores al código.
+  en: Take the first 7 bits and the 5 before the opcode.
+explicacion:
+  es: Son los 13 bits 0000000101000, que valen 40. Ver [[generador-de-inmediatos]].
+  en: They are the 13 bits 0000000101000, which are 40. See [[generador-de-inmediatos]].

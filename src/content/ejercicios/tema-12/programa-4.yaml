@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- camino-de-datos
+- recorrido-de-beq
+enunciado:
+  es: Este programa empieza en 0x0, con `x5` = 0x400; y en la memoria, 0 en 0x404, 9 en 0x408. Completa
+    la tabla, en el orden en que se ejecuta.
+  en: This program starts at 0x0, with `x5` = 0x400; and in memory, 0 at 0x404, 9 at 0x408. Complete the
+    table, in the order in which it runs.
+columnas:
+- es: Dirección
+  en: Address
+- es: Instrucción
+  en: Instruction
+- es: Resultado de la ALU
+  en: ALU result
+- es: Salida cero
+  en: Zero output
+- es: Dato que va al registro
+  en: Data that goes to the register
+- es: PC siguiente
+  en: Next PC
+filas:
+- - '0x0'
+  - '`addi x6, x5, 8`'
+  - ?0x408
+  - ?0
+  - ?0x408
+  - ?4
+- - '0x4'
+  - '`lw x7, −4(x6)`'
+  - ?0x404
+  - ?0
+  - ?0
+  - ?8
+- - '0x8'
+  - '`beq x7, x0, 8`'
+  - ?0
+  - ?1
+  - ?0
+  - ?16
+- - '0x10'
+  - '`addi x5, x7, 1`'
+  - ?1
+  - ?0
+  - ?1
+  - ?20
+casillas:
+- texto
+- texto
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Si el `beq` salta, el `sw` no se ejecuta. `MemToReg` = 0 en `beq`.
+  en: If the `beq` jumps, the `sw` does not run. `MemToReg` = 0 in `beq`.
+explicacion:
+  es: Lo leído es 0, así que el `beq` salta de 0x8 a 0x10. Ver [[camino-de-datos]].
+  en: What is read is 0, so the `beq` jumps from 0x8 to 0x10. See [[camino-de-datos]].

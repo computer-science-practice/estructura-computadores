@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- piezas-que-trabajan-de-mas
+- recorrido-de-lw
+enunciado:
+  es: Por una avería, `MemToReg` vale siempre 0. Se ejecuta `lw x5, 4(x6)` en 0x100, con `x6` = 0x1000;
+    en la memoria, 55 en 0x1004. ¿Qué queda en `x5`, con la avería y sin ella?
+  en: Because of a fault, `MemToReg` is always 0. `lw x5, 4(x6)` runs at 0x100, with `x6` = 0x1000; in
+    memory, 55 at 0x1004. What is left in `x5`, with the fault and without it?
+figura:
+  diagrama:
+    tipo: camino
+columnas:
+- es: Procesador
+  en: Processor
+- es: Valor
+  en: Value
+filas:
+- - es: Averiado
+    en: Faulty
+  - ?4100
+- - es: Bueno
+    en: Good
+  - ?55
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Al registro llega lo que sale de la ALU.
+  en: What comes out of the ALU reaches the register.
+explicacion:
+  es: Se guarda la dirección, no el dato. Ver [[multiplexores-del-camino]].
+  en: The address is stored, not the data. See [[multiplexores-del-camino]].

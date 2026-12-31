@@ -1,0 +1,6 @@
+nombre: { es: "Comparar uno y varios ciclos", en: "Comparing one and several cycles" }
+tipo: metodo
+definicion:
+  es: "Se compara el ciclo largo con CPI medio · ciclo corto. Compensa si hay instrucciones mucho más largas que las demás."
+  en: "Compare the long cycle with average CPI · short cycle. It pays off if some instructions are much longer than the others."
+relacionados: [varios-ciclos, cpi-medio, camino-critico]

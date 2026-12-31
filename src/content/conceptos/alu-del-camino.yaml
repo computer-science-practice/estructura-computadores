@@ -1,0 +1,6 @@
+nombre: { es: "La ALU en el camino de datos", en: "The ALU in the data path" }
+tipo: definicion
+definicion:
+  es: "Hace la cuenta, calcula la dirección de lw y sw, o resta para comparar en beq. Su salida cero vale 1 si el resultado es 0."
+  en: "It does the calculation, works out the address for lw and sw, or subtracts to compare in beq. Its zero output is 1 if the result is 0."
+relacionados: [recorrido-de-beq, recorrido-de-lw]

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- camino-critico
+enunciado:
+  es: Memoria de instrucciones, 150 ps; memoria de datos, 400; ALU, 120; leer o escribir registros, 80.
+    Completa los tiempos en picosegundos.
+  en: Instruction memory, 150 ps; data memory, 400; ALU, 120; reading or writing registers, 80. Complete
+    the times in picoseconds.
+columnas:
+- es: Qué
+  en: What
+- ps
+filas:
+- - '`add`'
+  - ?430
+- - '`lw`'
+  - ?830
+- - '`sw`'
+  - ?750
+- - '`beq`'
+  - ?350
+- - es: Ciclo
+    en: Cycle
+  - ?830
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El ciclo, el mayor de los cuatro.
+  en: The cycle, the largest of the four.
+explicacion:
+  es: Manda `lw`, con 830 ps. Ver [[camino-critico]].
+  en: '`lw` rules, with 830 ps. See [[camino-critico]].'

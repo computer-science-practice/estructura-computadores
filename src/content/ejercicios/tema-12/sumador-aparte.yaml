@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- contador-y-sumador
+enunciado:
+  es: ¿Por qué PC + 4 no lo calcula la ALU en el procesador de un ciclo?
+  en: Why does the ALU not work out PC + 4 in the single-cycle processor?
+opciones:
+- texto:
+    es: Porque el PC tiene más bits que los demás registros
+    en: Because the PC has more bits than the other registers
+  porque:
+    es: También tiene 32.
+    en: It has 32 too.
+- texto:
+    es: Porque la ALU no sabe sumar constantes de la instrucción
+    en: Because the ALU cannot add constants from the instruction
+  porque:
+    es: Las suma en `addi`.
+    en: It adds them in `addi`.
+- texto:
+    es: Porque el 4 no se puede escribir en binario con 32 bits
+    en: Because 4 cannot be written in binary with 32 bits
+  porque:
+    es: Claro que se puede.
+    en: Of course it can.
+- texto:
+    es: Porque en ese ciclo ya hace la cuenta de la instrucción
+    en: Because in that cycle it already does the instruction's calculation
+  correcta: true
+  porque:
+    es: Una pieza hace una sola cosa por ciclo.
+    en: A piece does only one thing per cycle.
+pistas:
+- es: ¿Cuántas cosas hace una pieza en un ciclo?
+  en: How many things does a piece do in one cycle?
+explicacion:
+  es: Ver [[contador-y-sumador]].
+  en: See [[contador-y-sumador]].
