@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tamano-de-la-memoria-de-control
+- microinstrucciones
+enunciado:
+  es: Un procesador tiene 120 instrucciones. Su microprograma tiene 3 microinstrucciones comunes y 9 propias
+    de cada una. Cada microinstrucción lleva 96 señales, 2 bits para elegir cómo seguir y una dirección.
+    Completa, con el tamaño total en bits.
+  en: A processor has 120 instructions. Its microprogram has 3 common microinstructions and 9 of its own
+    for each one. Each microinstruction has 96 signals, 2 bits to choose how to go on and an address.
+    Complete it, with the total size in bits.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Microinstrucciones
+    en: Microinstructions
+  - ?1083
+- - es: Bits de la dirección
+    en: Address bits
+  - ?11
+- - es: Bits por microinstrucción
+    en: Bits per microinstruction
+  - ?109
+- - Total
+  - ?118047
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Primero cuántas hay, y de ahí la dirección.
+  en: First how many there are, and from that the address.
+explicacion:
+  es: 3 + 120 · 9 = 1083; 2¹¹ = 2048. Ver [[tamano-de-la-memoria-de-control]].
+  en: 3 + 120 · 9 = 1083; 2¹¹ = 2048. See [[tamano-de-la-memoria-de-control]].

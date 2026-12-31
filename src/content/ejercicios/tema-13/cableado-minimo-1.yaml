@@ -1,0 +1,64 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-cableado
+- tabla-de-control
+enunciado:
+  es: Se quiere una señal `UsaConstante` que valga 1 en `addi`, `lw`, `sw` y `beq`, y 0 en el formato
+    R. Completa la tabla y di cuántas entradas tiene la puerta que basta para hacerla.
+  en: We want a signal `UsesConstant` that is 1 in `addi`, `lw`, `sw` and `beq`, and 0 in the R format.
+    Complete the table and say how many inputs the single gate that is enough to build it has.
+columnas:
+- es: Instrucción
+  en: Instruction
+- b6
+- b5
+- b4
+- es: Señal
+  en: Signal
+filas:
+- - es: Formato R
+    en: R format
+  - '0'
+  - '1'
+  - '1'
+  - ?0
+- - '`addi`'
+  - '0'
+  - '0'
+  - '1'
+  - ?1
+- - '`lw`'
+  - '0'
+  - '0'
+  - '0'
+  - ?1
+- - '`sw`'
+  - '0'
+  - '1'
+  - '0'
+  - ?1
+- - '`beq`'
+  - '1'
+  - '1'
+  - '0'
+  - ?1
+- - es: Entradas de la puerta
+    en: Gate inputs
+  - —
+  - —
+  - —
+  - ?2
+casillas:
+- texto
+- bit
+- bit
+- bit
+- valor
+titulos: true
+pistas:
+- es: El formato R es el único con b5 = b4 = 1.
+  en: The R format is the only one with b5 = b4 = 1.
+explicacion:
+  es: Es una puerta NO-Y de b5 y b4. Ver [[control-cableado]].
+  en: It is a NAND gate of b5 and b4. See [[control-cableado]].

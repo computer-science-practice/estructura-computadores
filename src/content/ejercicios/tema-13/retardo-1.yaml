@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: El paso más lento del camino de datos tarda 200 ps. El control cableado añade 30 ps y el microprogramado,
+    80. ¿Cuántas veces más rápido es el ciclo del cableado?
+  en: The slowest step of the data path takes 200 ps. Hardwired control adds 30 ps and microprogrammed,
+    80. How many times faster is the hardwired cycle?
+casillas:
+- respuesta: 1.2173913
+pistas:
+- es: 280 ps frente a 230.
+  en: 280 ps against 230.
+explicacion:
+  es: 280 / 230 ≈ 1,22. Ver [[cableado-o-microprogramado]].
+  en: 280 / 230 ≈ 1.22. See [[cableado-o-microprogramado]].

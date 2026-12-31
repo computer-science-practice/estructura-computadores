@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x1800 está `beq x5, x6, −2048`, con `x5` = −1, `x6` = −1. ¿Qué queda en cada registro
+    interno después del ciclo que se indica?
+  en: At address 0x1800 there is `beq x5, x6, −2048`, with `x5` = −1, `x6` = −1. What is left in each
+    internal register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0x1800
+- - PC
+  - '1'
+  - ?0x1804
+- - A
+  - '2'
+  - ?-1
+- - B
+  - '2'
+  - ?-1
+- - S
+  - '2'
+  - ?0x1000
+- - PC
+  - '3'
+  - ?0x1000
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: 2048 = 0x800.
+  en: 2048 = 0x800.
+explicacion:
+  es: El destino se calcula en el ciclo 2, y en el 3 se decide. Ver [[microoperaciones]].
+  en: The target is worked out in cycle 2, and cycle 3 decides. See [[microoperaciones]].

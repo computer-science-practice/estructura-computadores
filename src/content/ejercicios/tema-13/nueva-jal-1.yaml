@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+- control-con-estados
+enunciado:
+  es: Se añade `jal rd, k`, que guarda PC + 4 en `rd` y salta a DIR + k. Tras el paso 2, en S ya está
+    DIR + k. Un estado nuevo, el 10, hace x[rd] ← PC y PC ← S. ¿Cuántos ciclos tarda `jal`, y qué valores
+    dejan `jal x1, 0x40` en 0x200?
+  en: '`jal rd, k` is added; it stores PC + 4 in `rd` and jumps to DIR + k. After step 2, S already holds
+    DIR + k. A new state, number 10, does x[rd] ← PC and PC ← S. How many cycles does `jal` take, and
+    which values does `jal x1, 0x40` at 0x200 leave?'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclos
+    en: Cycles
+  - ?3
+- - '`x1`'
+  - ?0x204
+- - PC
+  - ?0x240
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El PC ya vale DIR + 4 desde el paso 1, y las dos copias se hacen a la vez.
+  en: The PC has been DIR + 4 since step 1, and both copies are done at once.
+explicacion:
+  es: 'Leer, descodificar y el estado nuevo: 3 ciclos. Ver [[microoperaciones]].'
+  en: 'Fetch, decode and the new state: 3 cycles. See [[microoperaciones]].'

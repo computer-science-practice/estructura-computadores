@@ -1,0 +1,6 @@
+nombre: { es: "Unidad de control", en: "Control unit" }
+tipo: definicion
+definicion:
+  es: "Recibe el código de operación y da las señales del camino de datos. Con un ciclo por instrucción es un circuito combinacional."
+  en: "It receives the opcode and gives the data path signals. With one cycle per instruction it is a combinational circuit."
+relacionados: [camino-de-datos, control-de-la-alu, senales-del-camino]

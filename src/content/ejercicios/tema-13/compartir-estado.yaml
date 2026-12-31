@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- control-con-estados
+enunciado:
+  es: '`lw` y `sw` comparten el estado 2. ¿Por qué no comparten también el siguiente?'
+  en: '`lw` and `sw` share state 2. Why do they not share the next one too?'
+opciones:
+- texto:
+    es: Porque usan constantes de distinto tamaño
+    en: Because they use constants of different sizes
+  porque:
+    es: Las dos son de 12 bits.
+    en: Both are 12-bit.
+- texto:
+    es: Porque `sw` no necesita calcular la dirección
+    en: Because `sw` does not need to work out the address
+  porque:
+    es: Sí, en el estado 2.
+    en: It does, in state 2.
+- texto:
+    es: Porque un estado solo sirve para una instrucción
+    en: Because a state is only good for one instruction
+  porque:
+    es: El 0, el 1 y el 8 los usan varias.
+    en: 0, 1 and 8 are used by several.
+- texto:
+    es: Porque uno lee la memoria y el otro la escribe
+    en: Because one reads memory and the other writes to it
+  correcta: true
+  porque:
+    es: Necesitan señales distintas.
+    en: They need different signals.
+pistas:
+- es: Un estado son unas señales concretas.
+  en: A state is a particular set of signals.
+explicacion:
+  es: Ver [[control-con-estados]].
+  en: See [[control-con-estados]].

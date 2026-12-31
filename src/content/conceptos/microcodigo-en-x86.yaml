@@ -1,0 +1,6 @@
+nombre: { es: "Microcódigo en x86-64", en: "Microcode in x86-64" }
+tipo: regla
+definicion:
+  es: "Las instrucciones sencillas se traducen con circuitos a microoperaciones internas; las complicadas salen de un microprograma, que se puede actualizar al arrancar."
+  en: "Simple instructions are translated by circuits into internal micro-operations; complicated ones come from a microprogram, which can be updated at start-up."
+relacionados: [cisc-y-risc, cableado-o-microprogramado]

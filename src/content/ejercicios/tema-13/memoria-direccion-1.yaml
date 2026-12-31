@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- secuenciador
+- tamano-de-la-memoria-de-control
+enunciado:
+  es: Un microprograma tiene 500 microinstrucciones. ¿Cuántos bits necesita el microcontador?
+  en: A microprogram has 500 microinstructions. How many bits does the microcounter need?
+base: 10
+solucion: '9'
+pistas:
+- es: 2⁸ = 256 no llega.
+  en: 2⁸ = 256 is not enough.
+explicacion:
+  es: 2⁹ = 512. Ver [[secuenciador]].
+  en: 2⁹ = 512. See [[secuenciador]].

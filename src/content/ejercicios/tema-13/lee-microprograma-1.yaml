@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- secuenciador
+- microinstrucciones
+enunciado:
+  es: 'Un microprograma tiene estas microinstrucciones. El código de la instrucción que se ejecuta es
+    el que la tabla de reparto manda a la 12. ¿Qué microinstrucción se lee en cada ciclo?
+
+
+    0: siguiente · 1: repartir · 12: siguiente · 13: siguiente · 14: saltar a 6 · 6: siguiente · 7: saltar
+    a 0'
+  en: 'A microprogram has these microinstructions. The opcode of the instruction being run is the one
+    that the dispatch table sends to 12. Which microinstruction is read in each cycle?
+
+
+    0: next · 1: dispatch · 12: next · 13: next · 14: jump to 6 · 6: next · 7: jump to 0'
+columnas:
+- es: Ciclo
+  en: Cycle
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - es: Microinstrucción
+    en: Microinstruction
+  - '0'
+  - ?1
+  - ?12
+  - ?13
+  - ?14
+  - ?6
+  - ?7
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: '"Siguiente" suma 1 al microcontador.'
+  en: '"Next" adds 1 to the microcounter.'
+explicacion:
+  es: La instrucción tarda 7 ciclos; en el 8 empieza otra. Las microinstrucciones 6 y 7 las pueden compartir
+    varias instrucciones. Ver [[secuenciador]].
+  en: The instruction takes 7 cycles; in the 8th another one starts. Microinstructions 6 and 7 can be
+    shared by several instructions. See [[secuenciador]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- microoperaciones
+- varios-ciclos
+enunciado:
+  es: ¿Se puede juntar A ← x[rs1] con IR ← Mem[PC] en el mismo ciclo?
+  en: Can A ← x[rs1] be put in the same cycle as IR ← Mem[PC]?
+opciones:
+- texto:
+    es: Sí, pero solo en las instrucciones de formato R
+    en: Yes, but only in R-format instructions
+  porque:
+    es: El orden es el mismo en todas.
+    en: The order is the same for all of them.
+- texto:
+    es: 'Sí: usan piezas distintas del camino de datos'
+    en: 'Yes: they use different pieces of the data path'
+  porque:
+    es: 'No basta: una depende de la otra.'
+    en: 'That is not enough: one depends on the other.'
+- texto:
+    es: 'No: las dos usan la ALU'
+    en: 'No: both use the ALU'
+  porque:
+    es: Ninguna la usa.
+    en: Neither uses it.
+- texto:
+    es: 'No: rs1 sale de IR, que aún no tiene la instrucción'
+    en: 'No: rs1 comes from IR, which does not have the instruction yet'
+  correcta: true
+  porque:
+    es: Se leería un registro de la anterior.
+    en: A register of the previous one would be read.
+pistas:
+- es: ¿De dónde sale el número rs1?
+  en: Where does the number rs1 come from?
+explicacion:
+  es: Ver [[microoperaciones]].
+  en: See [[microoperaciones]].

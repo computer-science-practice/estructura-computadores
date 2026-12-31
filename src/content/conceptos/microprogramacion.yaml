@@ -1,0 +1,6 @@
+nombre: { es: "Microprogramación", en: "Microprogramming" }
+tipo: definicion
+definicion:
+  es: "Las señales de cada ciclo se guardan en una memoria dentro del procesador, la memoria de control, y se leen de una en una."
+  en: "The signals of each cycle are stored in a memory inside the processor, the control memory, and read one at a time."
+relacionados: [microinstrucciones, secuenciador]

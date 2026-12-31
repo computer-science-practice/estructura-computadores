@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- horizontal-y-vertical
+enunciado:
+  es: De un grupo de 3 señales se activa una cada vez, o ninguna. ¿Cuántos bits necesita un campo codificado
+    para ellas?
+  en: Out of a group of 3 signals, one is active at a time, or none. How many bits does an encoded field
+    for them need?
+base: 10
+solucion: '2'
+pistas:
+- es: Cuenta también el caso en que no se activa ninguna.
+  en: Count the case where none is active too.
+explicacion:
+  es: '3 + 1 = 4 casos: 2 bits. Ver [[horizontal-y-vertical]].'
+  en: '3 + 1 = 4 cases: 2 bits. See [[horizontal-y-vertical]].'

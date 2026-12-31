@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-con-estados
+- cableado-o-microprogramado
+enunciado:
+  es: En un programa, el 25 % son `lw`; el 10 %, `sw`; el 50 %, cuentas, y el 15 %, `beq`. Con otro diseño
+    del control, `beq` acaba en 2 ciclos y las cuentas, en 3. Completa el CPI medio.
+  en: In a program, 25% are `lw`; 10%, `sw`; 50%, calculations, and 15%, `beq`. With another control design,
+    `beq` ends in 2 cycles and calculations, in 3. Complete the average CPI.
+columnas:
+- Control
+- CPI
+filas:
+- - es: De este tema
+    en: From this topic
+  - ?4,1
+- - es: Nuevo
+    en: New
+  - ?3,45
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Hoy son 5, 4, 4 y 3 ciclos.
+  en: Today it is 5, 4, 4 and 3 cycles.
+explicacion:
+  es: '4,1 frente a 3,45: un ciclo menos en el 50 % y en el 15 % son 0,65. Ver [[control-con-estados]].'
+  en: '4.1 against 3.45: one cycle less in 50% and in 15% is 0.65. See [[control-con-estados]].'

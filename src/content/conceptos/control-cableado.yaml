@@ -1,0 +1,6 @@
+nombre: { es: "Control cableado", en: "Hardwired control" }
+tipo: definicion
+definicion:
+  es: "Las señales salen de un circuito de puertas, a partir de los bits del código de operación y, si hay varios ciclos, del estado."
+  en: "The signals come out of a circuit of gates, from the opcode bits and, with several cycles, from the state."
+relacionados: [tabla-de-control, cableado-o-microprogramado]

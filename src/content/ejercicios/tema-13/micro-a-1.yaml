@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x1F8 está `lw x5, −16(x6)`, con `x6` = 0x8004 y 288 en la dirección 0x7FF4. ¿Qué
+    queda en cada registro interno después del ciclo que se indica?
+  en: At address 0x1F8 there is `lw x5, −16(x6)`, with `x6` = 0x8004 and 288 at address 0x7FF4. What is
+    left in each internal register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0x1F8
+- - PC
+  - '1'
+  - ?0x1FC
+- - A
+  - '2'
+  - ?0x8004
+- - S
+  - '3'
+  - ?0x7FF4
+- - D
+  - '4'
+  - ?0x120
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: La constante es negativa.
+  en: The constant is negative.
+explicacion:
+  es: En el ciclo 5, D pasa al registro. Ver [[microoperaciones]].
+  en: In cycle 5, D goes to the register. See [[microoperaciones]].

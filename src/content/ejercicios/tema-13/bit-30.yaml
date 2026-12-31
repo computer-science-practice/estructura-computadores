@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- control-de-la-alu
+enunciado:
+  es: ¿Qué pasa si el control de la ALU no mira el bit 30?
+  en: What happens if the ALU control does not look at bit 30?
+opciones:
+- texto:
+    es: '`sub` hace lo mismo que `add`'
+    en: '`sub` does the same as `add`'
+  correcta: true
+  porque:
+    es: Es lo único que las distingue.
+    en: It is the only thing that tells them apart.
+- texto:
+    es: '`lw` calcula mal la dirección'
+    en: '`lw` works out the wrong address'
+  porque:
+    es: Usa `ALUOp` = 00.
+    en: It uses `ALUOp` = 00.
+- texto:
+    es: '`beq` salta siempre'
+    en: '`beq` always jumps'
+  porque:
+    es: Usa `ALUOp` = 01, sin mirar funct.
+    en: It uses `ALUOp` = 01, without looking at funct.
+- texto:
+    es: '`and` hace lo mismo que `or`'
+    en: '`and` does the same as `or`'
+  porque:
+    es: Se distinguen por funct3.
+    en: They are told apart by funct3.
+pistas:
+- es: ¿Qué dos instrucciones tienen el mismo funct3?
+  en: Which two instructions have the same funct3?
+explicacion:
+  es: Ver [[control-de-la-alu]].
+  en: See [[control-de-la-alu]].

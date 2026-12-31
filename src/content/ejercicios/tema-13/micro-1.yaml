@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x100 está `lw x5, 8(x6)`, con `x6` = 0x2000 y 45 en la dirección 0x2008. ¿Qué queda
+    en cada registro interno después del ciclo que se indica?
+  en: At address 0x100 there is `lw x5, 8(x6)`, with `x6` = 0x2000 and 45 at address 0x2008. What is left
+    in each internal register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0x100
+- - PC
+  - '1'
+  - ?0x104
+- - A
+  - '2'
+  - ?0x2000
+- - S
+  - '3'
+  - ?0x2008
+- - D
+  - '4'
+  - ?45
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: S es la dirección.
+  en: S is the address.
+explicacion:
+  es: En el ciclo 5, D pasa al registro. Ver [[microoperaciones]].
+  en: In cycle 5, D goes to the register. See [[microoperaciones]].

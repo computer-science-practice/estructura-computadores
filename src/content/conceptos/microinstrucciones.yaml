@@ -1,0 +1,6 @@
+nombre: { es: "Microinstrucción", en: "Microinstruction" }
+tipo: definicion
+definicion:
+  es: "Una palabra de la memoria de control: las señales de un ciclo y cómo encontrar la siguiente."
+  en: "A word in the control memory: the signals of one cycle and how to find the next one."
+relacionados: [microprogramacion, tamano-de-la-memoria-de-control]

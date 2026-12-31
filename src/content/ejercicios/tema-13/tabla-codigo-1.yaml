@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-cableado
+- que-hace-el-control
+enunciado:
+  es: Llegan estos códigos de operación. Da los bits 6, 5 y 4, y las señales `RegWrite` = b4 + b̅5 y `Branch`
+    = b6.
+  en: These opcodes arrive. Give bits 6, 5 and 4, and the signals `RegWrite` = b4 + b̅5 and `Branch` =
+    b6.
+columnas:
+- es: Código
+  en: Opcode
+- b6 b5 b4
+- RegWrite
+- Branch
+filas:
+- - '0110011'
+  - ?011
+  - ?1
+  - ?0
+- - '0010011'
+  - ?001
+  - ?1
+  - ?0
+- - '0000011'
+  - ?000
+  - ?1
+  - ?0
+casillas:
+- texto
+- bin
+- bit
+- bit
+titulos: true
+pistas:
+- es: El bit 6 es el de más a la izquierda.
+  en: Bit 6 is the leftmost one.
+explicacion:
+  es: Los tres primeros bits bastan para saber qué instrucción es. Ver [[control-cableado]].
+  en: The first three bits are enough to know which instruction it is. See [[control-cableado]].

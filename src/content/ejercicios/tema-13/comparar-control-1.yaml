@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: El control cableado permite un ciclo de 250 ps con CPI 4,1. El microprogramado, de 300 ps, pero
+    con instrucciones nuevas que bajan las que ejecuta el programa un 20 % y dejan el CPI en 4,5. ¿Cuántas
+    veces más rápido es el cableado? (Menos de 1 si es más lento.)
+  en: Hardwired control allows a 250 ps cycle with CPI 4.1. The microprogrammed one, 300 ps, but with
+    new instructions that reduce those the program runs by 20% and leave the CPI at 4.5. How many times
+    faster is the hardwired one? (Less than 1 if it is slower.)
+casillas:
+- respuesta: 1.05365854
+pistas:
+- es: Tiempo = instrucciones · CPI · ciclo.
+  en: Time = instructions · CPI · cycle.
+explicacion:
+  es: (0,8 · 4,5 · 300) / (4,1 · 250) = 1080 / 1025 ≈ 1,05. Ver [[cableado-o-microprogramado]].
+  en: (0.8 · 4.5 · 300) / (4.1 · 250) = 1080 / 1025 ≈ 1.05. See [[cableado-o-microprogramado]].

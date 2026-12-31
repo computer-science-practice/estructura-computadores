@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- microcodigo-en-x86
+enunciado:
+  es: Se dice que "un x86-64 actual es un RISC por dentro". ¿Qué hay de cierto?
+  en: It is said that "a current x86-64 is a RISC inside". What is true about it?
+opciones:
+- texto:
+    es: Traduce sus instrucciones a microoperaciones sencillas
+    en: It translates its instructions into simple micro-operations
+  correcta: true
+  porque:
+    es: De tamaño fijo, y son las que se ejecutan.
+    en: Of a fixed size, and they are what gets executed.
+- texto:
+    es: Ejecuta directamente los programas de RISC-V
+    en: It runs RISC-V programs directly
+  porque:
+    es: Su juego de instrucciones es otro.
+    en: Its instruction set is another one.
+- texto:
+    es: No tiene microprograma
+    en: It has no microprogram
+  porque:
+    es: Lo usa para las complicadas.
+    en: It uses it for the complicated ones.
+- texto:
+    es: Ya no tiene instrucciones de longitud variable
+    en: It no longer has variable-length instructions
+  porque:
+    es: 'Las tiene: el programa no ha cambiado.'
+    en: 'It does: the program has not changed.'
+pistas:
+- es: Distingue lo que ve el programa de lo que se ejecuta.
+  en: Separate what the program sees from what gets executed.
+explicacion:
+  es: Ver [[microcodigo-en-x86]].
+  en: See [[microcodigo-en-x86]].

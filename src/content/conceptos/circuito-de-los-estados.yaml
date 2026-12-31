@@ -1,0 +1,6 @@
+nombre: { es: "Bits del estado", en: "State bits" }
+tipo: regla
+definicion:
+  es: "Con k estados hacen falta n bits, con 2ⁿ ≥ k. Los diez estados de este procesador necesitan 4."
+  en: "With k states, n bits are needed, with 2ⁿ ≥ k. The ten states of this processor need 4."
+relacionados: [control-con-estados, cuantos-bits-por-campo]

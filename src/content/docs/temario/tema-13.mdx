@@ -1,0 +1,243 @@
+---
+title: 'Tema 13. La unidad de control, cableada y microprogramada'
+description: 'Cómo se generan las señales del camino de datos: con puertas, con una máquina de estados o con un microprograma, y cuándo conviene cada una.'
+sidebar:
+  label: '13. La unidad de control, cableada y microprogramada'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El camino de datos del tema 12 no hace nada por sí solo: alguien tiene que decir en cada momento qué multiplexor elige qué y quién escribe. Ese alguien es la unidad de control.
+
+## Un ciclo por instrucción: solo puertas
+
+<Explica concepto="que-hace-el-control">
+
+
+La **unidad de control** recibe el código de operación de la instrucción y da las señales del camino de datos. Con un ciclo por instrucción es un circuito **combinacional**: las mismas entradas dan siempre las mismas salidas, sin memoria de lo anterior.
+
+Se divide en dos partes:
+
+- el **control principal** mira los 7 bits del código y da `RegWrite`, `ALUSrc`, `MemRead`, `MemWrite`, `MemToReg`, `Branch` y una pista para la ALU, `ALUOp`;
+- el **control de la ALU** junta esa pista con funct3 y funct7 y dice qué operación se hace.
+
+
+</Explica>
+
+<Explica concepto="control-de-la-alu">
+
+
+`ALUOp` son dos bits. Solo hay que mirar funct cuando la instrucción es de formato R:
+
+| `ALUOp` | Instrucción | Operación de la ALU |
+|---|---|---|
+| 00 | `lw`, `sw`, `addi` | suma |
+| 01 | `beq` | resta |
+| 10 | formato R | la que digan funct3 y funct7 |
+
+Y en el formato R:
+
+| funct3 | Bit 30 | Instrucción | Operación |
+|---|---|---|---|
+| 000 | 0 | `add` | suma |
+| 000 | 1 | `sub` | resta |
+| 111 | 0 | `and` | y |
+| 110 | 0 | `or` | o |
+| 010 | 0 | `slt` | 1 si es menor |
+
+El bit 30 es el único de funct7 que cambia entre estas instrucciones, así que basta con mirar ese.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-control">
+
+
+El control principal es una tabla de verdad con una fila por código:
+
+| | Código | RegWrite | ALUSrc | MemRead | MemWrite | MemToReg | Branch | ALUOp |
+|---|---|---|---|---|---|---|---|---|
+| R | 0110011 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
+| `addi` | 0010011 | 1 | 1 | 0 | 0 | 0 | 0 | 00 |
+| `lw` | 0000011 | 1 | 1 | 1 | 0 | 1 | 0 | 00 |
+| `sw` | 0100011 | 0 | 1 | 0 | 1 | X | 0 | 00 |
+| `beq` | 1100011 | 0 | 0 | 0 | 0 | X | 1 | 01 |
+
+
+</Explica>
+
+<Explica concepto="control-cableado">
+
+
+El **control cableado** convierte esa tabla en puertas, como en Fundamentos de Computadores. Los cinco códigos solo se diferencian en los bits 6, 5 y 4, los tres primeros:
+
+| | bit 6 | bit 5 | bit 4 |
+|---|---|---|---|
+| R | 0 | 1 | 1 |
+| `addi` | 0 | 0 | 1 |
+| `lw` | 0 | 0 | 0 |
+| `sw` | 0 | 1 | 0 |
+| `beq` | 1 | 1 | 0 |
+
+De ahí salen ecuaciones muy cortas. La raya indica negación:
+
+- `Branch` = b6
+- `MemRead` = b̅5 · b̅4
+- `MemWrite` = b̅6 · b5 · b̅4
+- `RegWrite` = b4 + b̅5
+
+**Ejemplo.** En `sw`, b5 = 1 y b4 = 0: `RegWrite` = 0 + 0 = 0. En `lw`, 0 + 1 = 1.
+
+
+</Explica>
+
+<Explica concepto="codigos-no-validos">
+
+
+Las ecuaciones cortas valen porque se da por hecho que el código es uno de los cinco. Con otro número, las señales salen igualmente, y sin sentido.
+
+Un procesador real comprueba antes que el código exista. Si no, no escribe nada y avisa con una **excepción** (tema 22).
+
+
+</Explica>
+
+## Varios ciclos: una máquina de estados
+
+<Explica concepto="microoperaciones">
+
+
+En el procesador de varios ciclos, cada paso son unas cuantas **microoperaciones**: copias entre registros o cuentas que caben en un ciclo. Se escriben con una flecha. `IR` guarda la instrucción; `DIR`, su dirección; `A` y `B`, los registros leídos; `S`, el resultado de la ALU, y `D`, el dato de la memoria.
+
+| Paso | Microoperaciones |
+|---|---|
+| 1 | IR ← Mem[PC] · DIR ← PC · PC ← PC + 4 |
+| 2 | A ← x[rs1] · B ← x[rs2] · S ← DIR + k |
+| 3 | `lw`, `sw`, `addi`: S ← A + k · formato R: S ← A op B · `beq`: si A = B, PC ← S |
+| 4 | `lw`: D ← Mem[S] · `sw`: Mem[S] ← B · R y `addi`: x[rd] ← S |
+| 5 | `lw`: x[rd] ← D |
+
+Las del mismo ciclo se hacen a la vez y con los valores de **antes** del ciclo: en el paso 1, `DIR` recibe el PC viejo.
+
+En el paso 2 se calcula ya el destino del salto, por si la instrucción es un `beq`. La ALU estaba libre.
+
+
+</Explica>
+
+<Explica concepto="control-con-estados">
+
+
+Ahora las señales dependen de la instrucción y del **paso**. El control necesita recordar por dónde va: es un circuito **secuencial**, una máquina de estados. Cada estado es un paso de una o varias instrucciones:
+
+<Diagrama nombre="tema-13/estados" />
+
+Desde E4, E5, E8 y E9 se vuelve a E0, a por la instrucción siguiente.
+
+
+</Explica>
+
+<Explica concepto="circuito-de-los-estados">
+
+
+Con 10 estados hacen falta 4 bits para guardar el actual. El resto es un circuito combinacional que recibe el estado y el código, y da las señales y el **estado siguiente**.
+
+Hecho con puertas es también control cableado. Es rápido, pero con cientos de instrucciones el circuito se complica mucho, y cambiar una obliga a rehacerlo.
+
+
+</Explica>
+
+## Un programa dentro del procesador
+
+<Explica concepto="microprogramacion">
+
+
+La alternativa es guardar las señales en una memoria pequeña dentro del procesador, la **memoria de control**. Cada palabra es una **microinstrucción**: las señales de un ciclo y cómo seguir. Todas juntas son el **microprograma**.
+
+Para ejecutar una instrucción se leen sus microinstrucciones, una por ciclo. Un registro, el **microcontador**, dice cuál toca.
+
+
+</Explica>
+
+<Explica concepto="microinstrucciones">
+
+
+El microprograma de nuestro procesador tiene una microinstrucción por estado:
+
+| Dirección | Señales para | Siguiente |
+|---|---|---|
+| 0 | leer | la siguiente |
+| 1 | descodificar | según el código: 2, 6, 7 o 9 |
+| 2 | S ← A + k | según el código: 3 o 5 |
+| 3 | D ← Mem[S] | la siguiente |
+| 4 | x[rd] ← D | 0 |
+| 5 | Mem[S] ← B | 0 |
+| 6 | S ← A op B | 8 |
+| 7 | S ← A + k | la siguiente |
+| 8 | x[rd] ← S | 0 |
+| 9 | si A = B, PC ← S | 0 |
+
+
+</Explica>
+
+<Explica concepto="secuenciador">
+
+
+El **secuenciador** calcula la dirección de la microinstrucción siguiente. Tiene tres maneras:
+
+- **sumar 1** al microcontador;
+- **saltar** a la dirección escrita en la microinstrucción;
+- **repartir**: buscar en una tabla, con el código de operación, la dirección en la que empieza lo propio de esa instrucción.
+
+
+</Explica>
+
+<Explica concepto="tamano-de-la-memoria-de-control">
+
+
+Se calcula como el de cualquier memoria: palabras por bits de cada una.
+
+**Ejemplo.** Un microprograma tiene 200 microinstrucciones, 60 señales, 2 bits para elegir cómo seguir y una dirección de salto. La dirección necesita 8 bits, porque 2⁷ = 128 no llega. Cada microinstrucción mide 60 + 2 + 8 = 70 bits, y todo el microprograma, 200 · 70 = 14 000 bits.
+
+
+</Explica>
+
+<Explica concepto="horizontal-y-vertical">
+
+
+- **Microprogramación horizontal**: un bit por señal. Microinstrucciones largas, que se usan tal cual y dejan activar cualquier combinación.
+- **Vertical**: las señales que nunca se activan a la vez se agrupan en un campo codificado. Microinstrucciones cortas, a cambio de unos descodificadores que añaden retardo.
+
+**Ejemplo.** De 7 señales solo se activa una cada vez, o ninguna. Son 8 casos: bastan 3 bits en lugar de 7.
+
+
+</Explica>
+
+## Comparar
+
+<Explica concepto="cableado-o-microprogramado">
+
+
+| | Cableado | Microprogramado |
+|---|---|---|
+| Velocidad | mayor: solo puertas | menor: hay que leer una memoria |
+| Instrucciones complicadas | el circuito crece mucho | son unas líneas más de microprograma |
+| Corregir un error | hay que fabricar otro | se cambia el microprograma |
+| Se usa en | RISC-V, ARM y las instrucciones sencillas de x86-64 | las instrucciones complicadas de x86-64 |
+
+
+</Explica>
+
+<Explica concepto="microcodigo-en-x86">
+
+
+Un x86-64 actual junta los dos. Las instrucciones normales, como `add` o `mov`, se traducen con circuitos a una o unas pocas **microoperaciones** internas de tamaño fijo, parecidas a las de un RISC. Las complicadas salen de un microprograma guardado en el chip.
+
+Ese **microcódigo** se puede actualizar: el sistema, al arrancar, carga en el procesador las correcciones del fabricante. Así se arreglan algunos fallos sin cambiar el chip.
+
+
+</Explica>
+
+## Para practicar
+
+Añade `jal rd, k` a la máquina de estados: ¿qué microoperaciones necesita después de descodificar?, ¿hace falta un estado nuevo?, ¿cuántos ciclos tardaría?

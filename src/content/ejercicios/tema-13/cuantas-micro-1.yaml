@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- microinstrucciones
+- secuenciador
+enunciado:
+  es: ¿Cuántas microinstrucciones se leen de la memoria de control al ejecutar 30 `lw`, 20 `sw` y 50 `add`?
+  en: How many microinstructions are read from the control memory when running 30 `lw`, 20 `sw` and 50
+    `add`?
+base: 10
+solucion: '430'
+pistas:
+- es: Una por ciclo.
+  en: One per cycle.
+explicacion:
+  es: 30 · 5 + 20 · 4 + 50 · 4 = 430. Ver [[microinstrucciones]].
+  en: 30 · 5 + 20 · 4 + 50 · 4 = 430. See [[microinstrucciones]].

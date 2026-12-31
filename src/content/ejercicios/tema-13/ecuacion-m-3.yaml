@@ -1,0 +1,56 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-cableado
+- tabla-de-control
+enunciado:
+  es: Se propone `MemToReg` = b̅4. Calcúlala para los cinco códigos.
+  en: '`MemToReg` = b̅4 is proposed. Work it out for the five opcodes.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b6
+- b5
+- b4
+- MemToReg
+filas:
+- - es: Formato R
+    en: R format
+  - '0'
+  - '1'
+  - '1'
+  - ?0
+- - '`addi`'
+  - '0'
+  - '0'
+  - '1'
+  - ?0
+- - '`lw`'
+  - '0'
+  - '0'
+  - '0'
+  - ?1
+- - '`sw`'
+  - '0'
+  - '1'
+  - '0'
+  - ?1
+- - '`beq`'
+  - '1'
+  - '1'
+  - '0'
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Primero las negaciones, después los productos.
+  en: First the negations, then the products.
+explicacion:
+  es: 'En `sw` y `beq` sale 1, pero ahí daba igual: la X deja elegir la ecuación más corta. Ver [[control-cableado]].'
+  en: 'In `sw` and `beq` it gives 1, but there it did not matter: the X allows the shortest equation to
+    be chosen. See [[control-cableado]].'

@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-cableado
+- codigos-no-validos
+enunciado:
+  es: 'El bit 4 llega siempre como 0 a las ecuaciones: `RegWrite` = b4 + b̅5, `MemRead` = b̅5 · b̅4, `MemWrite`
+    = b̅6 · b5 · b̅4. ¿Qué señales salen para cada instrucción?'
+  en: 'Bit 4 always reaches the equations as 0: `RegWrite` = b4 + b̅5, `MemRead` = b̅5 · b̅4, `MemWrite`
+    = b̅6 · b5 · b̅4. Which signals come out for each instruction?'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b6
+- b5
+- RegWrite
+- MemRead
+- MemWrite
+filas:
+- - es: Formato R
+    en: R format
+  - '0'
+  - '1'
+  - ?0
+  - ?0
+  - ?1
+- - '`addi`'
+  - '0'
+  - '0'
+  - ?1
+  - ?1
+  - ?0
+- - '`sw`'
+  - '0'
+  - '1'
+  - ?0
+  - ?0
+  - ?1
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Sustituye b4 por 0.
+  en: Replace b4 with 0.
+explicacion:
+  es: El formato R se vuelve un `sw`, y `addi`, un `lw`. Ver [[control-cableado]].
+  en: The R format becomes an `sw`, and `addi`, an `lw`. See [[control-cableado]].

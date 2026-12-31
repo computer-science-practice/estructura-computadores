@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- control-de-la-alu
+- tabla-de-control
+enunciado:
+  es: 'Escribe los dos bits de `ALUOp`: 00, suma; 01, resta; 10, según funct.'
+  en: 'Write the two bits of `ALUOp`: 00, addition; 01, subtraction; 10, according to funct.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- ALUOp
+filas:
+- - es: Formato R
+    en: R format
+  - ?10
+- - '`addi`'
+  - ?00
+- - '`lw`'
+  - ?00
+- - '`sw`'
+  - ?00
+- - '`beq`'
+  - ?01
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: ¿Qué hace la ALU en cada una?
+  en: What does the ALU do in each one?
+explicacion:
+  es: '`beq` compara restando. Ver [[control-de-la-alu]].'
+  en: '`beq` compares by subtracting. See [[control-de-la-alu]].'

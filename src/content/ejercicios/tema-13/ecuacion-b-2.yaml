@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- control-cableado
+enunciado:
+  es: '`MemRead` = b̅5 · b̅4. Calcúlala para cada instrucción.'
+  en: '`MemRead` = b̅5 · b̅4. Work it out for each instruction.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b5
+- b4
+- MemRead
+filas:
+- - '`lw`'
+  - '0'
+  - '0'
+  - ?1
+- - '`addi`'
+  - '0'
+  - '1'
+  - ?0
+- - '`sw`'
+  - '1'
+  - '0'
+  - ?0
+- - es: Formato R
+    en: R format
+  - '1'
+  - '1'
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Vale 1 solo si los dos bits son 0.
+  en: It is 1 only if both bits are 0.
+explicacion:
+  es: Es 1 solo en `lw`. Ver [[control-cableado]].
+  en: It is 1 only in `lw`. See [[control-cableado]].

@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-con-estados
+- tabla-de-control
+enunciado:
+  es: '¿En qué estados del procesador de varios ciclos se escribe en cada sitio? Escribe los números de
+    menor a mayor, separados por espacios.
+
+
+    Los estados: 0 leer, 1 descodificar, 2 dirección, 3 lee dato, 4 dato a rd, 5 guarda, 6 A op B, 7 A
+    + k, 8 S a rd y 9 salto.'
+  en: 'In which states of the multi-cycle processor is each place written? Write the numbers from lowest
+    to highest, separated by spaces.
+
+
+    The states: 0 fetch, 1 decode, 2 address, 3 read, 4 data to rd, 5 store, 6 A op B, 7 A + k, 8 S to
+    rd and 9 branch.'
+columnas:
+- es: Sitio
+  en: Place
+- es: Estados
+  en: States
+filas:
+- - es: Registros `x`
+    en: Registers `x`
+  - ?4 8
+- - es: Memoria
+    en: Memory
+  - ?5
+- - IR
+  - ?0
+casillas:
+- texto
+- lista
+titulos: true
+pistas:
+- es: '`rd` recibe D en un estado y S en otro.'
+  en: '`rd` receives D in one state and S in another.'
+explicacion:
+  es: En los demás estados, `RegWrite` y `MemWrite` valen 0. Ver [[microoperaciones]].
+  en: In the other states, `RegWrite` and `MemWrite` are 0. See [[microoperaciones]].

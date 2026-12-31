@@ -1,0 +1,9 @@
+nombre: { es: "Microprogramación horizontal y vertical", en: "Horizontal and vertical microprogramming" }
+tipo: definicion
+definicion:
+  es: "Horizontal: un bit por señal. Vertical: las señales que no se activan a la vez se agrupan en campos codificados, más cortos."
+  en: "Horizontal: one bit per signal. Vertical: signals that are not active at once are grouped into shorter encoded fields."
+relacionados: [tamano-de-la-memoria-de-control]
+errores:
+  - es: "Olvidar el caso en que no se activa ninguna del grupo."
+    en: "Forgetting the case in which none of the group is active."

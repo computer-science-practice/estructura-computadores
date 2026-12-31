@@ -1,0 +1,6 @@
+nombre: { es: "Tamaño de la memoria de control", en: "Size of the control memory" }
+tipo: metodo
+definicion:
+  es: "Microinstrucciones por bits de cada una: señales, cómo seguir y dirección de salto."
+  en: "Microinstructions times bits in each one: signals, how to go on and jump address."
+relacionados: [microinstrucciones, horizontal-y-vertical]

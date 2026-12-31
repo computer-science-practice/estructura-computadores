@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x60 está `beq x7, x0, 32`, con `x7` = 0. ¿Qué queda en cada registro interno después
+    del ciclo que se indica?
+  en: At address 0x60 there is `beq x7, x0, 32`, with `x7` = 0. What is left in each internal register
+    after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?96
+- - PC
+  - '1'
+  - ?100
+- - A
+  - '2'
+  - ?0
+- - B
+  - '2'
+  - ?0
+- - S
+  - '2'
+  - ?128
+- - PC
+  - '3'
+  - ?128
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`x0` siempre vale 0.'
+  en: '`x0` is always 0.'
+explicacion:
+  es: El destino se calcula en el ciclo 2, y en el 3 se decide. Ver [[microoperaciones]].
+  en: The target is worked out in cycle 2, and cycle 3 decides. See [[microoperaciones]].

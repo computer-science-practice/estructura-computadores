@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- horizontal-y-vertical
+enunciado:
+  es: Las señales se reparten en grupos de 7, 4 y 6. En cada grupo se activa como mucho una por ciclo.
+    ¿Cuántos bits ocupan las señales de cada manera?
+  en: The signals are split into groups of 7, 4 and 6. In each group at most one is active per cycle.
+    How many bits do the signals take in each way?
+columnas:
+- es: Microprogramación
+  en: Microprogramming
+- Bits
+filas:
+- - Horizontal
+  - ?17
+- - Vertical
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Cada grupo necesita un caso más: ninguna.'
+  en: 'Each group needs one more case: none.'
+explicacion:
+  es: 3 + 3 + 3 = 9. Ver [[horizontal-y-vertical]].
+  en: 3 + 3 + 3 = 9. See [[horizontal-y-vertical]].

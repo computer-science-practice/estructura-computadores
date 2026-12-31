@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- circuito-de-los-estados
+enunciado:
+  es: Una máquina de estados tiene 64 estados. ¿Cuántos bits hacen falta para guardar el actual?
+  en: A state machine has 64 states. How many bits are needed to hold the current one?
+base: 10
+solucion: '6'
+pistas:
+- es: La primera potencia de 2 que llega.
+  en: The first power of 2 that is enough.
+explicacion:
+  es: 2⁶ = 64. Ver [[circuito-de-los-estados]].
+  en: 2⁶ = 64. See [[circuito-de-los-estados]].

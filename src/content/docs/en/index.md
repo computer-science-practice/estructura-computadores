@@ -52,7 +52,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 10. [Instruction sets: x86-64, ARM and RISC-V](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. [Encoding instructions](temario/tema-11/) · [summary](resumen/tema-11/) · [exercises](ejercicios/tema-11/) · [exam](ejercicios/tema-11/examen/)
 12. [The datapath](temario/tema-12/) · [summary](resumen/tema-12/) · [exercises](ejercicios/tema-12/) · [exam](ejercicios/tema-12/examen/)
-13. The control unit, hardwired and microprogrammed
+13. [The control unit, hardwired and microprogrammed](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. Multiplying, dividing and computing with fractions
 15. Pipelining
 16. Pipeline hazards

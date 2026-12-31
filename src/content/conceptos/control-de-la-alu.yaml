@@ -1,0 +1,6 @@
+nombre: { es: "Control de la ALU", en: "ALU control" }
+tipo: regla
+definicion:
+  es: "ALUOp 00, suma (lw, sw, addi); 01, resta (beq); 10, lo que digan funct3 y el bit 30 (formato R)."
+  en: "ALUOp 00, addition (lw, sw, addi); 01, subtraction (beq); 10, whatever funct3 and bit 30 say (R format)."
+relacionados: [que-hace-el-control, codigos-de-riscv]

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- tamano-de-la-memoria-de-control
+enunciado:
+  es: Un microprograma tiene 256 microinstrucciones de 72 bits. ¿Cuántos **bytes** ocupa la memoria de
+    control?
+  en: A microprogram has 256 microinstructions of 72 bits. How many **bytes** does the control memory
+    take?
+base: 10
+solucion: '2304'
+pistas:
+- es: 8 bits son un byte.
+  en: 8 bits are a byte.
+explicacion:
+  es: 256 · 72 / 8 = 2304. Ver [[tamano-de-la-memoria-de-control]].
+  en: 256 · 72 / 8 = 2304. See [[tamano-de-la-memoria-de-control]].

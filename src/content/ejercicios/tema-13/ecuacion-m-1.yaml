@@ -1,0 +1,55 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-cableado
+- tabla-de-control
+enunciado:
+  es: Se propone `MemWrite` = b̅6 · b5 · b̅4. Calcúlala para los cinco códigos.
+  en: '`MemWrite` = b̅6 · b5 · b̅4 is proposed. Work it out for the five opcodes.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b6
+- b5
+- b4
+- MemWrite
+filas:
+- - es: Formato R
+    en: R format
+  - '0'
+  - '1'
+  - '1'
+  - ?0
+- - '`addi`'
+  - '0'
+  - '0'
+  - '1'
+  - ?0
+- - '`lw`'
+  - '0'
+  - '0'
+  - '0'
+  - ?0
+- - '`sw`'
+  - '0'
+  - '1'
+  - '0'
+  - ?1
+- - '`beq`'
+  - '1'
+  - '1'
+  - '0'
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Primero las negaciones, después los productos.
+  en: First the negations, then the products.
+explicacion:
+  es: Solo es 1 en `sw`. Ver [[control-cableado]].
+  en: It is 1 only in `sw`. See [[control-cableado]].

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-con-estados
+enunciado:
+  es: Un programa ejecuta 20 `lw`, 10 `sw`, 50 de formato R, 10 `addi` y 10 `beq`. ¿Cuántas veces pasa
+    el control por cada estado?
+  en: A program runs 20 `lw`, 10 `sw`, 50 R-format instructions, 10 `addi` and 10 `beq`. How many times
+    does the control go through each state?
+columnas:
+- es: Estado
+  en: State
+- es: Veces
+  en: Times
+filas:
+- - es: 0, leer
+    en: 0, fetch
+  - ?100
+- - es: 2, dirección
+    en: 2, address
+  - ?30
+- - es: 8, S a rd
+    en: 8, S to rd
+  - ?60
+- - es: 9, salto
+    en: 9, branch
+  - ?10
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Qué instrucciones pasan por cada uno?
+  en: Which instructions go through each one?
+explicacion:
+  es: Por el 8 pasan el formato R y `addi`. Ver [[control-con-estados]].
+  en: The R format and `addi` go through 8. See [[control-con-estados]].

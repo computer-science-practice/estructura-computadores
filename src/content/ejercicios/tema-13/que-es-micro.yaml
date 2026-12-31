@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- microinstrucciones
+- microprogramacion
+enunciado:
+  es: ¿Qué contiene una microinstrucción?
+  en: What does a microinstruction contain?
+opciones:
+- texto:
+    es: Una instrucción de RISC-V comprimida
+    en: A compressed RISC-V instruction
+  porque:
+    es: No es una instrucción del programa.
+    en: It is not a program instruction.
+- texto:
+    es: Todas las señales de una instrucción
+    en: All the signals of an instruction
+  porque:
+    es: Hay una microinstrucción por ciclo.
+    en: There is one microinstruction per cycle.
+- texto:
+    es: Los datos que se van a sumar
+    en: The data to be added
+  porque:
+    es: Los datos están en registros.
+    en: The data is in registers.
+- texto:
+    es: Las señales de un ciclo y cómo seguir
+    en: The signals of one cycle and how to go on
+  correcta: true
+  porque:
+    es: El programa entero son muchas.
+    en: The whole program is many of them.
+pistas:
+- es: Se lee una por ciclo.
+  en: One is read per cycle.
+explicacion:
+  es: Ver [[microinstrucciones]].
+  en: See [[microinstrucciones]].

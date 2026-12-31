@@ -1,0 +1,66 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-con-estados
+enunciado:
+  es: 'Se ejecuta este programa. ¿Qué instrucción (del 1 al 5) y qué estado hay en cada ciclo?
+
+
+    Los estados: 0 leer, 1 descodificar, 2 dirección, 3 lee dato, 4 dato a rd, 5 guarda, 6 A op B, 7 A
+    + k, 8 S a rd y 9 salto.'
+  en: 'This program runs. Which instruction (from 1 to 5) and which state are there in each cycle?
+
+
+    The states: 0 fetch, 1 decode, 2 address, 3 read, 4 data to rd, 5 store, 6 A op B, 7 A + k, 8 S to
+    rd and 9 branch.'
+figura:
+  codigo:
+    es: 'addi x5, x0, 2
+
+      lw x6, 0(x7)
+
+      add x6, x6, x5
+
+      sw x6, 0(x7)
+
+      beq x5, x0, 8'
+    en: 'addi x5, x0, 2
+
+      lw x6, 0(x7)
+
+      add x6, x6, x5
+
+      sw x6, 0(x7)
+
+      beq x5, x0, 8'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Instrucción
+  en: Instruction
+- es: Estado
+  en: State
+filas:
+- - '6'
+  - ?2
+  - ?1
+- - '12'
+  - ?3
+  - ?6
+- - '17'
+  - ?4
+  - ?5
+- - '20'
+  - ?5
+  - ?9
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: 'Ciclos por instrucción: 4, 5, 4, 4 y 3.'
+  en: 'Cycles per instruction: 4, 5, 4, 4 and 3.'
+explicacion:
+  es: Las instrucciones acaban en los ciclos 4, 9, 13, 17 y 20. Ver [[control-con-estados]].
+  en: The instructions end in cycles 4, 9, 13, 17 and 20. See [[control-con-estados]].

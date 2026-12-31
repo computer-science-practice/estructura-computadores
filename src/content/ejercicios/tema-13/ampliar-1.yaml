@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: Se quiere añadir una instrucción que copia un bloque entero de memoria. ¿Qué cambia en un control
+    microprogramado que ya puede mandar todas las señales que hacen falta?
+  en: We want to add an instruction that copies a whole block of memory. What changes in a microprogrammed
+    control that can already send all the signals needed?
+opciones:
+- texto:
+    es: Unas microinstrucciones más y una entrada en la tabla de reparto
+    en: A few more microinstructions and an entry in the dispatch table
+  correcta: true
+  porque:
+    es: El circuito no se toca.
+    en: The circuit is not touched.
+- texto:
+    es: Todas las puertas del control, que hay que volver a diseñar enteras
+    en: All the control gates, which must be redesigned from scratch
+  porque:
+    es: Eso, en el cableado.
+    en: That is for hardwired control.
+- texto:
+    es: El tamaño de los registros, que pasa a ser el del bloque
+    en: The size of the registers, which becomes that of the block
+  porque:
+    es: El bloque va palabra a palabra.
+    en: The block goes word by word.
+- texto:
+    es: 'Nada: la instrucción funciona sin tocar el microprograma'
+    en: 'Nothing: the instruction works without touching the microprogram'
+  porque:
+    es: Alguien tiene que decir sus pasos.
+    en: Someone has to state its steps.
+pistas:
+- es: ¿Dónde están escritos los pasos de cada instrucción?
+  en: Where are the steps of each instruction written?
+explicacion:
+  es: Es la principal ventaja del microprograma. Ver [[cableado-o-microprogramado]].
+  en: It is the main advantage of a microprogram. See [[cableado-o-microprogramado]].

@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x20 está `add x5, x6, x7`, con `x6` = 12, `x7` = 30. ¿Qué queda en cada registro
+    interno después del ciclo que se indica?
+  en: At address 0x20 there is `add x5, x6, x7`, with `x6` = 12, `x7` = 30. What is left in each internal
+    register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?32
+- - PC
+  - '1'
+  - ?36
+- - A
+  - '2'
+  - ?12
+- - B
+  - '2'
+  - ?30
+- - S
+  - '3'
+  - ?42
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las del ciclo 1 usan el PC viejo.
+  en: Those in cycle 1 use the old PC.
+explicacion:
+  es: En el ciclo 4 se acaba. Ver [[microoperaciones]].
+  en: It ends in cycle 4. See [[microoperaciones]].

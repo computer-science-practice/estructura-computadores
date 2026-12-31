@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- control-cableado
+- tabla-de-control
+enunciado:
+  es: Si `MemToReg` tuviera que valer 0 en `sw` y en `beq` en vez de X, ¿qué ecuación haría falta?
+  en: If `MemToReg` had to be 0 in `sw` and `beq` instead of X, which equation would be needed?
+opciones:
+- texto:
+    es: b̅5
+    en: b̅5
+  porque:
+    es: Da 1 también en `addi`.
+    en: It also gives 1 in `addi`.
+- texto:
+    es: b̅5 · b̅4
+    en: b̅5 · b̅4
+  correcta: true
+  porque:
+    es: Solo es 1 en `lw`, el único con los dos a 0.
+    en: It is 1 only in `lw`, the only one with both at 0.
+- texto:
+    es: b̅4
+    en: b̅4
+  porque:
+    es: Da 1 también en `sw` y en `beq`.
+    en: It also gives 1 in `sw` and in `beq`.
+- texto:
+    es: b5 + b4
+    en: b5 + b4
+  porque:
+    es: Es la negación de la buena.
+    en: It is the negation of the right one.
+pistas:
+- es: 'Los bits b6 b5 b4: `lw` 000, `addi` 001, `sw` 010, R 011, `beq` 110.'
+  en: 'Bits b6 b5 b4: `lw` 000, `addi` 001, `sw` 010, R 011, `beq` 110.'
+explicacion:
+  es: Con las X bastaba b̅4. Ver [[control-cableado]].
+  en: With the Xs, b̅4 was enough. See [[control-cableado]].

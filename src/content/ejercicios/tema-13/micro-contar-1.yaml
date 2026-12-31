@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microinstrucciones
+enunciado:
+  es: Un procesador microprogramado tiene 2 microinstrucciones comunes (leer y descodificar) y 45 instrucciones,
+    que necesitan de media 6 más, sin compartir ninguna. ¿Cuántas microinstrucciones tiene el microprograma,
+    y cuántos bits la dirección?
+  en: A microprogrammed processor has 2 common microinstructions (fetch and decode) and 45 instructions,
+    which need 6 more on average, sharing none. How many microinstructions does the microprogram have,
+    and how many bits does the address have?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Microinstrucciones
+    en: Microinstructions
+  - ?272
+- - es: Bits de la dirección
+    en: Address bits
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 2⁸ = 256.
+  en: 2⁸ = 256.
+explicacion:
+  es: 2 + 45 · 6 = 272, que no llega a caber en 256. Ver [[microinstrucciones]].
+  en: 2 + 45 · 6 = 272, which does not fit in 256. See [[microinstrucciones]].

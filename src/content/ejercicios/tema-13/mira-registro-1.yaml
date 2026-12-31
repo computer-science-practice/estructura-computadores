@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- control-cableado
+- que-hace-el-control
+enunciado:
+  es: El control principal de un ciclo mira 7 bits. ¿Cuántas filas tendría su tabla de verdad completa,
+    y por qué se escribe con 5?
+  en: The main single-cycle control looks at 7 bits. How many rows would its full truth table have, and
+    why is it written with 5?
+opciones:
+- texto:
+    es: 64; el primer bit no se usa
+    en: 64; the first bit is not used
+  porque:
+    es: Es el que distingue a `beq`.
+    en: It is the one that identifies `beq`.
+- texto:
+    es: 14; dos por cada bit del código
+    en: 14; two for each opcode bit
+  porque:
+    es: Son 2⁷, no 2 · 7.
+    en: It is 2⁷, not 2 · 7.
+- texto:
+    es: 128; solo existen 5 de los códigos
+    en: 128; only 5 of the opcodes exist
+  correcta: true
+  porque:
+    es: Las demás se tratan aparte, como error.
+    en: The others are treated separately, as an error.
+- texto:
+    es: 32; hay una por cada registro
+    en: 32; there is one for each register
+  porque:
+    es: El control no mira los registros.
+    en: The control does not look at the registers.
+pistas:
+- es: 2⁷.
+  en: 2⁷.
+explicacion:
+  es: 2⁷ = 128 filas. Ver [[codigos-no-validos]].
+  en: 2⁷ = 128 rows. See [[codigos-no-validos]].

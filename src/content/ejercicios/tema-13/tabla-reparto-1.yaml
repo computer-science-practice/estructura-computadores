@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- secuenciador
+- tamano-de-la-memoria-de-control
+enunciado:
+  es: La tabla de reparto se consulta con los 7 bits del código y da una dirección del microprograma,
+    que tiene 300 microinstrucciones. ¿Cuántas entradas y cuántos bits tiene la tabla?
+  en: The dispatch table is looked up with the 7 opcode bits and gives an address in the microprogram,
+    which has 300 microinstructions. How many entries and how many bits does the table have?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Entradas
+    en: Entries
+  - ?128
+- - es: Bits por entrada
+    en: Bits per entry
+  - ?9
+- - Total
+  - ?1152
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una entrada por cada código posible, exista o no.
+  en: One entry for each possible opcode, whether it exists or not.
+explicacion:
+  es: 128 · 9 = 1152. Las entradas de los códigos que no existen llevan a la parte que da el error. Ver
+    [[secuenciador]].
+  en: 128 · 9 = 1152. The entries of the opcodes that do not exist lead to the part that gives the error.
+    See [[secuenciador]].

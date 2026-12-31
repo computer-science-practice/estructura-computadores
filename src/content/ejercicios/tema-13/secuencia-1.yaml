@@ -1,0 +1,54 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- secuenciador
+- microinstrucciones
+enunciado:
+  es: '¿Cómo encuentra el secuenciador la microinstrucción siguiente? Escribe + si suma 1, S si salta
+    a una dirección fija y R si reparte según el código.
+
+
+    El microprograma: 0 leer · 1 descodificar · 2 dirección (`lw`, `sw`) · 3 lee dato · 4 dato a rd ·
+    5 guarda · 6 A op B · 7 A + k (`addi`) · 8 S a rd · 9 salto.'
+  en: 'How does the sequencer find the next microinstruction? Write + if it adds 1, S if it jumps to a
+    fixed address and R if it dispatches by opcode.
+
+
+    The microprogram: 0 fetch · 1 decode · 2 address (`lw`, `sw`) · 3 read · 4 data to rd · 5 store ·
+    6 A op B · 7 A + k (`addi`) · 8 S to rd · 9 branch.'
+columnas:
+- es: Microinstrucción
+  en: Microinstruction
+- es: Siguiente
+  en: Next
+filas:
+- - '0'
+  - ?+
+- - '1'
+  - ?R
+- - '2'
+  - ?R
+- - '3'
+  - ?+
+- - '4'
+  - ?S
+- - '5'
+  - ?S
+- - '6'
+  - ?S
+- - '7'
+  - ?+
+- - '8'
+  - ?S
+- - '9'
+  - ?S
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Las que acaban una instrucción vuelven a la 0.
+  en: Those that end an instruction go back to 0.
+explicacion:
+  es: La 6 salta a la 8 porque detrás de ella está la 7, que es de `addi`. Ver [[secuenciador]].
+  en: Number 6 jumps to 8 because after it comes 7, which belongs to `addi`. See [[secuenciador]].

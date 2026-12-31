@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tamano-de-la-memoria-de-control
+enunciado:
+  es: Un microprograma tiene 300 microinstrucciones. Cada una lleva 90 señales, 2 bits para elegir cómo
+    seguir y una dirección de salto. Completa.
+  en: A microprogram has 300 microinstructions. Each one has 90 signals, 2 bits to choose how to go on
+    and a jump address. Complete it.
+columnas:
+- es: Qué
+  en: What
+- Bits
+filas:
+- - es: Dirección de salto
+    en: Jump address
+  - ?9
+- - es: Una microinstrucción
+    en: One microinstruction
+  - ?101
+- - es: Todo el microprograma
+    en: The whole microprogram
+  - ?30300
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La dirección tiene que distinguir 300 sitios.
+  en: The address has to tell 300 places apart.
+explicacion:
+  es: 2⁸ = 256 no llega; 2⁹ = 512, sí. Ver [[tamano-de-la-memoria-de-control]].
+  en: 2⁸ = 256 is not enough; 2⁹ = 512 is. See [[tamano-de-la-memoria-de-control]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- microprogramacion
+enunciado:
+  es: ¿Dónde está el microprograma?
+  en: Where is the microprogram?
+opciones:
+- texto:
+    es: En el disco, junto al sistema
+    en: On the disk, with the system
+  porque:
+    es: Ahí pueden estar las actualizaciones, no el que se usa.
+    en: Updates may be there, not the one in use.
+- texto:
+    es: En una memoria dentro del procesador
+    en: In a memory inside the processor
+  correcta: true
+  porque:
+    es: Es la memoria de control.
+    en: It is the control memory.
+- texto:
+    es: En la memoria principal, con el programa
+    en: In main memory, with the program
+  porque:
+    es: Sería demasiado lento.
+    en: It would be too slow.
+- texto:
+    es: En los registros `x0` a `x31`
+    en: In registers `x0` to `x31`
+  porque:
+    es: Son los del programa.
+    en: Those belong to the program.
+pistas:
+- es: Se lee una palabra en cada ciclo.
+  en: One word is read in each cycle.
+explicacion:
+  es: Ver [[microprogramacion]].
+  en: See [[microprogramacion]].

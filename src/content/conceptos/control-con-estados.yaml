@@ -1,0 +1,6 @@
+nombre: { es: "Control con una máquina de estados", en: "Control with a state machine" }
+tipo: metodo
+definicion:
+  es: "Cada estado es un paso. Las señales dependen del estado, y el estado siguiente, del código de operación."
+  en: "Each state is a step. The signals depend on the state, and the next state, on the opcode."
+relacionados: [microoperaciones, circuito-de-los-estados]

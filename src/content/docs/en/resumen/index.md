@@ -28,7 +28,7 @@ A condensed version of each topic, for revision.
 10. [Instruction sets: x86-64, ARM and RISC-V](tema-10/)
 11. [Encoding instructions](tema-11/)
 12. [The datapath](tema-12/)
-13. The control unit, hardwired and microprogrammed
+13. [The control unit, hardwired and microprogrammed](tema-13/)
 14. Multiplying, dividing and computing with fractions
 15. Pipelining
 16. Pipeline hazards

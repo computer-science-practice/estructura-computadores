@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-con-estados
+enunciado:
+  es: 'Se ejecutan `lw x5, 0(x6)` y `add x7, x5, x5`. ¿En qué estado está el control en cada ciclo?
+
+
+    Los estados: 0 leer, 1 descodificar, 2 dirección, 3 lee dato, 4 dato a rd, 5 guarda, 6 A op B, 7 A
+    + k, 8 S a rd y 9 salto.'
+  en: '`lw x5, 0(x6)` and `add x7, x5, x5` run. Which state is the control in at each cycle?
+
+
+    The states: 0 fetch, 1 decode, 2 address, 3 read, 4 data to rd, 5 store, 6 A op B, 7 A + k, 8 S to
+    rd and 9 branch.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+filas:
+- - es: Estado
+    en: State
+  - ?0
+  - ?1
+  - ?2
+  - ?3
+  - ?4
+  - ?0
+  - ?1
+  - ?6
+  - ?8
+casillas:
+- texto
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Al acabar cada instrucción se vuelve al 0.
+  en: When each instruction ends, it goes back to 0.
+explicacion:
+  es: Son 5 + 4 ciclos. Ver [[control-con-estados]].
+  en: That is 5 + 4 cycles. See [[control-con-estados]].

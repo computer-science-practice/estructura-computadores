@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- control-de-la-alu
+enunciado:
+  es: ¿Por qué `lw`, `sw` y `addi` comparten `ALUOp` = 00?
+  en: Why do `lw`, `sw` and `addi` share `ALUOp` = 00?
+opciones:
+- texto:
+    es: Porque en las tres la ALU suma
+    en: Because the ALU adds in all three
+  correcta: true
+  porque:
+    es: Un registro y la constante.
+    en: A register and the constant.
+- texto:
+    es: Porque ninguna usa la ALU
+    en: Because none of them uses the ALU
+  porque:
+    es: Las tres la usan.
+    en: All three use it.
+- texto:
+    es: Porque las tres leen la memoria
+    en: Because all three read memory
+  porque:
+    es: Solo `lw`.
+    en: Only `lw`.
+- texto:
+    es: Porque tienen el mismo código
+    en: Because they have the same opcode
+  porque:
+    es: Tienen tres distintos.
+    en: They have three different ones.
+pistas:
+- es: ¿Qué hace la ALU en cada una?
+  en: What does the ALU do in each one?
+explicacion:
+  es: Ver [[control-de-la-alu]].
+  en: See [[control-de-la-alu]].

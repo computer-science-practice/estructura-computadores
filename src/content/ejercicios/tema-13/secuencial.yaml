@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- control-con-estados
+enunciado:
+  es: ¿Por qué el control del procesador de varios ciclos no puede ser solo combinacional?
+  en: Why can the control of the multi-cycle processor not be just combinational?
+opciones:
+- texto:
+    es: Porque tiene más instrucciones
+    en: Because it has more instructions
+  porque:
+    es: Son las mismas.
+    en: They are the same.
+- texto:
+    es: Porque la ALU guarda los resultados
+    en: Because the ALU keeps the results
+  porque:
+    es: La ALU no guarda nada.
+    en: The ALU keeps nothing.
+- texto:
+    es: Porque tiene que recordar en qué paso va
+    en: Because it has to remember which step it is on
+  correcta: true
+  porque:
+    es: Con el mismo código, cada ciclo pide otras señales.
+    en: With the same opcode, each cycle needs other signals.
+- texto:
+    es: Porque la memoria es más lenta
+    en: Because memory is slower
+  porque:
+    es: Es la misma memoria.
+    en: It is the same memory.
+pistas:
+- es: El código no cambia mientras dura la instrucción.
+  en: The opcode does not change while the instruction lasts.
+explicacion:
+  es: Ver [[control-con-estados]].
+  en: See [[control-con-estados]].

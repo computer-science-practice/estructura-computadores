@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- microcodigo-en-x86
+enunciado:
+  es: En un x86-64 actual, ¿qué instrucciones salen de un microprograma?
+  en: In a current x86-64, which instructions come from a microprogram?
+opciones:
+- texto:
+    es: Solo los saltos
+    en: Only the jumps
+  porque:
+    es: Los saltos normales son sencillos.
+    en: Normal jumps are simple.
+- texto:
+    es: Las más complicadas
+    en: The most complicated ones
+  correcta: true
+  porque:
+    es: Las sencillas se traducen con circuitos.
+    en: Simple ones are translated by circuits.
+- texto:
+    es: Todas
+    en: All of them
+  porque:
+    es: Sería lento para `add` o `mov`.
+    en: It would be slow for `add` or `mov`.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Sigue habiendo microcódigo.
+    en: There is still microcode.
+pistas:
+- es: Junta los dos tipos de control.
+  en: It combines both kinds of control.
+explicacion:
+  es: Ver [[microcodigo-en-x86]].
+  en: See [[microcodigo-en-x86]].

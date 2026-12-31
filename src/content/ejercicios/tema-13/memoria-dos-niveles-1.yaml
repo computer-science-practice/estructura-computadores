@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tamano-de-la-memoria-de-control
+- horizontal-y-vertical
+enunciado:
+  es: Un microprograma tiene 512 microinstrucciones de 100 bits, pero solo 60 son distintas. Se guardan
+    las 60 en una segunda memoria, y la primera solo lleva el número de la que toca. Completa los tamaños,
+    en bits.
+  en: A microprogram has 512 microinstructions of 100 bits, but only 60 are different. The 60 are kept
+    in a second memory, and the first one only holds the number of the one to use. Complete the sizes,
+    in bits.
+columnas:
+- es: Memoria
+  en: Memory
+- Bits
+filas:
+- - es: Sin repartir
+    en: Not split
+  - ?51200
+- - es: Primera
+    en: First
+  - ?3072
+- - es: Segunda
+    en: Second
+  - ?6000
+- - Total
+  - ?9072
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Para distinguir 60 bastan 6 bits.
+  en: To tell 60 apart, 6 bits are enough.
+explicacion:
+  es: 512 · 6 + 60 · 100 = 9072. A cambio, hay que leer dos memorias seguidas. Ver [[tamano-de-la-memoria-de-control]].
+  en: 512 · 6 + 60 · 100 = 9072. In exchange, two memories have to be read one after the other. See [[tamano-de-la-memoria-de-control]].

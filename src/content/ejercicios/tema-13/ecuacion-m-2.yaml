@@ -1,0 +1,55 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-cableado
+- tabla-de-control
+enunciado:
+  es: Se propone `ALUSrc` = b̅5 + b̅6 · b̅4. Calcúlala para los cinco códigos.
+  en: '`ALUSrc` = b̅5 + b̅6 · b̅4 is proposed. Work it out for the five opcodes.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b6
+- b5
+- b4
+- ALUSrc
+filas:
+- - es: Formato R
+    en: R format
+  - '0'
+  - '1'
+  - '1'
+  - ?0
+- - '`addi`'
+  - '0'
+  - '0'
+  - '1'
+  - ?1
+- - '`lw`'
+  - '0'
+  - '0'
+  - '0'
+  - ?1
+- - '`sw`'
+  - '0'
+  - '1'
+  - '0'
+  - ?1
+- - '`beq`'
+  - '1'
+  - '1'
+  - '0'
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: Primero las negaciones, después los productos.
+  en: First the negations, then the products.
+explicacion:
+  es: Vale 0 en el formato R y en `beq`, que usan dos registros. Ver [[control-cableado]].
+  en: It is 0 in the R format and in `beq`, which use two registers. See [[control-cableado]].

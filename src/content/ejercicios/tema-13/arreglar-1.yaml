@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cableado-o-microprogramado
+- microcodigo-en-x86
+enunciado:
+  es: Se descubre un fallo en una instrucción complicada de un procesador ya vendido. ¿Cuándo puede arreglarse
+    sin cambiar el chip?
+  en: A fault is found in a complicated instruction of a processor already sold. When can it be fixed
+    without changing the chip?
+opciones:
+- texto:
+    es: Si la instrucción sale del microprograma
+    en: If the instruction comes from the microprogram
+  correcta: true
+  porque:
+    es: Se carga una versión corregida al arrancar.
+    en: A corrected version is loaded at start-up.
+- texto:
+    es: 'Nunca: hay que fabricar otro'
+    en: 'Never: another one must be made'
+  porque:
+    es: Con microcódigo no siempre hace falta.
+    en: With microcode it is not always needed.
+- texto:
+    es: Si el control es cableado del todo
+    en: If the control is fully hardwired
+  porque:
+    es: Las puertas no se pueden cambiar.
+    en: Gates cannot be changed.
+- texto:
+    es: Si el programa está hecho en C
+    en: If the program is written in C
+  porque:
+    es: El fallo es del procesador.
+    en: The fault is in the processor.
+pistas:
+- es: ¿Qué parte del control se puede cambiar?
+  en: Which part of the control can be changed?
+explicacion:
+  es: Los fabricantes publican estas correcciones. Ver [[microcodigo-en-x86]].
+  en: Manufacturers publish these fixes. See [[microcodigo-en-x86]].

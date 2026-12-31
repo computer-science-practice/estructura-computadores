@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- horizontal-y-vertical
+enunciado:
+  es: ¿Qué caracteriza a la microprogramación horizontal?
+  en: What characterises horizontal microprogramming?
+opciones:
+- texto:
+    es: Un bit por cada señal
+    en: One bit for each signal
+  correcta: true
+  porque:
+    es: Se usan tal cual, sin descodificar.
+    en: They are used as they are, without decoding.
+- texto:
+    es: Solo una señal activa por ciclo
+    en: Only one active signal per cycle
+  porque:
+    es: Puede activar cualquier combinación.
+    en: It can activate any combination.
+- texto:
+    es: Microinstrucciones muy cortas
+    en: Very short microinstructions
+  porque:
+    es: Eso es la vertical.
+    en: That is vertical.
+- texto:
+    es: No tiene memoria de control
+    en: It has no control memory
+  porque:
+    es: Las dos la tienen.
+    en: Both have it.
+pistas:
+- es: ¿Hay que descodificar algo?
+  en: Does anything have to be decoded?
+explicacion:
+  es: Ver [[horizontal-y-vertical]].
+  en: See [[horizontal-y-vertical]].

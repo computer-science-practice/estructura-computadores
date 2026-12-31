@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigos-no-validos
+enunciado:
+  es: ¿Qué hace un procesador real con un código de operación que no existe?
+  en: What does a real processor do with an opcode that does not exist?
+opciones:
+- texto:
+    es: Lo salta y sigue
+    en: It skips it and goes on
+  porque:
+    es: Se perdería el error.
+    en: The error would be lost.
+- texto:
+    es: Lo busca en el microprograma
+    en: It looks for it in the microprogram
+  porque:
+    es: Si no existe, tampoco está allí.
+    en: If it does not exist, it is not there either.
+- texto:
+    es: Avisa con una excepción
+    en: It gives warning with an exception
+  correcta: true
+  porque:
+    es: No escribe nada y el sistema decide.
+    en: It writes nothing and the system decides.
+- texto:
+    es: Lo ejecuta como un `add`
+    en: It runs it as an `add`
+  porque:
+    es: Cambiaría un registro sin motivo.
+    en: It would change a register for no reason.
+pistas:
+- es: No puede fingir que no pasa nada.
+  en: It cannot pretend nothing happened.
+explicacion:
+  es: Ver [[codigos-no-validos]].
+  en: See [[codigos-no-validos]].

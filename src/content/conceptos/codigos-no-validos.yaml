@@ -1,0 +1,6 @@
+nombre: { es: "Códigos de operación no válidos", en: "Invalid opcodes" }
+tipo: regla
+definicion:
+  es: "Un código que no existe daría señales sin sentido. El procesador lo comprueba y avisa con una excepción."
+  en: "An opcode that does not exist would give meaningless signals. The processor checks it and gives warning with an exception."
+relacionados: [control-cableado]

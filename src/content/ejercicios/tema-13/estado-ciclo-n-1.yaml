@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- control-con-estados
+enunciado:
+  es: 'Se ejecutan seguidas `sw`, `lw` y `beq`. ¿En qué estado está el control en el ciclo 9?
+
+
+    Los estados: 0 leer, 1 descodificar, 2 dirección, 3 lee dato, 4 dato a rd, 5 guarda, 6 A op B, 7 A
+    + k, 8 S a rd y 9 salto.'
+  en: '`sw`, `lw` and `beq` run one after another. Which state is the control in at cycle 9?
+
+
+    The states: 0 fetch, 1 decode, 2 address, 3 read, 4 data to rd, 5 store, 6 A op B, 7 A + k, 8 S to
+    rd and 9 branch.'
+base: 10
+solucion: '4'
+pistas:
+- es: '`sw` usa 4 ciclos y `lw`, 5.'
+  en: '`sw` uses 4 cycles and `lw`, 5.'
+explicacion:
+  es: 'El ciclo 9 es el quinto de `lw`: el dato va al registro. Ver [[control-con-estados]].'
+  en: 'Cycle 9 is the fifth of `lw`: the data goes to the register. See [[control-con-estados]].'

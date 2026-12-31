@@ -1,0 +1,6 @@
+nombre: { es: "Microoperaciones", en: "Micro-operations" }
+tipo: definicion
+definicion:
+  es: "Copias y cuentas que caben en un ciclo. Las de un mismo ciclo se hacen a la vez, con los valores de antes del ciclo."
+  en: "Copies and calculations that fit in one cycle. Those in the same cycle are done at once, with the values from before the cycle."
+relacionados: [varios-ciclos, registros-intermedios]

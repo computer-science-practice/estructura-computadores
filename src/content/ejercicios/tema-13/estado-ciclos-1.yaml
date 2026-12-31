@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- control-con-estados
+enunciado:
+  es: Un `sw` pasa por los estados leer, descodificar, dirección y guarda. ¿Cuántos ciclos tarda?
+  en: An `sw` goes through the states fetch, decode, address and store. How many cycles does it take?
+base: 10
+solucion: '4'
+pistas:
+- es: Un estado, un ciclo.
+  en: One state, one cycle.
+explicacion:
+  es: Es una microinstrucción por ciclo. Ver [[control-con-estados]].
+  en: It is one microinstruction per cycle. See [[control-con-estados]].

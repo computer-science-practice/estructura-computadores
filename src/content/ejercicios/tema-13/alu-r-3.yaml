@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- control-de-la-alu
+enunciado:
+  es: '`ALUOp` = 10, funct3 = 010 y el bit 30 es 0. ¿Qué instrucción es?'
+  en: '`ALUOp` = 10, funct3 = 010 and bit 30 is 0. Which instruction is it?'
+opciones:
+- texto:
+    es: '`and`'
+    en: '`and`'
+  porque:
+    es: Tiene otra combinación de funct3 y bit 30.
+    en: It has another combination of funct3 and bit 30.
+- texto:
+    es: '`sub`'
+    en: '`sub`'
+  porque:
+    es: Tiene otra combinación de funct3 y bit 30.
+    en: It has another combination of funct3 and bit 30.
+- texto:
+    es: '`slt`'
+    en: '`slt`'
+  correcta: true
+  porque:
+    es: Es su combinación.
+    en: It is its combination.
+- texto:
+    es: '`add`'
+    en: '`add`'
+  porque:
+    es: Tiene otra combinación de funct3 y bit 30.
+    en: It has another combination of funct3 and bit 30.
+pistas:
+- es: En el formato R mandan funct3 y el bit 30.
+  en: In the R format, funct3 and bit 30 rule.
+explicacion:
+  es: funct3 distingue todas menos `add` y `sub`. Ver [[control-de-la-alu]].
+  en: funct3 tells them all apart except `add` and `sub`. See [[control-de-la-alu]].

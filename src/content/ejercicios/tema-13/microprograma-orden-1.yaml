@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- microoperaciones
+enunciado:
+  es: En una instrucción que intercambia x[rs2] y Mem[A], se propone juntar en un solo ciclo D ← Mem[A]
+    y Mem[A] ← B, para ahorrar uno. ¿Cuándo funciona?
+  en: In an instruction that exchanges x[rs2] and Mem[A], it is proposed to join D ← Mem[A] and Mem[A]
+    ← B in one cycle, to save one. When does it work?
+opciones:
+- texto:
+    es: Solo si la instrucción es de formato R y no usa la constante
+    en: Only if the instruction has R format and uses no constant
+  porque:
+    es: El formato no cambia la memoria.
+    en: The format does not change the memory.
+- texto:
+    es: Si la memoria puede dar el valor viejo y escribir el nuevo en el mismo ciclo
+    en: If memory can give the old value and write the new one in the same cycle
+  correcta: true
+  porque:
+    es: Hay que leer y escribir a la vez.
+    en: It has to read and write at once.
+- texto:
+    es: Nunca, porque D y B son el mismo registro interno
+    en: Never, because D and B are the same internal register
+  porque:
+    es: Son dos distintos.
+    en: They are two different ones.
+- texto:
+    es: Siempre, porque las microoperaciones de un ciclo van a la vez
+    en: Always, because the micro-operations in a cycle happen at once
+  porque:
+    es: También tiene que haber piezas para hacerlo.
+    en: There must also be pieces to do it.
+pistas:
+- es: Una microoperación necesita su pieza libre.
+  en: A micro-operation needs its piece to be free.
+explicacion:
+  es: La memoria de este tema hace una sola cosa por ciclo. Ver [[microoperaciones]].
+  en: The memory in this topic does only one thing per cycle. See [[microoperaciones]].

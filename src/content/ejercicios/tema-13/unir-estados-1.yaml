@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-con-estados
+- circuito-de-los-estados
+enunciado:
+  es: En el estado 7, `addi` hace S ← A + k, igual que `lw` y `sw` en el 2. Si se quita el 7 y `addi`
+    pasa por el 2, ¿cuántos estados quedan, cuántos bits hacen falta y cuántas salidas distintas tiene
+    ahora el estado 2?
+  en: In state 7, `addi` does S ← A + k, the same as `lw` and `sw` in state 2. If 7 is removed and `addi`
+    goes through 2, how many states are left, how many bits are needed and how many different exits does
+    state 2 now have?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Estados
+    en: States
+  - ?9
+- - Bits
+  - ?4
+- - es: Salidas del estado 2
+    en: Exits from state 2
+  - ?3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Hay 10 estados. Desde el 2, `lw`, `sw` y `addi` van a sitios distintos.
+  en: There are 10 states. From 2, `lw`, `sw` and `addi` go to different places.
+explicacion:
+  es: 'Se ahorra un estado, pero siguen haciendo falta 4 bits: 9 no cabe en 3. Ver [[control-con-estados]].'
+  en: 'One state is saved, but 4 bits are still needed: 9 does not fit in 3. See [[control-con-estados]].'

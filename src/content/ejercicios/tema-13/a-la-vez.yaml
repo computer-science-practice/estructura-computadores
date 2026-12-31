@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- microoperaciones
+enunciado:
+  es: En el paso 1 se hacen DIR ← PC y PC ← PC + 4. Si PC = 0x40, ¿qué queda en DIR?
+  en: Step 1 does DIR ← PC and PC ← PC + 4. If PC = 0x40, what is left in DIR?
+opciones:
+- texto:
+    es: '0x40'
+    en: '0x40'
+  correcta: true
+  porque:
+    es: Se usan los valores de antes del ciclo.
+    en: The values from before the cycle are used.
+- texto:
+    es: '0x3C'
+    en: '0x3C'
+  porque:
+    es: Nadie resta.
+    en: Nobody subtracts.
+- texto:
+    es: '0x44'
+    en: '0x44'
+  porque:
+    es: Ese es el PC nuevo.
+    en: That is the new PC.
+- texto:
+    es: '0x48'
+    en: '0x48'
+  porque:
+    es: Se suma 4 una sola vez.
+    en: 4 is added only once.
+pistas:
+- es: Las microoperaciones de un ciclo van a la vez.
+  en: The micro-operations in a cycle happen at once.
+explicacion:
+  es: Ver [[microoperaciones]].
+  en: See [[microoperaciones]].

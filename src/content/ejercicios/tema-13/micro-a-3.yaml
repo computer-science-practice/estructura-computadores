@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x7FFC está `sw x5, −4(x5)`, con `x5` = 0x10000. ¿Qué queda en cada registro interno
+    después del ciclo que se indica?
+  en: At address 0x7FFC there is `sw x5, −4(x5)`, with `x5` = 0x10000. What is left in each internal register
+    after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0x7FFC
+- - PC
+  - '1'
+  - ?0x8000
+- - A
+  - '2'
+  - ?0x10000
+- - B
+  - '2'
+  - ?0x10000
+- - S
+  - '3'
+  - ?0xFFFC
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: A y B son el mismo registro.
+  en: A and B are the same register.
+explicacion:
+  es: En el ciclo 4 se acaba. Ver [[microoperaciones]].
+  en: It ends in cycle 4. See [[microoperaciones]].

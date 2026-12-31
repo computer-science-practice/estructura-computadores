@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-hace-el-control
+enunciado:
+  es: En el procesador de un ciclo, ¿qué necesita el control principal para dar las señales?
+  en: In the single-cycle processor, what does the main control need to give the signals?
+opciones:
+- texto:
+    es: El resultado de la memoria de datos
+    en: The result from the data memory
+  porque:
+    es: Llega después de decidir.
+    en: It arrives after deciding.
+- texto:
+    es: El valor de los registros
+    en: The value of the registers
+  porque:
+    es: No le llega.
+    en: It does not reach it.
+- texto:
+    es: La señal de la instrucción anterior
+    en: The signal from the previous instruction
+  porque:
+    es: No recuerda nada.
+    en: It remembers nothing.
+- texto:
+    es: Solo el código de operación
+    en: Only the opcode
+  correcta: true
+  porque:
+    es: funct3 y funct7 los mira el control de la ALU.
+    en: funct3 and funct7 are looked at by the ALU control.
+pistas:
+- es: Es un circuito combinacional.
+  en: It is a combinational circuit.
+explicacion:
+  es: Ver [[que-hace-el-control]].
+  en: See [[que-hace-el-control]].

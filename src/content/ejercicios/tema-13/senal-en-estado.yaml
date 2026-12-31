@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- control-con-estados
+- microoperaciones
+enunciado:
+  es: Por un error, la señal que escribe en IR vale 1 también en el estado 3, cuando `lw` lee su dato.
+    ¿Qué pasa?
+  en: By mistake, the signal that writes to IR is also 1 in state 3, when `lw` reads its data. What happens?
+opciones:
+- texto:
+    es: Nada, porque la instrucción ya se ha leído
+    en: Nothing, because the instruction has already been read
+  porque:
+    es: '`rd` se sigue sacando de IR en el paso 5.'
+    en: '`rd` is still taken from IR in step 5.'
+- texto:
+    es: IR se queda con el dato y `rd` cambia de número
+    en: IR is left with the data and `rd` changes number
+  correcta: true
+  porque:
+    es: En el estado 4 se escribe en un registro cualquiera.
+    en: In state 4 some random register gets written.
+- texto:
+    es: La memoria escribe en vez de leer
+    en: Memory writes instead of reading
+  porque:
+    es: '`MemWrite` no ha cambiado.'
+    en: '`MemWrite` has not changed.'
+- texto:
+    es: El PC avanza 4 bytes de más
+    en: The PC moves on 4 extra bytes
+  porque:
+    es: El PC tiene su propia señal.
+    en: The PC has its own signal.
+pistas:
+- es: ¿Para qué se usa IR en el estado 4?
+  en: What is IR used for in state 4?
+explicacion:
+  es: Ver [[microoperaciones]].
+  en: See [[microoperaciones]].

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- horizontal-y-vertical
+- tamano-de-la-memoria-de-control
+enunciado:
+  es: 'Un microprograma horizontal tiene 900 microinstrucciones con 100 señales, 2 bits para elegir cómo
+    seguir y una dirección de salto. Se pasa a vertical: 31, 30, 15 y 14 señales se agrupan en cuatro
+    campos (en cada uno se activa como mucho una) y las otras 10 siguen sueltas. Completa los tamaños
+    en bits.'
+  en: 'A horizontal microprogram has 900 microinstructions with 100 signals, 2 bits to choose how to go
+    on and a jump address. It is turned into a vertical one: 31, 30, 15 and 14 signals are grouped into
+    four fields (at most one active in each) and the other 10 stay separate. Complete the sizes in bits.'
+columnas:
+- es: Qué
+  en: What
+- Horizontal
+- Vertical
+filas:
+- - es: Microinstrucción
+    en: Microinstruction
+  - ?112
+  - ?40
+- - es: Microprograma
+    en: Microprogram
+  - ?100800
+  - ?36000
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: La dirección mide 10 bits en los dos.
+  en: The address takes 10 bits in both.
+explicacion:
+  es: 'Los campos: 5 + 5 + 4 + 4 bits. Se ahorran 64800 bits. Ver [[horizontal-y-vertical]].'
+  en: 'The fields: 5 + 5 + 4 + 4 bits. 64800 bits are saved. See [[horizontal-y-vertical]].'

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-cableado
+enunciado:
+  es: El código de `jal` es 1101111. Con las ecuaciones `Branch` = b6, `MemRead` = b̅5 · b̅4, `MemWrite`
+    = b̅6 · b5 · b̅4 y `RegWrite` = b4 + b̅5, ¿qué señales saldrían para él?
+  en: The opcode of `jal` is 1101111. With the equations `Branch` = b6, `MemRead` = b̅5 · b̅4, `MemWrite`
+    = b̅6 · b5 · b̅4 and `RegWrite` = b4 + b̅5, which signals would come out for it?
+columnas:
+- es: Señal
+  en: Signal
+- es: Valor
+  en: Value
+filas:
+- - Branch
+  - ?1
+- - MemRead
+  - ?0
+- - MemWrite
+  - ?0
+- - RegWrite
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: 'b6 es el primero: 1; b5, 1; b4, 0.'
+  en: 'b6 is the first one: 1; b5, 1; b4, 0.'
+explicacion:
+  es: 'Son las mismas que las de `beq`: para el circuito, son la misma instrucción. Ver [[codigos-no-validos]].'
+  en: 'They are the same as those of `beq`: for the circuit, they are the same instruction. See [[codigos-no-validos]].'

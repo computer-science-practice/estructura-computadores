@@ -1,0 +1,6 @@
+nombre: { es: "Cableado o microprogramado", en: "Hardwired or microprogrammed" }
+tipo: regla
+definicion:
+  es: "El cableado es más rápido; el microprogramado, más fácil de ampliar y de corregir."
+  en: "Hardwired is faster; microprogrammed is easier to extend and fix."
+relacionados: [control-cableado, microprogramacion, microcodigo-en-x86]

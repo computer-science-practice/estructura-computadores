@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: ¿Por qué se calcula el destino del salto en el paso 2, antes de saber si la instrucción es un `beq`?
+  en: Why is the branch target worked out in step 2, before knowing whether the instruction is a `beq`?
+opciones:
+- texto:
+    es: Porque la constante desaparece en el paso 3
+    en: Because the constant disappears in step 3
+  porque:
+    es: Sigue en IR.
+    en: It is still in IR.
+- texto:
+    es: Porque la ALU está libre y así se ahorra un ciclo
+    en: Because the ALU is free and a cycle is saved
+  correcta: true
+  porque:
+    es: Si no es un `beq`, el valor se pisa y ya está.
+    en: If it is not a `beq`, the value is simply overwritten.
+- texto:
+    es: Porque el PC no se puede usar después
+    en: Because the PC cannot be used later
+  porque:
+    es: Por eso se guarda DIR.
+    en: That is what DIR is kept for.
+- texto:
+    es: Porque todas las instrucciones acaban saltando
+    en: Because all instructions end up jumping
+  porque:
+    es: Solo salta `beq`.
+    en: Only `beq` jumps.
+pistas:
+- es: ¿Qué hace la ALU mientras se leen los registros?
+  en: What does the ALU do while the registers are read?
+explicacion:
+  es: Ver [[microoperaciones]].
+  en: See [[microoperaciones]].

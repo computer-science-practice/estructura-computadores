@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0xFFC está `sub x5, x5, x6`, con `x5` = −7, `x6` = 20. ¿Qué queda en cada registro
+    interno después del ciclo que se indica?
+  en: At address 0xFFC there is `sub x5, x5, x6`, with `x5` = −7, `x6` = 20. What is left in each internal
+    register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0xFFC
+- - PC
+  - '1'
+  - ?0x1000
+- - A
+  - '2'
+  - ?-7
+- - B
+  - '2'
+  - ?20
+- - S
+  - '3'
+  - ?-27
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: S ← A − B. El PC ya apunta a la siguiente desde el ciclo 1.
+  en: S ← A − B. The PC points to the next one since cycle 1.
+explicacion:
+  es: En el ciclo 4 se acaba. Ver [[microoperaciones]].
+  en: It ends in cycle 4. See [[microoperaciones]].

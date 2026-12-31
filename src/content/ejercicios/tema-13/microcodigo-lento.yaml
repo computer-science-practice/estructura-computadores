@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: ¿Por qué el control microprogramado suele ser más lento?
+  en: Why is microprogrammed control usually slower?
+opciones:
+- texto:
+    es: Ejecuta cada instrucción del programa dos veces
+    en: It runs each program instruction twice
+  porque:
+    es: Solo una.
+    en: Only once.
+- texto:
+    es: Hay que leer la memoria de control en cada ciclo
+    en: The control memory has to be read in each cycle
+  correcta: true
+  porque:
+    es: Ese tiempo se suma al de las piezas.
+    en: That time adds to that of the pieces.
+- texto:
+    es: Las microinstrucciones están en el disco
+    en: The microinstructions are on the disk
+  porque:
+    es: Están dentro del procesador.
+    en: They are inside the processor.
+- texto:
+    es: No puede activar dos señales en el mismo ciclo
+    en: It cannot activate two signals in the same cycle
+  porque:
+    es: Sí puede.
+    en: It can.
+pistas:
+- es: ¿Qué hay entre el código y las señales?
+  en: What is there between the opcode and the signals?
+explicacion:
+  es: Ver [[cableado-o-microprogramado]].
+  en: See [[cableado-o-microprogramado]].

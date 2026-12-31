@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- control-con-estados
+enunciado:
+  es: ¿Cuántos ciclos tardan, en total, un `beq` y un `lw` en el procesador de varios ciclos?
+  en: How many cycles do a `beq` and an `lw` take in total in the multi-cycle processor?
+base: 10
+solucion: '8'
+pistas:
+- es: '`beq` pasa por 3 estados y `lw`, por 5.'
+  en: '`beq` goes through 3 states and `lw`, through 5.'
+explicacion:
+  es: 3 + 5 = 8. Ver [[control-con-estados]].
+  en: 3 + 5 = 8. See [[control-con-estados]].

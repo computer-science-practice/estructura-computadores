@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x88 está `addi x5, x5, −30`, con `x5` = 30. ¿Qué queda en cada registro interno
+    después del ciclo que se indica?
+  en: At address 0x88 there is `addi x5, x5, −30`, with `x5` = 30. What is left in each internal register
+    after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?136
+- - PC
+  - '1'
+  - ?140
+- - A
+  - '2'
+  - ?30
+- - S
+  - '3'
+  - ?0
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: S ← A + k.
+  en: S ← A + k.
+explicacion:
+  es: En el ciclo 4 se acaba. Ver [[microoperaciones]].
+  en: It ends in cycle 4. See [[microoperaciones]].

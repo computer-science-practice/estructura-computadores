@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+- control-con-estados
+enunciado:
+  es: Una instrucción que junta un `lw` y el `add` de detrás tarda 6 ciclos. En el procesador de varios
+    ciclos, ¿cuántos tardan `lw` y `add` por separado, y cuántos se ahorran en un bucle de 500 vueltas?
+  en: An instruction that joins an `lw` and the `add` after it takes 6 cycles. In the multi-cycle processor,
+    how many cycles do `lw` and `add` take separately, and how many are saved in a loop of 500 iterations?
+columnas:
+- es: Qué
+  en: What
+- es: Ciclos
+  en: Cycles
+filas:
+- - '`lw` + `add`'
+  - ?9
+- - es: Ahorro
+    en: Saving
+  - ?1500
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 5 + 4.
+  en: 5 + 4.
+explicacion:
+  es: '(9 − 6) · 500 = 1500: se ahorra leer y descodificar otra instrucción, y escribir un registro. Ver
+    [[microoperaciones]].'
+  en: '(9 − 6) · 500 = 1500: fetching and decoding another instruction, and writing a register, are saved.
+    See [[microoperaciones]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Secuenciador", en: "Sequencer" }
+tipo: definicion
+definicion:
+  es: "Calcula la microinstrucción siguiente: suma 1, salta a una dirección o busca en una tabla con el código de operación."
+  en: "It works out the next microinstruction: it adds 1, jumps to an address or looks it up in a table using the opcode."
+relacionados: [microinstrucciones, microprogramacion]

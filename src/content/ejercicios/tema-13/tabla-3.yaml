@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-control
+enunciado:
+  es: Completa las señales, con X si da igual.
+  en: Complete the signals, with X if it does not matter.
+columnas:
+- es: Instrucción
+  en: Instruction
+- RegWrite
+- ALUSrc
+- MemRead
+- MemWrite
+- MemToReg
+- Branch
+- ALUOp
+filas:
+- - '`addi`'
+  - ?1
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?0
+  - ?00
+- - '`sw`'
+  - ?0
+  - ?1
+  - ?0
+  - ?1
+  - ?X
+  - ?0
+  - ?00
+casillas:
+- texto
+- bit
+- bit
+- bit
+- bit
+- bit
+- bit
+- bin
+titulos: true
+pistas:
+- es: '`ALUOp`: 00 suma, 01 resta, 10 según funct.'
+  en: '`ALUOp`: 00 addition, 01 subtraction, 10 according to funct.'
+explicacion:
+  es: Solo `lw` tiene `MemToReg` = 1. Ver [[tabla-de-control]].
+  en: Only `lw` has `MemToReg` = 1. See [[tabla-de-control]].

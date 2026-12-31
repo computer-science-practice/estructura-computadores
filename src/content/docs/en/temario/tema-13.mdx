@@ -1,0 +1,243 @@
+---
+title: 'Topic 13. The control unit, hardwired and microprogrammed'
+description: 'How the data path signals are generated: with gates, with a state machine or with a microprogram, and when each one is the better choice.'
+sidebar:
+  label: '13. The control unit, hardwired and microprogrammed'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The data path in topic 12 does nothing by itself: someone has to say at each moment what each multiplexer chooses and who writes. That someone is the control unit.
+
+## One cycle per instruction: just gates
+
+<Explica concepto="que-hace-el-control">
+
+
+The **control unit** receives the opcode of the instruction and gives the data path signals. With one cycle per instruction it is a **combinational** circuit: the same inputs always give the same outputs, with no memory of what came before.
+
+It is split into two parts:
+
+- the **main control** looks at the 7 opcode bits and gives `RegWrite`, `ALUSrc`, `MemRead`, `MemWrite`, `MemToReg`, `Branch` and a hint for the ALU, `ALUOp`;
+- the **ALU control** combines that hint with funct3 and funct7 and says which operation is done.
+
+
+</Explica>
+
+<Explica concepto="control-de-la-alu">
+
+
+`ALUOp` is two bits. funct only needs to be looked at when the instruction has R format:
+
+| `ALUOp` | Instruction | ALU operation |
+|---|---|---|
+| 00 | `lw`, `sw`, `addi` | addition |
+| 01 | `beq` | subtraction |
+| 10 | R format | the one given by funct3 and funct7 |
+
+And in the R format:
+
+| funct3 | Bit 30 | Instruction | Operation |
+|---|---|---|---|
+| 000 | 0 | `add` | addition |
+| 000 | 1 | `sub` | subtraction |
+| 111 | 0 | `and` | and |
+| 110 | 0 | `or` | or |
+| 010 | 0 | `slt` | 1 if less |
+
+Bit 30 is the only one in funct7 that changes between these instructions, so looking at that one is enough.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-control">
+
+
+The main control is a truth table with one row per opcode:
+
+| | Opcode | RegWrite | ALUSrc | MemRead | MemWrite | MemToReg | Branch | ALUOp |
+|---|---|---|---|---|---|---|---|---|
+| R | 0110011 | 1 | 0 | 0 | 0 | 0 | 0 | 10 |
+| `addi` | 0010011 | 1 | 1 | 0 | 0 | 0 | 0 | 00 |
+| `lw` | 0000011 | 1 | 1 | 1 | 0 | 1 | 0 | 00 |
+| `sw` | 0100011 | 0 | 1 | 0 | 1 | X | 0 | 00 |
+| `beq` | 1100011 | 0 | 0 | 0 | 0 | X | 1 | 01 |
+
+
+</Explica>
+
+<Explica concepto="control-cableado">
+
+
+**Hardwired control** turns that table into gates, as in Computer Fundamentals. The five opcodes only differ in bits 6, 5 and 4, the first three:
+
+| | bit 6 | bit 5 | bit 4 |
+|---|---|---|---|
+| R | 0 | 1 | 1 |
+| `addi` | 0 | 0 | 1 |
+| `lw` | 0 | 0 | 0 |
+| `sw` | 0 | 1 | 0 |
+| `beq` | 1 | 1 | 0 |
+
+Very short equations come out of it. The bar means negation:
+
+- `Branch` = b6
+- `MemRead` = b̅5 · b̅4
+- `MemWrite` = b̅6 · b5 · b̅4
+- `RegWrite` = b4 + b̅5
+
+**Example.** In `sw`, b5 = 1 and b4 = 0: `RegWrite` = 0 + 0 = 0. In `lw`, 0 + 1 = 1.
+
+
+</Explica>
+
+<Explica concepto="codigos-no-validos">
+
+
+The short equations work because the opcode is assumed to be one of the five. With another number, the signals come out anyway, and make no sense.
+
+A real processor first checks that the opcode exists. If it does not, it writes nothing and gives warning with an **exception** (topic 22).
+
+
+</Explica>
+
+## Several cycles: a state machine
+
+<Explica concepto="microoperaciones">
+
+
+In the multi-cycle processor, each step is a few **micro-operations**: copies between registers or calculations that fit in one cycle. They are written with an arrow. `IR` holds the instruction; `DIR`, its address; `A` and `B`, the registers read; `S`, the ALU result, and `D`, the data from memory.
+
+| Step | Micro-operations |
+|---|---|
+| 1 | IR ← Mem[PC] · DIR ← PC · PC ← PC + 4 |
+| 2 | A ← x[rs1] · B ← x[rs2] · S ← DIR + k |
+| 3 | `lw`, `sw`, `addi`: S ← A + k · R format: S ← A op B · `beq`: if A = B, PC ← S |
+| 4 | `lw`: D ← Mem[S] · `sw`: Mem[S] ← B · R and `addi`: x[rd] ← S |
+| 5 | `lw`: x[rd] ← D |
+
+Those in the same cycle are done at once and with the values from **before** the cycle: in step 1, `DIR` receives the old PC.
+
+Step 2 already works out the branch target, in case the instruction is a `beq`. The ALU was free.
+
+
+</Explica>
+
+<Explica concepto="control-con-estados">
+
+
+Now the signals depend on the instruction and on the **step**. The control needs to remember where it is: it is a **sequential** circuit, a state machine. Each state is a step of one or several instructions:
+
+<Diagrama nombre="tema-13/estados" />
+
+From E4, E5, E8 and E9 it goes back to E0, to fetch the next instruction.
+
+
+</Explica>
+
+<Explica concepto="circuito-de-los-estados">
+
+
+With 10 states, 4 bits are needed to hold the current one. The rest is a combinational circuit that receives the state and the opcode, and gives the signals and the **next state**.
+
+Built with gates, this is hardwired control too. It is fast, but with hundreds of instructions the circuit gets very complicated, and changing one means redoing it.
+
+
+</Explica>
+
+## A program inside the processor
+
+<Explica concepto="microprogramacion">
+
+
+The alternative is to keep the signals in a small memory inside the processor, the **control memory**. Each word is a **microinstruction**: the signals of one cycle and how to go on. All of them together are the **microprogram**.
+
+To run an instruction, its microinstructions are read, one per cycle. A register, the **microcounter**, says which one is next.
+
+
+</Explica>
+
+<Explica concepto="microinstrucciones">
+
+
+The microprogram of our processor has one microinstruction per state:
+
+| Address | Signals for | Next |
+|---|---|---|
+| 0 | fetch | the next one |
+| 1 | decode | by opcode: 2, 6, 7 or 9 |
+| 2 | S ← A + k | by opcode: 3 or 5 |
+| 3 | D ← Mem[S] | the next one |
+| 4 | x[rd] ← D | 0 |
+| 5 | Mem[S] ← B | 0 |
+| 6 | S ← A op B | 8 |
+| 7 | S ← A + k | the next one |
+| 8 | x[rd] ← S | 0 |
+| 9 | if A = B, PC ← S | 0 |
+
+
+</Explica>
+
+<Explica concepto="secuenciador">
+
+
+The **sequencer** works out the address of the next microinstruction. It has three ways:
+
+- **add 1** to the microcounter;
+- **jump** to the address written in the microinstruction;
+- **dispatch**: look up in a table, using the opcode, the address where that instruction's own part starts.
+
+
+</Explica>
+
+<Explica concepto="tamano-de-la-memoria-de-control">
+
+
+It is worked out as for any memory: words times bits in each one.
+
+**Example.** A microprogram has 200 microinstructions, 60 signals, 2 bits to choose how to go on and a jump address. The address needs 8 bits, because 2⁷ = 128 is not enough. Each microinstruction takes 60 + 2 + 8 = 70 bits, and the whole microprogram, 200 · 70 = 14,000 bits.
+
+
+</Explica>
+
+<Explica concepto="horizontal-y-vertical">
+
+
+- **Horizontal microprogramming**: one bit per signal. Long microinstructions, used just as they are, which allow any combination to be activated.
+- **Vertical**: signals that are never active at the same time are grouped into an encoded field. Short microinstructions, in exchange for some decoders that add delay.
+
+**Example.** Out of 7 signals only one is active at a time, or none. That is 8 cases: 3 bits are enough instead of 7.
+
+
+</Explica>
+
+## Comparing
+
+<Explica concepto="cableado-o-microprogramado">
+
+
+| | Hardwired | Microprogrammed |
+|---|---|---|
+| Speed | higher: just gates | lower: a memory has to be read |
+| Complicated instructions | the circuit grows a lot | they are a few more lines of microprogram |
+| Fixing a mistake | another one has to be manufactured | the microprogram is changed |
+| Used in | RISC-V, ARM and the simple instructions in x86-64 | the complicated instructions in x86-64 |
+
+
+</Explica>
+
+<Explica concepto="microcodigo-en-x86">
+
+
+A current x86-64 combines both. Normal instructions, such as `add` or `mov`, are translated by circuits into one or a few internal fixed-size **micro-operations**, similar to those in a RISC. The complicated ones come from a microprogram stored in the chip.
+
+That **microcode** can be updated: when starting up, the system loads the manufacturer's fixes into the processor. Some faults are repaired that way without changing the chip.
+
+
+</Explica>
+
+## To practise
+
+Add `jal rd, k` to the state machine: which micro-operations does it need after decoding?, is a new state needed?, how many cycles would it take?

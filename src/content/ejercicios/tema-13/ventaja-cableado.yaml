@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: ¿Cuál es la ventaja del control cableado?
+  en: What is the advantage of hardwired control?
+opciones:
+- texto:
+    es: No necesita el código de operación
+    en: It does not need the opcode
+  porque:
+    es: Lo necesita igual.
+    en: It needs it just the same.
+- texto:
+    es: Es más fácil de cambiar
+    en: It is easier to change
+  porque:
+    es: 'Al revés: hay que rehacer el circuito.'
+    en: 'The opposite: the circuit has to be redone.'
+- texto:
+    es: Es más rápido
+    en: It is faster
+  correcta: true
+  porque:
+    es: Solo hay puertas, sin leer una memoria.
+    en: There are only gates, with no memory to read.
+- texto:
+    es: Admite instrucciones más complicadas
+    en: It allows more complicated instructions
+  porque:
+    es: Con ellas crece mucho.
+    en: It grows a lot with them.
+pistas:
+- es: ¿Qué hay que esperar en cada caso?
+  en: What has to be waited for in each case?
+explicacion:
+  es: Ver [[cableado-o-microprogramado]].
+  en: See [[cableado-o-microprogramado]].

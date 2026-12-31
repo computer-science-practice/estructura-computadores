@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- control-de-la-alu
+enunciado:
+  es: '¿Qué hace la ALU en cada caso? Escribe `add`, `sub`, `and`, `or` o `slt`.
+
+
+    En el formato R: 000 `add` (o `sub` si el bit 30 es 1), 111 `and`, 110 `or`, 010 `slt`.'
+  en: 'What does the ALU do in each case? Write `add`, `sub`, `and`, `or` or `slt`.
+
+
+    In the R format: 000 `add` (or `sub` if bit 30 is 1), 111 `and`, 110 `or`, 010 `slt`.'
+columnas:
+- ALUOp
+- funct3
+- Bit 30
+- ALU
+filas:
+- - '00'
+  - '010'
+  - '0'
+  - ?add
+- - '10'
+  - '110'
+  - '0'
+  - ?or
+- - '01'
+  - '000'
+  - '1'
+  - ?sub
+- - '10'
+  - '010'
+  - '0'
+  - ?slt
+- - '00'
+  - '000'
+  - '1'
+  - ?add
+casillas:
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Con 00 y con 01 no se mira funct.
+  en: With 00 and with 01, funct is not looked at.
+explicacion:
+  es: 'La primera es un `lw`: su funct3 es 010, pero no es un `slt`. Ver [[control-de-la-alu]].'
+  en: 'The first one is an `lw`: its funct3 is 010, but it is not an `slt`. See [[control-de-la-alu]].'

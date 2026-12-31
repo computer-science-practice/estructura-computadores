@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- control-cableado
+enunciado:
+  es: '`RegWrite` = b4 + b̅5. Calcúlala para cada instrucción, con estos bits del código.'
+  en: '`RegWrite` = b4 + b̅5. Work it out for each instruction, with these opcode bits.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- b5
+- b4
+- RegWrite
+filas:
+- - es: Formato R
+    en: R format
+  - '1'
+  - '1'
+  - ?1
+- - '`lw`'
+  - '0'
+  - '0'
+  - ?1
+- - '`sw`'
+  - '1'
+  - '0'
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: La suma es una puerta O; la raya, una negación.
+  en: The plus is an OR gate; the bar, a negation.
+explicacion:
+  es: Solo `sw` y `beq` dan 0. Ver [[control-cableado]].
+  en: Only `sw` and `beq` give 0. See [[control-cableado]].

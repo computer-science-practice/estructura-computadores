@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- control-con-estados
+enunciado:
+  es: Este bucle da 10 vueltas. ¿Cuántas instrucciones y cuántos ciclos son, en el procesador de varios
+    ciclos? El último `beq` salta siempre; el primero, solo al acabar.
+  en: This loop goes round 10 times. How many instructions and how many cycles is that, in the multi-cycle
+    processor? The last `beq` always jumps; the first one, only at the end.
+figura:
+  codigo:
+    es: "otra: beq  x5, x0, fin     # x5 empieza en 10\n      lw   x6, 0(x7)\n      addi x7, x7, 4\n \
+      \     addi x5, x5, -1\n      beq  x0, x0, otra\nfin:"
+    en: "otra: beq  x5, x0, fin     # x5 starts at 10\n      lw   x6, 0(x7)\n      addi x7, x7, 4\n  \
+      \    addi x5, x5, -1\n      beq  x0, x0, otra\nfin:"
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Instrucciones
+    en: Instructions
+  - ?51
+- - es: Ciclos
+    en: Cycles
+  - ?193
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Al llegar a 0, el primer `beq` se ejecuta una vez más.
+  en: On reaching 0, the first `beq` runs once more.
+explicacion:
+  es: 10 · (3 + 5 + 4 + 4 + 3) + 3 = 193. Ver [[control-con-estados]].
+  en: 10 · (3 + 5 + 4 + 4 + 3) + 3 = 193. See [[control-con-estados]].

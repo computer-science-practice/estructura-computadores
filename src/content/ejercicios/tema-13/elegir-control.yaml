@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cableado-o-microprogramado
+enunciado:
+  es: Un procesador tendrá 40 instrucciones sencillas y 5 muy largas, con bucles dentro, que se usan poco.
+    ¿Qué control conviene?
+  en: A processor will have 40 simple instructions and 5 very long ones, with loops inside, that are rarely
+    used. Which control is best?
+opciones:
+- texto:
+    es: Todo microprogramado, por las 5 largas
+    en: All microprogrammed, because of the 5 long ones
+  porque:
+    es: Frenaría las 40 que más se usan.
+    en: It would slow down the 40 most used ones.
+- texto:
+    es: Cableado para las 40 y microprograma para las 5
+    en: Hardwired for the 40 and a microprogram for the 5
+  correcta: true
+  porque:
+    es: Rápido lo frecuente y sencillo lo raro.
+    en: What is frequent, fast; what is rare, simple.
+- texto:
+    es: 'Ninguno: las largas se hacen en la ALU'
+    en: 'Neither: the long ones are done in the ALU'
+  porque:
+    es: Alguien tiene que mandar las señales.
+    en: Someone has to send the signals.
+- texto:
+    es: Todo cableado, porque es más rápido
+    en: All hardwired, because it is faster
+  porque:
+    es: Las 5 largas complicarían mucho el circuito.
+    en: The 5 long ones would make the circuit very complicated.
+pistas:
+- es: Haz rápido lo frecuente.
+  en: Make the common case fast.
+explicacion:
+  es: Es lo que hace x86-64. Ver [[cableado-o-microprogramado]].
+  en: It is what x86-64 does. See [[cableado-o-microprogramado]].

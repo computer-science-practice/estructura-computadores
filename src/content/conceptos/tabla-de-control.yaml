@@ -1,0 +1,6 @@
+nombre: { es: "Tabla del control principal", en: "Main control table" }
+tipo: regla
+definicion:
+  es: "Una fila por código de operación, con el valor de cada señal. X quiere decir que da igual."
+  en: "One row per opcode, with the value of each signal. X means it does not matter."
+relacionados: [senales-del-camino, control-cableado]

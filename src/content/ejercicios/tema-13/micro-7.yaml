@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- microoperaciones
+enunciado:
+  es: En la dirección 0x1000 está `lw x9, 0(x8)`, con `x8` = 0x3F00 y −9 en la dirección 0x3F00. ¿Qué
+    queda en cada registro interno después del ciclo que se indica?
+  en: At address 0x1000 there is `lw x9, 0(x8)`, with `x8` = 0x3F00 and −9 at address 0x3F00. What is
+    left in each internal register after the given cycle?
+columnas:
+- es: Registro
+  en: Register
+- es: Tras el ciclo
+  en: After cycle
+- es: Valor
+  en: Value
+filas:
+- - DIR
+  - '1'
+  - ?0x1000
+- - PC
+  - '1'
+  - ?0x1004
+- - A
+  - '2'
+  - ?0x3F00
+- - S
+  - '3'
+  - ?0x3F00
+- - D
+  - '4'
+  - ?-9
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: D recibe lo que hay en la dirección S.
+  en: D receives what is at address S.
+explicacion:
+  es: En el ciclo 5, D pasa al registro. Ver [[microoperaciones]].
+  en: In cycle 5, D goes to the register. See [[microoperaciones]].

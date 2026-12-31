@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- que-hace-el-control
+- control-cableado
+enunciado:
+  es: En el procesador de un ciclo, ¿qué tipo de circuito es el control principal?
+  en: In the single-cycle processor, what kind of circuit is the main control?
+opciones:
+- texto:
+    es: Secuencial
+    en: Sequential
+  porque:
+    es: No recuerda nada.
+    en: It remembers nothing.
+- texto:
+    es: Una memoria de datos
+    en: A data memory
+  porque:
+    es: Los datos van aparte.
+    en: Data goes elsewhere.
+- texto:
+    es: Combinacional
+    en: Combinational
+  correcta: true
+  porque:
+    es: Solo depende del código que hay en ese momento.
+    en: It only depends on the opcode at that moment.
+- texto:
+    es: Un sumador
+    en: An adder
+  porque:
+    es: No hace cuentas.
+    en: It does no calculations.
+pistas:
+- es: ¿Necesita recordar algo?
+  en: Does it need to remember anything?
+explicacion:
+  es: Su tabla de verdad tiene una fila por código. Ver [[que-hace-el-control]].
+  en: Its truth table has one row per opcode. See [[que-hace-el-control]].

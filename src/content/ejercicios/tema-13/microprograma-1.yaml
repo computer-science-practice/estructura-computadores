@@ -1,0 +1,45 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- microoperaciones
+- microinstrucciones
+enunciado:
+  es: 'Se añade a un procesador de varios ciclos la instrucción `cambia rs2, (rs1)`, que intercambia un
+    registro y una palabra de la memoria. Tras descodificar (A ← x[rs1], B ← x[rs2]) se propone: ciclo
+    3, D ← Mem[A]; ciclo 4, Mem[A] ← B; ciclo 5, x[rs2] ← D. Con `x6` = 0x1000, `x5` = 7 y 40 en 0x1000,
+    completa lo que hay tras cada ciclo de `cambia x5, (x6)`.'
+  en: 'The instruction `swap rs2, (rs1)`, which exchanges a register and a memory word, is added to a
+    multi-cycle processor. After decoding (A ← x[rs1], B ← x[rs2]) this is proposed: cycle 3, D ← Mem[A];
+    cycle 4, Mem[A] ← B; cycle 5, x[rs2] ← D. With `x6` = 0x1000, `x5` = 7 and 40 at 0x1000, complete
+    what there is after each cycle of `swap x5, (x6)`.'
+columnas:
+- es: Tras el ciclo
+  en: After cycle
+- D
+- Mem[0x1000]
+- '`x5`'
+filas:
+- - '3'
+  - ?40
+  - ?40
+  - ?7
+- - '4'
+  - '40'
+  - ?7
+  - ?7
+- - '5'
+  - '40'
+  - '7'
+  - ?40
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: D guarda el valor viejo de la memoria antes de que se pise.
+  en: D keeps the old memory value before it is overwritten.
+explicacion:
+  es: 'Hacen falta 5 ciclos y ningún registro nuevo: D sirve de sitio intermedio. Ver [[microoperaciones]].'
+  en: 'It takes 5 cycles and no new register: D serves as the intermediate place. See [[microoperaciones]].'

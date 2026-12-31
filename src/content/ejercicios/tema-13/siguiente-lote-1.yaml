@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- secuenciador
+enunciado:
+  es: Tras descodificar, el microprograma tiene que ir a un sitio distinto según la instrucción. ¿Cómo
+    encuentra la dirección el secuenciador?
+  en: After decoding, the microprogram has to go to a different place depending on the instruction. How
+    does the sequencer find the address?
+opciones:
+- texto:
+    es: En una tabla, con el código de operación
+    en: In a table, using the opcode
+  correcta: true
+  porque:
+    es: Da el principio de la parte de cada instrucción.
+    en: It gives the start of each instruction's part.
+- texto:
+    es: Preguntando a la memoria de datos
+    en: By asking the data memory
+  porque:
+    es: El microprograma no está ahí.
+    en: The microprogram is not there.
+- texto:
+    es: Saltando siempre a la dirección 0
+    en: By always jumping to address 0
+  porque:
+    es: Volvería a leer otra instrucción.
+    en: It would fetch another instruction again.
+- texto:
+    es: Sumando 1 al microcontador
+    en: By adding 1 to the microcounter
+  porque:
+    es: Iría siempre al mismo sitio.
+    en: It would always go to the same place.
+pistas:
+- es: 'Es la tercera manera: repartir.'
+  en: 'It is the third way: dispatch.'
+explicacion:
+  es: Las otras dos son sumar 1 y saltar. Ver [[secuenciador]].
+  en: The other two are adding 1 and jumping. See [[secuenciador]].

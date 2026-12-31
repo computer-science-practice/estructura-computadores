@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- microoperaciones
+- control-con-estados
+enunciado:
+  es: 'Se quiere una instrucción que lea un `int` de la dirección `rs1` + k, le sume `rs2` y guarde el
+    resultado en `rd`. Solo hay una memoria y una ALU. ¿Cuál es el menor número de ciclos, con estas microoperaciones?
+
+
+    Leer · descodificar · S ← A + k · D ← Mem[S] · S ← D + B · x[rd] ← S'
+  en: 'We want an instruction that reads an `int` from address `rs1` + k, adds `rs2` to it and stores
+    the result in `rd`. There is only one memory and one ALU. What is the smallest number of cycles, with
+    these micro-operations?
+
+
+    Fetch · decode · S ← A + k · D ← Mem[S] · S ← D + B · x[rd] ← S'
+base: 10
+solucion: '6'
+pistas:
+- es: Cada una necesita lo que dejó la anterior.
+  en: Each one needs what the previous one left.
+explicacion:
+  es: 'Ninguna se puede juntar con otra: 6 ciclos, uno más que `lw`. Ver [[microoperaciones]].'
+  en: 'None can be joined with another: 6 cycles, one more than `lw`. See [[microoperaciones]].'
