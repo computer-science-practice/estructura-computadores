@@ -1,0 +1,42 @@
+---
+title: 'Proyectos'
+description: 'Programas en ensamblador x86-64 y C para la consola de fichas, con pruebas y solución, que se ejecutan en tu ordenador con Docker.'
+tableOfContents: false
+---
+
+Los ejercicios comprueban si has entendido cada idea; los proyectos, si sabes usarlas juntas. Aquí el ensamblador sale de la página: se compila con las herramientas de verdad y se llama desde un programa en C.
+
+No llevan nota ni se entregan. Cada uno se puede hacer por separado.
+
+## Cómo se trabaja
+
+Hace falta [Docker](https://docs.docker.com/get-started/get-docker/) en marcha, en Windows, Mac o Linux. Dentro van NASM, gcc y el depurador, así que no hay que instalar nada más. En la carpeta `codigo`, escribe:
+
+```sh
+docker compose run --rm taller make pruebas
+```
+
+El código compila desde el principio, y las pruebas dicen qué falta. La carpeta `solucion` tiene una forma de hacerlo, para compararla con la tuya al final. Si una subrutina no sale, cópiala en el [simulador](../simulador/) y síguela paso a paso.
+
+## Proyecto 1. El marcador
+
+*Temas 3–7*
+
+La consola ya tiene pantalla, pero no sabe contar. Un programa en C dibuja el tablero, los puntos y la tabla de las mejores partidas, y para cada número llama a una subrutina en ensamblador que todavía no hace nada.
+
+**Tu trabajo:** escribir las siete subrutinas de `marcador.asm`. Encima de cada una pone qué recibe y qué devuelve, y al principio del archivo, en qué registros. Están ordenadas de más corta a más larga:
+
+1. `sumar_puntos` y `nivel_de`: cuentas y decisiones.
+2. `escribir_puntos`: pasar un número a sus seis cifras.
+3. `contar`, `altura` y `racha`: recorrer el tablero entero, una columna y una fila.
+4. `apuntar`: meter una partida en su sitio de la tabla, que es un vector de estructuras, y desplazar las demás.
+
+**Para verlo en marcha:**
+
+```sh
+docker compose run --rm taller make juego
+```
+
+**Para seguir:** escribe `escribir_puntos` sin usar `div`. ¿Se te ocurre cómo dividir entre 10 con una multiplicación?
+
+**[Descargar el proyecto](proyecto-1.zip)** (ZIP, 17 pruebas)

@@ -1,0 +1,42 @@
+---
+title: 'Projects'
+description: 'Programs in x86-64 assembly and C for the tile console, with tests and a solution, that run on your computer with Docker.'
+tableOfContents: false
+---
+
+The exercises check whether you have understood each idea; the projects, whether you can use them together. Here assembly leaves the page: it is built with the real tools and called from a C program.
+
+They are not graded or handed in. Each one can be done on its own.
+
+## How to work
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/) running, on Windows, Mac or Linux. NASM, gcc and the debugger are inside it, so there is nothing else to install. In the `code` folder, type:
+
+```sh
+docker compose run --rm workshop make tests
+```
+
+The code builds from the start, and the tests say what is missing. The `solution` folder has one way of doing it, to compare with yours at the end. If a subroutine will not work, copy it into the [simulator](../simulador/) and follow it step by step.
+
+## Project 1. The scoreboard
+
+*Topics 3–7*
+
+The console already has a screen, but it cannot count. A C program draws the board, the points and the table of best games, and for each number it calls an assembly subroutine that does nothing yet.
+
+**Your job:** write the seven subroutines in `scoreboard.asm`. Above each one it says what it receives and what it returns, and at the top of the file, in which registers. They are ordered from shortest to longest:
+
+1. `add_points` and `level_of`: arithmetic and decisions.
+2. `write_points`: turning a number into its six digits.
+3. `count`, `height` and `longest_run`: going through the whole board, one column and one row.
+4. `record`: putting a game in its place in the table, which is an array of structures, and moving the others along.
+
+**To see it running:**
+
+```sh
+docker compose run --rm workshop make game
+```
+
+**To go further:** write `write_points` without using `div`. Can you think of how to divide by 10 with a multiplication?
+
+**[Download the project](project-1.zip)** (ZIP, 17 tests)
