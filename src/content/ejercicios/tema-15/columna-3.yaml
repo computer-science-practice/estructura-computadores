@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: Se ejecuta este programa sin esperas. ¿Qué número de instrucción (desde 1) hay en cada etapa en
+    el ciclo 4? Escribe - si está vacía.
+  en: This program runs with no waits. Which instruction number (from 1) is in each stage at cycle 4?
+    Write - if it is empty.
+figura:
+  codigo:
+    es: 'lw x5, 0(x10)
+
+      add x6, x7, x8
+
+      sw x9, 4(x10)
+
+      addi x11, x11, 1'
+    en: 'lw x5, 0(x10)
+
+      add x6, x7, x8
+
+      sw x9, 4(x10)
+
+      addi x11, x11, 1'
+columnas:
+- es: Etapa
+  en: Stage
+- es: Instrucción
+  en: Instruction
+filas:
+- - IF
+  - ?4
+- - ID
+  - ?3
+- - EX
+  - ?2
+- - MEM
+  - ?1
+- - WB
+  - ?-
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La que entró en el ciclo 4 está en IF.
+  en: The one that entered in cycle 4 is in IF.
+explicacion:
+  es: Hacia atrás, cada etapa tiene la instrucción anterior a la de la etapa de detrás. Ver [[diagrama-de-etapas]].
+  en: Going down the stages, each one holds the instruction before the one in the stage behind it. See
+    [[diagrama-de-etapas]].

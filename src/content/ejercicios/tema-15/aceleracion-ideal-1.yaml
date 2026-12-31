@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclos-segmentado
+enunciado:
+  es: 20 instrucciones, 5 etapas iguales, sin retardo en los registros ni esperas. ¿Cuál es la aceleración?
+  en: 20 instructions, 5 equal stages, with no register delay and no waits. What is the speedup?
+casillas:
+- respuesta: 4.16666667
+pistas:
+- es: Sin segmentar, 20 · 5 pasos.
+  en: Not pipelined, 20 · 5 steps.
+explicacion:
+  es: 100 / 24 ≈ 4,17, aún lejos de 5. Ver [[aceleracion-de-la-segmentacion]].
+  en: 100 / 24 ≈ 4.17, still far from 5. See [[aceleracion-de-la-segmentacion]].

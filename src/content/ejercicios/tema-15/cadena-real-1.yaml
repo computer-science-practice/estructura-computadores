@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- segmentacion
+- ni-un-ciclo-menos
+enunciado:
+  es: Hacer un bocadillo son tres pasos de 2 minutos, cada uno a cargo de una persona. Con la cadena llena,
+    ¿cada cuántos minutos sale uno, y cuántos tarda cada uno en hacerse?
+  en: Making a sandwich is three 2-minute steps, each done by one person. With the line full, how many
+    minutes between one coming out and the next, and how many does each one take to make?
+columnas:
+- es: Qué
+  en: What
+- es: Minutos
+  en: Minutes
+filas:
+- - es: Sale uno cada
+    en: One comes out every
+  - ?2
+- - es: Cada uno tarda
+    en: Each one takes
+  - ?6
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Productividad y latencia.
+  en: Throughput and latency.
+explicacion:
+  es: Tarda lo mismo en hacerse, pero salen tres veces más. Ver [[ni-un-ciclo-menos]].
+  en: Each takes the same time, but three times as many come out. See [[ni-un-ciclo-menos]].

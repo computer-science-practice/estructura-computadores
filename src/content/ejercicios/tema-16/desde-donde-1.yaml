@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- adelantar
+enunciado:
+  es: ¿Desde qué registro de segmentación llega cada dato a la ALU en la última instrucción, con adelantamiento?
+  en: From which pipeline register does each value reach the ALU in the last instruction, with forwarding?
+figura:
+  codigo:
+    es: 'add x5, x6, x7
+
+      sub x8, x9, x11
+
+      and x10, x5, x8'
+    en: 'add x5, x6, x7
+
+      sub x8, x9, x11
+
+      and x10, x5, x8'
+columnas:
+- es: Dato
+  en: Value
+- es: Viene de
+  en: Comes from
+filas:
+- - '`x5`'
+  - ?MEM/WB
+- - '`x8`'
+  - ?EX/MEM
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: La de delante está en MEM; la anterior a esa, en WB.
+  en: The one ahead is in MEM; the one before that, in WB.
+explicacion:
+  es: Cuando `and` está en EX, `sub` acaba de dejar su resultado en EX/MEM y `add`, en MEM/WB. Ver [[adelantar]].
+  en: When `and` is in EX, `sub` has just left its result in EX/MEM and `add`, in MEM/WB. See [[adelantar]].

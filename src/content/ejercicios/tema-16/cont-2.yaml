@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- prediccion-con-dos-bits
+enunciado:
+  es: Un contador de dos bits vale 0. El salto se toma tres veces seguidas. ¿Cuánto vale al final?
+  en: A two-bit counter is 0. The jump is taken three times in a row. What is it at the end?
+base: 10
+solucion: '3'
+pistas:
+- es: Sube 1 cada vez.
+  en: It goes up 1 each time.
+explicacion:
+  es: Predice que salta a partir de la tercera. Ver [[prediccion-con-dos-bits]].
+  en: It predicts taken from the third one on. See [[prediccion-con-dos-bits]].

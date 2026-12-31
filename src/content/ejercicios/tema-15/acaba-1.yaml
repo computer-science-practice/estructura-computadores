@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- diagrama-de-etapas
+- ciclos-segmentado
+enunciado:
+  es: En cinco etapas y sin esperas, ¿en qué ciclo acaba la instrucción número 7?
+  en: With five stages and no waits, in which cycle does instruction number 7 finish?
+base: 10
+solucion: '11'
+pistas:
+- es: Entra en el 7.
+  en: It enters in the 7th.
+explicacion:
+  es: 7 + 4 = 11. Ver [[ciclos-segmentado]].
+  en: 7 + 4 = 11. See [[ciclos-segmentado]].

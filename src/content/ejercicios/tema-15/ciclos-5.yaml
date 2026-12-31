@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: ¿Cuántos ciclos tarda en total **una sola** instrucción en un procesador de 11 etapas?
+  en: How many cycles does **a single** instruction take in total in an 11-stage processor?
+base: 10
+solucion: '11'
+pistas:
+- es: Pasa por todas.
+  en: It goes through all of them.
+explicacion:
+  es: 11 + 0 = 11. Ver [[ciclos-segmentado]].
+  en: 11 + 0 = 11. See [[ciclos-segmentado]].

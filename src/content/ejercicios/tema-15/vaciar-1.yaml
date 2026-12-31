@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mas-etapas
+- ciclos-segmentado
+enunciado:
+  es: 'Cada 50 instrucciones hay que vaciar la cadena y volver a llenarla: el grupo siguiente no empieza
+    hasta que acaba el anterior. Con 200 instrucciones, ¿cuántos ciclos son con 5 etapas, y con 20?'
+  en: 'Every 50 instructions the line has to be emptied and filled again: the next group does not start
+    until the previous one finishes. With 200 instructions, how many cycles is it with 5 stages, and with
+    20?'
+columnas:
+- es: Etapas
+  en: Stages
+- es: Ciclos
+  en: Cycles
+filas:
+- - '5'
+  - ?216
+- - '20'
+  - ?276
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Son 4 grupos de 50.
+  en: There are 4 groups of 50.
+explicacion:
+  es: 4 · (5 + 49) y 4 · (20 + 49). Sin vaciar serían 204 y 219. Ver [[mas-etapas]].
+  en: 4 · (5 + 49) and 4 · (20 + 49). Without emptying it would be 204 and 219. See [[mas-etapas]].

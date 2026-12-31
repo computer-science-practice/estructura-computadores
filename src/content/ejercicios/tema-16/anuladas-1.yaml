@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- riesgo-de-control
+enunciado:
+  es: Los saltos se deciden en EX y se supone que no se toman. Este código se ejecuta con `x5` = `x6`.
+    ¿Se ejecuta, se anula o no se lee cada instrucción? Escribe E, A o N.
+  en: Jumps are decided in EX and assumed not taken. This code runs with `x5` = `x6`. Is each instruction
+    executed, cancelled or not read? Write E, A (for cancelled) or N.
+figura:
+  codigo:
+    es: "      beq x5, x6, fin\n      add x7, x7, x8\n      sub x9, x9, x8\n      or  x10, x9, x7\nfin:\
+      \  sw  x9, 0(x11)"
+    en: "      beq x5, x6, fin\n      add x7, x7, x8\n      sub x9, x9, x8\n      or  x10, x9, x7\nfin:\
+      \  sw  x9, 0(x11)"
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Qué pasa
+  en: What happens
+filas:
+- - '`add x7, x7, x8`'
+  - ?A
+- - '`sub x9, x9, x8`'
+  - ?A
+- - '`or x10, x9, x7`'
+  - ?N
+- - '`sw x9, 0(x11)`'
+  - ?E
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Al decidirse el salto, hay una en ID y otra en IF.
+  en: When the jump is decided, there is one in ID and another in IF.
+explicacion:
+  es: La tercera tendría que leerse en el ciclo siguiente, y ahí ya se lee el destino. Ver [[riesgo-de-control]].
+  en: The third one would be read in the next cycle, and by then the target is being read. See [[riesgo-de-control]].

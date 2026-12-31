@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-de-segmentacion
+enunciado:
+  es: ¿Para qué están los registros entre etapas?
+  en: What are the registers between stages for?
+opciones:
+- texto:
+    es: Para que el programa tenga más registros
+    en: To give the program more registers
+  porque:
+    es: El programa no los ve.
+    en: The program cannot see them.
+- texto:
+    es: Para guardar lo que necesita la etapa siguiente
+    en: To keep what the next stage needs
+  correcta: true
+  porque:
+    es: En el ciclo siguiente entra otra instrucción detrás.
+    en: In the next cycle another instruction comes in behind.
+- texto:
+    es: Para acortar el programa
+    en: To make the program shorter
+  porque:
+    es: No cambian el programa.
+    en: They do not change the program.
+- texto:
+    es: Para guardar el resultado final
+    en: To keep the final result
+  porque:
+    es: Eso va al banco de registros.
+    en: That goes to the register file.
+pistas:
+- es: ¿Qué pasa con los datos de una etapa cuando entra la instrucción siguiente?
+  en: What happens to a stage's data when the next instruction comes in?
+explicacion:
+  es: Ver [[registros-de-segmentacion]].
+  en: See [[registros-de-segmentacion]].

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: Se ejecutan 9 instrucciones sin esperas en cinco etapas. ¿Qué número tiene la que está en cada etapa
+    en el ciclo 11? Escribe - si está vacía.
+  en: 9 instructions run with no waits in five stages. What is the number of the one in each stage at
+    cycle 11? Write - if it is empty.
+columnas:
+- es: Etapa
+  en: Stage
+- es: Instrucción
+  en: Instruction
+filas:
+- - IF
+  - ?-
+- - ID
+  - ?-
+- - EX
+  - ?9
+- - MEM
+  - ?8
+- - WB
+  - ?7
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Después de la 9 no entra ninguna.
+  en: After the 9th, none enters.
+explicacion:
+  es: 'La 9 entró en el ciclo 9: en el 11 está en EX. Ver [[diagrama-de-etapas]].'
+  en: 'The 9th entered in cycle 9: in the 11th it is in EX. See [[diagrama-de-etapas]].'

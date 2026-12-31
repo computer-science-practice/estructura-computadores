@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencias
+enunciado:
+  es: '`sub x5, x6, x7` y, justo detrás, `sw x5, 0(x8)`. ¿Hay riesgo de datos sin adelantamiento?'
+  en: '`sub x5, x6, x7` and, right after, `sw x5, 0(x8)`. Is there a data hazard without forwarding?'
+opciones:
+- texto:
+    es: 'Sí: la segunda lee `x5`'
+    en: 'Yes: the second one reads `x5`'
+  correcta: true
+  porque:
+    es: Es el dato que se guarda.
+    en: It is the data being stored.
+- texto:
+    es: 'No: `sw` no pasa por la ALU'
+    en: 'No: `sw` does not go through the ALU'
+  porque:
+    es: Pasa para calcular la dirección.
+    en: It does, to work out the address.
+- texto:
+    es: 'No: `sw` no lee registros'
+    en: 'No: `sw` reads no registers'
+  porque:
+    es: Lee dos.
+    en: It reads two.
+- texto:
+    es: 'Sí: las dos escriben `x5`'
+    en: 'Yes: both write `x5`'
+  porque:
+    es: '`sw` no escribe en registros.'
+    en: '`sw` writes to no register.'
+pistas:
+- es: ¿Qué registros lee la segunda?
+  en: Which registers does the second one read?
+explicacion:
+  es: Una dependencia es leer lo que escribió otra. Ver [[dependencias]].
+  en: A dependency is reading what another one wrote. See [[dependencias]].

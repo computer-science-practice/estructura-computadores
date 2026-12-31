@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- usar-lo-recien-cargado
+- esperar
+enunciado:
+  es: ¿Cuántos ciclos se pierden en estas instrucciones?
+  en: How many cycles are lost in these instructions?
+figura:
+  codigo:
+    es: 'lw x5, 0(x6)
+
+      or x10, x11, x12
+
+      add x8, x9, x5'
+    en: 'lw x5, 0(x6)
+
+      or x10, x11, x12
+
+      add x8, x9, x5'
+columnas:
+- es: Procesador
+  en: Processor
+- es: Ciclos perdidos
+  en: Lost cycles
+filas:
+- - es: Sin adelantamiento
+    en: No forwarding
+  - ?1
+- - es: Con adelantamiento
+    en: With forwarding
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '¿A qué distancia están, y quién escribe `x5`: una cuenta o un `lw`?'
+  en: 'How far apart are they, and who writes `x5`: a calculation or an `lw`?'
+explicacion:
+  es: Con una instrucción en medio, el dato llega a tiempo si se adelanta. Ver [[usar-lo-recien-cargado]].
+  en: With one instruction in between, the data arrives in time if it is forwarded. See [[usar-lo-recien-cargado]].

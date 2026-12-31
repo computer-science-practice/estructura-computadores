@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- ciclos-segmentado
+- aceleracion-de-la-segmentacion
+enunciado:
+  es: Un procesador de 5 etapas a 2 GHz y otro de 15 a 5 GHz ejecutan 100 instrucciones sin esperas. ¿Cuántas
+    veces más rápido es el segundo?
+  en: A 5-stage processor at 2 GHz and a 15-stage one at 5 GHz run 100 instructions with no waits. How
+    many times faster is the second one?
+casillas:
+- respuesta: 2.28070175
+pistas:
+- es: Ciclos entre frecuencia.
+  en: Cycles divided by frequency.
+explicacion:
+  es: '104 / 2 = 52 ns y 114 / 5 = 22,8 ns: unas 2,28 veces. Ver [[ciclos-segmentado]].'
+  en: '104 / 2 = 52 ns and 114 / 5 = 22.8 ns: about 2.28 times. See [[ciclos-segmentado]].'

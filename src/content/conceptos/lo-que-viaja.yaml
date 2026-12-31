@@ -1,0 +1,6 @@
+nombre: { es: "Lo que viaja con la instrucción", en: "What travels with the instruction" }
+tipo: regla
+definicion:
+  es: "Los datos, las señales de control que aún no se han gastado y el número de rd."
+  en: "The data, the control signals not yet spent and the number of rd."
+relacionados: [registros-de-segmentacion, senales-del-camino]

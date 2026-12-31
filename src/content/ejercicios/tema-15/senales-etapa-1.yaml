@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- lo-que-viaja
+- las-cinco-etapas
+enunciado:
+  es: ¿En qué etapa se usa cada señal?
+  en: In which stage is each signal used?
+columnas:
+- es: Señal
+  en: Signal
+- es: Etapa
+  en: Stage
+filas:
+- - ALUSrc
+  - ?EX
+- - MemWrite
+  - ?MEM
+- - RegWrite
+  - ?WB
+- - MemToReg
+  - ?WB
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Busca la pieza a la que llega cada una.
+  en: Look for the piece each one reaches.
+explicacion:
+  es: Se generan todas en ID y viajan hasta su etapa. Ver [[lo-que-viaja]].
+  en: They are all generated in ID and travel to their stage. See [[lo-que-viaja]].

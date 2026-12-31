@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- adelantar
+enunciado:
+  es: '`add x0, x5, x6` va delante de `add x7, x0, x8`. ¿Qué tiene que hacer el adelantamiento?'
+  en: '`add x0, x5, x6` comes before `add x7, x0, x8`. What must forwarding do?'
+opciones:
+- texto:
+    es: 'Nada: `x0` siempre vale 0'
+    en: 'Nothing: `x0` is always 0'
+  correcta: true
+  porque:
+    es: Por eso se comprueba que `rd` no sea 0.
+    en: That is why it checks that `rd` is not 0.
+- texto:
+    es: Parar un ciclo antes de EX
+    en: Stop for a cycle before EX
+  porque:
+    es: No hay nada que esperar.
+    en: There is nothing to wait for.
+- texto:
+    es: Anular la primera instrucción
+    en: Cancel the first instruction
+  porque:
+    es: No hace daño.
+    en: It does no harm.
+- texto:
+    es: Llevar `x5` + `x6` a la ALU
+    en: Take `x5` + `x6` to the ALU
+  porque:
+    es: Daría un `x7` equivocado.
+    en: It would give a wrong `x7`.
+pistas:
+- es: ¿Cuánto vale `x0` después de la primera?
+  en: What is `x0` after the first one?
+explicacion:
+  es: Ver [[adelantar]].
+  en: See [[adelantar]].

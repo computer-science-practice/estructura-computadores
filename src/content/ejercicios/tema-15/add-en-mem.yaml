@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- todas-las-etapas
+enunciado:
+  es: ¿Qué hace un `add` en la etapa MEM?
+  en: What does an `add` do in the MEM stage?
+opciones:
+- texto:
+    es: Pasar sin hacer nada
+    en: Go through without doing anything
+  correcta: true
+  porque:
+    es: Así llega a WB en su turno.
+    en: That way it reaches WB in its turn.
+- texto:
+    es: Se salta esa etapa
+    en: It skips that stage
+  porque:
+    es: Podría chocar con otra en WB.
+    en: It could collide with another one in WB.
+- texto:
+    es: Leer su segundo dato
+    en: Read its second operand
+  porque:
+    es: Lo leyó en ID.
+    en: It read it in ID.
+- texto:
+    es: Guardar el resultado en la memoria
+    en: Store the result in memory
+  porque:
+    es: Va a un registro.
+    en: It goes to a register.
+pistas:
+- es: Todas pasan por todas.
+  en: They all go through all of them.
+explicacion:
+  es: Ver [[todas-las-etapas]].
+  en: See [[todas-las-etapas]].

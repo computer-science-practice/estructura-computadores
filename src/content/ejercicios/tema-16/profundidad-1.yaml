@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cpi-con-esperas
+- decidir-antes
+enunciado:
+  es: Un 20 % de las instrucciones son saltos y se falla el 10 %. Un diseño de 5 etapas va a 2 GHz y pierde
+    2 ciclos por fallo; otro de 20, a 5 GHz y pierde 16. Sin otras esperas, ¿cuántos picosegundos tarda
+    de media cada instrucción?
+  en: 20% of the instructions are jumps and 10% are mispredicted. A 5-stage design runs at 2 GHz and loses
+    2 cycles per miss; another with 20, at 5 GHz and loses 16. With no other waits, how many picoseconds
+    does each instruction take on average?
+columnas:
+- es: Etapas
+  en: Stages
+- CPI
+- ps
+filas:
+- - '5'
+  - es: ?1,04
+    en: ?1.04
+  - ?520
+- - '20'
+  - es: ?1,32
+    en: ?1.32
+  - ?264
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: CPI · ciclo.
+  en: CPI · cycle.
+explicacion:
+  es: La frecuencia sube 2,5 veces, pero solo se va 1,97 veces más rápido. Ver [[cpi-con-esperas]].
+  en: The frequency goes up 2.5 times, but it only runs 1.97 times faster. See [[cpi-con-esperas]].

@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- esperar
+- adelantar
+- usar-lo-recien-cargado
+enunciado:
+  es: ¿Cuántos ciclos tarda este programa en el procesador de cinco etapas? Los registros se escriben
+    en la primera mitad del ciclo y se leen en la segunda.
+  en: How many cycles does this program take in the five-stage processor? Registers are written in the
+    first half of the cycle and read in the second.
+figura:
+  codigo:
+    es: 'lw x5, 0(x10)
+
+      add x6, x5, x7
+
+      add x8, x6, x5
+
+      sw x8, 4(x10)'
+    en: 'lw x5, 0(x10)
+
+      add x6, x5, x7
+
+      add x8, x6, x5
+
+      sw x8, 4(x10)'
+columnas:
+- es: Procesador
+  en: Processor
+- es: Ciclos
+  en: Cycles
+filas:
+- - es: Sin adelantamiento
+    en: No forwarding
+  - ?14
+- - es: Con adelantamiento
+    en: With forwarding
+  - ?9
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira cada pareja a distancia 1 y a distancia 2.
+  en: Look at each pair at distance 1 and at distance 2.
+explicacion:
+  es: Sin esperas serían 8. Se pierden 6 y 1. Ver [[esperar]].
+  en: With no waits it would be 8. 6 and 1 are lost. See [[esperar]].

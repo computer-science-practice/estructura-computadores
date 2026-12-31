@@ -1,0 +1,6 @@
+nombre: { es: "Duración del ciclo segmentado", en: "Length of the pipelined cycle" }
+tipo: regla
+definicion:
+  es: "La de la etapa más lenta más el retardo del registro de segmentación."
+  en: "That of the slowest stage plus the pipeline register delay."
+relacionados: [equilibrar-las-etapas, camino-critico]

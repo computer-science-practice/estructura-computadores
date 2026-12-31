@@ -1,0 +1,210 @@
+---
+title: 'Tema 16. Los riesgos de la segmentación'
+description: 'Lo que rompe la cadena: datos que aún no están, piezas ocupadas y saltos. Esperar, adelantar, reordenar y predecir, con la cuenta de lo que cuesta cada cosa.'
+sidebar:
+  label: '16. Los riesgos de la segmentación'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El tema 15 acababa con dos instrucciones que se estorbaban. Un **riesgo** es cualquier situación en la que la instrucción siguiente no puede ejecutarse en su ciclo sin equivocarse.
+
+## Tres clases de riesgo
+
+<Explica concepto="riesgos">
+
+
+| Riesgo | Qué pasa |
+|---|---|
+| **Estructural** | dos instrucciones necesitan la misma pieza en el mismo ciclo |
+| **De datos** | una necesita un resultado que otra aún no ha dejado |
+| **De control** | no se sabe qué instrucción viene después de un salto |
+
+
+</Explica>
+
+<Explica concepto="riesgo-estructural">
+
+
+Con una sola memoria, el ciclo 4 tendría dos clientes: MEM de la primera instrucción e IF de la cuarta. Se arregla **repitiendo la pieza**: por eso hay una caché de instrucciones y otra de datos.
+
+El banco de registros también lo usan dos a la vez, ID y WB. Aquí basta con repartir el ciclo: se escribe en la **primera mitad** y se lee en la **segunda**. Así, quien está en ID ya ve lo que escribe quien está en WB.
+
+
+</Explica>
+
+## Datos que aún no están
+
+<Explica concepto="dependencias">
+
+
+Hay **dependencia** cuando una instrucción lee un registro que escribe otra anterior. La dependencia es del programa; el riesgo depende de la distancia y del procesador.
+
+```asm
+add  x5, x6, x7
+sub  x8, x5, x9
+and  x10, x5, x6
+or   x11, x5, x7
+```
+
+`add` escribe `x5` en el ciclo 5. `sub` lo lee en el 3 y `and` en el 4: **mal**. `or` lo lee en el 5, en la segunda mitad: bien. Sin hacer nada, hay riesgo a distancia 1 y 2.
+
+
+</Explica>
+
+<Explica concepto="esperar">
+
+
+La solución más simple es **esperar**: el procesador detecta el riesgo en ID y deja parada la instrucción, y las de detrás, hasta que el dato está. En los huecos viajan **burbujas**, que no hacen nada.
+
+<Diagrama nombre="tema-16/esperar" />
+
+Las esperas se dibujan antes de ID, y la instrucción siguiente no se lee hasta que la que espera pasa a ID. Son **2 ciclos** perdidos a distancia 1, y **1** a distancia 2.
+
+
+</Explica>
+
+<Explica concepto="adelantar">
+
+
+`x5` no se escribe hasta el ciclo 5, pero la suma **ya está hecha** al final del 3, en el registro EX/MEM. El **adelantamiento** (*forwarding*) la lleva desde ahí a la entrada de la ALU, sin pasar por los registros:
+
+<Diagrama nombre="tema-16/adelantar" />
+
+Hacen falta unos multiplexores delante de la ALU y un circuito que compare el `rd` de las instrucciones de delante con el `rs1` y el `rs2` de la que entra en EX. Entre dos cuentas seguidas ya **no se pierde nada**.
+
+
+</Explica>
+
+<Explica concepto="usar-lo-recien-cargado">
+
+
+Hay un caso que el adelantamiento no salva: usar el dato de un `lw` en la instrucción siguiente. El dato sale de la memoria al final del ciclo 4, y haría falta al **principio** del 4. No se puede adelantar hacia atrás en el tiempo:
+
+<Diagrama nombre="tema-16/carga" />
+
+Se pierde **1 ciclo**. Si entre el `lw` y quien usa el dato hay otra instrucción, ninguno.
+
+
+</Explica>
+
+<Explica concepto="reordenar">
+
+
+El compilador puede evitar esa espera poniendo en medio una instrucción que haya que hacer igualmente y que no dependa de ellas:
+
+| Antes | Después |
+|---|---|
+| `lw x5, 0(x10)` | `lw x5, 0(x10)` |
+| `add x6, x5, x7` (espera) | `lw x8, 4(x10)` |
+| `lw x8, 4(x10)` | `add x6, x5, x7` |
+| `add x9, x8, x7` (espera) | `add x9, x8, x7` |
+
+Las mismas cuatro instrucciones, con dos ciclos menos.
+
+
+</Explica>
+
+## No saber por dónde seguir
+
+<Explica concepto="riesgo-de-control">
+
+
+Un `beq` se decide en EX, cuando ya se han leído las dos instrucciones de detrás. Si salta, sobran:
+
+<Diagrama nombre="tema-16/salto" />
+
+Las dos se **anulan** antes de que escriban nada. Un salto que se toma cuesta aquí **2 ciclos**. Uno que no se toma, ninguno: las que se habían leído eran las buenas.
+
+
+</Explica>
+
+<Explica concepto="decidir-antes">
+
+
+Con un comparador y un sumador en ID, el salto se decide un ciclo antes y la pérdida baja a **1 ciclo**. El precio: si el registro que compara lo acaba de calcular la instrucción de delante, hay que esperarlo.
+
+En los procesadores con muchas etapas ocurre lo contrario: el salto se decide en la 10 o en la 15, y equivocarse cuesta **entre 10 y 20 ciclos**.
+
+
+</Explica>
+
+<Explica concepto="prediccion-fija">
+
+
+Lo anterior es ya una **predicción**: suponer que no se salta y seguir leyendo. Otra mejor es mirar hacia dónde va el salto:
+
+- **hacia atrás**: se supone que **sí** salta, porque suele ser el final de un bucle;
+- **hacia delante**: se supone que **no**.
+
+En un bucle de 100 vueltas acierta 99 veces.
+
+
+</Explica>
+
+<Explica concepto="prediccion-con-un-bit">
+
+
+La **predicción dinámica** recuerda qué hizo cada salto. Con **un bit**, se predice que hará lo mismo que la última vez.
+
+En un bucle falla **dos** veces cada vez que se ejecuta: al salir y, cuando se vuelve a entrar, en la primera vuelta, porque lo último que recuerda es la salida.
+
+
+</Explica>
+
+<Explica concepto="prediccion-con-dos-bits">
+
+
+Con **dos bits** se cuenta de 0 a 3. Se predice que salta con 2 o 3. Si salta, se suma 1 hasta 3; si no, se resta 1 hasta 0.
+
+<Diagrama nombre="tema-16/dos-bits" />
+
+Hacen falta dos fallos seguidos para cambiar de opinión, así que al salir de un bucle se falla **una** sola vez.
+
+
+</Explica>
+
+<Explica concepto="adonde-salta">
+
+
+Acertar que se salta no basta: hay que saber **adónde** antes de descodificar. El procesador guarda una tabla con la dirección de cada salto y su último destino, la **tabla de destinos** (*branch target buffer*).
+
+Los predictores actuales miran también lo que han hecho los saltos anteriores y aciertan más del 95 % de las veces en la mayoría de los programas.
+
+
+</Explica>
+
+## La cuenta final
+
+<Explica concepto="cpi-con-esperas">
+
+
+El CPI real es el ideal más las esperas de media por instrucción:
+
+**CPI = 1 + esperas de datos + esperas de saltos**
+
+**Ejemplo.** Un 25 % son `lw`, y el 40 % de ellos los usa la instrucción siguiente. Un 20 % son saltos; se falla el 10 % y cada fallo cuesta 2 ciclos.
+
+- datos: 0,25 · 0,40 · 1 = 0,10
+- saltos: 0,20 · 0,10 · 2 = 0,04
+
+CPI = 1,14. Con 15 ciclos por fallo, los saltos solos serían 0,30 y el CPI, 1,40.
+
+
+</Explica>
+
+<Explica concepto="saltos-imprevisibles">
+
+
+Un salto que depende de datos al azar se falla la mitad de las veces. En el tablero de la consola, contar las fichas mayores que 5 con un `if` puede tardar varias veces más si están desordenadas que si están ordenadas, con las **mismas** instrucciones.
+
+Remedios: ordenar los datos antes, o quitar el salto con `cmov` o `setcc` (tema 6). Sin salto no hay nada que fallar.
+
+
+</Explica>
+
+## Para practicar
+
+Escribe un bucle corto con un `lw` y su uso detrás. Dibuja el diagrama sin adelantamiento, con él y con las instrucciones reordenadas, y compara los ciclos.

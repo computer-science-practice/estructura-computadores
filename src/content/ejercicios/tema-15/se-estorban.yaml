@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- la-cadena-perfecta-no-existe
+enunciado:
+  es: '`add x5, x6, x7` y, detrás, `sub x8, x5, x9`. ¿Qué problema hay?'
+  en: '`add x5, x6, x7` and, right after, `sub x8, x5, x9`. What is the problem?'
+opciones:
+- texto:
+    es: '`sub` lee el `x5` viejo'
+    en: '`sub` reads the old `x5`'
+  correcta: true
+  porque:
+    es: ID de `sub` va antes que WB de `add`.
+    en: ID of `sub` comes before WB of `add`.
+- texto:
+    es: Las dos usan la memoria de datos
+    en: Both use the data memory
+  porque:
+    es: Ninguna la usa.
+    en: Neither uses it.
+- texto:
+    es: 'Ninguno: siempre funciona'
+    en: 'None: it always works'
+  porque:
+    es: Sin hacer nada, usaría el valor viejo.
+    en: If nothing is done, it would use the old value.
+- texto:
+    es: Las dos escriben en `x5`
+    en: Both write to `x5`
+  porque:
+    es: '`sub` escribe en `x8`.'
+    en: '`sub` writes to `x8`.'
+pistas:
+- es: ¿En qué etapa se escribe y en cuál se lee?
+  en: In which stage is it written and in which is it read?
+explicacion:
+  es: Ver [[la-cadena-perfecta-no-existe]].
+  en: See [[la-cadena-perfecta-no-existe]].

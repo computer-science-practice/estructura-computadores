@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- usar-lo-recien-cargado
+enunciado:
+  es: ¿Por qué el adelantamiento no evita la espera entre un `lw` y la instrucción siguiente que usa su
+    dato?
+  en: Why does forwarding not avoid the wait between an `lw` and the next instruction using its data?
+opciones:
+- texto:
+    es: La ALU está ocupada con la dirección
+    en: The ALU is busy with the address
+  porque:
+    es: Eso fue un ciclo antes.
+    en: That was a cycle earlier.
+- texto:
+    es: La memoria no se puede adelantar nunca
+    en: Memory can never be forwarded
+  porque:
+    es: Con una instrucción en medio, sí.
+    en: With one instruction in between, it can.
+- texto:
+    es: '`lw` no tiene registro de destino'
+    en: '`lw` has no destination register'
+  porque:
+    es: 'Sí tiene: `rd`.'
+    en: 'It does: `rd`.'
+- texto:
+    es: El dato sale de la memoria al final de MEM
+    en: The data comes out of memory at the end of MEM
+  correcta: true
+  porque:
+    es: Y haría falta al principio de ese mismo ciclo.
+    en: And it would be needed at the start of that same cycle.
+pistas:
+- es: ¿En qué ciclo está el dato y en cuál hace falta?
+  en: In which cycle is the data there and in which is it needed?
+explicacion:
+  es: Ver [[usar-lo-recien-cargado]].
+  en: See [[usar-lo-recien-cargado]].

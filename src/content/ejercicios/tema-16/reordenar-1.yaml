@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- reordenar
+- usar-lo-recien-cargado
+enunciado:
+  es: 'Con adelantamiento, ¿cuántos ciclos tarda cada versión de este código? Las dos dejan lo mismo.
+
+
+    (A) `lw x5, 0(x10)` · `add x6, x5, x7` · `addi x8, x8, 1`
+
+
+    (B) `lw x5, 0(x10)` · `addi x8, x8, 1` · `add x6, x5, x7`'
+  en: 'With forwarding, how many cycles does each version of this code take? Both leave the same.
+
+
+    (A) `lw x5, 0(x10)` · `add x6, x5, x7` · `addi x8, x8, 1`
+
+
+    (B) `lw x5, 0(x10)` · `addi x8, x8, 1` · `add x6, x5, x7`'
+columnas:
+- es: Versión
+  en: Version
+- es: Ciclos
+  en: Cycles
+filas:
+- - A
+  - ?8
+- - B
+  - ?7
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Busca un `lw` con su uso justo detrás.
+  en: Look for an `lw` with its use right after.
+explicacion:
+  es: 3 instrucciones son 7 ciclos, y A pierde 1; B, 0. Ver [[reordenar]].
+  en: 3 instructions are 7 cycles, and A loses 1; B, 0. See [[reordenar]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adelantar
+enunciado:
+  es: ¿De dónde saca el adelantamiento un resultado que aún no está en su registro?
+  en: Where does forwarding get a result that is not in its register yet?
+opciones:
+- texto:
+    es: Del banco de registros
+    en: From the register file
+  porque:
+    es: Ahí aún no está.
+    en: It is not there yet.
+- texto:
+    es: De la memoria de datos
+    en: From the data memory
+  porque:
+    es: Una suma no pasa por ahí.
+    en: An addition does not go through there.
+- texto:
+    es: De los registros de segmentación
+    en: From the pipeline registers
+  correcta: true
+  porque:
+    es: EX/MEM o MEM/WB.
+    en: EX/MEM or MEM/WB.
+- texto:
+    es: De la instrucción anterior
+    en: From the previous instruction
+  porque:
+    es: La instrucción no lleva el resultado escrito.
+    en: The instruction does not carry the result.
+pistas:
+- es: ¿Dónde queda el resultado al acabar EX?
+  en: Where is the result left when EX ends?
+explicacion:
+  es: Ver [[adelantar]].
+  en: See [[adelantar]].

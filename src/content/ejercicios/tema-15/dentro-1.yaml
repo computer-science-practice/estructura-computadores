@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- segmentacion
+enunciado:
+  es: Con la cadena llena, ¿cuántas instrucciones hay a la vez dentro de un procesador de 14 etapas?
+  en: With the line full, how many instructions are there at once inside a 14-stage processor?
+base: 10
+solucion: '14'
+pistas:
+- es: Una en cada etapa.
+  en: One in each stage.
+explicacion:
+  es: Cada etapa trabaja con una distinta. Ver [[segmentacion]].
+  en: Each stage works on a different one. See [[segmentacion]].

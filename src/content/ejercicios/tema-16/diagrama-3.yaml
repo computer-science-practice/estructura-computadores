@@ -1,0 +1,75 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- adelantar
+- usar-lo-recien-cargado
+enunciado:
+  es: Con adelantamiento a la entrada de EX. Completa el diagrama. Las esperas, con -, van antes de ID,
+    y la instrucción siguiente no se lee hasta que la que espera pasa a ID.
+  en: With forwarding to the EX input. Complete the diagram. Waits, as -, go before ID, and the next instruction
+    is not read until the waiting one moves to ID.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - '`addi x5, x5, 4`'
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+  - ''
+- - '`lw x6, 0(x5)`'
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+- - '`sub x7, x8, x9`'
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+- - '`add x10, x6, x7`'
+  - ''
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Solo se espera tras un `lw` cuyo dato usa la siguiente.
+  en: The only wait is after an `lw` whose data is used by the next one.
+explicacion:
+  es: 'Se pierden 0 ciclos: 8 en total. Ver [[adelantar]].'
+  en: '0 cycles are lost: 8 in total. See [[adelantar]].'

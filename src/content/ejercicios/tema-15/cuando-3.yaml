@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: Sin esperas, ¿en qué ciclo accede a la memoria de datos la instrucción número 4?
+  en: With no waits, in which cycle does instruction number 4 access data memory?
+base: 10
+solucion: '7'
+pistas:
+- es: Entra en IF en el ciclo 4.
+  en: It enters IF in cycle 4.
+explicacion:
+  es: 'Es la etapa MEM: 4 + 3 = 7. Ver [[diagrama-de-etapas]].'
+  en: 'It is stage MEM: 4 + 3 = 7. See [[diagrama-de-etapas]].'

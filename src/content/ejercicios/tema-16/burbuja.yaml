@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- esperar
+enunciado:
+  es: ¿Qué es una burbuja?
+  en: What is a bubble?
+opciones:
+- texto:
+    es: Un registro de segmentación de más
+    en: An extra pipeline register
+  porque:
+    es: No se añade ninguna pieza.
+    en: No piece is added.
+- texto:
+    es: Una instrucción que se ejecuta dos veces
+    en: An instruction that runs twice
+  porque:
+    es: Cada una se ejecuta una vez.
+    en: Each one runs once.
+- texto:
+    es: Un error que para el programa
+    en: An error that stops the program
+  porque:
+    es: El programa sigue.
+    en: The program goes on.
+- texto:
+    es: Un hueco que avanza por las etapas sin hacer nada
+    en: A gap that moves through the stages doing nothing
+  correcta: true
+  porque:
+    es: Deja sitio mientras llega el dato.
+    en: It makes room while the data arrives.
+pistas:
+- es: ¿Qué hace la etapa EX mientras otra espera en ID?
+  en: What does the EX stage do while another one waits in ID?
+explicacion:
+  es: Ver [[esperar]].
+  en: See [[esperar]].

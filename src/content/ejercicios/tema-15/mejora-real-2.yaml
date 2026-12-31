@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- equilibrar-las-etapas
+- aceleracion-de-la-segmentacion
+enunciado:
+  es: Las etapas tardan 150, 90, 130, 260 y 70 ps, y cada registro, 15. Se parte en dos mitades cada etapa
+    de 260. Con 400 instrucciones sin esperas, completa.
+  en: The stages take 150, 90, 130, 260 and 70 ps, and each register, 15. Each 260 stage is split into
+    two halves. With 400 instructions and no waits, complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Antes
+  en: Before
+- es: Después
+  en: After
+filas:
+- - es: Etapas
+    en: Stages
+  - '5'
+  - ?6
+- - es: Ciclo, ps
+    en: Cycle, ps
+  - ?275
+  - ?165
+- - es: Tiempo total, ps
+    en: Total time, ps
+  - ?111100
+  - ?66825
+- - es: Aceleración
+    en: Speedup
+  - '1'
+  - es: ?1,66
+    en: ?1.66
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: (k + n − 1) · ciclo.
+  en: (k + n − 1) · cycle.
+explicacion:
+  es: 404 · 275 entre 405 · 165. Ver [[equilibrar-las-etapas]].
+  en: 404 · 275 divided by 405 · 165. See [[equilibrar-las-etapas]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- mas-etapas
+enunciado:
+  es: Un procesador pasa de 20 a 40 etapas y su frecuencia solo sube un 50 %. ¿Por qué no se dobla?
+  en: A processor goes from 20 to 40 stages and its frequency only goes up by 50%. Why does it not double?
+opciones:
+- texto:
+    es: La memoria tiene la mitad de capacidad
+    en: Memory has half the capacity
+  porque:
+    es: No ha cambiado.
+    en: It has not changed.
+- texto:
+    es: El reloj no puede pasar de cierta frecuencia fija
+    en: The clock cannot go over a certain fixed frequency
+  porque:
+    es: El límite aquí es el trabajo de cada etapa.
+    en: The limit here is the work in each stage.
+- texto:
+    es: Las instrucciones pasan a ser el doble
+    en: There are twice as many instructions
+  porque:
+    es: El programa es el mismo.
+    en: The program is the same.
+- texto:
+    es: El retardo de los registros no se parte en dos
+    en: The register delay is not split in two
+  correcta: true
+  porque:
+    es: Se suma entero en cada etapa.
+    en: It is added in full in each stage.
+pistas:
+- es: ¿Qué parte del ciclo no es trabajo útil?
+  en: Which part of the cycle is not useful work?
+explicacion:
+  es: Ver [[mas-etapas]].
+  en: See [[mas-etapas]].

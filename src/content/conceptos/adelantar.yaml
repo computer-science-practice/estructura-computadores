@@ -1,0 +1,6 @@
+nombre: { es: "Adelantamiento", en: "Forwarding" }
+tipo: metodo
+definicion:
+  es: "Llevar un resultado desde EX/MEM o MEM/WB a la entrada de la ALU, sin esperar a que se escriba en el registro."
+  en: "Taking a result from EX/MEM or MEM/WB to the ALU input, without waiting for it to be written to the register."
+relacionados: [registros-de-segmentacion, usar-lo-recien-cargado]

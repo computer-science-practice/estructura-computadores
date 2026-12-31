@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ciclos-segmentado
+- ciclo-segmentado
+enunciado:
+  es: Un procesador de 14 etapas a 4 GHz ejecuta 1000 instrucciones sin esperas. ¿Cuántos nanosegundos
+    tarda?
+  en: A 14-stage processor at 4 GHz runs 1000 instructions with no waits. How many nanoseconds does it
+    take?
+casillas:
+- respuesta: 253.25
+pistas:
+- es: Ciclos entre gigahercios da nanosegundos.
+  en: Cycles divided by gigahertz gives nanoseconds.
+explicacion:
+  es: 1013 / 4 = 253,25 ns. Ver [[ciclos-segmentado]].
+  en: 1013 / 4 = 253.25 ns. See [[ciclos-segmentado]].

@@ -1,0 +1,6 @@
+nombre: { es: "Riesgos de la segmentación", en: "Pipeline hazards" }
+tipo: definicion
+definicion:
+  es: "Situaciones en las que la instrucción siguiente no puede ejecutarse en su ciclo: estructurales, de datos y de control."
+  en: "Situations in which the next instruction cannot run in its cycle: structural, data and control."
+relacionados: [riesgo-estructural, dependencias, riesgo-de-control]

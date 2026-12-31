@@ -1,0 +1,6 @@
+nombre: { es: "CPI con esperas", en: "CPI with waits" }
+tipo: regla
+definicion:
+  es: "1 más, por cada clase de espera, su frecuencia por los ciclos que cuesta."
+  en: "1 plus, for each kind of wait, its frequency times the cycles it costs."
+relacionados: [cpi-medio, usar-lo-recien-cargado, riesgo-de-control]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- riesgo-estructural
+enunciado:
+  es: ¿Qué riesgo estructural habría con una sola memoria para instrucciones y datos?
+  en: What structural hazard would there be with a single memory for instructions and data?
+opciones:
+- texto:
+    es: No habría ninguno
+    en: There would be none
+  porque:
+    es: Lo hay en cada `lw` y `sw`.
+    en: There is one in each `lw` and `sw`.
+- texto:
+    es: IF y MEM la pedirían a la vez
+    en: IF and MEM would ask for it at once
+  correcta: true
+  porque:
+    es: Una lee una instrucción y la otra, un dato.
+    en: One reads an instruction and the other, data.
+- texto:
+    es: EX e ID la pedirían a la vez
+    en: EX and ID would ask for it at once
+  porque:
+    es: Ninguna usa la memoria.
+    en: Neither uses memory.
+- texto:
+    es: ID y WB la pedirían a la vez
+    en: ID and WB would ask for it at once
+  porque:
+    es: Usan los registros.
+    en: They use the registers.
+pistas:
+- es: ¿Qué etapas usan memoria?
+  en: Which stages use memory?
+explicacion:
+  es: Ver [[riesgo-estructural]].
+  en: See [[riesgo-estructural]].

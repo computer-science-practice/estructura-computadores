@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- usar-lo-recien-cargado
+- esperar
+enunciado:
+  es: ¿Cuántos ciclos se pierden en estas instrucciones?
+  en: How many cycles are lost in these instructions?
+figura:
+  codigo:
+    es: 'lw x5, 0(x6)
+
+      add x8, x5, x9'
+    en: 'lw x5, 0(x6)
+
+      add x8, x5, x9'
+columnas:
+- es: Procesador
+  en: Processor
+- es: Ciclos perdidos
+  en: Lost cycles
+filas:
+- - es: Sin adelantamiento
+    en: No forwarding
+  - ?2
+- - es: Con adelantamiento
+    en: With forwarding
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '¿A qué distancia están, y quién escribe `x5`: una cuenta o un `lw`?'
+  en: 'How far apart are they, and who writes `x5`: a calculation or an `lw`?'
+explicacion:
+  es: El adelantamiento deja la espera en 1. Ver [[usar-lo-recien-cargado]].
+  en: Forwarding leaves the wait at 1. See [[usar-lo-recien-cargado]].

@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- lo-que-viaja
+enunciado:
+  es: ¿Hasta qué etapa tiene que viajar cada cosa de un `lw x5, 8(x6)`? Escribe las siglas de la última
+    que la usa.
+  en: How far does each thing in `lw x5, 8(x6)` have to travel? Write the initials of the last stage using
+    it.
+columnas:
+- es: Qué
+  en: What
+- es: Última etapa
+  en: Last stage
+filas:
+- - es: La constante 8
+    en: The constant 8
+  - ?EX
+- - es: El número de `rd`
+    en: The number of `rd`
+  - ?WB
+- - es: La señal MemRead
+    en: The MemRead signal
+  - ?MEM
+- - es: La señal MemToReg
+    en: The MemToReg signal
+  - ?WB
+- - es: El valor de `x6`
+    en: The value of `x6`
+  - ?EX
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: ¿Qué pieza usa cada cosa?
+  en: Which piece uses each thing?
+explicacion:
+  es: '`MemToReg` elige qué se escribe en el registro, en WB. Ver [[lo-que-viaja]].'
+  en: '`MemToReg` chooses what is written to the register, in WB. See [[lo-que-viaja]].'

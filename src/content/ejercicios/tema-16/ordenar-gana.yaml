@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- saltos-imprevisibles
+- prediccion-con-dos-bits
+enunciado:
+  es: Se cuentan los elementos mayores que 5 de un vector con un `if`. Con el vector ordenado tarda la
+    cuarta parte. ¿Por qué?
+  en: The elements greater than 5 in an array are counted with an `if`. With the array sorted it takes
+    a quarter of the time. Why?
+opciones:
+- texto:
+    es: El procesador deja de mirar la condición
+    en: The processor stops looking at the condition
+  porque:
+    es: La comprueba siempre.
+    en: It always checks it.
+- texto:
+    es: Se ejecutan la cuarta parte de las instrucciones
+    en: A quarter of the instructions run
+  porque:
+    es: Son casi las mismas.
+    en: They are almost the same.
+- texto:
+    es: El salto hace lo mismo muchas veces seguidas
+    en: The jump does the same many times in a row
+  correcta: true
+  porque:
+    es: Solo se falla en el cambio de unos a otros.
+    en: It is only wrong where one kind changes to the other.
+- texto:
+    es: Los números ordenados ocupan menos memoria
+    en: Sorted numbers take less memory
+  porque:
+    es: Ocupan lo mismo.
+    en: They take the same.
+pistas:
+- es: ¿Qué ve el predictor en cada caso?
+  en: What does the predictor see in each case?
+explicacion:
+  es: Ver [[saltos-imprevisibles]].
+  en: See [[saltos-imprevisibles]].

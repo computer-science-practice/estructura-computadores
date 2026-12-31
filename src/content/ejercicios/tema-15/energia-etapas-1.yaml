@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- mas-etapas
+enunciado:
+  es: Un procesador pasa de 3 a 4 GHz añadiendo etapas. Para ello sube el voltaje de 1,0 a 1,1 V. ¿Por
+    cuánto se multiplica la potencia dinámica, si lo demás no cambia?
+  en: A processor goes from 3 to 4 GHz by adding stages. To do so the voltage goes up from 1.0 to 1.1
+    V. By how much is the dynamic power multiplied, if the rest does not change?
+casillas:
+- respuesta: 1.61333333
+pistas:
+- es: Potencia ∝ V² · f.
+  en: Power ∝ V² · f.
+explicacion:
+  es: '1,21 · 4/3 ≈ 1,61: un 61 % más de consumo por un 33 % más de frecuencia. Ver [[mas-etapas]].'
+  en: '1.21 · 4/3 ≈ 1.61: 61% more power for 33% more frequency. See [[mas-etapas]].'

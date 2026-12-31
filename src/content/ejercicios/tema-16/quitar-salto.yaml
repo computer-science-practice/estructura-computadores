@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- saltos-imprevisibles
+enunciado:
+  es: Un `if` dentro de un bucle depende de datos al azar. ¿Qué cambio evita los fallos de predicción?
+  en: An `if` inside a loop depends on random data. Which change avoids mispredictions?
+opciones:
+- texto:
+    es: Usar `cmov`, que no salta
+    en: Use `cmov`, which does not jump
+  correcta: true
+  porque:
+    es: Sin salto no hay predicción que fallar.
+    en: With no jump there is no prediction to get wrong.
+- texto:
+    es: Poner el `if` al principio del bucle
+    en: Put the `if` at the start of the loop
+  porque:
+    es: Se sigue fallando igual.
+    en: It is still wrong just as often.
+- texto:
+    es: Usar registros de 64 bits
+    en: Use 64-bit registers
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Cambiar `<` por `>=` en la condición
+    en: Change `<` to `>=` in the condition
+  porque:
+    es: Sigue siendo al azar.
+    en: It is still random.
+pistas:
+- es: ¿Qué instrucción elige sin saltar?
+  en: Which instruction chooses without jumping?
+explicacion:
+  es: Ver [[saltos-imprevisibles]].
+  en: See [[saltos-imprevisibles]].

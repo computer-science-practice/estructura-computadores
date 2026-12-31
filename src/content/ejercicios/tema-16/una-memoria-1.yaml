@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: media
+conceptos:
+- riesgo-estructural
+- cpi-con-esperas
+enunciado:
+  es: En un procesador con una sola memoria, cada `lw` y cada `sw` retrasan un ciclo la lectura de una
+    instrucción. Con un 25 % de `lw` y un 11 % de `sw`, sin otras esperas, ¿cuál es el CPI?
+  en: In a processor with a single memory, each `lw` and each `sw` delays the reading of one instruction
+    by a cycle. With 25% `lw` and 11% `sw`, and no other waits, what is the CPI?
+base: 10
+solucion: '1.36'
+pistas:
+- es: 1 más un ciclo por cada acceso a datos.
+  en: 1 plus one cycle for each data access.
+explicacion:
+  es: 1 + 0,25 + 0,11 = 1,36. Ver [[riesgo-estructural]].
+  en: 1 + 0.25 + 0.11 = 1.36. See [[riesgo-estructural]].

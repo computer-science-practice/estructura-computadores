@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ni-un-ciclo-menos
+enunciado:
+  es: Se mide lo que tarda un solo `add` y sale peor en el procesador segmentado. ¿Es un error del diseño?
+  en: The time taken by a single `add` is measured and it is worse in the pipelined processor. Is it a
+    design mistake?
+opciones:
+- texto:
+    es: 'Sí: el `add` debería saltarse la etapa de memoria'
+    en: 'Yes: the `add` should skip the memory stage'
+  porque:
+    es: Chocaría con otras instrucciones.
+    en: It would collide with other instructions.
+- texto:
+    es: 'No: se debe a que `add` lee dos registros'
+    en: 'No: it is because `add` reads two registers'
+  porque:
+    es: No tiene que ver.
+    en: That has nothing to do with it.
+- texto:
+    es: 'Sí: con cinco etapas debería tardar cinco veces menos'
+    en: 'Yes: with five stages it should take five times less'
+  porque:
+    es: Pasa por las cinco.
+    en: It goes through all five.
+- texto:
+    es: 'No: la segmentación mejora la productividad, no la latencia'
+    en: 'No: pipelining improves throughput, not latency'
+  correcta: true
+  porque:
+    es: Las etapas y sus registros alargan cada instrucción.
+    en: The stages and their registers lengthen each instruction.
+pistas:
+- es: ¿Qué se gana con la cadena llena?
+  en: What is gained with the line full?
+explicacion:
+  es: Lo que importa es cuándo acaba el programa entero. Ver [[ni-un-ciclo-menos]].
+  en: What matters is when the whole program finishes. See [[ni-un-ciclo-menos]].

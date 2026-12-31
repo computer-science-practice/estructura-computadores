@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: ¿Cuál es el CPI ideal de un procesador segmentado como el de este tema, con muchas instrucciones?
+  en: What is the ideal CPI of a pipelined processor like the one in this topic, with many instructions?
+opciones:
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Cada instrucción cuesta algo.
+    en: Each instruction costs something.
+- texto:
+    es: '1'
+    en: '1'
+  correcta: true
+  porque:
+    es: Acaba una en cada ciclo.
+    en: One finishes in each cycle.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Eso son las etapas.
+    en: Those are the stages.
+- texto:
+    es: 0,2
+    en: '0.2'
+  porque:
+    es: Haría falta acabar cinco por ciclo.
+    en: Five would have to finish per cycle.
+pistas:
+- es: Con la cadena llena, ¿cuántas acaban por ciclo?
+  en: With the line full, how many finish per cycle?
+explicacion:
+  es: Ver [[ciclos-segmentado]].
+  en: See [[ciclos-segmentado]].

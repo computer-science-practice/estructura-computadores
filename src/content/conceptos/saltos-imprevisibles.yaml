@@ -1,0 +1,6 @@
+nombre: { es: "Saltos imprevisibles", en: "Unpredictable jumps" }
+tipo: regla
+definicion:
+  es: "Un salto que depende de datos al azar se falla la mitad de las veces. Conviene ordenar los datos o quitar el salto."
+  en: "A jump that depends on random data is mispredicted half the time. It pays to sort the data or remove the jump."
+relacionados: [copiar-con-condicion, guardar-una-condicion, prediccion-con-dos-bits]

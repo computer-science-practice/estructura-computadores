@@ -1,0 +1,34 @@
+tipo: numero
+dificultad: media
+conceptos:
+- esperar
+- dependencias
+enunciado:
+  es: 'Un procesador muy sencillo no detecta los riesgos: el compilador mete instrucciones que no hacen
+    nada (`nop`). ¿Cuántas hacen falta en total en este código, sin adelantamiento?'
+  en: 'A very simple processor does not detect hazards: the compiler inserts instructions that do nothing
+    (`nop`). How many are needed in total in this code, without forwarding?'
+figura:
+  codigo:
+    es: 'add x5, x6, x7
+
+      sub x8, x5, x6
+
+      or  x9, x8, x5
+
+      and x10, x6, x7'
+    en: 'add x5, x6, x7
+
+      sub x8, x5, x6
+
+      or  x9, x8, x5
+
+      and x10, x6, x7'
+base: 10
+solucion: '4'
+pistas:
+- es: Tantas como ciclos habría que esperar.
+  en: As many as the cycles it would have to wait.
+explicacion:
+  es: Dos entre `add` y `sub`, y dos entre `sub` y `or`. Ver [[esperar]].
+  en: Two between `add` and `sub`, and two between `sub` and `or`. See [[esperar]].

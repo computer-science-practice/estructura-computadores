@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- mas-etapas
+enunciado:
+  es: El diseño A tiene 5 etapas y ciclo de 300 ps; el B, 12 etapas y ciclo de 150 ps. Sin esperas, ¿cuánto
+    tarda cada uno, en nanosegundos?
+  en: Design A has 5 stages and a 300 ps cycle; B, 12 stages and a 150 ps cycle. With no waits, how long
+    does each one take, in nanoseconds?
+columnas:
+- es: Instrucciones
+  en: Instructions
+- A
+- B
+filas:
+- - '1'
+  - es: ?1,5
+    en: ?1.5
+  - es: ?1,8
+    en: ?1.8
+- - '3'
+  - es: ?2,1
+    en: ?2.1
+  - es: ?2,1
+    en: ?2.1
+- - '996'
+  - ?300
+  - es: ?151,05
+    en: ?151.05
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: (k + n − 1) · ciclo.
+  en: (k + n − 1) · cycle.
+explicacion:
+  es: Con 3 instrucciones empatan. Con muchas, B tarda la mitad. Ver [[mas-etapas]].
+  en: With 3 instructions they draw. With many, B takes half the time. See [[mas-etapas]].

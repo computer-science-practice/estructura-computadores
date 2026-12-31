@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- riesgo-estructural
+enunciado:
+  es: ¿Cómo se evita que ID y WB choquen al usar los registros?
+  en: How are ID and WB prevented from colliding when using the registers?
+opciones:
+- texto:
+    es: Se escribe en media parte del ciclo y se lee en la otra
+    en: Half the cycle is for writing and the other for reading
+  correcta: true
+  porque:
+    es: Primero se escribe.
+    en: Writing goes first.
+- texto:
+    es: Con dos bancos de registros con valores distintos
+    en: With two register files holding different values
+  porque:
+    es: Tendrían que ser iguales.
+    en: They would have to be the same.
+- texto:
+    es: Parando la instrucción que está en ID en cada ciclo
+    en: By stopping the instruction in ID in every cycle
+  porque:
+    es: Sería muy lento.
+    en: It would be very slow.
+- texto:
+    es: Prohibiendo escribir si hay otra leyendo
+    en: By forbidding writing if another one is reading
+  porque:
+    es: Casi siempre hay otra leyendo.
+    en: There is almost always another one reading.
+pistas:
+- es: El ciclo se reparte.
+  en: The cycle is shared out.
+explicacion:
+  es: Así, a distancia 3 no hay riesgo. Ver [[riesgo-estructural]].
+  en: That way, there is no hazard at distance 3. See [[riesgo-estructural]].

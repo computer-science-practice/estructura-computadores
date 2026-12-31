@@ -1,0 +1,6 @@
+nombre: { es: "Registros de segmentación", en: "Pipeline registers" }
+tipo: definicion
+definicion:
+  es: "Guardan al final de cada ciclo lo que la etapa siguiente necesita: IF/ID, ID/EX, EX/MEM y MEM/WB."
+  en: "They keep at the end of each cycle what the next stage needs: IF/ID, ID/EX, EX/MEM and MEM/WB."
+relacionados: [lo-que-viaja, registros-intermedios]

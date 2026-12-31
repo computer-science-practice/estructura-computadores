@@ -1,0 +1,6 @@
+nombre: { es: "Esperar: burbujas", en: "Waiting: bubbles" }
+tipo: metodo
+definicion:
+  es: "La instrucción se para antes de ID hasta que el dato está escrito: 2 ciclos a distancia 1 y 1 a distancia 2."
+  en: "The instruction stops before ID until the data is written: 2 cycles at distance 1 and 1 at distance 2."
+relacionados: [dependencias, adelantar]

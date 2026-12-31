@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- todas-las-etapas
+- diagrama-de-etapas
+enunciado:
+  es: Un programa acaba en `sw`. ¿Cuándo está de verdad todo hecho, si es la instrucción n y no hay esperas?
+  en: A program ends in `sw`. When is everything really done, if it is instruction n and there are no
+    waits?
+opciones:
+- texto:
+    es: En el ciclo n, en cuanto se lee
+    en: In cycle n, as soon as it is read
+  porque:
+    es: Acaba de entrar.
+    en: It has just come in.
+- texto:
+    es: En el ciclo n + 3, cuando pasa por MEM
+    en: In cycle n + 3, when it goes through MEM
+  correcta: true
+  porque:
+    es: WB no hace nada en un `sw`.
+    en: WB does nothing in an `sw`.
+- texto:
+    es: En el ciclo n + 2, cuando pasa por EX
+    en: In cycle n + 2, when it goes through EX
+  porque:
+    es: Ahí solo tiene la dirección.
+    en: There it only has the address.
+- texto:
+    es: En el ciclo n + 4, porque escribe en WB
+    en: In cycle n + 4, because it writes in WB
+  porque:
+    es: '`sw` no escribe en registros.'
+    en: '`sw` writes to no register.'
+pistas:
+- es: ¿En qué etapa escribe un `sw`?
+  en: In which stage does an `sw` write?
+explicacion:
+  es: Ver [[todas-las-etapas]].
+  en: See [[todas-las-etapas]].

@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- ni-un-ciclo-menos
+enunciado:
+  es: Un programa de 2 instrucciones, etapas de 100, 100, 100, 100 y 100 ps y registros de 25. ¿Cuánto
+    tarda, en picosegundos?
+  en: A program of 2 instructions, stages of 100, 100, 100, 100 and 100 ps and registers of 25. How long
+    does it take, in picoseconds?
+columnas:
+- es: Procesador
+  en: Processor
+- ps
+filas:
+- - es: Sin segmentar
+    en: Not pipelined
+  - ?1000
+- - es: Segmentado
+    en: Pipelined
+  - ?750
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: k + (n − 1) ciclos.
+  en: k + (n − 1) cycles.
+explicacion:
+  es: '1,33 veces más rápido: con tan pocas instrucciones se queda lejos de 5. Ver [[aceleracion-de-la-segmentacion]].'
+  en: '1.33 times faster: with so few instructions it stays far from 5. See [[aceleracion-de-la-segmentacion]].'

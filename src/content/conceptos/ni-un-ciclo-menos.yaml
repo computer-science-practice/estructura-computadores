@@ -1,0 +1,9 @@
+nombre: { es: "Latencia y productividad al segmentar", en: "Latency and throughput when pipelining" }
+tipo: regla
+definicion:
+  es: "Cada instrucción tarda lo mismo o algo más. Lo que sube es cuántas se acaban por unidad de tiempo."
+  en: "Each instruction takes the same time or a little more. What goes up is how many finish per unit of time."
+relacionados: [latencia-y-productividad, aceleracion-de-la-segmentacion]
+errores:
+  - es: "Decir que la segmentación acorta el tiempo de una instrucción."
+    en: "Saying that pipelining shortens the time of one instruction."

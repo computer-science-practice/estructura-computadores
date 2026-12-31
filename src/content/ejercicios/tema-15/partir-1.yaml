@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- equilibrar-las-etapas
+- ciclo-segmentado
+enunciado:
+  es: Las etapas tardan 200, 100, 150, 180 y 100 ps, y cada registro, 20. La más lenta se parte en dos
+    iguales. Completa.
+  en: The stages take 200, 100, 150, 180 and 100 ps, and each register, 20. The slowest one is split into
+    two equal ones. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Antes
+  en: Before
+- es: Después
+  en: After
+filas:
+- - es: Etapas
+    en: Stages
+  - '5'
+  - ?6
+- - es: Ciclo, ps
+    en: Cycle, ps
+  - ?220
+  - ?200
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Después manda la segunda más lenta.
+  en: Afterwards the second slowest rules.
+explicacion:
+  es: Quedan 100, 100, 100, 150, 180, 100 ps. Ver [[equilibrar-las-etapas]].
+  en: What is left is 100, 100, 100, 150, 180, 100 ps. See [[equilibrar-las-etapas]].

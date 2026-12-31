@@ -1,0 +1,6 @@
+nombre: { es: "Segmentación", en: "Pipelining" }
+tipo: definicion
+definicion:
+  es: "Partir el trabajo en etapas y empezar una instrucción en cada ciclo, sin esperar a que acabe la anterior."
+  en: "Splitting the work into stages and starting one instruction in each cycle, without waiting for the previous one to finish."
+relacionados: [las-cinco-etapas, ni-un-ciclo-menos]

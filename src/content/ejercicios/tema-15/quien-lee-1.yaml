@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- las-cinco-etapas
+- registros-de-segmentacion
+enunciado:
+  es: ¿Cuál de estos **no** es un registro de segmentación del procesador de cinco etapas?
+  en: Which of these is **not** a pipeline register in the five-stage processor?
+opciones:
+- texto:
+    es: IF/ID
+    en: IF/ID
+  porque:
+    es: Guarda la instrucción leída.
+    en: It holds the instruction read.
+- texto:
+    es: EX/MEM
+    en: EX/MEM
+  porque:
+    es: Guarda el resultado de la ALU.
+    en: It holds the ALU result.
+- texto:
+    es: WB/IF
+    en: WB/IF
+  correcta: true
+  porque:
+    es: Tras WB la instrucción ha acabado.
+    en: After WB the instruction has finished.
+- texto:
+    es: MEM/WB
+    en: MEM/WB
+  porque:
+    es: Guarda lo que se va a escribir.
+    en: It holds what is going to be written.
+pistas:
+- es: Van entre dos etapas seguidas.
+  en: They go between two consecutive stages.
+explicacion:
+  es: Con cinco etapas hay cuatro. Ver [[registros-de-segmentacion]].
+  en: With five stages there are four. See [[registros-de-segmentacion]].

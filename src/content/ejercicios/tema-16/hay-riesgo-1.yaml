@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dependencias
+enunciado:
+  es: '`lw x5, 0(x6)` y, justo detrás, `add x7, x8, x9`. ¿Hay riesgo de datos sin adelantamiento?'
+  en: '`lw x5, 0(x6)` and, right after, `add x7, x8, x9`. Is there a data hazard without forwarding?'
+opciones:
+- texto:
+    es: 'Sí: van seguidas'
+    en: 'Yes: they are consecutive'
+  porque:
+    es: Eso solo no basta.
+    en: That alone is not enough.
+- texto:
+    es: 'No: la segunda no lee `x5`'
+    en: 'No: the second one does not read `x5`'
+  correcta: true
+  porque:
+    es: Solo cuenta lo que se lee.
+    en: Only what is read counts.
+- texto:
+    es: 'Sí: las dos usan la ALU'
+    en: 'Yes: both use the ALU'
+  porque:
+    es: En ciclos distintos.
+    en: In different cycles.
+- texto:
+    es: 'Sí: las dos escriben en registros'
+    en: 'Yes: both write to registers'
+  porque:
+    es: Cada una en su WB, en orden.
+    en: Each in its own WB, in order.
+pistas:
+- es: ¿Qué registros lee la segunda?
+  en: Which registers does the second one read?
+explicacion:
+  es: Una dependencia es leer lo que escribió otra. Ver [[dependencias]].
+  en: A dependency is reading what another one wrote. See [[dependencias]].

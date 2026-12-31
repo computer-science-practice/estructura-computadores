@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- esperar
+enunciado:
+  es: Un programa de 12 instrucciones pierde 5 ciclos en esperas, en cinco etapas. ¿Cuántos ciclos tarda?
+  en: A 12-instruction program loses 5 cycles waiting, with five stages. How many cycles does it take?
+base: 10
+solucion: '21'
+pistas:
+- es: 5 + (n − 1) + esperas.
+  en: 5 + (n − 1) + waits.
+explicacion:
+  es: 5 + 11 + 5 = 21. Ver [[esperar]].
+  en: 5 + 11 + 5 = 21. See [[esperar]].

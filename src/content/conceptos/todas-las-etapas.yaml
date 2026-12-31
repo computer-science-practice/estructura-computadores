@@ -1,0 +1,6 @@
+nombre: { es: "Todas las instrucciones, todas las etapas", en: "All instructions, all stages" }
+tipo: regla
+definicion:
+  es: "Cada instrucción pasa por las cinco etapas aunque no las use, para que dos no lleguen a la vez a la misma pieza."
+  en: "Each instruction goes through the five stages even if it does not use them, so that two do not reach the same piece at once."
+relacionados: [las-cinco-etapas]

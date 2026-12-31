@@ -54,8 +54,8 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 12. [El camino de datos](temario/tema-12/) · [resumen](resumen/tema-12/) · [ejercicios](ejercicios/tema-12/) · [examen](ejercicios/tema-12/examen/)
 13. [La unidad de control, cableada y microprogramada](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 14. [Multiplicar, dividir y calcular con decimales](temario/tema-14/) · [resumen](resumen/tema-14/) · [ejercicios](ejercicios/tema-14/) · [examen](ejercicios/tema-14/examen/)
-15. Segmentación
-16. Los riesgos de la segmentación
+15. [Segmentación](temario/tema-15/) · [resumen](resumen/tema-15/) · [ejercicios](ejercicios/tema-15/) · [examen](ejercicios/tema-15/examen/)
+16. [Los riesgos de la segmentación](temario/tema-16/) · [resumen](resumen/tema-16/) · [ejercicios](ejercicios/tema-16/) · [examen](ejercicios/tema-16/examen/)
 
 ### La memoria
 

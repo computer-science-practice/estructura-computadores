@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- esperar
+- adelantar
+enunciado:
+  es: ¿Cuántos ciclos se pierden en estas instrucciones?
+  en: How many cycles are lost in these instructions?
+figura:
+  codigo:
+    es: 'add x5, x6, x7
+
+      or x10, x11, x12
+
+      sub x8, x5, x9'
+    en: 'add x5, x6, x7
+
+      or x10, x11, x12
+
+      sub x8, x5, x9'
+columnas:
+- es: Procesador
+  en: Processor
+- es: Ciclos perdidos
+  en: Lost cycles
+filas:
+- - es: Sin adelantamiento
+    en: No forwarding
+  - ?1
+- - es: Con adelantamiento
+    en: With forwarding
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '¿A qué distancia están, y quién escribe `x5`: una cuenta o un `lw`?'
+  en: 'How far apart are they, and who writes `x5`: a calculation or an `lw`?'
+explicacion:
+  es: 'A distancia 2: 1 ciclo sin adelantar. Ver [[esperar]].'
+  en: 'At distance 2: 1 cycle without forwarding. See [[esperar]].'

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- reordenar
+- riesgo-de-control
+enunciado:
+  es: Un bucle suma 1000 elementos con 4 instrucciones por vuelta (`lw`, `add`, `addi` y el salto, que
+    se acierta siempre). El `add` va justo detrás del `lw` del que depende. Si se hacen dos elementos
+    por vuelta, con los dos `lw` juntos, un solo `addi` y un solo salto, son 6 instrucciones y no hay
+    esperas. ¿Cuántos ciclos tarda cada uno, sin contar el llenado?
+  en: A loop adds 1000 elements with 4 instructions per iteration (`lw`, `add`, `addi` and the jump, which
+    is always predicted right). The `add` is right after the `lw` it depends on. If two elements are done
+    per iteration, with both `lw` together, a single `addi` and a single jump, it is 6 instructions and
+    there are no waits. How many cycles does each one take, not counting the filling?
+columnas:
+- es: Bucle
+  en: Loop
+- es: Ciclos
+  en: Cycles
+filas:
+- - es: Un elemento
+    en: One element
+  - ?5000
+- - es: Dos elementos
+    en: Two elements
+  - ?3000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 4 + 1 espera por elemento, y 6 cada dos.
+  en: 4 + 1 wait per element, and 6 every two.
+explicacion:
+  es: Se llama desenrollar el bucle, y `gcc` lo hace con `-funroll-loops`. Ver [[reordenar]].
+  en: It is called loop unrolling, and `gcc` does it with `-funroll-loops`. See [[reordenar]].

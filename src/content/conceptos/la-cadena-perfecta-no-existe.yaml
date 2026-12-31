@@ -1,0 +1,6 @@
+nombre: { es: "Instrucciones que se estorban", en: "Instructions that get in the way" }
+tipo: regla
+definicion:
+  es: "Una instrucción puede necesitar un registro que la anterior aún no ha escrito. Es un riesgo."
+  en: "An instruction may need a register that the previous one has not written yet. That is a hazard."
+relacionados: [segmentacion]

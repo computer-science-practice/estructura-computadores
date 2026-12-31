@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cpi-con-esperas
+- riesgo-de-control
+- esperar
+enunciado:
+  es: 'Sin adelantamiento. Los registros se escriben en la primera mitad del ciclo y se leen en la segunda.
+    Los saltos se deciden en EX y se supone que no se toman: 2 ciclos si se toman. ¿Cuántas instrucciones
+    se ejecutan y cuántos ciclos tardan?'
+  en: 'No forwarding. Registers are written in the first half of the cycle and read in the second. Jumps
+    are decided in EX and assumed not taken: 2 cycles if taken. How many instructions run and how many
+    cycles do they take?'
+figura:
+  codigo:
+    es: "      # x5 = 2\notra: addi x5, x5, -1\n      beq  x5, x0, fin\n      beq  x0, x0, otra\nfin:"
+    en: "      # x5 = 2\notra: addi x5, x5, -1\n      beq  x5, x0, fin\n      beq  x0, x0, otra\nfin:"
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Instrucciones
+    en: Instructions
+  - ?5
+- - es: Ciclos
+    en: Cycles
+  - ?15
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Son 2 vueltas. Cuenta lo que se pierde en cada una.
+  en: There are 2 iterations. Count what is lost in each one.
+explicacion:
+  es: 'El `beq` espera 2 ciclos a `x5` en cada vuelta, y cada salto tomado cuesta 2: 5 + 4 + 6 = 15. Ver
+    [[cpi-con-esperas]].'
+  en: 'The `beq` waits 2 cycles for `x5` in each iteration, and each taken jump costs 2: 5 + 4 + 6 = 15.
+    See [[cpi-con-esperas]].'

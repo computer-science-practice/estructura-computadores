@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- aceleracion-de-la-segmentacion
+enunciado:
+  es: ¿Con qué programa se nota **menos** la segmentación?
+  en: With which program is pipelining **least** noticeable?
+opciones:
+- texto:
+    es: Uno de 6000 instrucciones
+    en: One with 6000 instructions
+  porque:
+    es: El llenado ya casi no cuenta.
+    en: Filling hardly counts any more.
+- texto:
+    es: Da igual cuántas instrucciones tenga
+    en: The number of instructions does not matter
+  porque:
+    es: El llenado se reparte entre todas.
+    en: Filling is shared among all of them.
+- texto:
+    es: Uno de 6 millones de instrucciones
+    en: One with 6 million instructions
+  porque:
+    es: Aquí se gana casi el máximo.
+    en: Here the gain is almost the maximum.
+- texto:
+    es: Uno de 6 instrucciones
+    en: One with 6 instructions
+  correcta: true
+  porque:
+    es: Llenar y vaciar la cadena es casi todo.
+    en: Filling and emptying the line is almost everything.
+pistas:
+- es: k + (n − 1).
+  en: k + (n − 1).
+explicacion:
+  es: Ver [[aceleracion-de-la-segmentacion]].
+  en: See [[aceleracion-de-la-segmentacion]].

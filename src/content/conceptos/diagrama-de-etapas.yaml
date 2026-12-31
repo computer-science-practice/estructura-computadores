@@ -1,0 +1,6 @@
+nombre: { es: "Diagrama de etapas", en: "Pipeline diagram" }
+tipo: metodo
+definicion:
+  es: "Una fila por instrucción y una columna por ciclo. La columna dice qué hace cada pieza en ese ciclo."
+  en: "One row per instruction and one column per cycle. The column says what each piece does in that cycle."
+relacionados: [ciclos-segmentado]

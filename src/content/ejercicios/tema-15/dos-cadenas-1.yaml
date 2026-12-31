@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- segmentacion
+- ciclos-segmentado
+enunciado:
+  es: Un procesador tiene dos cadenas iguales de 5 etapas y empieza dos instrucciones por ciclo. Sin esperas,
+    ¿cuántos ciclos tardan 100 instrucciones, y cuál es el CPI?
+  en: A processor has two equal 5-stage lines and starts two instructions per cycle. With no waits, how
+    many cycles do 100 instructions take, and what is the CPI?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclos
+    en: Cycles
+  - ?54
+- - CPI
+  - es: ?0,54
+    en: ?0.54
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Es como si entraran 50 parejas.
+  en: It is as if 50 pairs entered.
+explicacion:
+  es: '5 + 49 = 54. El CPI baja de 1: es lo que hacen los procesadores actuales. Ver [[ciclos-segmentado]].'
+  en: '5 + 49 = 54. The CPI goes below 1: it is what current processors do. See [[ciclos-segmentado]].'

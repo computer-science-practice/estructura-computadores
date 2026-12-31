@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi-con-esperas
+enunciado:
+  es: Un 20 % de las instrucciones son saltos, se falla el 10 % y cada fallo cuesta 15 ciclos. Sin más
+    esperas, ¿cuál es el CPI?
+  en: 20% of the instructions are jumps, 10% are mispredicted and each miss costs 15 cycles. With no other
+    waits, what is the CPI?
+casillas:
+- respuesta: 1.3
+pistas:
+- es: 1 + saltos · fallos · coste.
+  en: 1 + jumps · misses · cost.
+explicacion:
+  es: 1 + 0,2 · 0,1 · 15 = 1,3. Ver [[cpi-con-esperas]].
+  en: 1 + 0.2 · 0.1 · 15 = 1.3. See [[cpi-con-esperas]].

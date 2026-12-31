@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ciclos-segmentado
+- aceleracion-de-la-segmentacion
+enunciado:
+  es: Etapas iguales de 100 ps, 8 en total, sin retardo ni esperas. Completa el tiempo segmentado y la
+    aceleración.
+  en: Equal 100 ps stages, 8 in total, with no delay or waits. Complete the pipelined time and the speedup.
+columnas:
+- es: Instrucciones
+  en: Instructions
+- es: Tiempo, ns
+  en: Time, ns
+- es: Aceleración
+  en: Speedup
+filas:
+- - '1'
+  - es: ?0,8
+    en: ?0.8
+  - ?1
+- - '8'
+  - es: ?1,5
+    en: ?1.5
+  - es: ?4,27
+    en: ?4.27
+- - '93'
+  - ?10
+  - es: ?7,44
+    en: ?7.44
+casillas:
+- texto
+- num
+- num
+titulos: true
+pistas:
+- es: Sin segmentar, 800 ps por instrucción.
+  en: Not pipelined, 800 ps per instruction.
+explicacion:
+  es: Con una sola instrucción no se gana nada. Ver [[ciclos-segmentado]].
+  en: With a single instruction nothing is gained. See [[ciclos-segmentado]].

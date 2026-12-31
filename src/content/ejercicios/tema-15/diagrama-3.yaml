@@ -1,0 +1,72 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: Completa el diagrama de etapas. Ninguna instrucción estorba a otra.
+  en: Complete the pipeline diagram. No instruction gets in the way of another.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - '`addi x5, x0, 3`'
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+  - ''
+- - '`lw x6, 0(x20)`'
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+- - '`lw x7, 4(x20)`'
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+- - '`or x8, x9, x10`'
+  - ''
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Cada una empieza un ciclo después que la anterior.
+  en: Each one starts one cycle after the previous one.
+explicacion:
+  es: '4 instrucciones: 5 + 3 = 8 ciclos. Ver [[diagrama-de-etapas]].'
+  en: '4 instructions: 5 + 3 = 8 cycles. See [[diagrama-de-etapas]].'

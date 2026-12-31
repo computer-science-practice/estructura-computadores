@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclos-segmentado
+enunciado:
+  es: Las etapas tardan 200, 100, 150, 200 y 100 ps; cada registro de segmentación, 10. Compara con un
+    ciclo por instrucción para 100 instrucciones, sin esperas.
+  en: The stages take 200, 100, 150, 200 and 100 ps; each pipeline register, 10. Compare with one cycle
+    per instruction for 100 instructions, with no waits.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Sin segmentar, ps
+    en: Not pipelined, ps
+  - ?75000
+- - es: Ciclo segmentado, ps
+    en: Pipelined cycle, ps
+  - ?210
+- - es: Segmentado, ps
+    en: Pipelined, ps
+  - ?21840
+- - es: Aceleración
+    en: Speedup
+  - es: ?3,43
+    en: ?3.43
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Sin segmentar, cada instrucción tarda la suma de las etapas.
+  en: Without pipelining, each instruction takes the sum of the stages.
+explicacion:
+  es: 100 · 750 entre 104 · 210. Ver [[aceleracion-de-la-segmentacion]].
+  en: 100 · 750 divided by 104 · 210. See [[aceleracion-de-la-segmentacion]].

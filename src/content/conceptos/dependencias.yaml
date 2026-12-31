@@ -1,0 +1,6 @@
+nombre: { es: "Dependencia de datos", en: "Data dependency" }
+tipo: definicion
+definicion:
+  es: "Una instrucción lee un registro que escribe otra anterior. Sin adelantar, hay riesgo si están a distancia 1 o 2."
+  en: "An instruction reads a register written by an earlier one. Without forwarding, there is a hazard if they are at distance 1 or 2."
+relacionados: [esperar, adelantar]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- adonde-salta
+enunciado:
+  es: ¿Para qué sirve la tabla de destinos?
+  en: What is the branch target buffer for?
+opciones:
+- texto:
+    es: Para saber cuántas vueltas da un bucle
+    en: To know how many times a loop goes round
+  porque:
+    es: Eso no lo guarda.
+    en: It does not hold that.
+- texto:
+    es: Para volver de las subrutinas en la pila
+    en: To return from subroutines on the stack
+  porque:
+    es: La dirección de vuelta va aparte.
+    en: The return address goes elsewhere.
+- texto:
+    es: Para saber adónde salta antes de descodificarlo
+    en: To know where it jumps before decoding it
+  correcta: true
+  porque:
+    es: Así se sigue leyendo sin parar.
+    en: That way reading goes on without stopping.
+- texto:
+    es: Para guardar las instrucciones anuladas
+    en: To keep the cancelled instructions
+  porque:
+    es: Se tiran.
+    en: They are thrown away.
+pistas:
+- es: Predecir que salta no dice por dónde seguir.
+  en: Predicting taken does not say where to go on.
+explicacion:
+  es: Ver [[adonde-salta]].
+  en: See [[adonde-salta]].

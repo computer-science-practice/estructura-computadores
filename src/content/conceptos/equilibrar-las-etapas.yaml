@@ -1,0 +1,6 @@
+nombre: { es: "Equilibrar las etapas", en: "Balancing the stages" }
+tipo: regla
+definicion:
+  es: "Las etapas desiguales y el retardo de los registros alejan del máximo. Solo sirve partir la etapa más lenta."
+  en: "Uneven stages and the register delay keep it away from the maximum. Only splitting the slowest stage helps."
+relacionados: [ciclo-segmentado, mejorar-el-camino-critico]

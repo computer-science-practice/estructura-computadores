@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mas-etapas
+- ciclo-segmentado
+enunciado:
+  es: Una instrucción son 900 ps de trabajo, que se puede partir en etapas iguales. Cada registro de segmentación
+    añade 30 ps. Completa el ciclo y la aceleración máxima (con infinitas instrucciones y sin esperas).
+  en: An instruction is 900 ps of work, which can be split into equal stages. Each pipeline register adds
+    30 ps. Complete the cycle and the maximum speedup (with infinitely many instructions and no waits).
+columnas:
+- es: Etapas
+  en: Stages
+- es: Ciclo, ps
+  en: Cycle, ps
+- es: Aceleración
+  en: Speedup
+filas:
+- - '3'
+  - ?330
+  - es: ?2,73
+    en: ?2.73
+- - '9'
+  - ?130
+  - es: ?6,92
+    en: ?6.92
+- - '30'
+  - ?60
+  - ?15
+casillas:
+- texto
+- valor
+- num
+titulos: true
+pistas:
+- es: Sin segmentar, 900 ps.
+  en: Not pipelined, 900 ps.
+explicacion:
+  es: 'Aunque hubiera infinitas etapas, el ciclo no bajaría de 30 ps: como mucho, 30 veces. Ver [[mas-etapas]].'
+  en: 'Even with infinitely many stages, the cycle would not go below 30 ps: at most, 30 times. See [[mas-etapas]].'

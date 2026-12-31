@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: Un bucle de 6 instrucciones da 1000 vueltas en un procesador de 5 etapas. Supón que no hay esperas
+    ni pérdidas en los saltos. ¿Cuántos ciclos tarda?
+  en: A loop of 6 instructions goes round 1000 times in a 5-stage processor. Assume there are no waits
+    and nothing is lost in jumps. How many cycles does it take?
+base: 10
+solucion: '6004'
+pistas:
+- es: 6 · 1000 instrucciones.
+  en: 6 · 1000 instructions.
+explicacion:
+  es: 6000 + 4 = 6004. Ver [[ciclos-segmentado]].
+  en: 6000 + 4 = 6004. See [[ciclos-segmentado]].

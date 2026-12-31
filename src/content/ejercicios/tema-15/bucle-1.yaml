@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: Un bucle de 4 instrucciones da 250 vueltas en un procesador de 5 etapas. Supón que no hay esperas
+    ni pérdidas en los saltos. ¿Cuántos ciclos tarda?
+  en: A loop of 4 instructions goes round 250 times in a 5-stage processor. Assume there are no waits
+    and nothing is lost in jumps. How many cycles does it take?
+base: 10
+solucion: '1004'
+pistas:
+- es: 4 · 250 instrucciones.
+  en: 4 · 250 instructions.
+explicacion:
+  es: 1000 + 4 = 1004. Ver [[ciclos-segmentado]].
+  en: 1000 + 4 = 1004. See [[ciclos-segmentado]].

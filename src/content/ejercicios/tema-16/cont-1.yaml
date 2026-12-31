@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- prediccion-con-dos-bits
+enunciado:
+  es: Un contador de dos bits vale 3. El salto no se toma. ¿Cuánto vale ahora, y qué predice la próxima
+    vez? Escribe 1 si predice que salta y 0 si no.
+  en: A two-bit counter is 3. The jump is not taken. What is it now, and what does it predict next time?
+    Write 1 if it predicts taken and 0 if not.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Contador
+    en: Counter
+  - ?2
+- - es: Predice
+    en: Predicts
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Con 2 o 3 predice que salta.
+  en: With 2 or 3 it predicts taken.
+explicacion:
+  es: Hace falta otro fallo para cambiar de opinión. Ver [[prediccion-con-dos-bits]].
+  en: Another miss is needed to change its mind. See [[prediccion-con-dos-bits]].

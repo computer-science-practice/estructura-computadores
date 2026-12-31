@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- riesgo-estructural
+- dependencias
+enunciado:
+  es: Los registros se escriben en la primera mitad del ciclo y se leen en la segunda. Sin adelantar,
+    ¿a qué distancia mínima puede ir la instrucción que lee un resultado sin esperar? (1 es la siguiente.)
+  en: Registers are written in the first half of the cycle and read in the second. Without forwarding,
+    what is the minimum distance at which the instruction reading a result does not have to wait? (1 is
+    the next one.)
+base: 10
+solucion: '3'
+pistas:
+- es: WB es el ciclo 5 de quien escribe; ID, el 2 de quien lee.
+  en: WB is cycle 5 of the writer; ID, cycle 2 of the reader.
+explicacion:
+  es: A distancia 3, ID coincide con WB. Ver [[dependencias]].
+  en: At distance 3, ID coincides with WB. See [[dependencias]].

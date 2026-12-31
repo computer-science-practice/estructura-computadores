@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclos-segmentado
+enunciado:
+  es: Sin segmentar, cada instrucción tarda 750 ps. Segmentado, el ciclo es de 220 ps con cinco etapas.
+    ¿A partir de cuántas instrucciones es más rápido el segmentado?
+  en: Not pipelined, each instruction takes 750 ps. Pipelined, the cycle is 220 ps with five stages. From
+    how many instructions is the pipelined one faster?
+base: 10
+solucion: '2'
+pistas:
+- es: Prueba con 1, 2 y 3 instrucciones.
+  en: Try with 1, 2 and 3 instructions.
+explicacion:
+  es: Con 1, 1100 ps frente a 750. Con 2, 6 · 220 = 1320 frente a 1500. Ver [[aceleracion-de-la-segmentacion]].
+  en: With 1, 1100 ps against 750. With 2, 6 · 220 = 1320 against 1500. See [[aceleracion-de-la-segmentacion]].

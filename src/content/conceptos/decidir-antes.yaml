@@ -1,0 +1,6 @@
+nombre: { es: "Dónde se decide el salto", en: "Where the jump is decided" }
+tipo: regla
+definicion:
+  es: "Se pierden tantos ciclos como etapas hay entre leer el salto y decidirlo: 1 si es en ID, 2 si es en EX."
+  en: "As many cycles are lost as there are stages between reading the jump and deciding it: 1 if in ID, 2 if in EX."
+relacionados: [riesgo-de-control, mas-etapas]

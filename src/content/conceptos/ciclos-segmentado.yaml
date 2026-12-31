@@ -1,0 +1,9 @@
+nombre: { es: "Ciclos con segmentación", en: "Cycles with pipelining" }
+tipo: regla
+definicion:
+  es: "Con k etapas y n instrucciones, k + (n − 1) ciclos, si no hay esperas. El CPI ideal es 1."
+  en: "With k stages and n instructions, k + (n − 1) cycles, if there is no waiting. The ideal CPI is 1."
+ejemplo:
+  es: "5 etapas y 4 instrucciones: 8 ciclos."
+  en: "5 stages and 4 instructions: 8 cycles."
+relacionados: [diagrama-de-etapas, cpi]

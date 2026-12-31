@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- equilibrar-las-etapas
+enunciado:
+  es: Las etapas tardan 210, 60, 130, 200 y 50 ps. Se unen EX, la tercera, e ID, la segunda, en una sola.
+    ¿Sube el ciclo? Escribe el de antes y el de después, con registros de 15 ps.
+  en: The stages take 210, 60, 130, 200 and 50 ps. EX, the third, and ID, the second, are joined into
+    one. Does the cycle go up? Write it before and after, with 15 ps registers.
+columnas:
+- es: Etapas
+  en: Stages
+- es: Ciclo, ps
+  en: Cycle, ps
+filas:
+- - '5'
+  - ?225
+- - '4'
+  - ?225
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 60 + 130 = 190.
+  en: 60 + 130 = 190.
+explicacion:
+  es: 'La unión tarda 190, menos que los 210 que mandan: una etapa menos y el mismo ciclo. Ver [[equilibrar-las-etapas]].'
+  en: 'The joined one takes 190, less than the 210 that rules: one stage fewer and the same cycle. See
+    [[equilibrar-las-etapas]].'

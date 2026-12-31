@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: Un programa ejecuta 60 instrucciones en 7 etapas, sin esperas. ¿Cuál es su CPI, contando el llenado
+    de la cadena?
+  en: A program runs 60 instructions in 7 stages, with no waits. What is its CPI, counting the filling
+    of the line?
+casillas:
+- respuesta: 1.1
+pistas:
+- es: Ciclos entre instrucciones.
+  en: Cycles divided by instructions.
+explicacion:
+  es: 66 / 60 ≈ 1,1. Ver [[ciclos-segmentado]].
+  en: 66 / 60 ≈ 1.1. See [[ciclos-segmentado]].

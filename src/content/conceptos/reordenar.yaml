@@ -1,0 +1,6 @@
+nombre: { es: "Reordenar instrucciones", en: "Reordering instructions" }
+tipo: metodo
+definicion:
+  es: "Poner entre un lw y su uso otra instrucción necesaria que no dependa de ellos. El resultado del programa no cambia."
+  en: "Placing between an lw and its use another necessary instruction that does not depend on them. The result of the program does not change."
+relacionados: [usar-lo-recien-cargado]

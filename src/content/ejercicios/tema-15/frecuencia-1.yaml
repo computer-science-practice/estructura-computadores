@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ciclo-segmentado
+enunciado:
+  es: La etapa más lenta tarda 230 ps y el registro de segmentación, 20. ¿A cuántos gigahercios puede
+    ir el procesador?
+  en: The slowest stage takes 230 ps and the pipeline register, 20. How many gigahertz can the processor
+    run at?
+base: 10
+solucion: '4'
+pistas:
+- es: 1000 ps son 1 ns.
+  en: 1000 ps is 1 ns.
+explicacion:
+  es: 1000 / 250 = 4 GHz. Ver [[ciclo-segmentado]].
+  en: 1000 / 250 = 4 GHz. See [[ciclo-segmentado]].

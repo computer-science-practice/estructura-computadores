@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclos-segmentado
+enunciado:
+  es: 400 instrucciones, 8 etapas iguales, sin retardo en los registros ni esperas. ¿Cuál es la aceleración?
+  en: 400 instructions, 8 equal stages, with no register delay and no waits. What is the speedup?
+casillas:
+- respuesta: 7.86240786
+pistas:
+- es: Sin segmentar, 400 · 8 pasos.
+  en: Not pipelined, 400 · 8 steps.
+explicacion:
+  es: 3200 / 407 ≈ 7,86, casi 8. Ver [[aceleracion-de-la-segmentacion]].
+  en: 3200 / 407 ≈ 7.86, almost 8. See [[aceleracion-de-la-segmentacion]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- mas-etapas
+enunciado:
+  es: ¿Cuántas instrucciones hacen falta para llegar al 90 % de la aceleración máxima? Etapas iguales,
+    sin retardos ni esperas.
+  en: How many instructions are needed to reach 90% of the maximum speedup? Equal stages, with no delays
+    or waits.
+columnas:
+- es: Etapas
+  en: Stages
+- es: Instrucciones
+  en: Instructions
+filas:
+- - '5'
+  - ?36
+- - '11'
+  - ?90
+- - '21'
+  - ?180
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La aceleración partida por k es n / (n + k − 1).
+  en: The speedup divided by k is n / (n + k − 1).
+explicacion:
+  es: 'n = 9(k − 1): cuantas más etapas, más cuesta llenarlas. Ver [[mas-etapas]].'
+  en: 'n = 9(k − 1): the more stages, the harder it is to fill them. See [[mas-etapas]].'

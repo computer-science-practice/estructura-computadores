@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-de-segmentacion
+- lo-que-viaja
+enunciado:
+  es: Se olvida pasar `rd` por los registros de segmentación, y en WB se usa el `rd` de la instrucción
+    que está en ID. ¿Qué ocurre?
+  en: '`rd` is not passed through the pipeline registers, and WB uses the `rd` of the instruction in ID.
+    What happens?'
+opciones:
+- texto:
+    es: El resultado se escribe en el registro de otra instrucción
+    en: The result is written to another instruction's register
+  correcta: true
+  porque:
+    es: La que entró tres ciclos después.
+    en: The one that came in three cycles later.
+- texto:
+    es: La ALU suma los registros equivocados
+    en: The ALU adds the wrong registers
+  porque:
+    es: Los valores se leyeron bien en ID.
+    en: The values were read correctly in ID.
+- texto:
+    es: Solo falla el primer resultado del programa
+    en: Only the first result of the program is wrong
+  porque:
+    es: Fallan todos los que tengan otra detrás.
+    en: All those with another one behind are wrong.
+- texto:
+    es: No se escribe ningún resultado en los registros
+    en: No result is written to the registers
+  porque:
+    es: Se escriben, pero donde no toca.
+    en: They are written, but in the wrong place.
+pistas:
+- es: ¿Qué instrucción hay en ID cuando la primera está en WB?
+  en: Which instruction is in ID when the first one is in WB?
+explicacion:
+  es: Ver [[lo-que-viaja]].
+  en: See [[lo-que-viaja]].

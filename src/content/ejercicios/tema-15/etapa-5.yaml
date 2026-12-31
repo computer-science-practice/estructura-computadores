@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: 'Entra una instrucción por ciclo, sin esperas: la primera, en el ciclo 1. ¿Qué número tiene la que
+    está en WB en el ciclo 9?'
+  en: 'One instruction enters per cycle, with no waits: the first one, in cycle 1. What is the number
+    of the one in WB in cycle 9?'
+base: 10
+solucion: '5'
+pistas:
+- es: Está en WB cuatro ciclos después de entrar.
+  en: It is in WB four cycles after entering.
+explicacion:
+  es: 9 − 4 = 5. Ver [[diagrama-de-etapas]].
+  en: 9 − 4 = 5. See [[diagrama-de-etapas]].

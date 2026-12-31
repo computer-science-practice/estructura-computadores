@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclos-segmentado
+enunciado:
+  es: Con 5 etapas iguales, sin retardos ni esperas, ¿cuántas instrucciones hacen falta para que la aceleración
+    llegue a 4?
+  en: With 5 equal stages, with no delays or waits, how many instructions are needed for the speedup to
+    reach 4?
+base: 10
+solucion: '16'
+pistas:
+- es: 5n / (n + 4) = 4.
+  en: 5n / (n + 4) = 4.
+explicacion:
+  es: 5n = 4n + 16, así que n = 16. Ver [[aceleracion-de-la-segmentacion]].
+  en: 5n = 4n + 16, so n = 16. See [[aceleracion-de-la-segmentacion]].

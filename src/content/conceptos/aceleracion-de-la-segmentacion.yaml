@@ -1,0 +1,6 @@
+nombre: { es: "Aceleración de la segmentación", en: "Speedup from pipelining" }
+tipo: regla
+definicion:
+  es: "Tiempo sin segmentar entre tiempo segmentado. Como mucho, el número de etapas."
+  en: "Time without pipelining divided by time with it. At most, the number of stages."
+relacionados: [ciclos-segmentado, ciclo-segmentado, comparar-tiempos]

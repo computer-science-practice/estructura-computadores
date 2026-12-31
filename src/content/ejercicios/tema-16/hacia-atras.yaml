@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prediccion-fija
+enunciado:
+  es: ¿Por qué se predice que un salto **hacia atrás** se toma?
+  en: Why is a **backward** jump predicted as taken?
+opciones:
+- texto:
+    es: Su destino ya está en un registro
+    en: Its target is already in a register
+  porque:
+    es: Es una constante de la instrucción.
+    en: It is a constant in the instruction.
+- texto:
+    es: Suele ser el final de un bucle
+    en: It is usually the end of a loop
+  correcta: true
+  porque:
+    es: Se toma en todas las vueltas menos en la última.
+    en: It is taken in every iteration but the last.
+- texto:
+    es: El ensamblador obliga a tomarlo
+    en: The assembler forces it to be taken
+  porque:
+    es: Depende de la condición.
+    en: It depends on the condition.
+- texto:
+    es: Cuesta menos que uno hacia delante
+    en: It costs less than a forward one
+  porque:
+    es: Cuesta lo mismo.
+    en: It costs the same.
+pistas:
+- es: ¿Dónde se escriben saltos hacia atrás?
+  en: Where are backward jumps written?
+explicacion:
+  es: Ver [[prediccion-fija]].
+  en: See [[prediccion-fija]].

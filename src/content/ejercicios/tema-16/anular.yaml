@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- riesgo-de-control
+enunciado:
+  es: Se predijo mal un salto y hay dos instrucciones equivocadas en IF y en ID. ¿Por qué basta con anularlas?
+  en: A jump was mispredicted and there are two wrong instructions in IF and in ID. Why is it enough to
+    cancel them?
+opciones:
+- texto:
+    es: Sus resultados son siempre 0
+    en: Their results are always 0
+  porque:
+    es: No llegan a tener resultado.
+    en: They never get a result.
+- texto:
+    es: El programa las vuelve a ejecutar después
+    en: The program runs them again later
+  porque:
+    es: Puede que no se ejecuten nunca.
+    en: They may never run.
+- texto:
+    es: El sistema deshace lo que hayan escrito
+    en: The system undoes whatever they wrote
+  porque:
+    es: No interviene el sistema.
+    en: The system does not take part.
+- texto:
+    es: Todavía no han escrito nada
+    en: They have not written anything yet
+  correcta: true
+  porque:
+    es: Solo se escribe en MEM y en WB.
+    en: Writing only happens in MEM and in WB.
+pistas:
+- es: ¿En qué etapas cambia algo una instrucción?
+  en: In which stages does an instruction change anything?
+explicacion:
+  es: Ver [[riesgo-de-control]].
+  en: See [[riesgo-de-control]].

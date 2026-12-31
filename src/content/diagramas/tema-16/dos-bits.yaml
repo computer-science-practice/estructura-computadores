@@ -1,0 +1,17 @@
+tipo: grafo
+inicial: false
+estados:
+  '0': { salida: 'no salta|not taken', en: [0, 0] }
+  '1': { salida: 'no salta|not taken', en: [1, 0] }
+  '2': { salida: 'salta|taken', en: [2, 0] }
+  '3': { salida: 'salta|taken', en: [3, 0] }
+arcos:
+  - { de: '0', a: '1', si: 'sí|yes' }
+  - { de: '1', a: '2', si: 'sí|yes' }
+  - { de: '2', a: '3', si: 'sí|yes' }
+  - { de: '3', a: '3', si: 'sí|yes' }
+  - { de: '3', a: '2', si: 'no' }
+  - { de: '2', a: '1', si: 'no' }
+  - { de: '1', a: '0', si: 'no' }
+  - { de: '0', a: '0', si: 'no' }
+descripcion: 'Contador de dos bits, de 0 a 3. Con 0 y 1 predice que no salta; con 2 y 3, que salta. Cada vez que salta sube uno, hasta 3; cada vez que no salta baja uno, hasta 0.|Two-bit counter, from 0 to 3. With 0 and 1 it predicts not taken; with 2 and 3, taken. Each time the jump is taken it goes up one, to 3; each time it is not taken it goes down one, to 0.'

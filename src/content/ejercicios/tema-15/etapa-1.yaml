@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: 'Entra una instrucción por ciclo, sin esperas: la primera, en el ciclo 1. ¿En qué etapa está la
+    número 1 en el ciclo 4? Escribe sus siglas.'
+  en: 'One instruction enters per cycle, with no waits: the first one, in cycle 1. Which stage is number
+    1 in at cycle 4? Write its initials.'
+respuestas:
+  es:
+  - MEM
+  en:
+  - MEM
+pistas:
+- es: Entra en IF en el ciclo 1.
+  en: It enters IF in cycle 1.
+explicacion:
+  es: 'Ciclos 1 a 5: IF, ID, EX, MEM y WB. Ver [[diagrama-de-etapas]].'
+  en: 'Cycles 1 to 5: IF, ID, EX, MEM and WB. See [[diagrama-de-etapas]].'

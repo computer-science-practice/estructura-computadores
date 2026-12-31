@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: 'Entra una instrucción por ciclo, sin esperas: la primera, en el ciclo 1. ¿En qué etapa está la
+    número 3 en el ciclo 5? Escribe sus siglas.'
+  en: 'One instruction enters per cycle, with no waits: the first one, in cycle 1. Which stage is number
+    3 in at cycle 5? Write its initials.'
+respuestas:
+  es:
+  - EX
+  en:
+  - EX
+pistas:
+- es: Entra en IF en el ciclo 3.
+  en: It enters IF in cycle 3.
+explicacion:
+  es: 'Ciclos 3 a 7: IF, ID, EX, MEM y WB. Ver [[diagrama-de-etapas]].'
+  en: 'Cycles 3 to 7: IF, ID, EX, MEM and WB. See [[diagrama-de-etapas]].'

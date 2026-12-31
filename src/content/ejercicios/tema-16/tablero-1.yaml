@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- saltos-imprevisibles
+enunciado:
+  es: Se recorren un millón de fichas al azar con un `if` que se falla la mitad de las veces; cada fallo
+    cuesta 15 ciclos. El resto del bucle son 3 ciclos por ficha. Con `cmov` son 4 y no hay fallos. ¿Cuántos
+    millones de ciclos tarda cada versión?
+  en: One million random pieces are gone through with an `if` that is mispredicted half the time; each
+    miss costs 15 cycles. The rest of the loop is 3 cycles per piece. With `cmov` it is 4 and there are
+    no misses. How many million cycles does each version take?
+columnas:
+- es: Versión
+  en: Version
+- es: Millones de ciclos
+  en: Million cycles
+filas:
+- - es: Con salto
+    en: With a jump
+  - es: ?10,5
+    en: ?10.5
+- - es: Con `cmov`
+    en: With `cmov`
+  - ?4
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 0,5 · 15 de media por ficha.
+  en: 0.5 · 15 on average per piece.
+explicacion:
+  es: 3 + 7,5 = 10,5 ciclos por ficha. Ver [[saltos-imprevisibles]].
+  en: 3 + 7.5 = 10.5 cycles per piece. See [[saltos-imprevisibles]].

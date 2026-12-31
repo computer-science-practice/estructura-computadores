@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cpi-con-esperas
+- adelantar
+enunciado:
+  es: En un programa, el 30 % de las instrucciones usa un resultado de la anterior y otro 10 % (distinto),
+    uno de la que va dos antes. Un tercio de las primeras lo toma de un `lw`. Sin saltos, ¿cuál es el
+    CPI?
+  en: In a program, 30% of the instructions use a result from the previous one and another 10% (different
+    ones), a result from two before. A third of the first group take it from an `lw`. With no jumps, what
+    is the CPI?
+columnas:
+- es: Procesador
+  en: Processor
+- CPI
+filas:
+- - es: Sin adelantamiento
+    en: No forwarding
+  - es: ?1,7
+    en: ?1.7
+- - es: Con adelantamiento
+    en: With forwarding
+  - es: ?1,1
+    en: ?1.1
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Sin adelantar, 2 ciclos a distancia 1 y 1 a distancia 2.
+  en: Without forwarding, 2 cycles at distance 1 and 1 at distance 2.
+explicacion:
+  es: 1 + 0,3 · 2 + 0,1 · 1 = 1,7, y 1 + 0,1 · 1 = 1,1. Ver [[cpi-con-esperas]].
+  en: 1 + 0.3 · 2 + 0.1 · 1 = 1.7, and 1 + 0.1 · 1 = 1.1. See [[cpi-con-esperas]].

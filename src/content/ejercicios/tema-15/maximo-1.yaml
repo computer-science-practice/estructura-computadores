@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- aceleracion-de-la-segmentacion
+enunciado:
+  es: Con etapas iguales, registros sin retardo, sin esperas y muchísimas instrucciones, ¿cuántas veces
+    más rápido va un procesador de 6 etapas que sin segmentar?
+  en: With equal stages, registers with no delay, no waits and a huge number of instructions, how many
+    times faster is a 6-stage processor than an unpipelined one?
+base: 10
+solucion: '6'
+pistas:
+- es: Es el máximo.
+  en: It is the maximum.
+explicacion:
+  es: Como mucho, tantas veces como etapas. Ver [[aceleracion-de-la-segmentacion]].
+  en: At most, as many times as there are stages. See [[aceleracion-de-la-segmentacion]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lo-que-viaja
+enunciado:
+  es: ¿Por qué viaja el número de `rd` con la instrucción hasta WB?
+  en: Why does the number of `rd` travel with the instruction to WB?
+opciones:
+- texto:
+    es: Porque lo calcula la ALU
+    en: Because the ALU works it out
+  porque:
+    es: Está escrito en la instrucción.
+    en: It is written in the instruction.
+- texto:
+    es: Porque en ID ya hay otra instrucción
+    en: Because ID already holds another instruction
+  correcta: true
+  porque:
+    es: Con otro `rd`.
+    en: With another `rd`.
+- texto:
+    es: Porque cambia en cada etapa
+    en: Because it changes in each stage
+  porque:
+    es: Es siempre el mismo.
+    en: It is always the same.
+- texto:
+    es: Porque hace falta para leer la memoria
+    en: Because it is needed to read memory
+  porque:
+    es: La memoria usa la dirección.
+    en: Memory uses the address.
+pistas:
+- es: ¿Cuántos ciclos pasan entre ID y WB?
+  en: How many cycles go by between ID and WB?
+explicacion:
+  es: Ver [[lo-que-viaja]].
+  en: See [[lo-que-viaja]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equilibrar-las-etapas
+- ciclos-segmentado
+enunciado:
+  es: La memoria de datos pasa a tardar tres ciclos, repartidos en tres etapas que trabajan a la vez con
+    instrucciones distintas. ¿Qué cambia si no hay esperas?
+  en: Data memory now takes three cycles, split into three stages that work at once with different instructions.
+    What changes if there are no waits?
+opciones:
+- texto:
+    es: Dos ciclos más en total, y sigue acabando una por ciclo
+    en: Two more cycles in total, and one still finishes per cycle
+  correcta: true
+  porque:
+    es: k pasa de 5 a 7.
+    en: k goes from 5 to 7.
+- texto:
+    es: El programa tarda exactamente el triple que antes
+    en: The program takes exactly three times as long
+  porque:
+    es: El CPI ideal sigue siendo 1.
+    en: The ideal CPI is still 1.
+- texto:
+    es: Cada `lw` retrasa dos ciclos a todas las de detrás
+    en: Each `lw` delays all those behind by two cycles
+  porque:
+    es: Solo si la memoria no admitiera otra petición.
+    en: Only if memory could not accept another request.
+- texto:
+    es: El ciclo de reloj tiene que ser tres veces más largo
+    en: The clock cycle has to be three times longer
+  porque:
+    es: Se parte para no alargarlo.
+    en: It is split so as not to lengthen it.
+pistas:
+- es: k + (n − 1).
+  en: k + (n − 1).
+explicacion:
+  es: Ver [[ciclos-segmentado]].
+  en: See [[ciclos-segmentado]].

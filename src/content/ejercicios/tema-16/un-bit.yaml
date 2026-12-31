@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prediccion-con-un-bit
+enunciado:
+  es: Un predictor de un bit vio que un salto **no** se tomó la última vez. ¿Qué predice?
+  en: A one-bit predictor saw that a jump was **not** taken last time. What does it predict?
+opciones:
+- texto:
+    es: Que no se tomará
+    en: That it will not be taken
+  correcta: true
+  porque:
+    es: Repite lo último que vio.
+    en: It repeats the last thing it saw.
+- texto:
+    es: Nada, hasta tener dos casos
+    en: Nothing, until it has two cases
+  porque:
+    es: Con uno le basta.
+    en: One is enough.
+- texto:
+    es: Que se tomará
+    en: That it will be taken
+  porque:
+    es: Haría falta que lo último fuera tomarlo.
+    en: The last thing would have to be taken.
+- texto:
+    es: Lo contrario que la penúltima vez
+    en: The opposite of the time before last
+  porque:
+    es: Solo recuerda una.
+    en: It remembers only one.
+pistas:
+- es: Solo recuerda una cosa.
+  en: It remembers only one thing.
+explicacion:
+  es: Ver [[prediccion-con-un-bit]].
+  en: See [[prediccion-con-un-bit]].

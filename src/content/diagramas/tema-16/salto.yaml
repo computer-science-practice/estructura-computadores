@@ -1,0 +1,7 @@
+tipo: ciclos
+filas:
+  - { nombre: 'beq x5, x6, otra', v: 'IF ID EX MEM WB' }
+  - { nombre: 'add x7, x7, x8', v: '. IF ID' }
+  - { nombre: 'sub x9, x9, x8', v: '. . IF' }
+  - { nombre: 'otra: lw x5, 0(x10)', v: '. . . IF ID EX MEM WB' }
+tonos: [IF, ID, EX, MEM, WB]

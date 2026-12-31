@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cpi-con-esperas
+- prediccion-con-dos-bits
+enunciado:
+  es: Un 20 % de las instrucciones son saltos y cada fallo cuesta 14 ciclos. Un predictor nuevo pasa del
+    90 % al 96 % de aciertos. Sin otras esperas, completa.
+  en: 20% of the instructions are jumps and each miss costs 14 cycles. A new predictor goes from 90% to
+    96% right. With no other waits, complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: CPI antes
+    en: CPI before
+  - es: ?1,28
+    en: ?1.28
+- - es: CPI después
+    en: CPI after
+  - es: ?1,112
+    en: ?1.112
+- - es: Veces más rápido
+    en: Times faster
+  - es: ?1,15
+    en: ?1.15
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 'La frecuencia no cambia: la aceleración es el cociente de los CPI.'
+  en: 'The frequency does not change: the speedup is the ratio of the CPIs.'
+explicacion:
+  es: Los fallos pasan del 10 % al 4 %. Ver [[cpi-con-esperas]].
+  en: Misses go from 10% to 4%. See [[cpi-con-esperas]].

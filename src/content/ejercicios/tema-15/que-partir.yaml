@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- equilibrar-las-etapas
+enunciado:
+  es: Las etapas tardan 100, 90, 160, 110 y 80 ps. ¿Cuál conviene partir en dos?
+  en: The stages take 100, 90, 160, 110 and 80 ps. Which one is worth splitting in two?
+opciones:
+- texto:
+    es: La de 160
+    en: The 160 one
+  correcta: true
+  porque:
+    es: Es la que decide el ciclo.
+    en: It is the one that decides the cycle.
+- texto:
+    es: La primera
+    en: The first one
+  porque:
+    es: El orden no importa.
+    en: The order does not matter.
+- texto:
+    es: La de 80
+    en: The 80 one
+  porque:
+    es: Ya acaba antes de tiempo.
+    en: It already finishes early.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: El ciclo bajaría a unos 110.
+    en: The cycle would go down to about 110.
+pistas:
+- es: ¿Cuál manda en el ciclo?
+  en: Which one rules the cycle?
+explicacion:
+  es: Ver [[equilibrar-las-etapas]].
+  en: See [[equilibrar-las-etapas]].

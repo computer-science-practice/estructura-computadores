@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- riesgos
+enunciado:
+  es: Tras un `beq` aún no se sabe qué instrucción leer. ¿Qué clase de riesgo es?
+  en: After a `beq` it is not yet known which instruction to read. What kind of hazard is it?
+opciones:
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Se leen instrucciones que pueden sobrar.
+    en: Instructions that may not be wanted are read.
+- texto:
+    es: De datos
+    en: Data
+  porque:
+    es: Eso es un resultado que falta.
+    en: That is a missing result.
+- texto:
+    es: Estructural
+    en: Structural
+  porque:
+    es: Eso es una pieza ocupada.
+    en: That is a busy piece.
+- texto:
+    es: De control
+    en: Control
+  correcta: true
+  porque:
+    es: Depende de por dónde sigue el programa.
+    en: It depends on where the program goes on.
+pistas:
+- es: ¿Falta un dato, una pieza o el camino?
+  en: Is a value, a piece or the way missing?
+explicacion:
+  es: Ver [[riesgos]].
+  en: See [[riesgos]].

@@ -1,0 +1,6 @@
+nombre: { es: "Juegos fáciles de segmentar", en: "Sets that are easy to pipeline" }
+tipo: regla
+definicion:
+  es: "Instrucciones de longitud fija, registros siempre en los mismos bits y un solo acceso a memoria por instrucción."
+  en: "Fixed-length instructions, registers always in the same bits and a single memory access per instruction."
+relacionados: [cisc-y-risc, longitud-de-instruccion]

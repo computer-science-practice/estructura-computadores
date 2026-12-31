@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ciclo-segmentado
+- equilibrar-las-etapas
+enunciado:
+  es: Un procesador de 5 etapas va a 4 GHz con registros de 30 ps. ¿Cuánto dura como mucho la etapa más
+    lenta? Si se quieren 5 GHz con los mismos registros, ¿cuánto puede durar?
+  en: A 5-stage processor runs at 4 GHz with 30 ps registers. How long does the slowest stage last at
+    most? If 5 GHz is wanted with the same registers, how long can it last?
+columnas:
+- GHz
+- es: Etapa más lenta, ps
+  en: Slowest stage, ps
+filas:
+- - '4'
+  - ?220
+- - '5'
+  - ?170
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El ciclo es 1000 / GHz.
+  en: The cycle is 1000 / GHz.
+explicacion:
+  es: '250 − 30 y 200 − 30: un 25 % más de frecuencia pide etapas un 23 % más cortas. Ver [[ciclo-segmentado]].'
+  en: '250 − 30 and 200 − 30: 25% more frequency calls for stages 23% shorter. See [[ciclo-segmentado]].'

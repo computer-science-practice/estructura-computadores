@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- reordenar
+- usar-lo-recien-cargado
+enunciado:
+  es: 'Con adelantamiento, ¿cuántos ciclos tarda cada versión de este código? Las dos dejan lo mismo.
+
+
+    (A) `lw x5, 0(x10)` · `sub x6, x5, x7` · `lw x8, 0(x11)` · `sub x9, x8, x7` · `add x12, x6, x9` ·
+    `sw x12, 4(x10)`
+
+
+    (B) `lw x5, 0(x10)` · `lw x8, 0(x11)` · `sub x6, x5, x7` · `sub x9, x8, x7` · `add x12, x6, x9` ·
+    `sw x12, 4(x10)`'
+  en: 'With forwarding, how many cycles does each version of this code take? Both leave the same.
+
+
+    (A) `lw x5, 0(x10)` · `sub x6, x5, x7` · `lw x8, 0(x11)` · `sub x9, x8, x7` · `add x12, x6, x9` ·
+    `sw x12, 4(x10)`
+
+
+    (B) `lw x5, 0(x10)` · `lw x8, 0(x11)` · `sub x6, x5, x7` · `sub x9, x8, x7` · `add x12, x6, x9` ·
+    `sw x12, 4(x10)`'
+columnas:
+- es: Versión
+  en: Version
+- es: Ciclos
+  en: Cycles
+filas:
+- - A
+  - ?12
+- - B
+  - ?10
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Los dos `lw` no dependen el uno del otro.
+  en: The two `lw` do not depend on each other.
+explicacion:
+  es: 6 instrucciones son 10 ciclos, y A pierde 2; B, 0. Ver [[reordenar]].
+  en: 6 instructions are 10 cycles, and A loses 2; B, 0. See [[reordenar]].

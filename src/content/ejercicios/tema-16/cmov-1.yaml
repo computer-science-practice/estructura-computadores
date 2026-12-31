@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- saltos-imprevisibles
+- cpi-con-esperas
+enunciado:
+  es: Un `if` con salto cuesta 2 ciclos si se acierta y 17 si se falla. Con `cmov` cuesta siempre 5. ¿Cuántos
+    ciclos de media tarda el salto con cada tasa de fallos? ¿Desde qué porcentaje de fallos gana `cmov`?
+  en: An `if` with a jump costs 2 cycles when predicted right and 17 when wrong. With `cmov` it always
+    costs 5. How many cycles does the jump take on average with each miss rate? From what percentage of
+    misses does `cmov` win?
+columnas:
+- es: Fallos
+  en: Misses
+- es: Ciclos
+  en: Cycles
+filas:
+- - 2 %
+  - es: ?2,3
+    en: ?2.3
+- - 50 %
+  - es: ?9,5
+    en: ?9.5
+- - es: Empate, en %
+    en: Draw, in %
+  - ?20
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 2 + 15 · fallos.
+  en: 2 + 15 · misses.
+explicacion:
+  es: 2 + 15 · f = 5 cuando f = 0,2. Con un salto fácil de predecir, `cmov` sale perdiendo. Ver [[saltos-imprevisibles]].
+  en: 2 + 15 · f = 5 when f = 0.2. With an easy-to-predict jump, `cmov` loses. See [[saltos-imprevisibles]].

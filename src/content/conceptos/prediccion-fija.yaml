@@ -1,0 +1,6 @@
+nombre: { es: "Predicción fija", en: "Static prediction" }
+tipo: regla
+definicion:
+  es: "Suponer siempre lo mismo: que no salta, o que salta solo si va hacia atrás."
+  en: "Always assuming the same: not taken, or taken only if it goes backwards."
+relacionados: [prediccion-con-un-bit, vueltas-de-un-bucle]

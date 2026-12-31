@@ -1,0 +1,6 @@
+nombre: { es: "Predicción con dos bits", en: "Two-bit prediction" }
+tipo: metodo
+definicion:
+  es: "Un contador de 0 a 3 que sube si salta y baja si no. Predice que salta con 2 o 3. En un bucle falla una vez, al salir."
+  en: "A counter from 0 to 3 that goes up if taken and down if not. It predicts taken with 2 or 3. In a loop it is wrong once, on leaving."
+relacionados: [prediccion-con-un-bit, adonde-salta]

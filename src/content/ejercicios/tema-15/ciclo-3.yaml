@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ciclo-segmentado
+enunciado:
+  es: Las etapas tardan 90, 80, 110, 100 y 95 ps, y cada registro de segmentación, 10. ¿Cuánto dura el
+    ciclo, en picosegundos?
+  en: The stages take 90, 80, 110, 100 and 95 ps, and each pipeline register, 10. How long is the cycle,
+    in picoseconds?
+base: 10
+solucion: '120'
+pistas:
+- es: La más lenta más el registro.
+  en: The slowest one plus the register.
+explicacion:
+  es: 110 + 10 = 120 ps. Ver [[ciclo-segmentado]].
+  en: 110 + 10 = 120 ps. See [[ciclo-segmentado]].

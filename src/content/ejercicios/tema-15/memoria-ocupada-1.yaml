@@ -1,0 +1,59 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: ¿En qué ciclos se lee o se escribe la memoria de datos con este programa sin esperas? Escríbelos
+    de menor a mayor, separados por espacios.
+  en: In which cycles is the data memory read or written with this program and no waits? Write them from
+    lowest to highest, separated by spaces.
+figura:
+  codigo:
+    es: 'lw x5, 0(x20)
+
+      lw x6, 4(x20)
+
+      sw x7, 8(x20)
+
+      addi x8, x8, 1
+
+      add x9, x10, x11
+
+      lw x12, 12(x20)
+
+      or x13, x14, x15'
+    en: 'lw x5, 0(x20)
+
+      lw x6, 4(x20)
+
+      sw x7, 8(x20)
+
+      addi x8, x8, 1
+
+      add x9, x10, x11
+
+      lw x12, 12(x20)
+
+      or x13, x14, x15'
+columnas:
+- es: Acceso
+  en: Access
+- es: Ciclos
+  en: Cycles
+filas:
+- - es: Lectura
+    en: Read
+  - ?4 5 9
+- - es: Escritura
+    en: Write
+  - ?6
+casillas:
+- texto
+- lista
+titulos: true
+pistas:
+- es: MEM va tres ciclos después de IF.
+  en: MEM is three cycles after IF.
+explicacion:
+  es: Los `lw` son las instrucciones 1, 2 y 6, y el `sw`, la 3. Ver [[diagrama-de-etapas]].
+  en: The `lw`s are instructions 1, 2 and 6, and the `sw`, the 3rd. See [[diagrama-de-etapas]].

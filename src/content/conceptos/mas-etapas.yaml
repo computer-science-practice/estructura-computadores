@@ -1,0 +1,6 @@
+nombre: { es: "Límites de tener más etapas", en: "Limits of having more stages" }
+tipo: regla
+definicion:
+  es: "El retardo de los registros no baja, se pierde más al vaciar la cadena y la frecuencia cuesta energía."
+  en: "The register delay does not go down, more is lost when emptying the line and frequency costs energy."
+relacionados: [equilibrar-las-etapas, potencia-dinamica]

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- equilibrar-las-etapas
+- mas-etapas
+enunciado:
+  es: 'Las etapas tardan 300, 100, 200, 300 y 100 ps, y cada registro, 20. Con el mismo coste se puede:
+    (A) partir IF y MEM en dos cada una, o (B) partir solo IF en tres. ¿Cuál es el ciclo de cada diseño,
+    y cuántas etapas tiene?'
+  en: 'The stages take 300, 100, 200, 300 and 100 ps, and each register, 20. For the same cost it is possible
+    to: (A) split IF and MEM into two each, or (B) split only IF into three. What is the cycle of each
+    design, and how many stages does it have?'
+columnas:
+- es: Diseño
+  en: Design
+- es: Etapas
+  en: Stages
+- es: Ciclo, ps
+  en: Cycle, ps
+filas:
+- - A
+  - ?7
+  - ?220
+- - B
+  - ?7
+  - ?320
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: En B sigue habiendo una etapa de 300.
+  en: In B there is still a stage of 300.
+explicacion:
+  es: En A manda EX, con 200. B no mejora nada. Ver [[equilibrar-las-etapas]].
+  en: In A, EX rules, with 200. B improves nothing. See [[equilibrar-las-etapas]].

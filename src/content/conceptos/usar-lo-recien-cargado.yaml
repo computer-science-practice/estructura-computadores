@@ -1,0 +1,9 @@
+nombre: { es: "Usar lo recién cargado", en: "Load-use hazard" }
+tipo: regla
+definicion:
+  es: "Si la instrucción siguiente a un lw usa su dato, se pierde 1 ciclo aunque haya adelantamiento."
+  en: "If the instruction after an lw uses its data, 1 cycle is lost even with forwarding."
+relacionados: [adelantar, reordenar]
+errores:
+  - es: "Creer que el adelantamiento quita todas las esperas."
+    en: "Thinking that forwarding removes all the waits."

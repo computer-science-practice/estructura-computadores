@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- cpi-con-esperas
+enunciado:
+  es: Un programa hace 50 000 saltos, se acierta el 96 % y cada fallo cuesta 14 ciclos. ¿Cuántos ciclos
+    se pierden?
+  en: A program makes 50,000 jumps, 96% are predicted right and each miss costs 14 cycles. How many cycles
+    are lost?
+base: 10
+solucion: '28000'
+pistas:
+- es: Se falla el 4 %.
+  en: 4% are wrong.
+explicacion:
+  es: 2000 · 14 = 28 000. Ver [[cpi-con-esperas]].
+  en: 2000 · 14 = 28,000. See [[cpi-con-esperas]].

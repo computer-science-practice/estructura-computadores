@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- dependencias
+enunciado:
+  es: ¿De qué instrucción anterior (1, 2…) viene cada registro que se lee?
+  en: Which earlier instruction (1, 2…) does each register being read come from?
+figura:
+  codigo:
+    es: 'add x5, x6, x7
+
+      lw x8, 0(x5)
+
+      sw x8, 4(x5)
+
+      add x9, x5, x8'
+    en: 'add x5, x6, x7
+
+      lw x8, 0(x5)
+
+      sw x8, 4(x5)
+
+      add x9, x5, x8'
+columnas:
+- es: Lo lee la
+  en: Read by
+- es: Registro
+  en: Register
+- es: Lo escribió la
+  en: Written by
+filas:
+- - '2'
+  - '`x5`'
+  - ?1
+- - '3'
+  - '`x5`'
+  - ?1
+- - '3'
+  - '`x8`'
+  - ?2
+- - '4'
+  - '`x5`'
+  - ?1
+- - '4'
+  - '`x8`'
+  - ?2
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: La última que lo escribió antes.
+  en: The last one that wrote it before.
+explicacion:
+  es: '`sw` no escribe en ningún registro. Ver [[dependencias]].'
+  en: '`sw` writes to no register. See [[dependencias]].'

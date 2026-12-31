@@ -32,3 +32,5 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 12. [The datapath](tema-12/) · [exam](tema-12/examen/)
 13. [The control unit, hardwired and microprogrammed](tema-13/) · [exam](tema-13/examen/)
 14. [Multiplying, dividing and computing with fractions](tema-14/) · [exam](tema-14/examen/)
+15. [Pipelining](tema-15/) · [exam](tema-15/examen/)
+16. [Pipeline hazards](tema-16/) · [exam](tema-16/examen/)

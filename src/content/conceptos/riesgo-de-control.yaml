@@ -1,0 +1,6 @@
+nombre: { es: "Riesgo de control", en: "Control hazard" }
+tipo: definicion
+definicion:
+  es: "Al decidirse un salto ya se han leído instrucciones de detrás. Si salta, se anulan: 2 ciclos si se decide en EX."
+  en: "When a jump is decided, instructions behind it have already been read. If it is taken, they are cancelled: 2 cycles if decided in EX."
+relacionados: [decidir-antes, prediccion-fija]

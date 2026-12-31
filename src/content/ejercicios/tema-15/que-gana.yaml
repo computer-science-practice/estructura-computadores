@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- segmentacion
+- ni-un-ciclo-menos
+enunciado:
+  es: ¿Qué mejora la segmentación?
+  en: What does pipelining improve?
+opciones:
+- texto:
+    es: Cuánto tarda cada instrucción
+    en: How long each instruction takes
+  porque:
+    es: Tarda igual o algo más.
+    en: It takes the same or a little longer.
+- texto:
+    es: Cuántas instrucciones acaban por segundo
+    en: How many instructions finish per second
+  correcta: true
+  porque:
+    es: La productividad.
+    en: The throughput.
+- texto:
+    es: Cuánta memoria usa el programa
+    en: How much memory the program uses
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Cuántas instrucciones tiene el programa
+    en: How many instructions the program has
+  porque:
+    es: El programa es el mismo.
+    en: The program is the same.
+pistas:
+- es: Piensa en el autolavado.
+  en: Think of the car wash.
+explicacion:
+  es: Ver [[ni-un-ciclo-menos]].
+  en: See [[ni-un-ciclo-menos]].

@@ -30,8 +30,8 @@ A condensed version of each topic, for revision.
 12. [The datapath](tema-12/)
 13. [The control unit, hardwired and microprogrammed](tema-13/)
 14. [Multiplying, dividing and computing with fractions](tema-14/)
-15. Pipelining
-16. Pipeline hazards
+15. [Pipelining](tema-15/)
+16. [Pipeline hazards](tema-16/)
 
 ## Memory
 

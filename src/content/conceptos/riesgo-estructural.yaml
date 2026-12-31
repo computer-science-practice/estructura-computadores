@@ -1,0 +1,6 @@
+nombre: { es: "Riesgo estructural", en: "Structural hazard" }
+tipo: definicion
+definicion:
+  es: "Dos instrucciones necesitan la misma pieza a la vez. Se evita repitiéndola o repartiendo el ciclo, como en los registros."
+  en: "Two instructions need the same piece at once. It is avoided by repeating it or by sharing out the cycle, as with the registers."
+relacionados: [dos-memorias, riesgos]

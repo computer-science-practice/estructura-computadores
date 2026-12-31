@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- decidir-antes
+enunciado:
+  es: Con adelantamiento y el salto decidido en ID, ¿cuántos ciclos espera el `beq` en cada caso?
+  en: With forwarding and the jump decided in ID, how many cycles does the `beq` wait in each case?
+columnas:
+- es: Justo delante del `beq`
+  en: Right before the `beq`
+- es: Ciclos
+  en: Cycles
+filas:
+- - '`add x5, x6, x7`'
+  - ?1
+- - '`lw x5, 0(x6)`'
+  - ?2
+- - '`add x8, x6, x7`'
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`beq x5, x0, otra` necesita `x5` en ID. Una cuenta lo tiene al acabar EX; un `lw`, al acabar MEM.'
+  en: '`beq x5, x0, other` needs `x5` in ID. A calculation has it when EX ends; an `lw`, when MEM ends.'
+explicacion:
+  es: Decidir antes pide los datos antes. Ver [[decidir-antes]].
+  en: Deciding earlier needs the data earlier. See [[decidir-antes]].

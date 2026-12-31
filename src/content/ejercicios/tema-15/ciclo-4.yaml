@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ciclo-segmentado
+enunciado:
+  es: El ciclo de un procesador segmentado es de 260 ps y su registro de segmentación tarda 15. ¿Cuánto
+    tarda la etapa más lenta, en picosegundos?
+  en: The cycle of a pipelined processor is 260 ps and its pipeline register takes 15. How long does the
+    slowest stage take, in picoseconds?
+base: 10
+solucion: '245'
+pistas:
+- es: Ciclo = etapa + registro.
+  en: Cycle = stage + register.
+explicacion:
+  es: 260 − 15 = 245 ps. Ver [[ciclo-segmentado]].
+  en: 260 − 15 = 245 ps. See [[ciclo-segmentado]].

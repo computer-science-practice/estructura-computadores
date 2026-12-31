@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- facil-de-segmentar
+enunciado:
+  es: ¿Por qué leer una instrucción por ciclo es más difícil en x86-64 que en RISC-V?
+  en: Why is reading one instruction per cycle harder in x86-64 than in RISC-V?
+opciones:
+- texto:
+    es: Los programas de x86-64 tienen más instrucciones
+    en: x86-64 programs have more instructions
+  porque:
+    es: Suelen tener menos.
+    en: They usually have fewer.
+- texto:
+    es: La memoria de instrucciones de x86-64 es más lenta
+    en: The x86-64 instruction memory is slower
+  porque:
+    es: No tiene por qué.
+    en: It need not be.
+- texto:
+    es: Las instrucciones de x86-64 no se guardan seguidas
+    en: x86-64 instructions are not stored one after another
+  porque:
+    es: Van seguidas.
+    en: They are.
+- texto:
+    es: No se sabe dónde empieza la siguiente hasta mirarla
+    en: Where the next one starts is unknown until it is looked at
+  correcta: true
+  porque:
+    es: Miden de 1 a 15 bytes.
+    en: They take from 1 to 15 bytes.
+pistas:
+- es: En RISC-V siempre es PC + 4.
+  en: In RISC-V it is always PC + 4.
+explicacion:
+  es: Ver [[facil-de-segmentar]].
+  en: See [[facil-de-segmentar]].

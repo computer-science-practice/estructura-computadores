@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-viaja
+- registros-de-segmentacion
+enunciado:
+  es: ¿Cuántos `rd` distintos puede haber a la vez dentro del procesador de cinco etapas, contando solo
+    los que ya viajan en registros de segmentación después de ID?
+  en: How many different `rd` can there be at once inside the five-stage processor, counting only those
+    already travelling in pipeline registers after ID?
+opciones:
+- texto:
+    es: '32'
+    en: '32'
+  porque:
+    es: Eso son los registros del programa.
+    en: Those are the program's registers.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: En IF/ID va la instrucción entera, y no hay registro antes de IF.
+    en: IF/ID holds the whole instruction, and there is no register before IF.
+- texto:
+    es: '3'
+    en: '3'
+  correcta: true
+  porque:
+    es: En ID/EX, en EX/MEM y en MEM/WB.
+    en: In ID/EX, in EX/MEM and in MEM/WB.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Hay varias instrucciones a medias.
+    en: There are several half-done instructions.
+pistas:
+- es: ¿Qué registros de segmentación hay después de ID?
+  en: Which pipeline registers come after ID?
+explicacion:
+  es: Esos tres son los que hará falta comparar en el tema 16. Ver [[lo-que-viaja]].
+  en: Those three are the ones to compare in topic 16. See [[lo-que-viaja]].

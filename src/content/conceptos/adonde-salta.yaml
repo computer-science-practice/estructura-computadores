@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de destinos", en: "Branch target buffer" }
+tipo: definicion
+definicion:
+  es: "Guarda la dirección de cada salto y su último destino, para seguir leyendo por ahí sin esperar a descodificar."
+  en: "It holds the address of each jump and its last target, to go on reading there without waiting for decoding."
+relacionados: [prediccion-con-dos-bits]

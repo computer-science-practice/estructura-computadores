@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- equilibrar-las-etapas
+enunciado:
+  es: 'Un anuncio dice: "cinco etapas: cinco veces más rápido". ¿Qué tendría que cumplirse?'
+  en: 'An advert says: "five stages: five times faster". What would have to be true?'
+opciones:
+- texto:
+    es: Que la frecuencia sea la misma que en el procesador sin segmentar
+    en: That the frequency is the same as in the unpipelined processor
+  porque:
+    es: Entonces no se ganaría nada.
+    en: Then nothing would be gained.
+- texto:
+    es: Que todas las instrucciones usen la memoria de datos en la etapa MEM
+    en: That all the instructions use the data memory in the MEM stage
+  porque:
+    es: Usarla o no da igual.
+    en: Using it or not makes no difference.
+- texto:
+    es: Que el programa tenga exactamente cinco instrucciones, una por cada etapa
+    en: That the program has exactly five instructions, one for each stage
+  porque:
+    es: Con 5 se gana 25 / 9.
+    en: With 5 the gain is 25 / 9.
+- texto:
+    es: Etapas iguales, registros sin retardo, sin esperas y muchas instrucciones
+    en: Equal stages, registers with no delay, no waits and many instructions
+  correcta: true
+  porque:
+    es: Es el máximo, nunca lo normal.
+    en: It is the maximum, never the usual.
+pistas:
+- es: ¿Qué aleja del máximo?
+  en: What keeps it away from the maximum?
+explicacion:
+  es: Ver [[aceleracion-de-la-segmentacion]].
+  en: See [[aceleracion-de-la-segmentacion]].

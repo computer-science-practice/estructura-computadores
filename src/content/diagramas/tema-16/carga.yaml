@@ -1,0 +1,6 @@
+tipo: ciclos
+filas:
+  - { nombre: 'lw x5, 0(x6)', v: 'IF ID EX MEM WB' }
+  - { nombre: 'add x7, x5, x8', v: '. IF - ID EX MEM WB' }
+tonos: [IF, ID, EX, MEM, WB]
+flechas: [{ de: [0, 3], a: [1, 4] }]

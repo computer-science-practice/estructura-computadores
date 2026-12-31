@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- riesgo-estructural
+enunciado:
+  es: Con una sola memoria y sin otras esperas, ¿en qué ciclo pide memoria la etapa MEM de la primera
+    instrucción, un `lw`, y qué número tiene la instrucción que se querría leer en ese mismo ciclo?
+  en: With a single memory and no other waits, in which cycle does the MEM stage of the first instruction,
+    an `lw`, ask for memory, and what is the number of the instruction that should be read in that same
+    cycle?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclo
+    en: Cycle
+  - ?4
+- - es: Instrucción
+    en: Instruction
+  - ?4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: MEM es la cuarta etapa.
+  en: MEM is the fourth stage.
+explicacion:
+  es: La cuarta instrucción hace IF en el ciclo 4. Ver [[riesgo-estructural]].
+  en: The fourth instruction does IF in cycle 4. See [[riesgo-estructural]].

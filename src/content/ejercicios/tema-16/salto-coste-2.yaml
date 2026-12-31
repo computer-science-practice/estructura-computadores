@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- riesgo-de-control
+- decidir-antes
+enunciado:
+  es: En cinco etapas, los saltos se deciden en ID y se supone que no se toman. ¿Cuántos ciclos se pierden
+    cuando uno sí se toma?
+  en: With five stages, jumps are decided in ID and are assumed not taken. How many cycles are lost when
+    one is taken?
+base: 10
+solucion: '1'
+pistas:
+- es: ¿Cuántas instrucciones de detrás se han leído ya?
+  en: How many instructions behind it have already been read?
+explicacion:
+  es: 'Las etapas que hay entre IF y ID, contando ID: 1. Ver [[decidir-antes]].'
+  en: 'The stages between IF and ID, counting ID: 1. See [[decidir-antes]].'

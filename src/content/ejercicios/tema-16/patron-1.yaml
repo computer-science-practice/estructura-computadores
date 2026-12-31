@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- prediccion-con-un-bit
+- prediccion-con-dos-bits
+enunciado:
+  es: 'Un salto se toma una vez sí y otra no, empezando por sí: 1, 0, 1, 0… durante 100 veces. ¿Cuántas
+    veces **falla** cada predictor?'
+  en: 'A jump is taken every other time, starting with taken: 1, 0, 1, 0… for 100 times. How many times
+    is each predictor **wrong**?'
+columnas:
+- Predictor
+- es: Fallos
+  en: Misses
+filas:
+- - es: Un bit, empieza en 0
+    en: One bit, starts at 0
+  - ?100
+- - es: Dos bits, empieza en 1
+    en: Two bits, starts at 1
+  - ?100
+- - es: Dos bits, empieza en 3
+    en: Two bits, starts at 3
+  - ?50
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 'Sigue el contador unas cuantas veces: se repite.'
+  en: 'Follow the counter a few times: it repeats.'
+explicacion:
+  es: 'Por eso los predictores actuales miran también la historia: este patrón lo acertarían siempre.
+    Ver [[prediccion-con-dos-bits]].'
+  en: 'That is why current predictors also look at history: they would always get this pattern right.
+    See [[prediccion-con-dos-bits]].'

@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- prediccion-con-un-bit
+- prediccion-con-dos-bits
+enunciado:
+  es: Un bucle de 10 vueltas acaba en un salto hacia atrás y se ejecuta 100 veces. ¿Cuántos fallos hay
+    **en cada** ejecución, una vez en marcha, con cada predictor?
+  en: A loop of 10 iterations ends in a backward jump and is run 100 times. How many misses are there
+    **in each** run, once it is going, with each predictor?
+columnas:
+- Predictor
+- es: Fallos
+  en: Misses
+filas:
+- - es: Siempre salta
+    en: Always taken
+  - ?1
+- - es: Un bit
+    en: One bit
+  - ?2
+- - es: Dos bits
+    en: Two bits
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Al salir fallan todos. ¿Y al volver a entrar?
+  en: On leaving they are all wrong. And on entering again?
+explicacion:
+  es: El de un bit recuerda la salida y vuelve a fallar en la primera vuelta. Ver [[prediccion-con-un-bit]].
+  en: The one-bit one remembers the exit and is wrong again in the first iteration. See [[prediccion-con-un-bit]].

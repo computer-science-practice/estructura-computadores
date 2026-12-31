@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+enunciado:
+  es: Se ejecutan 20 instrucciones sin esperas en cinco etapas. ¿Cuántas hay dentro del procesador en
+    cada ciclo?
+  en: 20 instructions run with no waits in five stages. How many are inside the processor in each cycle?
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Instrucciones dentro
+  en: Instructions inside
+filas:
+- - '2'
+  - ?2
+- - '5'
+  - ?5
+- - '12'
+  - ?5
+- - '22'
+  - ?3
+- - '24'
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La última entra en el ciclo 20 y acaba en el 24.
+  en: The last one enters in cycle 20 and finishes in the 24th.
+explicacion:
+  es: Al principio se llena y al final se vacía. Ver [[diagrama-de-etapas]].
+  en: It fills up at the start and empties at the end. See [[diagrama-de-etapas]].

@@ -1,0 +1,200 @@
+---
+title: 'Tema 15. Segmentación'
+description: 'Cómo se empieza una instrucción antes de acabar la anterior: las cinco etapas, cuántos ciclos tarda un programa, cuánto se gana y por qué no se gana más.'
+sidebar:
+  label: '15. Segmentación'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Un procesador de un ciclo tiene casi todas sus piezas paradas casi todo el tiempo: mientras la ALU suma, la memoria de instrucciones ya ha acabado y espera. La segmentación pone a trabajar todas a la vez, cada una con una instrucción distinta.
+
+## La idea
+
+<Explica concepto="segmentacion">
+
+
+**Segmentar** (*pipelining*) es partir el trabajo en etapas y empezar una instrucción en cada ciclo, sin esperar a que acabe la anterior.
+
+Es lo que hace cualquier cadena. En un autolavado con enjabonar, aclarar y secar, de 5 minutos cada uno, un coche tarda 15 minutos. Pero no se espera a que salga: cuando pasa a aclarar, entra otro. Con la cadena llena sale un coche cada **5** minutos.
+
+
+</Explica>
+
+<Explica concepto="ni-un-ciclo-menos">
+
+
+Cada instrucción tarda **lo mismo** que antes, o algo más. Lo que mejora es cuántas se acaban por segundo:
+
+- la **latencia**, el tiempo de una, no baja;
+- la **productividad**, las que salen por unidad de tiempo, sube.
+
+A quien usa la consola le da igual: un programa son millones de instrucciones, y lo que cuenta es cuándo acaban todas.
+
+
+</Explica>
+
+## Las cinco etapas
+
+<Explica concepto="las-cinco-etapas">
+
+
+El procesador de RISC-V se parte por donde ya se partía el de varios ciclos. Se usan las siglas en inglés, que son las que se ven en todas partes:
+
+| Etapa | Qué hace |
+|---|---|
+| **IF** (*instruction fetch*) | lee la instrucción y calcula PC + 4 |
+| **ID** (*instruction decode*) | descodifica y lee los registros |
+| **EX** (*execute*) | la ALU hace la cuenta o calcula la dirección |
+| **MEM** (*memory*) | lee o escribe la memoria de datos |
+| **WB** (*write back*) | escribe el registro |
+
+<Diagrama nombre="tema-15/camino-segmentado" />
+
+
+</Explica>
+
+<Explica concepto="todas-las-etapas">
+
+
+Ahora **todas** las instrucciones pasan por las cinco etapas, aunque no las usen: un `add` pasa por MEM sin hacer nada, y un `sw`, por WB. Si cada una se saltara lo que no necesita, dos podrían llegar a la vez a la misma pieza.
+
+
+</Explica>
+
+<Explica concepto="diagrama-de-etapas">
+
+
+El **diagrama de etapas** tiene una fila por instrucción y una columna por ciclo:
+
+<Diagrama nombre="tema-15/diagrama" />
+
+Una fila dice qué le pasa a una instrucción. Una **columna** dice qué hace el procesador en ese ciclo: en el 5, escribe el `add`, lee un dato el `lw`, resta el `sub` y lee sus registros el `sw`.
+
+
+</Explica>
+
+<Explica concepto="registros-de-segmentacion">
+
+
+Entre etapa y etapa hay un **registro de segmentación**, que guarda al final del ciclo lo que necesita la siguiente. Se llaman por las dos etapas que separan: IF/ID, ID/EX, EX/MEM y MEM/WB.
+
+Sin ellos, la instrucción que entra detrás borraría lo que la de delante aún no ha usado.
+
+
+</Explica>
+
+<Explica concepto="lo-que-viaja">
+
+
+Por esos registros viaja con la instrucción todo lo que le hará falta después:
+
+- los **datos**: los valores leídos, la constante, el resultado de la ALU;
+- las **señales** de control: se generan en ID y cada una se gasta en su etapa;
+- el número de **`rd`**. Hace falta en WB, tres ciclos después, cuando en ID ya hay otra instrucción con otro `rd`.
+
+
+</Explica>
+
+## Cuánto se gana
+
+<Explica concepto="ciclos-segmentado">
+
+
+La primera instrucción tarda tantos ciclos como etapas. A partir de ahí acaba una en cada ciclo. Con *k* etapas y *n* instrucciones:
+
+**ciclos = k + (n − 1)**
+
+**Ejemplo.** 4 instrucciones en 5 etapas: 5 + 3 = 8, como en la figura. Con un millón son 1 000 004, casi un ciclo por instrucción: el **CPI ideal es 1**.
+
+
+</Explica>
+
+<Explica concepto="ciclo-segmentado">
+
+
+El ciclo tiene que valer para todas las etapas a la vez, así que dura lo que la **más lenta**, más lo que tarda el registro de segmentación.
+
+**Ejemplo.** Etapas de 200, 100, 150, 200 y 100 ps, y 20 ps por registro. El ciclo es de 220 ps: 4,5 GHz, frente a los 750 ps del procesador de un ciclo.
+
+
+</Explica>
+
+<Explica concepto="aceleracion-de-la-segmentacion">
+
+
+La **aceleración** es el tiempo sin segmentar entre el tiempo segmentado.
+
+**Ejemplo.** Con los tiempos anteriores y 1000 instrucciones:
+
+- sin segmentar: 1000 · 750 = 750 000 ps
+- segmentado: 1004 · 220 = 220 880 ps
+
+La aceleración es 750 000 / 220 880 ≈ **3,4**.
+
+Con cinco etapas, el máximo sería 5. Se llegaría con muchas instrucciones, etapas iguales, registros que no tardasen nada y ninguna espera.
+
+
+</Explica>
+
+<Explica concepto="equilibrar-las-etapas">
+
+
+Dos cosas alejan del máximo:
+
+- **Etapas desiguales**: ID podría acabar en 100 ps, pero espera a que acabe IF.
+- **El retardo de los registros**: 20 ps en cada etapa que antes no existían.
+
+Por eso merece la pena partir la etapa más lenta en dos. Partir otra no sirve: el ciclo no baja.
+
+**Ejemplo.** Si IF y MEM se parten en dos de 100 ps, manda EX: el ciclo baja a 170 ps y hay 7 etapas.
+
+
+</Explica>
+
+<Explica concepto="mas-etapas">
+
+
+¿Y con 50 etapas? Hay tres frenos:
+
+- el retardo de los registros es siempre el mismo, y con etapas muy cortas es casi todo el ciclo;
+- cuanto más larga es la cadena, más se pierde cuando hay que vaciarla (tema 16);
+- más frecuencia es más consumo y más calor (tema 2).
+
+Los procesadores actuales de ordenador y de móvil tienen entre 10 y 20 etapas.
+
+
+</Explica>
+
+<Explica concepto="facil-de-segmentar">
+
+
+RISC-V está pensado para esto: todas las instrucciones miden lo mismo, así que se lee una por ciclo sin descodificarla antes; los registros están siempre en los mismos bits, así que se leen mientras se descodifica; y solo `lw` y `sw` tocan la memoria, una vez cada una.
+
+Un x86-64, con instrucciones de 1 a 15 bytes, necesita varias etapas solo para separarlas.
+
+
+</Explica>
+
+## Lo que falta
+
+<Explica concepto="la-cadena-perfecta-no-existe">
+
+
+Todo lo anterior supone que las instrucciones no se estorban. Pero mira estas dos:
+
+```asm
+add  x5, x6, x7
+sub  x8, x5, x9
+```
+
+`sub` lee `x5` en el ciclo 3, y `add` no lo escribe hasta el 5. Si nadie hace nada, `sub` usa el valor **viejo**. Es un **riesgo**, y de eso trata el tema 16.
+
+
+</Explica>
+
+## Para practicar
+
+Dibuja el diagrama de seis instrucciones y elige una columna del centro: di qué instrucción ocupa cada pieza de la figura de las cinco etapas.

@@ -1,0 +1,210 @@
+---
+title: 'Topic 16. Pipeline hazards'
+description: 'What breaks the line: data that is not there yet, busy pieces and jumps. Waiting, forwarding, reordering and predicting, with the cost of each one.'
+sidebar:
+  label: '16. Pipeline hazards'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Topic 15 ended with two instructions getting in each other's way. A **hazard** is any situation in which the next instruction cannot run in its cycle without going wrong.
+
+## Three kinds of hazard
+
+<Explica concepto="riesgos">
+
+
+| Hazard | What happens |
+|---|---|
+| **Structural** | two instructions need the same piece in the same cycle |
+| **Data** | one needs a result that another has not left yet |
+| **Control** | it is not known which instruction comes after a jump |
+
+
+</Explica>
+
+<Explica concepto="riesgo-estructural">
+
+
+With a single memory, cycle 4 would have two customers: MEM of the first instruction and IF of the fourth. It is fixed by **repeating the piece**: that is why there is an instruction cache and a data cache.
+
+The register file is also used by two at once, ID and WB. Here it is enough to share out the cycle: it is written in the **first half** and read in the **second**. That way, whoever is in ID already sees what whoever is in WB writes.
+
+
+</Explica>
+
+## Data that is not there yet
+
+<Explica concepto="dependencias">
+
+
+There is a **dependency** when an instruction reads a register written by an earlier one. The dependency belongs to the program; the hazard depends on the distance and on the processor.
+
+```asm
+add  x5, x6, x7
+sub  x8, x5, x9
+and  x10, x5, x6
+or   x11, x5, x7
+```
+
+`add` writes `x5` in cycle 5. `sub` reads it in the 3rd and `and` in the 4th: **wrong**. `or` reads it in the 5th, in the second half: right. If nothing is done, there is a hazard at distance 1 and 2.
+
+
+</Explica>
+
+<Explica concepto="esperar">
+
+
+The simplest solution is **waiting**: the processor detects the hazard in ID and holds the instruction, and those behind it, until the data is there. **Bubbles**, which do nothing, travel in the gaps.
+
+<Diagrama nombre="tema-16/esperar" />
+
+The waits are drawn before ID, and the next instruction is not read until the waiting one moves to ID. That is **2 cycles** lost at distance 1, and **1** at distance 2.
+
+
+</Explica>
+
+<Explica concepto="adelantar">
+
+
+`x5` is not written until cycle 5, but the addition is **already done** at the end of the 3rd, in the EX/MEM register. **Forwarding** takes it from there to the ALU input, without going through the registers:
+
+<Diagrama nombre="tema-16/adelantar" />
+
+It needs some multiplexers in front of the ALU and a circuit that compares the `rd` of the instructions ahead with the `rs1` and `rs2` of the one entering EX. Between two calculations in a row **nothing is lost** any more.
+
+
+</Explica>
+
+<Explica concepto="usar-lo-recien-cargado">
+
+
+There is one case that forwarding cannot save: using the data from an `lw` in the next instruction. The data comes out of memory at the end of cycle 4, and it would be needed at the **start** of the 4th. It cannot be forwarded back in time:
+
+<Diagrama nombre="tema-16/carga" />
+
+**1 cycle** is lost. If there is another instruction between the `lw` and the one using the data, none.
+
+
+</Explica>
+
+<Explica concepto="reordenar">
+
+
+The compiler can avoid that wait by placing in between an instruction that has to be done anyway and does not depend on them:
+
+| Before | After |
+|---|---|
+| `lw x5, 0(x10)` | `lw x5, 0(x10)` |
+| `add x6, x5, x7` (waits) | `lw x8, 4(x10)` |
+| `lw x8, 4(x10)` | `add x6, x5, x7` |
+| `add x9, x8, x7` (waits) | `add x9, x8, x7` |
+
+The same four instructions, with two cycles fewer.
+
+
+</Explica>
+
+## Not knowing where to go on
+
+<Explica concepto="riesgo-de-control">
+
+
+A `beq` is decided in EX, when the two instructions behind it have already been read. If it jumps, they are not wanted:
+
+<Diagrama nombre="tema-16/salto" />
+
+Both are **cancelled** before they write anything. A taken jump costs **2 cycles** here. One that is not taken, none: those already read were the right ones.
+
+
+</Explica>
+
+<Explica concepto="decidir-antes">
+
+
+With a comparator and an adder in ID, the jump is decided one cycle earlier and the loss goes down to **1 cycle**. The price: if the register it compares has just been worked out by the instruction ahead, it has to wait for it.
+
+In processors with many stages the opposite happens: the jump is decided in the 10th or 15th, and being wrong costs **between 10 and 20 cycles**.
+
+
+</Explica>
+
+<Explica concepto="prediccion-fija">
+
+
+The above is already a **prediction**: assume the jump is not taken and go on reading. A better one is to look at where the jump goes:
+
+- **backwards**: assume it **is** taken, because it is usually the end of a loop;
+- **forwards**: assume it is **not**.
+
+In a loop of 100 iterations it is right 99 times.
+
+
+</Explica>
+
+<Explica concepto="prediccion-con-un-bit">
+
+
+**Dynamic prediction** remembers what each jump did. With **one bit**, it predicts that it will do the same as last time.
+
+In a loop it is wrong **twice** each time the loop runs: on leaving and, when it is entered again, in the first iteration, because the last thing it remembers is the exit.
+
+
+</Explica>
+
+<Explica concepto="prediccion-con-dos-bits">
+
+
+With **two bits** it counts from 0 to 3. It predicts taken with 2 or 3. If the jump is taken, add 1 up to 3; if not, subtract 1 down to 0.
+
+<Diagrama nombre="tema-16/dos-bits" />
+
+Two misses in a row are needed to change its mind, so on leaving a loop it is wrong only **once**.
+
+
+</Explica>
+
+<Explica concepto="adonde-salta">
+
+
+Being right that the jump is taken is not enough: it has to know **where to** before decoding. The processor keeps a table with the address of each jump and its last target, the **branch target buffer**.
+
+Current predictors also look at what earlier jumps have done and are right more than 95% of the time in most programs.
+
+
+</Explica>
+
+## The final calculation
+
+<Explica concepto="cpi-con-esperas">
+
+
+The real CPI is the ideal one plus the average waits per instruction:
+
+**CPI = 1 + data waits + jump waits**
+
+**Example.** 25% are `lw`, and 40% of those are used by the next instruction. 20% are jumps; 10% are mispredicted and each miss costs 2 cycles.
+
+- data: 0.25 · 0.40 · 1 = 0.10
+- jumps: 0.20 · 0.10 · 2 = 0.04
+
+CPI = 1.14. With 15 cycles per miss, jumps alone would be 0.30 and the CPI, 1.40.
+
+
+</Explica>
+
+<Explica concepto="saltos-imprevisibles">
+
+
+A jump that depends on random data is mispredicted half the time. On the console's board, counting the pieces greater than 5 with an `if` can take several times longer if they are unsorted than if they are sorted, with the **same** instructions.
+
+Remedies: sort the data first, or remove the jump with `cmov` or `setcc` (topic 6). With no jump there is nothing to get wrong.
+
+
+</Explica>
+
+## To practise
+
+Write a short loop with an `lw` and its use behind it. Draw the diagram without forwarding, with it and with the instructions reordered, and compare the cycles.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- decidir-antes
+enunciado:
+  es: Al pasar la decisión del salto de EX a ID se gana un ciclo en los saltos tomados. ¿Dónde se puede
+    perder?
+  en: Moving the jump decision from EX to ID gains a cycle in taken jumps. Where can one be lost?
+opciones:
+- texto:
+    es: Si la instrucción anterior calcula lo que compara
+    en: If the previous instruction works out what it compares
+  correcta: true
+  porque:
+    es: El dato hace falta un ciclo antes.
+    en: The data is needed a cycle earlier.
+- texto:
+    es: Si el salto no se toma, porque hay que anular
+    en: If the jump is not taken, as it must be cancelled
+  porque:
+    es: Sin tomarlo no se anula nada.
+    en: If not taken, nothing is cancelled.
+- texto:
+    es: Si la instrucción siguiente es un `lw`
+    en: If the next instruction is an `lw`
+  porque:
+    es: Lo que importa es lo que va delante.
+    en: What matters is what comes before.
+- texto:
+    es: 'En ningún caso: siempre se gana'
+    en: 'Nowhere: it is always a gain'
+  porque:
+    es: Hay un caso en que se espera más.
+    en: There is a case with a longer wait.
+pistas:
+- es: ¿Cuándo necesita sus registros un salto que se decide en ID?
+  en: When does a jump decided in ID need its registers?
+explicacion:
+  es: Ver [[decidir-antes]].
+  en: See [[decidir-antes]].

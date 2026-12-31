@@ -1,0 +1,73 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- esperar
+- dependencias
+enunciado:
+  es: Sin adelantamiento. Los registros se escriben en la primera mitad del ciclo y se leen en la segunda.
+    Completa el diagrama. Las esperas, con -, van antes de ID, y la instrucción siguiente no se lee hasta
+    que la que espera pasa a ID.
+  en: No forwarding. Registers are written in the first half of the cycle and read in the second. Complete
+    the diagram. Waits, as -, go before ID, and the next instruction is not read until the waiting one
+    moves to ID.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+filas:
+- - '`sub x5, x6, x7`'
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+  - ''
+  - ''
+- - '`lw x8, 0(x9)`'
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+  - ''
+- - '`and x10, x5, x8`'
+  - ''
+  - ''
+  - ?IF
+  - ?-
+  - ?-
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Para cada registro que se lee, busca quién lo escribió.
+  en: For each register being read, look for who wrote it.
+explicacion:
+  es: 'Se pierden 2 ciclos: 9 en total. Ver [[esperar]].'
+  en: '2 cycles are lost: 9 in total. See [[esperar]].'

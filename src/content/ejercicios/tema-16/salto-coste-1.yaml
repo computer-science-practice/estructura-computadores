@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- riesgo-de-control
+- decidir-antes
+enunciado:
+  es: En cinco etapas, los saltos se deciden en EX y se supone que no se toman. ¿Cuántos ciclos se pierden
+    cuando uno sí se toma?
+  en: With five stages, jumps are decided in EX and are assumed not taken. How many cycles are lost when
+    one is taken?
+base: 10
+solucion: '2'
+pistas:
+- es: ¿Cuántas instrucciones de detrás se han leído ya?
+  en: How many instructions behind it have already been read?
+explicacion:
+  es: 'Las etapas que hay entre IF y EX, contando EX: 2. Ver [[decidir-antes]].'
+  en: 'The stages between IF and EX, counting EX: 2. See [[decidir-antes]].'

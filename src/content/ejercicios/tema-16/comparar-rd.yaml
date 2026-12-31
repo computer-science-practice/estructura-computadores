@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- adelantar
+enunciado:
+  es: El circuito de adelantamiento compara los `rd` de EX/MEM y MEM/WB con `rs1` y `rs2` de EX. Si coinciden
+    los dos `rd`, ¿cuál se usa?
+  en: The forwarding circuit compares the `rd` of EX/MEM and MEM/WB with `rs1` and `rs2` in EX. If both
+    `rd` match, which one is used?
+opciones:
+- texto:
+    es: El de EX/MEM
+    en: The one in EX/MEM
+  correcta: true
+  porque:
+    es: Es el de la instrucción más cercana, el valor más nuevo.
+    en: It belongs to the nearest instruction, the newest value.
+- texto:
+    es: El de MEM/WB
+    en: The one in MEM/WB
+  porque:
+    es: 'Es de una anterior: ya está pisado.'
+    en: 'It belongs to an earlier one: it has been overwritten.'
+- texto:
+    es: La suma de los dos
+    en: The sum of both
+  porque:
+    es: No se mezclan.
+    en: They are not mixed.
+- texto:
+    es: El del banco de registros
+    en: The one in the register file
+  porque:
+    es: Es más viejo todavía.
+    en: It is even older.
+pistas:
+- es: ¿Cuál se escribió más tarde en el programa?
+  en: Which was written later in the program?
+explicacion:
+  es: Ver [[adelantar]].
+  en: See [[adelantar]].

@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cpi-con-esperas
+- riesgo-de-control
+- usar-lo-recien-cargado
+enunciado:
+  es: 'Con adelantamiento a la entrada de EX. Los saltos se deciden en EX y se supone que no se toman:
+    2 ciclos si se toman. ¿Cuántas instrucciones se ejecutan y cuántos ciclos tardan?'
+  en: 'With forwarding to the EX input. Jumps are decided in EX and assumed not taken: 2 cycles if taken.
+    How many instructions run and how many cycles do they take?'
+figura:
+  codigo:
+    es: "      # x5 = 2, x10 = 0x100, x11 = 0x200, 7 y 9 en 0x100\notra: lw   x6, 0(x10)\n      sw   x6,\
+      \ 0(x11)\n      addi x10, x10, 4\n      addi x11, x11, 4\n      addi x5, x5, -1\n      beq  x5,\
+      \ x0, fin\n      beq  x0, x0, otra\nfin:"
+    en: "      # x5 = 2, x10 = 0x100, x11 = 0x200, 7 and 9 at 0x100\notra: lw   x6, 0(x10)\n      sw \
+      \  x6, 0(x11)\n      addi x10, x10, 4\n      addi x11, x11, 4\n      addi x5, x5, -1\n      beq\
+      \  x5, x0, fin\n      beq  x0, x0, otra\nfin:"
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Instrucciones
+    en: Instructions
+  - ?13
+- - es: Ciclos
+    en: Cycles
+  - ?21
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Son 2 vueltas. Cuenta lo que se pierde en cada una.
+  en: There are 2 iterations. Count what is lost in each one.
+explicacion:
+  es: 'Aquí `sw` necesita su dato en EX, como las demás: 13 + 4 + 4 = 21. Ver [[cpi-con-esperas]].'
+  en: 'Here `sw` needs its data in EX, like the others: 13 + 4 + 4 = 21. See [[cpi-con-esperas]].'

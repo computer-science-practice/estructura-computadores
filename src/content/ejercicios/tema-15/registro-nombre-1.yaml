@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- registros-de-segmentacion
+enunciado:
+  es: ¿En qué registro de segmentación queda cada cosa al final de su etapa?
+  en: In which pipeline register is each thing left at the end of its stage?
+columnas:
+- es: Qué
+  en: What
+- es: Registro
+  en: Register
+filas:
+- - es: La instrucción recién leída
+    en: The instruction just read
+  - ?IF/ID
+- - es: El resultado de la ALU
+    en: The ALU result
+  - ?EX/MEM
+- - es: El dato leído en memoria
+    en: The data read from memory
+  - ?MEM/WB
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El nombre dice las dos etapas que separa.
+  en: The name says which two stages it separates.
+explicacion:
+  es: Los valores de los registros quedan en ID/EX. Ver [[registros-de-segmentacion]].
+  en: The register values are left in ID/EX. See [[registros-de-segmentacion]].

@@ -30,8 +30,8 @@ Versión condensada de cada tema, pensada para repasar.
 12. [El camino de datos](tema-12/)
 13. [La unidad de control, cableada y microprogramada](tema-13/)
 14. [Multiplicar, dividir y calcular con decimales](tema-14/)
-15. Segmentación
-16. Los riesgos de la segmentación
+15. [Segmentación](tema-15/)
+16. [Los riesgos de la segmentación](tema-16/)
 
 ## La memoria
 

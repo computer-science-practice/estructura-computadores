@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- facil-de-segmentar
+enunciado:
+  es: ¿Qué tiene RISC-V que lo hace fácil de segmentar?
+  en: What does RISC-V have that makes it easy to pipeline?
+opciones:
+- texto:
+    es: Sus instrucciones leen datos de memoria al sumar
+    en: Its instructions read memory data when adding
+  porque:
+    es: Eso es de x86-64.
+    en: That is x86-64.
+- texto:
+    es: Todas sus instrucciones miden lo mismo
+    en: All its instructions have the same length
+  correcta: true
+  porque:
+    es: Se lee una por ciclo sin mirarla antes.
+    en: One is read per cycle without looking at it first.
+- texto:
+    es: Tiene muchas instrucciones distintas
+    en: It has many different instructions
+  porque:
+    es: Tiene pocas.
+    en: It has few.
+- texto:
+    es: No usa registros
+    en: It uses no registers
+  porque:
+    es: Tiene 32.
+    en: It has 32.
+pistas:
+- es: Piensa en cómo saber dónde empieza la siguiente.
+  en: Think of how to know where the next one starts.
+explicacion:
+  es: Ver [[facil-de-segmentar]].
+  en: See [[facil-de-segmentar]].

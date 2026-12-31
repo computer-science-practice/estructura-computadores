@@ -1,0 +1,73 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- diagrama-de-etapas
+- todas-las-etapas
+enunciado:
+  es: Completa el diagrama de etapas. El `beq` no salta y ninguna instrucción estorba a otra.
+  en: Complete the pipeline diagram. The `beq` is not taken and no instruction gets in the way of another.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+filas:
+- - '`lw x5, 0(x9)`'
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+  - ''
+- - '`sw x6, 0(x8)`'
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+  - ''
+- - '`beq x10, x11, 40`'
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+  - ''
+- - '`add x12, x13, x14`'
+  - ''
+  - ''
+  - ''
+  - ?IF
+  - ?ID
+  - ?EX
+  - ?MEM
+  - ?WB
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Todas pasan por las cinco etapas.
+  en: They all go through the five stages.
+explicacion:
+  es: 5 + 3 = 8 ciclos. Ver [[diagrama-de-etapas]].
+  en: 5 + 3 = 8 cycles. See [[diagrama-de-etapas]].

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- diagrama-de-etapas
+- facil-de-segmentar
+enunciado:
+  es: Un programa sin esperas tiene 100 instrucciones; 30 son `lw` o `sw`. ¿Cuántas lecturas de instrucciones
+    y cuántos accesos a datos hay en total? Si solo hubiera una memoria, que atiende una petición por
+    ciclo, ¿cuántos ciclos haría falta como mínimo solo para atenderlas?
+  en: A program with no waits has 100 instructions; 30 are `lw` or `sw`. How many instruction reads and
+    how many data accesses are there in total? If there were only one memory, serving one request per
+    cycle, at least how many cycles would be needed just to serve them?
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Lecturas de instrucciones
+    en: Instruction reads
+  - ?100
+- - es: Accesos a datos
+    en: Data accesses
+  - ?30
+- - es: Ciclos con una memoria
+    en: Cycles with one memory
+  - ?130
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Todas se leen; solo `lw` y `sw` tocan datos.
+  en: They are all read; only `lw` and `sw` touch data.
+explicacion:
+  es: El CPI no podría bajar de 1,3. Por eso hay dos. Ver [[diagrama-de-etapas]].
+  en: The CPI could not go below 1.3. That is why there are two. See [[diagrama-de-etapas]].

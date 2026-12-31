@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- diagrama-de-etapas
+- lo-que-viaja
+enunciado:
+  es: Este programa se ejecuta sin esperas. En el ciclo 6, ¿qué valor tiene cada señal en la etapa que
+    la usa?
+  en: This program runs with no waits. In cycle 6, what is the value of each signal in the stage using
+    it?
+figura:
+  codigo:
+    es: 'lw x5, 0(x20)
+
+      lw x6, 4(x20)
+
+      addi x7, x7, 1
+
+      sw x8, 8(x20)
+
+      add x9, x10, x11
+
+      sub x12, x13, x14'
+    en: 'lw x5, 0(x20)
+
+      lw x6, 4(x20)
+
+      addi x7, x7, 1
+
+      sw x8, 8(x20)
+
+      add x9, x10, x11
+
+      sub x12, x13, x14'
+columnas:
+- es: Señal
+  en: Signal
+- es: Valor
+  en: Value
+filas:
+- - MemRead
+  - ?0
+- - MemWrite
+  - ?0
+- - RegWrite
+  - ?1
+- - ALUSrc
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Busca primero qué instrucción hay en EX, en MEM y en WB.
+  en: First find which instruction is in EX, in MEM and in WB.
+explicacion:
+  es: 'EX: `sw x8, 8(x20)`. MEM: `addi x7, x7, 1`. WB: `lw x6, 4(x20)`. Ver [[lo-que-viaja]].'
+  en: 'EX: `sw x8, 8(x20)`. MEM: `addi x7, x7, 1`. WB: `lw x6, 4(x20)`. See [[lo-que-viaja]].'

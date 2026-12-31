@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: Un programa sin esperas ha tardado 2 056 ciclos en un procesador de 12 etapas. ¿Cuántas instrucciones
+    tenía?
+  en: A program with no waits took 2,056 cycles in a 12-stage processor. How many instructions did it
+    have?
+base: 10
+solucion: '2045'
+pistas:
+- es: Despeja n.
+  en: Solve for n.
+explicacion:
+  es: 2056 − 12 + 1 = 2045. Ver [[ciclos-segmentado]].
+  en: 2056 − 12 + 1 = 2045. See [[ciclos-segmentado]].

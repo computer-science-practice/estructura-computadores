@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- las-cinco-etapas
+enunciado:
+  es: ¿En qué etapa se calcula la dirección de un `lw`?
+  en: In which stage is the address of an `lw` worked out?
+opciones:
+- texto:
+    es: EX
+    en: EX
+  correcta: true
+  porque:
+    es: La suma la ALU.
+    en: The ALU adds it.
+- texto:
+    es: MEM
+    en: MEM
+  porque:
+    es: Ahí ya se usa.
+    en: It is already used there.
+- texto:
+    es: ID
+    en: ID
+  porque:
+    es: Ahí se lee el registro base.
+    en: The base register is read there.
+- texto:
+    es: IF
+    en: IF
+  porque:
+    es: Ahí se lee la instrucción.
+    en: The instruction is read there.
+pistas:
+- es: ¿Dónde está la ALU?
+  en: Where is the ALU?
+explicacion:
+  es: Ver [[las-cinco-etapas]].
+  en: See [[las-cinco-etapas]].

@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cpi-con-esperas
+enunciado:
+  es: Un 30 % de las instrucciones son `lw`, y el dato del 50 % de ellos lo usa la siguiente (1 ciclo).
+    Un 15 % son saltos, se falla el 20 % y cada fallo cuesta 2 ciclos. Completa.
+  en: 30% of the instructions are `lw`, and the data of 50% of them is used by the next one (1 cycle).
+    15% are jumps, 20% are mispredicted and each miss costs 2 cycles. Complete it.
+columnas:
+- es: Qué
+  en: What
+- es: Ciclos por instrucción
+  en: Cycles per instruction
+filas:
+- - es: Esperas de datos
+    en: Data waits
+  - es: ?0,15
+    en: ?0.15
+- - es: Esperas de saltos
+    en: Jump waits
+  - es: ?0,06
+    en: ?0.06
+- - CPI
+  - es: ?1,21
+    en: ?1.21
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Frecuencia por coste.
+  en: Frequency times cost.
+explicacion:
+  es: 1 + 0,15 + 0,06 = 1,21. Ver [[cpi-con-esperas]].
+  en: 1 + 0.15 + 0.06 = 1.21. See [[cpi-con-esperas]].

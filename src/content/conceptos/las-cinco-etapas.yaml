@@ -1,0 +1,6 @@
+nombre: { es: "Las cinco etapas", en: "The five stages" }
+tipo: ley
+definicion:
+  es: "IF lee la instrucción; ID descodifica y lee registros; EX usa la ALU; MEM lee o escribe datos; WB escribe el registro."
+  en: "IF reads the instruction; ID decodes and reads registers; EX uses the ALU; MEM reads or writes data; WB writes the register."
+relacionados: [varios-ciclos, registros-de-segmentacion]

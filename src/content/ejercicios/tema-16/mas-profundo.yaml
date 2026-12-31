@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- decidir-antes
+enunciado:
+  es: Un procesador de 18 etapas decide los saltos en la 14. ¿Cuántos ciclos cuesta un fallo?
+  en: An 18-stage processor decides jumps in the 14th. How many cycles does a miss cost?
+opciones:
+- texto:
+    es: '14'
+    en: '14'
+  porque:
+    es: La primera etapa es la del propio salto.
+    en: The first stage is that of the jump itself.
+- texto:
+    es: '13'
+    en: '13'
+  correcta: true
+  porque:
+    es: Las instrucciones que han entrado detrás.
+    en: The instructions that have come in behind.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Esas son las etapas que le quedan.
+    en: Those are the stages it has left.
+- texto:
+    es: '18'
+    en: '18'
+  porque:
+    es: No hay que esperar al final.
+    en: There is no need to wait until the end.
+pistas:
+- es: Con cinco etapas y en la 3 son 2.
+  en: With five stages and in the 3rd it is 2.
+explicacion:
+  es: Ver [[decidir-antes]].
+  en: See [[decidir-antes]].

@@ -1,0 +1,200 @@
+---
+title: 'Topic 15. Pipelining'
+description: 'How an instruction starts before the previous one ends: the five stages, how many cycles a program takes, how much is gained and why no more than that.'
+sidebar:
+  label: '15. Pipelining'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A single-cycle processor has almost all its pieces idle almost all the time: while the ALU adds, the instruction memory has already finished and waits. Pipelining puts all of them to work at once, each one with a different instruction.
+
+## The idea
+
+<Explica concepto="segmentacion">
+
+
+**Pipelining** is splitting the work into stages and starting one instruction in each cycle, without waiting for the previous one to finish.
+
+It is what any assembly line does. In a car wash with soaping, rinsing and drying, 5 minutes each, a car takes 15 minutes. But nobody waits for it to come out: when it moves on to rinsing, another one goes in. With the line full, a car comes out every **5** minutes.
+
+
+</Explica>
+
+<Explica concepto="ni-un-ciclo-menos">
+
+
+Each instruction takes **the same** time as before, or a little more. What improves is how many finish per second:
+
+- the **latency**, the time for one, does not go down;
+- the **throughput**, those that come out per unit of time, goes up.
+
+Whoever uses the console does not mind: a program is millions of instructions, and what counts is when they all finish.
+
+
+</Explica>
+
+## The five stages
+
+<Explica concepto="las-cinco-etapas">
+
+
+The RISC-V processor is split where the multi-cycle one was already split:
+
+| Stage | What it does |
+|---|---|
+| **IF** (*instruction fetch*) | reads the instruction and works out PC + 4 |
+| **ID** (*instruction decode*) | decodes and reads the registers |
+| **EX** (*execute*) | the ALU does the calculation or works out the address |
+| **MEM** (*memory*) | reads or writes the data memory |
+| **WB** (*write back*) | writes the register |
+
+<Diagrama nombre="tema-15/camino-segmentado" />
+
+
+</Explica>
+
+<Explica concepto="todas-las-etapas">
+
+
+Now **all** the instructions go through the five stages, even if they do not use them: an `add` goes through MEM doing nothing, and an `sw`, through WB. If each one skipped what it does not need, two could reach the same piece at the same time.
+
+
+</Explica>
+
+<Explica concepto="diagrama-de-etapas">
+
+
+The **pipeline diagram** has one row per instruction and one column per cycle:
+
+<Diagrama nombre="tema-15/diagrama" />
+
+A row says what happens to an instruction. A **column** says what the processor does in that cycle: in the 5th, the `add` writes, the `lw` reads a piece of data, the `sub` subtracts and the `sw` reads its registers.
+
+
+</Explica>
+
+<Explica concepto="registros-de-segmentacion">
+
+
+Between stages there is a **pipeline register**, which at the end of the cycle keeps what the next stage needs. They are named after the two stages they separate: IF/ID, ID/EX, EX/MEM and MEM/WB.
+
+Without them, the instruction coming in behind would wipe out what the one in front has not used yet.
+
+
+</Explica>
+
+<Explica concepto="lo-que-viaja">
+
+
+Everything the instruction will need later travels with it through those registers:
+
+- the **data**: the values read, the constant, the ALU result;
+- the control **signals**: they are generated in ID and each one is spent in its stage;
+- the number of **`rd`**. It is needed in WB, three cycles later, when ID already holds another instruction with another `rd`.
+
+
+</Explica>
+
+## How much is gained
+
+<Explica concepto="ciclos-segmentado">
+
+
+The first instruction takes as many cycles as there are stages. From then on, one finishes in each cycle. With *k* stages and *n* instructions:
+
+**cycles = k + (n − 1)**
+
+**Example.** 4 instructions in 5 stages: 5 + 3 = 8, as in the figure. With one million it is 1,000,004, almost one cycle per instruction: the **ideal CPI is 1**.
+
+
+</Explica>
+
+<Explica concepto="ciclo-segmentado">
+
+
+The cycle has to be enough for all the stages at once, so it lasts as long as the **slowest** one, plus the time of the pipeline register.
+
+**Example.** Stages of 200, 100, 150, 200 and 100 ps, and 20 ps per register. The cycle is 220 ps: 4.5 GHz, against the 750 ps of the single-cycle processor.
+
+
+</Explica>
+
+<Explica concepto="aceleracion-de-la-segmentacion">
+
+
+The **speedup** is the time without pipelining divided by the time with it.
+
+**Example.** With the times above and 1000 instructions:
+
+- not pipelined: 1000 · 750 = 750,000 ps
+- pipelined: 1004 · 220 = 220,880 ps
+
+The speedup is 750,000 / 220,880 ≈ **3.4**.
+
+With five stages, the maximum would be 5. It would be reached with many instructions, equal stages, registers that took no time and no waiting.
+
+
+</Explica>
+
+<Explica concepto="equilibrar-las-etapas">
+
+
+Two things keep it away from the maximum:
+
+- **Uneven stages**: ID could finish in 100 ps, but it waits for IF to finish.
+- **The register delay**: 20 ps in each stage that did not exist before.
+
+That is why it is worth splitting the slowest stage in two. Splitting another one is no use: the cycle does not go down.
+
+**Example.** If IF and MEM are each split into two of 100 ps, EX rules: the cycle goes down to 170 ps and there are 7 stages.
+
+
+</Explica>
+
+<Explica concepto="mas-etapas">
+
+
+And with 50 stages? There are three brakes:
+
+- the register delay is always the same, and with very short stages it is almost the whole cycle;
+- the longer the line, the more is lost when it has to be emptied (topic 16);
+- more frequency means more power and more heat (topic 2).
+
+Current computer and phone processors have between 10 and 20 stages.
+
+
+</Explica>
+
+<Explica concepto="facil-de-segmentar">
+
+
+RISC-V is designed for this: all the instructions have the same length, so one is read per cycle without decoding it first; the registers are always in the same bits, so they are read while decoding; and only `lw` and `sw` touch memory, once each.
+
+An x86-64, with instructions from 1 to 15 bytes, needs several stages just to tell them apart.
+
+
+</Explica>
+
+## What is missing
+
+<Explica concepto="la-cadena-perfecta-no-existe">
+
+
+All of the above assumes that instructions do not get in each other's way. But look at these two:
+
+```asm
+add  x5, x6, x7
+sub  x8, x5, x9
+```
+
+`sub` reads `x5` in cycle 3, and `add` does not write it until the 5th. If nobody does anything, `sub` uses the **old** value. That is a **hazard**, and topic 16 is about it.
+
+
+</Explica>
+
+## To practise
+
+Draw the diagram for six instructions and choose a column in the middle: say which instruction is using each piece in the figure of the five stages.

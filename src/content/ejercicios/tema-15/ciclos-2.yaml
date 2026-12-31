@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: ¿Cuántos ciclos tardan 1000 instrucciones en un procesador de 5 etapas, sin esperas?
+  en: How many cycles do 1000 instructions take in a 5-stage processor, with no waits?
+base: 10
+solucion: '1004'
+pistas:
+- es: k + (n − 1).
+  en: k + (n − 1).
+explicacion:
+  es: 5 + 999 = 1004. Ver [[ciclos-segmentado]].
+  en: 5 + 999 = 1004. See [[ciclos-segmentado]].

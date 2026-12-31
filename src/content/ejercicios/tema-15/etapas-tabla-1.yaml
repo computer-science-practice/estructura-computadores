@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- las-cinco-etapas
+enunciado:
+  es: ¿En qué etapa se hace cada cosa? Escribe sus siglas.
+  en: In which stage is each thing done? Write its initials.
+columnas:
+- es: Qué
+  en: What
+- es: Etapa
+  en: Stage
+filas:
+- - es: Leer `x6` y `x7`
+    en: Reading `x6` and `x7`
+  - ?ID
+- - es: Sumar `x6` y `x7`
+    en: Adding `x6` and `x7`
+  - ?EX
+- - es: Escribir `x5`
+    en: Writing `x5`
+  - ?WB
+- - es: Guardar un dato en la memoria
+    en: Storing data in memory
+  - ?MEM
+- - es: Calcular PC + 4
+    en: Working out PC + 4
+  - ?IF
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: IF, ID, EX, MEM y WB, una vez cada una.
+  en: IF, ID, EX, MEM and WB, once each.
+explicacion:
+  es: El orden es siempre el mismo. Ver [[las-cinco-etapas]].
+  en: The order is always the same. See [[las-cinco-etapas]].

@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- prediccion-con-un-bit
+- prediccion-con-dos-bits
+enunciado:
+  es: Un bucle de 8 vueltas acaba en un salto hacia atrás y está dentro de otro de 50. ¿Cuántos fallos
+    hay en total en el salto de dentro, si los predictores empiezan prediciendo que salta con toda seguridad
+    (1, o 3 con dos bits)?
+  en: A loop of 8 iterations ends in a backward jump and is inside another of 50. How many misses are
+    there in total in the inner jump, if the predictors start by strongly predicting taken (1, or 3 with
+    two bits)?
+columnas:
+- Predictor
+- es: Fallos
+  en: Misses
+filas:
+- - es: Un bit
+    en: One bit
+  - ?99
+- - es: Dos bits
+    en: Two bits
+  - ?50
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La primera vez que se entra, el de un bit no falla.
+  en: The first time it is entered, the one-bit one is not wrong.
+explicacion:
+  es: 'Un bit: 1 al salir cada vez y 1 al volver a entrar, 50 + 49. Dos bits: solo al salir. Ver [[prediccion-con-dos-bits]].'
+  en: 'One bit: 1 on leaving each time and 1 on entering again, 50 + 49. Two bits: only on leaving. See
+    [[prediccion-con-dos-bits]].'

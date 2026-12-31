@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- aceleracion-de-la-segmentacion
+- ciclo-segmentado
+enunciado:
+  es: Etapas de 200, 100, 150, 200 y 100 ps; registro de segmentación, 20 ps. Para 1000 instrucciones,
+    compara un ciclo por instrucción (750 ps), varios ciclos (de 200 ps, CPI 4,05) y segmentado. Escribe
+    los tiempos en microsegundos.
+  en: Stages of 200, 100, 150, 200 and 100 ps; pipeline register, 20 ps. For 1000 instructions, compare
+    one cycle per instruction (750 ps), several cycles (200 ps, CPI 4.05) and pipelined. Write the times
+    in microseconds.
+columnas:
+- es: Procesador
+  en: Processor
+- µs
+filas:
+- - es: Un ciclo
+    en: Single cycle
+  - es: ?0,75
+    en: ?0.75
+- - es: Varios ciclos
+    en: Several cycles
+  - es: ?0,81
+    en: ?0.81
+- - es: Segmentado
+    en: Pipelined
+  - es: ?0,22088
+    en: ?0.22088
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 1 µs son 1 000 000 ps.
+  en: 1 µs is 1,000,000 ps.
+explicacion:
+  es: 1004 · 220 = 220 880 ps, unas 3,4 veces menos. Ver [[aceleracion-de-la-segmentacion]].
+  en: 1004 · 220 = 220,880 ps, about 3.4 times less. See [[aceleracion-de-la-segmentacion]].

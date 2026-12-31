@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reordenar
+- dependencias
+enunciado:
+  es: En `lw x5, 0(x10)` · `add x6, x5, x7` · `sw x6, 0(x11)` · `lw x8, 0(x12)`, ¿por qué el compilador
+    puede no atreverse a subir el último `lw`?
+  en: In `lw x5, 0(x10)` · `add x6, x5, x7` · `sw x6, 0(x11)` · `lw x8, 0(x12)`, why might the compiler
+    not dare to move the last `lw` up?
+opciones:
+- texto:
+    es: Dos `lw` seguidos no se pueden ejecutar nunca
+    en: Two `lw` in a row can never run
+  porque:
+    es: Sí se puede, y sin esperas.
+    en: They can, and with no waits.
+- texto:
+    es: El adelantamiento solo funciona si hay un `sw`
+    en: Forwarding only works if there is an `sw`
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: '`x8` es el registro que usa el `add` de arriba'
+    en: '`x8` is the register used by the `add` above'
+  porque:
+    es: El `add` usa `x5` y `x7`.
+    en: The `add` uses `x5` and `x7`.
+- texto:
+    es: '`x11` y `x12` podrían ser la misma dirección'
+    en: '`x11` and `x12` could be the same address'
+  correcta: true
+  porque:
+    es: Leería el valor de antes de guardar.
+    en: It would read the value from before storing.
+pistas:
+- es: ¿Y si el `sw` cambia justo lo que lee el `lw`?
+  en: What if the `sw` changes just what the `lw` reads?
+explicacion:
+  es: En C, `restrict` le promete al compilador que no pasa. Ver [[reordenar]].
+  en: In C, `restrict` promises the compiler that it does not happen. See [[reordenar]].

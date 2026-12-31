@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- prediccion-fija
+enunciado:
+  es: Un bucle acaba en un salto hacia atrás y da 25 vueltas. Se predice siempre que ese salto se toma.
+    ¿Cuántas veces se acierta?
+  en: A loop ends in a backward jump and goes round 25 times. That jump is always predicted taken. How
+    many times is it right?
+base: 10
+solucion: '24'
+pistas:
+- es: En la última vuelta no se toma.
+  en: In the last iteration it is not taken.
+explicacion:
+  es: 25 − 1 = 24. Ver [[prediccion-fija]].
+  en: 25 − 1 = 24. See [[prediccion-fija]].

@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- prediccion-con-dos-bits
+enunciado:
+  es: Un salto se predice con dos bits, que empieza en 3. Completa qué se predice cada vez (1, salta;
+    0, no salta) y el número de fallos.
+  en: A jump is predicted with two bits, starting at 3. Complete what is predicted each time (1, taken;
+    0, not taken) and the number of misses.
+columnas:
+- es: Vez
+  en: Time
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+filas:
+- - es: Lo que hace
+    en: What it does
+  - '0'
+  - '0'
+  - '0'
+  - '1'
+  - '1'
+  - '0'
+- - es: Predicción
+    en: Prediction
+  - ?1
+  - ?1
+  - ?0
+  - ?0
+  - ?0
+  - ?1
+- - es: Fallos
+    en: Misses
+  - ?5
+  - —
+  - —
+  - —
+  - —
+  - —
+casillas:
+- texto
+- valor
+- valor
+- valor
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Predice que salta con 2 o 3.
+  en: It predicts taken with 2 or 3.
+explicacion:
+  es: 'Estado antes de cada salto: 3, 2, 1, 0, 1, 2. Ver [[prediccion-con-dos-bits]].'
+  en: 'State before each jump: 3, 2, 1, 0, 1, 2. See [[prediccion-con-dos-bits]].'

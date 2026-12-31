@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ciclos-segmentado
+enunciado:
+  es: ¿Cuántos ciclos tardan 50 instrucciones en un procesador de 8 etapas, sin esperas?
+  en: How many cycles do 50 instructions take in a 8-stage processor, with no waits?
+base: 10
+solucion: '57'
+pistas:
+- es: k + (n − 1).
+  en: k + (n − 1).
+explicacion:
+  es: 8 + 49 = 57. Ver [[ciclos-segmentado]].
+  en: 8 + 49 = 57. See [[ciclos-segmentado]].

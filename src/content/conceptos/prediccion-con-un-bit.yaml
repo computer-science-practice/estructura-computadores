@@ -1,0 +1,6 @@
+nombre: { es: "Predicción con un bit", en: "One-bit prediction" }
+tipo: metodo
+definicion:
+  es: "Predice lo que hizo la última vez. En un bucle que se repite falla al salir y al volver a entrar."
+  en: "It predicts what happened last time. In a repeated loop it is wrong on leaving and on entering again."
+relacionados: [prediccion-con-dos-bits]

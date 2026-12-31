@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- todas-las-etapas
+enunciado:
+  es: Se propone que los `add` se salten MEM y pasen de EX a WB. ¿Qué ocurre si delante va un `lw`?
+  en: It is proposed that `add` should skip MEM and go from EX to WB. What happens if there is an `lw`
+    in front?
+opciones:
+- texto:
+    es: Los dos llegan a WB en el mismo ciclo
+    en: Both reach WB in the same cycle
+  correcta: true
+  porque:
+    es: Y los registros solo tienen una entrada de escritura.
+    en: And the registers have only one write input.
+- texto:
+    es: El `lw` se queda sin leer la memoria
+    en: The `lw` does not get to read memory
+  porque:
+    es: Pasa por MEM como siempre.
+    en: It goes through MEM as always.
+- texto:
+    es: El `add` acaba después que el `lw`
+    en: The `add` finishes after the `lw`
+  porque:
+    es: Llegaría antes de lo normal.
+    en: It would arrive earlier than usual.
+- texto:
+    es: 'Nada: se gana un ciclo en cada `add`'
+    en: 'Nothing: a cycle is gained in each `add`'
+  porque:
+    es: Chocan, y uno tendría que esperar.
+    en: They collide, and one would have to wait.
+pistas:
+- es: Dibuja las dos filas.
+  en: Draw both rows.
+explicacion:
+  es: Ver [[todas-las-etapas]].
+  en: See [[todas-las-etapas]].

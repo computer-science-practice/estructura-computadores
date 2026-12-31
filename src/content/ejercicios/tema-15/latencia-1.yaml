@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- ni-un-ciclo-menos
+- ciclo-segmentado
+enunciado:
+  es: Las etapas tardan 180, 100, 140, 200 y 80 ps, y cada registro, 20. ¿Cuánto tarda **una** instrucción
+    sin segmentar y segmentada?
+  en: The stages take 180, 100, 140, 200 and 80 ps, and each register, 20. How long does **one** instruction
+    take, not pipelined and pipelined?
+columnas:
+- es: Procesador
+  en: Processor
+- ps
+filas:
+- - es: Sin segmentar
+    en: Not pipelined
+  - ?700
+- - es: Segmentado
+    en: Pipelined
+  - ?1100
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Segmentada, pasa cinco ciclos.
+  en: Pipelined, it goes through five cycles.
+explicacion:
+  es: '5 · 220 = 1100: una sola instrucción tarda más. Ver [[ni-un-ciclo-menos]].'
+  en: '5 · 220 = 1100: a single instruction takes longer. See [[ni-un-ciclo-menos]].'
