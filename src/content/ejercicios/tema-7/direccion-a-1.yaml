@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`&m[2][3]` = 0x402044 y `&m[3][3]` = 0x40205C, con elementos de tipo `int`. ¿Cuántas columnas tiene
+    `m`?'
+  en: '`&m[2][3]` = 0x402044 and `&m[3][3]` = 0x40205C, with elements of type `int`. How many columns
+    does `m` have?'
+base: 10
+solucion: '6'
+pistas:
+- es: Entre las dos hay justo una fila.
+  en: There is exactly one row between them.
+explicacion:
+  es: '0x18 = 24 bytes por fila: 6 `int`. Ver [[pasos-en-una-matriz]].'
+  en: '0x18 = 24 bytes per row: 6 `int`. See [[pasos-en-una-matriz]].'

@@ -1,0 +1,67 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Cada jugador es `struct { long puntos; int nivel; int vidas; }`, con 16 bytes, y hay 3. Suma en
+    `rax` los puntos de los que tengan alguna vida.
+  en: Each player is `struct { long puntos; int nivel; int vidas; }`, with 16 bytes, and there are 3.
+    Add in `rax` the points of those with some life left.
+inicio:
+  es: "section .data\nj:      dd 100, 0, 1, 3\n        dd 200, 0, 2, 0\n        dd 400, 0, 5, 1\nsection\
+    \ .text\n        ; escribe aquí\n"
+  en: "section .data\nj:      dd 100, 0, 1, 3\n        dd 200, 0, 2, 0\n        dd 400, 0, 5, 1\nsection\
+    \ .text\n        ; write here\n"
+solucion:
+  es: "section .data\nj:      dd 100, 0, 1, 3\n        dd 200, 0, 2, 0\n        dd 400, 0, 5, 1\nsection\
+    \ .text\n        lea rbx, [j]\n        xor eax, eax\n        mov ecx, 3\notra:   cmp dword [rbx +\
+    \ 12], 0\n        jle paso\n        add rax, [rbx]\npaso:   add rbx, 16\n        dec ecx\n       \
+    \ jnz otra\n"
+  en: "section .data\nj:      dd 100, 0, 1, 3\n        dd 200, 0, 2, 0\n        dd 400, 0, 5, 1\nsection\
+    \ .text\n        lea rbx, [j]\n        xor eax, eax\n        mov ecx, 3\notra:   cmp dword [rbx +\
+    \ 12], 0\n        jle paso\n        add rax, [rbx]\npaso:   add rbx, 16\n        dec ecx\n       \
+    \ jnz otra\n"
+casos:
+- espera:
+    registros:
+      rax: 500
+- datos:
+    j:
+    - 1
+    - 0
+    - 0
+    - 0
+    - 2
+    - 0
+    - 0
+    - 0
+    - 3
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      rax: 0
+- datos:
+    j:
+    - 1
+    - 0
+    - 0
+    - 1
+    - 2
+    - 0
+    - 0
+    - 1
+    - 3
+    - 1
+    - 0
+    - 1
+  espera:
+    registros:
+      rax: 4294967302
+pistas:
+- es: '`puntos` en 0 y `vidas` en 12.'
+  en: '`puntos` at 0 and `vidas` at 12.'
+explicacion:
+  es: '`vidas` se compara con 4 bytes y `puntos` se suma con 8. Ver [[vector-de-estructuras]].'
+  en: '`vidas` is compared with 4 bytes and `puntos` is added with 8. See [[vector-de-estructuras]].'

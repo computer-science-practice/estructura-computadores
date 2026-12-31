@@ -1,0 +1,9 @@
+nombre: { es: "Recorrer un texto", en: "Going through a text" }
+tipo: metodo
+definicion:
+  es: "Un texto de C acaba en un byte a 0: se avanza hasta encontrarlo. Ocupa un byte más que sus letras."
+  en: "A text in C ends in a byte set to 0: move on until it is found. It takes one byte more than its letters."
+relacionados: [recorrer-con-puntero]
+errores:
+  - es: "No reservar el byte del 0."
+    en: "Not reserving the byte for the 0."

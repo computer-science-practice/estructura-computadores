@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: ¿Verdadero o falso? Las direcciones se comparan con saltos **con signo**, como `jl`.
+  en: True or false? Addresses are compared with **signed** jumps, such as `jl`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Hay direcciones negativas?
+  en: Are there negative addresses?
+explicacion:
+  es: 'Son números sin signo: `jb`, `jae`… Ver [[recorrer-con-puntero]].'
+  en: 'They are unsigned numbers: `jb`, `jae`… See [[recorrer-con-puntero]].'

@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: 'Completa: cambia cada espacio de `t` por un guion bajo.'
+  en: 'Complete it: change each space in `t` to an underscore.'
+codigo: "section .data\nt: db 'a b c', 0\nsection .text\n        lea rdi, [t]\notra:   cmp byte [rdi],\
+  \ <<0>>\n        je  fin\n        cmp byte [rdi], ' '\n        <<jne>> paso\n        mov <<byte>> [rdi],\
+  \ '_'\npaso:   <<inc rdi|add rdi, 1>>\n        jmp otra\nfin:"
+c: "while (*p != 0) {\n    if (*p == ' ')\n        *p = '_';\n    p++;\n}"
+casos:
+- espera:
+    datos:
+      t:
+      - 97
+      - 95
+      - 98
+      - 95
+      - 99
+      - 0
+pistas:
+- es: Se acaba en el byte 0.
+  en: It ends at the 0 byte.
+explicacion:
+  es: Un `char` avanza de 1 en 1. Ver [[recorrer-un-texto]].
+  en: A `char` moves on 1 at a time. See [[recorrer-un-texto]].

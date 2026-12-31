@@ -1,0 +1,66 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: Mete `edx` en `v`, que tiene 4 `int` **ordenados** y un hueco al final, para que quede ordenado.
+  en: Insert `edx` into `v`, which has 4 **sorted** `int` and a gap at the end, so that it stays sorted.
+inicio:
+  es: "section .data\nv: dd 2, 5, 8, 11, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 2, 5, 8, 11, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 2, 5, 8, 11, 0\nsection .text\n        mov ecx, 3\notra:   mov eax, [v + rcx*4]\n\
+    \        cmp eax, edx\n        jle pon\n        mov [v + rcx*4 + 4], eax   ; hace sitio\n        dec\
+    \ rcx\n        jns otra\npon:    mov [v + rcx*4 + 4], edx\n"
+  en: "section .data\nv: dd 2, 5, 8, 11, 0\nsection .text\n        mov ecx, 3\notra:   mov eax, [v + rcx*4]\n\
+    \        cmp eax, edx\n        jle pon\n        mov [v + rcx*4 + 4], eax   ; makes room\n        dec\
+    \ rcx\n        jns otra\npon:    mov [v + rcx*4 + 4], edx\n"
+casos:
+- registros:
+    rdx: 7
+  espera:
+    datos:
+      v:
+      - 2
+      - 5
+      - 7
+      - 8
+      - 11
+- registros:
+    rdx: 1
+  espera:
+    datos:
+      v:
+      - 1
+      - 2
+      - 5
+      - 8
+      - 11
+- registros:
+    rdx: 20
+  espera:
+    datos:
+      v:
+      - 2
+      - 5
+      - 8
+      - 11
+      - 20
+- registros:
+    rdx: 5
+  espera:
+    datos:
+      v:
+      - 2
+      - 5
+      - 5
+      - 8
+      - 11
+pistas:
+- es: Empieza por el final, desplazando los mayores.
+  en: Start from the end, shifting the larger ones.
+- es: Cuando encuentres uno menor o igual, va justo detrás.
+  en: When you find one that is lower or equal, it goes right after it.
+explicacion:
+  es: Es el paso de la ordenación por inserción. Si todos son mayores, `rcx` acaba en −1. Ver [[recorrer-con-indice]].
+  en: It is the step of insertion sort. If all are larger, `rcx` ends at −1. See [[recorrer-con-indice]].

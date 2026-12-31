@@ -1,0 +1,251 @@
+---
+title: 'Tema 7. Vectores, matrices y estructuras'
+description: 'Cómo están en memoria los vectores, las matrices, las estructuras y los textos de C, y cómo se recorren en ensamblador x86-64.'
+sidebar:
+  label: '7. Vectores, matrices y estructuras'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La memoria es una fila de bytes numerados. Un vector, una matriz o una estructura son acuerdos sobre **a qué distancia** del principio está cada dato. Con esa distancia y los modos de direccionamiento se llega a todos.
+
+## Vectores
+
+<Explica concepto="direccion-de-un-elemento">
+
+
+En un vector, los elementos van seguidos y todos ocupan lo mismo. El elemento `i` está en:
+
+`principio + i × tamaño`
+
+**Ejemplo.** `int v[10]` en 0x402100: `v[6]` está en 0x402100 + 24 = 0x402118.
+
+El procesador no comprueba que `i` esté dentro. `v[10]` da una dirección tan buena como las demás, y lee lo que haya **detrás** del vector.
+
+
+</Explica>
+
+<Explica concepto="recorrer-con-indice">
+
+
+El índice va de 0 a `n − 1` y la escala hace la multiplicación:
+
+```asm
+        xor eax, eax                 ; suma = 0;
+        xor ecx, ecx                 ; for (i = 0; i < n; i++)
+otra:   cmp ecx, 5
+        jge fin
+        add eax, [v + rcx*4]         ;     suma += v[i];
+        inc ecx
+        jmp otra
+fin:
+```
+
+Es la forma más clara, y permite usar el índice para otras cosas. Escribir en `ecx` deja `rcx` listo para la dirección.
+
+
+</Explica>
+
+<Explica concepto="recorrer-con-puntero">
+
+
+En lugar de un índice, un registro lleva la **dirección** del elemento actual y avanza su tamaño. Se para al llegar a la dirección de detrás del último:
+
+```asm
+        xor eax, eax
+        lea rsi, [v]                 ; p = v;
+        lea rdi, [v + 5*4]           ; fin = v + 5;
+otra:   add eax, [rsi]               ; suma += *p;
+        add rsi, 4                   ; p++;
+        cmp rsi, rdi
+        jb  otra                     ; while (p < fin);
+```
+
+Sirve también cuando el elemento no mide 1, 2, 4 u 8 bytes, y la escala no vale. Las direcciones se comparan **sin signo**.
+
+
+</Explica>
+
+<Explica concepto="recorrer-un-texto">
+
+
+Un texto de C es un vector de `char` que acaba en un byte a **0**. No se guarda su longitud: se recorre hasta encontrar el 0.
+
+```asm
+        xor eax, eax                 ; n = 0;
+otra:   cmp byte [rdi + rax], 0      ; while (t[n] != 0)
+        je  fin
+        inc rax                      ;     n++;
+        jmp otra
+fin:                                 ; rax = strlen(t)
+```
+
+Un vector para guardar un texto de *n* letras necesita *n* + 1 bytes.
+
+
+</Explica>
+
+## Matrices
+
+<Explica concepto="matriz-por-filas">
+
+
+La memoria tiene una dimensión, así que una matriz se guarda **fila tras fila**. Es lo que hace C. En `int m[3][4]`:
+
+| Posición | 0 | 1 | 2 | 3 | 4 | 5 | … | 11 |
+|---|---|---|---|---|---|---|---|---|
+| Elemento | m[0][0] | m[0][1] | m[0][2] | m[0][3] | m[1][0] | m[1][1] | … | m[2][3] |
+
+Otros lenguajes, como Fortran, van por columnas.
+
+
+</Explica>
+
+<Explica concepto="direccion-en-una-matriz">
+
+
+Para llegar a `m[f][c]` hay que saltar `f` filas enteras y después `c` elementos:
+
+`principio + (f × columnas + c) × tamaño`
+
+El número de **columnas** hace falta; el de filas, no.
+
+```asm
+columnas equ 4
+section .data
+m:      dd 1, 2, 3, 4
+        dd 5, 6, 7, 8
+        dd 9, 10, 11, 12
+section .text
+        mov eax, 2                   ; f
+        mov ecx, 1                   ; c
+        imul eax, columnas
+        add eax, ecx                 ; 2 * 4 + 1 = 9
+        mov edx, [m + rax*4]         ; m[2][1] = 10
+```
+
+
+</Explica>
+
+<Explica concepto="pasos-en-una-matriz">
+
+
+Al moverse por una matriz, la dirección cambia siempre en la misma cantidad:
+
+| Para ir a… | Elementos | En `int m[3][4]` |
+|---|---|---|
+| la columna siguiente | 1 | + 4 bytes |
+| la fila siguiente | columnas | + 16 bytes |
+| la diagonal siguiente | columnas + 1 | + 20 bytes |
+
+Así se recorre una columna o la diagonal **sumando**, sin multiplicar en cada vuelta.
+
+
+</Explica>
+
+<Explica concepto="recorrer-una-matriz">
+
+
+Si hay que pasar por **todos** los elementos y da igual en qué fila están, la matriz se trata como un vector de filas × columnas elementos, con un solo bucle. Si la fila importa, hacen falta dos bucles, y conviene que el de dentro sea el de las **columnas**: así se leen posiciones seguidas, que es lo más rápido. El motivo, en el tema 18.
+
+
+</Explica>
+
+## Estructuras
+
+<Explica concepto="campos-de-una-estructura">
+
+
+En una `struct` los campos van en el orden en que se escriben, cada uno a una distancia fija del principio, su **desplazamiento**:
+
+```c
+struct Jugador {
+    long puntos;     // en 0
+    int  nivel;      // en 8
+    char vidas;      // en 12
+};
+```
+
+En ensamblador, con la dirección en `rbx`, `j->nivel` es `[rbx + 8]`. Es costumbre dar nombre a los desplazamientos:
+
+```asm
+puntos  equ 0
+nivel   equ 8
+vidas   equ 12
+section .data
+jugador: times 16 db 0
+section .text
+        lea rbx, [jugador]
+        inc dword [rbx + nivel]      ; j->nivel++;
+        mov byte [rbx + vidas], 3    ; j->vidas = 3;
+```
+
+
+</Explica>
+
+<Explica concepto="alineacion">
+
+
+Un dato está **alineado** si su dirección es múltiplo de su tamaño: un `int`, en múltiplos de 4; un `long`, en múltiplos de 8. El procesador lee mejor los datos alineados, y el compilador de C los coloca así.
+
+
+</Explica>
+
+<Explica concepto="relleno-de-una-estructura">
+
+
+Para que todos los campos queden alineados, C deja **bytes de relleno** entre ellos. Y al final, los que hagan falta para que el tamaño total sea múltiplo del campo más exigente.
+
+```c
+struct Ficha {
+    char tipo;       // 0
+                     // 1, 2 y 3: relleno
+    int  color;      // 4 a 7
+    char giro;       // 8
+                     // 9, 10 y 11: relleno
+};                   // 12 bytes
+```
+
+Con los dos `char` juntos ocuparía 8. Ordenar los campos **de mayor a menor** es lo que menos relleno deja.
+
+
+</Explica>
+
+<Explica concepto="vector-de-estructuras">
+
+
+En un vector de estructuras, el elemento `i` está en `principio + i × tamaño de la estructura`, y dentro de él, cada campo en su desplazamiento. Si el tamaño no es 1, 2, 4 u 8, no hay escala que valga: se multiplica con `imul` o se avanza un puntero.
+
+```asm
+imul rax, rcx, 12                ; i * sizeof(struct Ficha)
+mov  edx, [fichas + rax + 4]     ; fichas[i].color
+```
+
+
+</Explica>
+
+<Explica concepto="vector-de-punteros">
+
+
+Un vector de punteros guarda **direcciones**. Para llegar al dato hay que leer dos veces: primero la dirección y después el dato. Así son los vectores de textos de distinta longitud:
+
+```asm
+section .data
+uno:    db "Fácil", 0
+dos:    db "Difícil", 0
+modos:  dq uno, dos              ; char *modos[2]
+section .text
+        mov rcx, 1
+        mov rbx, [modos + rcx*8] ; la dirección
+        mov al, [rbx]            ; modos[1][0] = 'D'
+```
+
+Los datos no tienen por qué estar seguidos, a diferencia de una matriz.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 7](../../ejercicios/tema-7/) calculas direcciones y rellenos, y escribes bucles sobre vectores, tableros y textos.

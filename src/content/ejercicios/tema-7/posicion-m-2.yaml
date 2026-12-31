@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Una matriz tiene 5 filas y 10 columnas. ¿Cuántos **elementos** hay antes de `m[4][0]`?
+  en: A matrix has 5 rows and 10 columns. How many **elements** are there before `m[4][0]`?
+base: 10
+solucion: '40'
+pistas:
+- es: Filas enteras y después columnas.
+  en: Whole rows and then columns.
+explicacion:
+  es: 4 · 10 + 0 = 40. Ver [[direccion-en-una-matriz]].
+  en: 4 · 10 + 0 = 40. See [[direccion-en-una-matriz]].

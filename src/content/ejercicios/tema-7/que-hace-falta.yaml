@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Para calcular la dirección de `m[f][c]` no hace falta saber…
+  en: To work out the address of `m[f][c]` you do not need to know…
+opciones:
+- texto:
+    es: cuánto ocupa cada elemento
+    en: how much each element takes
+  porque:
+    es: Se multiplica por él.
+    en: You multiply by it.
+- texto:
+    es: cuántas columnas hay
+    en: how many columns there are
+  porque:
+    es: Es lo que mide cada fila.
+    en: It is the length of each row.
+- texto:
+    es: dónde empieza la matriz
+    en: where the matrix starts
+  porque:
+    es: Es lo primero que se suma.
+    en: It is the first thing added.
+- texto:
+    es: cuántas filas hay
+    en: how many rows there are
+  correcta: true
+  porque:
+    es: La cuenta es f × columnas + c.
+    en: The sum is f × columns + c.
+pistas:
+- es: Mira qué aparece en la fórmula.
+  en: See what appears in the formula.
+explicacion:
+  es: Por eso en C se puede escribir `int m[][4]` en un parámetro. Ver [[direccion-en-una-matriz]].
+  en: That is why C allows `int m[][4]` in a parameter. See [[direccion-en-una-matriz]].

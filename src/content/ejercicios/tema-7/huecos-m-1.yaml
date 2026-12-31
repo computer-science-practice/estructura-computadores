@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+- direccion-en-una-matriz
+enunciado:
+  es: 'Completa: ¿está llena la fila `f` (en `rdi`) de un tablero de 6 columnas de bytes?'
+  en: 'Complete it: is row `f` (in `rdi`) of a board with 6 columns of bytes full?'
+codigo: "section .data\ntab:    db 1, 1, 0, 1, 1, 1\n        db 1, 1, 1, 1, 1, 1\n        db 0, 0, 0,\
+  \ 0, 0, 1\nsection .text\n        imul rdi, rdi, <<6>>\n        lea rsi, [tab + <<rdi>>]\n        xor\
+  \ eax, eax\n        xor ecx, ecx\notra:   cmp byte [rsi + <<rcx>>], 0\n        <<je|jz>> fin\n     \
+  \   inc ecx\n        cmp ecx, 6\n        jl  otra\n        mov eax, <<1>>\nfin:"
+c: "llena = 0;\nfor (c = 0; c < 6; c++)\n    if (tab[f][c] == 0)\n        return;\nllena = 1;"
+casos:
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      eax: 0
+- registros:
+    rdi: 1
+  espera:
+    registros:
+      eax: 1
+- registros:
+    rdi: 2
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Primero la dirección de la fila.
+  en: First the address of the row.
+explicacion:
+  es: Con la dirección de la fila en un registro, dentro solo se suma la columna. Ver [[direccion-en-una-matriz]].
+  en: With the address of the row in a register, only the column is added inside. See [[direccion-en-una-matriz]].

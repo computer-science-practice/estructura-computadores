@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: Para borrar una fila llena, las de encima bajan una posición. ¿En qué orden se copian?
+  en: To remove a full row, those above move down one position. In which order are they copied?
+opciones:
+- texto:
+    es: De arriba abajo
+    en: From top to bottom
+  porque:
+    es: La fila 0 se copiaría en todas.
+    en: Row 0 would be copied into all of them.
+- texto:
+    es: En cualquier orden
+    en: In any order
+  porque:
+    es: Origen y destino se solapan.
+    en: Source and destination overlap.
+- texto:
+    es: Por columnas
+    en: By columns
+  porque:
+    es: El problema es el orden de las filas.
+    en: The problem is the order of the rows.
+- texto:
+    es: De abajo arriba
+    en: From bottom to top
+  correcta: true
+  porque:
+    es: Cada fila se copia antes de que otra la pise.
+    en: Each row is copied before another overwrites it.
+pistas:
+- es: ¿Qué fila se pierde primero?
+  en: Which row is lost first?
+explicacion:
+  es: Al mover datos sobre sí mismos, se empieza por el lado al que van. Ver [[pasos-en-una-matriz]].
+  en: When moving data over itself, start from the side it is moving to. See [[pasos-en-una-matriz]].

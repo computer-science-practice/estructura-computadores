@@ -1,0 +1,251 @@
+---
+title: 'Topic 7. Arrays, matrices and structures'
+description: 'How arrays, matrices, structures and texts from C are laid out in memory, and how to go through them in x86-64 assembly.'
+sidebar:
+  label: '7. Arrays, matrices and structures'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Memory is a row of numbered bytes. An array, a matrix or a structure is an agreement about **how far** from the start each piece of data is. With that distance and the addressing modes, all of them can be reached.
+
+## Arrays
+
+<Explica concepto="direccion-de-un-elemento">
+
+
+In an array, the elements go in a row and all take the same. Element `i` is at:
+
+`start + i × size`
+
+**Example.** `int v[10]` at 0x402100: `v[6]` is at 0x402100 + 24 = 0x402118.
+
+The processor does not check that `i` is inside. `v[10]` gives an address as good as the others, and reads whatever is **after** the array.
+
+
+</Explica>
+
+<Explica concepto="recorrer-con-indice">
+
+
+The index goes from 0 to `n − 1` and the scale does the multiplication:
+
+```asm
+        xor eax, eax                 ; sum = 0;
+        xor ecx, ecx                 ; for (i = 0; i < n; i++)
+otra:   cmp ecx, 5
+        jge fin
+        add eax, [v + rcx*4]         ; sum += v[i];
+        inc ecx
+        jmp otra
+fin:
+```
+
+It is the clearest way, and it lets us use the index for other things. Writing to `ecx` leaves `rcx` ready for the address.
+
+
+</Explica>
+
+<Explica concepto="recorrer-con-puntero">
+
+
+Instead of an index, a register holds the **address** of the current element and moves on by its size. It stops on reaching the address after the last one:
+
+```asm
+        xor eax, eax
+        lea rsi, [v]                 ; p = v;
+        lea rdi, [v + 5*4]           ; end = v + 5;
+otra:   add eax, [rsi]               ; sum += *p;
+        add rsi, 4                   ; p++;
+        cmp rsi, rdi
+        jb  otra                     ; while (p < end);
+```
+
+It also works when the element does not measure 1, 2, 4 or 8 bytes, and the scale is no use. Addresses are compared as **unsigned**.
+
+
+</Explica>
+
+<Explica concepto="recorrer-un-texto">
+
+
+A text in C is an array of `char` that ends in a byte set to **0**. Its length is not stored: go through it until the 0 is found.
+
+```asm
+        xor eax, eax                 ; n = 0;
+otra:   cmp byte [rdi + rax], 0      ; while (t[n] != 0)
+        je  fin
+        inc rax                      ;     n++;
+        jmp otra
+fin:                                 ; rax = strlen(t)
+```
+
+An array to store a text of *n* letters needs *n* + 1 bytes.
+
+
+</Explica>
+
+## Matrices
+
+<Explica concepto="matriz-por-filas">
+
+
+Memory has one dimension, so a matrix is stored **row after row**. That is what C does. In `int m[3][4]`:
+
+| Position | 0 | 1 | 2 | 3 | 4 | 5 | … | 11 |
+|---|---|---|---|---|---|---|---|---|
+| Element | m[0][0] | m[0][1] | m[0][2] | m[0][3] | m[1][0] | m[1][1] | … | m[2][3] |
+
+Other languages, such as Fortran, go by columns.
+
+
+</Explica>
+
+<Explica concepto="direccion-en-una-matriz">
+
+
+To reach `m[f][c]` (row `f`, column `c`), skip `f` whole rows and then `c` elements:
+
+`start + (f × columns + c) × size`
+
+The number of **columns** is needed; that of rows is not.
+
+```asm
+columnas equ 4
+section .data
+m:      dd 1, 2, 3, 4
+        dd 5, 6, 7, 8
+        dd 9, 10, 11, 12
+section .text
+        mov eax, 2                   ; f
+        mov ecx, 1                   ; c
+        imul eax, columnas
+        add eax, ecx                 ; 2 * 4 + 1 = 9
+        mov edx, [m + rax*4]         ; m[2][1] = 10
+```
+
+
+</Explica>
+
+<Explica concepto="pasos-en-una-matriz">
+
+
+When moving through a matrix, the address always changes by the same amount:
+
+| To go to… | Elements | In `int m[3][4]` |
+|---|---|---|
+| the next column | 1 | + 4 bytes |
+| the next row | columns | + 16 bytes |
+| the next on the diagonal | columns + 1 | + 20 bytes |
+
+So a column or the diagonal can be followed by **adding**, without multiplying on each iteration.
+
+
+</Explica>
+
+<Explica concepto="recorrer-una-matriz">
+
+
+If **all** the elements have to be visited and it does not matter which row they are in, the matrix is treated as an array of rows × columns elements, with a single loop. If the row matters, two loops are needed, and the inner one should be the one for **columns**: that way consecutive positions are read, which is the fastest. The reason, in topic 18.
+
+
+</Explica>
+
+## Structures
+
+<Explica concepto="campos-de-una-estructura">
+
+
+In a `struct` the fields go in the order in which they are written, each one at a fixed distance from the start, its **offset**:
+
+```c
+struct Jugador {
+    long puntos;     // at 0
+    int  nivel;      // at 8
+    char vidas;      // at 12
+};
+```
+
+In assembly, with the address in `rbx`, `j->nivel` is `[rbx + 8]`. It is customary to name the offsets:
+
+```asm
+puntos  equ 0
+nivel   equ 8
+vidas   equ 12
+section .data
+jugador: times 16 db 0
+section .text
+        lea rbx, [jugador]
+        inc dword [rbx + nivel]      ; j->nivel++;
+        mov byte [rbx + vidas], 3    ; j->vidas = 3;
+```
+
+
+</Explica>
+
+<Explica concepto="alineacion">
+
+
+Data is **aligned** if its address is a multiple of its size: an `int`, at multiples of 4; a `long`, at multiples of 8. The processor reads aligned data better, and the C compiler places it that way.
+
+
+</Explica>
+
+<Explica concepto="relleno-de-una-estructura">
+
+
+For all the fields to be aligned, C leaves **padding bytes** between them. And at the end, as many as needed for the total size to be a multiple of the most demanding field.
+
+```c
+struct Ficha {
+    char tipo;       // 0
+                     // 1, 2 and 3: padding
+    int  color;      // 4 to 7
+    char giro;       // 8
+                     // 9, 10 and 11: padding
+};                   // 12 bytes
+```
+
+With the two `char` together it would take 8. Ordering the fields **from largest to smallest** leaves the least padding.
+
+
+</Explica>
+
+<Explica concepto="vector-de-estructuras">
+
+
+In an array of structures, element `i` is at `start + i × size of the structure`, and inside it, each field at its offset. If the size is not 1, 2, 4 or 8, no scale will do: multiply with `imul` or move a pointer on.
+
+```asm
+imul rax, rcx, 12                ; i * sizeof(struct Ficha)
+mov  edx, [fichas + rax + 4]     ; fichas[i].color
+```
+
+
+</Explica>
+
+<Explica concepto="vector-de-punteros">
+
+
+An array of pointers stores **addresses**. To reach the data, two reads are needed: first the address and then the data. Arrays of texts of different lengths are like this:
+
+```asm
+section .data
+uno:    db "Fácil", 0
+dos:    db "Difícil", 0
+modos:  dq uno, dos              ; char *modos[2]
+section .text
+        mov rcx, 1
+        mov rbx, [modos + rcx*8] ; the address
+        mov al, [rbx]            ; modos[1][0] = 'D'
+```
+
+The data need not be in a row, unlike in a matrix.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 7 exercises](../../ejercicios/tema-7/) you work out addresses and padding, and write loops over arrays, boards and texts.

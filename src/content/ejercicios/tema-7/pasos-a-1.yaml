@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Una pantalla de 320 × 200 puntos de 2 bytes se llena por filas con `mov [rdi], ax` · `add rdi, 2`
+    · `dec ecx` · `jnz`. Si se usa `mov [rdi], rax` y se avanza 8 bytes, ¿cuántas **instrucciones menos**
+    se ejecutan dentro del bucle?
+  en: A screen of 320 × 200 dots of 2 bytes is filled by rows with `mov [rdi], ax` · `add rdi, 2` · `dec
+    ecx` · `jnz`. If `mov [rdi], rax` is used, moving on 8 bytes, how many **fewer instructions** are
+    executed inside the loop?
+base: 10
+solucion: '192000'
+pistas:
+- es: Con 8 bytes se escriben cuatro puntos a la vez.
+  en: With 8 bytes, four dots are written at once.
+explicacion:
+  es: '64 000 vueltas de 4 instrucciones frente a 16 000: 256 000 − 64 000 = 192 000. Ver [[recorrer-una-matriz]].'
+  en: '64,000 iterations of 4 instructions against 16,000: 256,000 − 64,000 = 192,000. See [[recorrer-una-matriz]].'

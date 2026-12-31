@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- relleno-de-una-estructura
+enunciado:
+  es: Completa los desplazamientos y el tamaño total, con el relleno que deja C.
+  en: Complete the offsets and the total size, with the padding that C leaves.
+figura:
+  codigo:
+    es: "struct Mapa {\n    short ancho;\n    char nombre[5];\n    int nivel;\n    char fin;\n};"
+    en: "struct Mapa {\n    short ancho;\n    char nombre[5];\n    int nivel;\n    char fin;\n};"
+columnas:
+- es: Campo
+  en: Field
+- es: Desplazamiento
+  en: Offset
+filas:
+- - '`ancho`'
+  - ?0
+- - '`nombre`'
+  - ?2
+- - '`nivel`'
+  - ?8
+- - '`fin`'
+  - ?12
+- - es: Tamaño
+    en: Size
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada campo empieza en un múltiplo de su tamaño.
+  en: Each field starts at a multiple of its size.
+- es: El total es múltiplo del campo más exigente.
+  en: The total is a multiple of the most demanding field.
+explicacion:
+  es: Los datos ocupan 12 bytes y el resto es relleno. Ver [[relleno-de-una-estructura]].
+  en: The data take 12 bytes and the rest is padding. See [[relleno-de-una-estructura]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Se copia "consola" en `char d[7]`, sin el 0 final, y después se mide con un bucle hasta el 0. ¿Qué
+    longitud da?
+  en: '"consola" is copied into `char d[7]`, without the final 0, and then measured with a loop up to
+    the 0. What length does it give?'
+opciones:
+- texto:
+    es: 8, contando el 0
+    en: 8, counting the 0
+  porque:
+    es: No hay ningún 0 puesto.
+    en: No 0 has been written.
+- texto:
+    es: Depende de lo que haya detrás
+    en: It depends on what comes next
+  correcta: true
+  porque:
+    es: Sigue hasta encontrar un 0 por casualidad.
+    en: It goes on until it finds a 0 by chance.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: La primera letra no es un 0.
+    en: The first letter is not a 0.
+- texto:
+    es: 7, porque el vector mide 7
+    en: 7, because the array measures 7
+  porque:
+    es: El bucle no conoce el tamaño del vector.
+    en: The loop does not know the size of the array.
+pistas:
+- es: ¿Quién le dice al bucle que pare?
+  en: Who tells the loop to stop?
+explicacion:
+  es: Es una de las causas más corrientes de fallos en C. Ver [[recorrer-un-texto]].
+  en: It is one of the most common causes of bugs in C. See [[recorrer-un-texto]].

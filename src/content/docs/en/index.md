@@ -43,7 +43,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 4. [Moving data: addressing modes](temario/tema-4/) · [summary](resumen/tema-4/) · [exercises](ejercicios/tema-4/) · [exam](ejercicios/tema-4/examen/)
 5. [Arithmetic and bitwise operations](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 6. [Decisions and loops](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
-7. Arrays, matrices and structures
+7. [Arrays, matrices and structures](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
 8. The stack and subroutines
 9. Joining C and assembly, and calling the system
 

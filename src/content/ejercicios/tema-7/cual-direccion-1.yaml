@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: '`struct Ficha { int x; int y; int color; int giro; } f[10];` e `i` en `rcx`. ¿Cómo se deja `&f[i]`
+    en `rax`?'
+  en: '`struct Ficha { int x; int y; int color; int giro; } f[10];` and `i` in `rcx`. How is `&f[i]` left
+    in `rax`?'
+opciones:
+- texto:
+    es: '`lea rax, [f + rcx*4]`'
+    en: '`lea rax, [f + rcx*4]`'
+  porque:
+    es: Es la dirección de un `int`, no de una ficha.
+    en: It is the address of an `int`, not of a tile.
+- texto:
+    es: '`lea rax, [f + rcx*8]`'
+    en: '`lea rax, [f + rcx*8]`'
+  porque:
+    es: Avanza medias fichas.
+    en: It moves in half tiles.
+- texto:
+    es: '`mov rax, rcx` · `shl rax, 4` · `add rax, f`'
+    en: '`mov rax, rcx` · `shl rax, 4` · `add rax, f`'
+  correcta: true
+  porque:
+    es: '16 bytes por ficha: i · 2⁴.'
+    en: '16 bytes per tile: i · 2⁴.'
+- texto:
+    es: '`mov rax, [f + rcx*8]`'
+    en: '`mov rax, [f + rcx*8]`'
+  porque:
+    es: Lee la memoria, y con la escala mal.
+    en: It reads memory, and with the wrong scale.
+pistas:
+- es: ¿Cuánto mide una ficha?
+  en: How much does a tile take?
+explicacion:
+  es: Escala 16 no hay, pero un desplazamiento de 4 hace lo mismo. Ver [[vector-de-estructuras]].
+  en: There is no scale 16, but a shift by 4 does the same. See [[vector-de-estructuras]].

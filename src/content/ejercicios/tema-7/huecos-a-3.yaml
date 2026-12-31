@@ -1,0 +1,46 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: 'Completa la comparación de dos textos: `eax` queda en 0 si son iguales, negativo si `a` va antes
+    y positivo si va después.'
+  en: 'Complete the comparison of two texts: `eax` is 0 if they are equal, negative if `a` goes first
+    and positive if it goes after.'
+codigo: "section .data\na: db 'nivel', 0\nd: db 'nieve', 0\nsection .text\n        xor ecx, ecx\notra:\
+  \   movzx eax, byte [a + rcx]\n        <<movzx>> edx, byte [d + rcx]\n        <<sub>> eax, edx\n   \
+  \     <<jnz|jne>> fin\n        test edx, <<edx>>\n        <<jz|je>> fin\n        inc ecx\n        jmp\
+  \ otra\nfin:"
+c: "while (*a == *d && *a != 0) {\n    a++;\n    d++;\n}\nr = *a - *d;"
+casos:
+- espera:
+    registros:
+      eax: 17
+- datos:
+    d:
+    - 110
+    - 105
+    - 118
+    - 101
+    - 108
+    - 0
+  espera:
+    registros:
+      eax: 0
+- datos:
+    a:
+    - 110
+    - 105
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: -101
+pistas:
+- es: Se acaba en la primera diferencia o cuando los dos llegan al 0.
+  en: It ends at the first difference or when both reach the 0.
+explicacion:
+  es: Es `strcmp`. Si la resta da 0 y uno es 0, el otro también. Ver [[recorrer-un-texto]].
+  en: It is `strcmp`. If the subtraction gives 0 and one is 0, so is the other. See [[recorrer-un-texto]].

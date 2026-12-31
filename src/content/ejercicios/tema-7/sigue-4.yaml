@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "; struct { int x; int y; }  8 bytes\nsection .data\np:      dd 1, 2, 3, 4, 5, 6\nsection .text\n\
+      \        mov ecx, 2\n        mov eax, [p + rcx*8 + 4]"
+    en: "; struct { int x; int y; }  8 bytes\nsection .data\np:      dd 1, 2, 3, 4, 5, 6\nsection .text\n\
+      \        mov ecx, 2\n        mov eax, [p + rcx*8 + 4]"
+base: 10
+solucion: '6'
+pistas:
+- es: El `+ 4` elige el campo `y`.
+  en: The `+ 4` chooses the field `y`.
+explicacion:
+  es: '`p[2].y` = 6. Ver [[vector-de-estructuras]].'
+  en: '`p[2].y` = 6. See [[vector-de-estructuras]].'

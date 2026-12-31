@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: '`long v[50]` empieza en 0x403010. ¿En qué dirección está `v[5]`? En hexadecimal.'
+  en: '`long v[50]` starts at 0x403010. At which address is `v[5]`? In hexadecimal.'
+base: 16
+solucion: '403038'
+pistas:
+- es: Cada `long` ocupa 8 bytes.
+  en: Each `long` takes 8 bytes.
+explicacion:
+  es: 5 · 8 = 40 = 0x28. Ver [[direccion-de-un-elemento]].
+  en: 5 · 8 = 40 = 0x28. See [[direccion-de-un-elemento]].

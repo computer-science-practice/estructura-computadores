@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: Completa para poner a 0 los 8 bytes de `v`.
+  en: Complete it to set the 8 bytes of `v` to 0.
+codigo: "section .data\nv: db 1, 2, 3, 4, 5, 6, 7, 8\nsection .text\n        xor ecx, ecx\notra:   mov\
+  \ <<byte>> [v + rcx], 0\n        inc ecx\n        cmp ecx, <<8>>\n        <<jl|jne|jb>> otra"
+c: "for (i = 0; i < 8; i++)\n    v[i] = 0;"
+casos:
+- espera:
+    datos:
+      v:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+pistas:
+- es: El tamaño hay que decirlo.
+  en: The size has to be given.
+explicacion:
+  es: Índices de 0 a 7. Ver [[recorrer-con-indice]].
+  en: Indices from 0 to 7. See [[recorrer-con-indice]].

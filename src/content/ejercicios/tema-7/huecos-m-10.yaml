@@ -1,0 +1,39 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: Completa para cambiar de orden los extremos de un vector de `n` `int` (`n` en `rcx`).
+  en: Complete it to swap the two ends of an array of `n` `int` (`n` in `rcx`).
+codigo: "section .data\nv: dd 10, 20, 30, 40\nsection .text\n        mov eax, [v]\n        <<xchg>> eax,\
+  \ [v + rcx*4 - <<4>>]\n        mov <<[v]>>, eax"
+c: 't = v[0];
+
+  v[0] = v[n - 1];
+
+  v[n - 1] = t;'
+casos:
+- registros:
+    rcx: 4
+  espera:
+    datos:
+      v:
+      - 40
+      - 20
+      - 30
+      - 10
+- registros:
+    rcx: 2
+  espera:
+    datos:
+      v:
+      - 20
+      - 10
+      - 30
+      - 40
+pistas:
+- es: El último es `v[n − 1]`.
+  en: The last one is `v[n − 1]`.
+explicacion:
+  es: n × 4 − 4 bytes desde el principio. Ver [[direccion-de-un-elemento]].
+  en: n × 4 − 4 bytes from the start. See [[direccion-de-un-elemento]].

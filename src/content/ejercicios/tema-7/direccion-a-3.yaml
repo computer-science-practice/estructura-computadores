@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`short m[][15]` empieza en 0x3000. ¿En qué **columna** está el elemento de la dirección 0x30A2?'
+  en: '`short m[][15]` starts at 0x3000. In which **column** is the element at address 0x30A2?'
+base: 10
+solucion: '6'
+pistas:
+- es: Pasa a elementos y divide entre 15.
+  en: Convert to elements and divide by 15.
+explicacion:
+  es: '0xA2 = 162 bytes = 81 elementos = 15 · 5 + 6: fila 5, columna 6. Ver [[direccion-en-una-matriz]].'
+  en: '0xA2 = 162 bytes = 81 elements = 15 · 5 + 6: row 5, column 6. See [[direccion-en-una-matriz]].'

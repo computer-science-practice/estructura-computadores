@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`int m[6][5]` empieza en 0x402000. ¿En qué dirección está `m[3][2]`? En hexadecimal.'
+  en: '`int m[6][5]` starts at 0x402000. At which address is `m[3][2]`? In hexadecimal.'
+base: 16
+solucion: '402044'
+pistas:
+- es: (f × columnas + c) × tamaño.
+  en: (f × columns + c) × size.
+explicacion:
+  es: (3 · 5 + 2) · 4 = 68 = 0x44. Ver [[direccion-en-una-matriz]].
+  en: (3 · 5 + 2) · 4 = 68 = 0x44. See [[direccion-en-una-matriz]].

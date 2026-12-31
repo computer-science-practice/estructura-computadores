@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- matriz-por-filas
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\ntab:    db '#..#.'\n        db '.##..'\n        db '#####'\n        db '..#..'\n\
+      section .text\n        xor eax, eax\n        xor ecx, ecx\notra:   cmp byte [tab + 5 + rcx], '#'\n\
+      \        jne paso\n        inc eax\npaso:   inc ecx\n        cmp ecx, 10\n        jl  otra"
+    en: "section .data\ntab:    db '#..#.'\n        db '.##..'\n        db '#####'\n        db '..#..'\n\
+      section .text\n        xor eax, eax\n        xor ecx, ecx\notra:   cmp byte [tab + 5 + rcx], '#'\n\
+      \        jne paso\n        inc eax\npaso:   inc ecx\n        cmp ecx, 10\n        jl  otra"
+base: 10
+solucion: '7'
+pistas:
+- es: Empieza en la fila 1 y mira 10 casillas.
+  en: It starts at row 1 and looks at 10 squares.
+explicacion:
+  es: 'Filas 1 y 2: 2 + 5 = 7. Ver [[matriz-por-filas]].'
+  en: 'Rows 1 and 2: 2 + 5 = 7. See [[matriz-por-filas]].'

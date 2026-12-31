@@ -1,0 +1,51 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: Deja en `eax` la **diferencia** entre el mayor y el menor de los 6 `int` de `v`.
+  en: Leave in `eax` the **difference** between the largest and the smallest of the 6 `int` in `v`.
+inicio:
+  es: "section .data\nv: dd 8, 3, 11, 5, 9, 4\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 8, 3, 11, 5, 9, 4\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 8, 3, 11, 5, 9, 4\nsection .text\n        lea rbx, [v]\n        mov eax, [rbx]\
+    \          ; mayor\n        mov edx, eax            ; menor\notra:   mov ecx, [rbx]\n        cmp ecx,\
+    \ eax\n        cmovg eax, ecx\n        cmp ecx, edx\n        cmovl edx, ecx\n        add rbx, 4\n\
+    \        cmp rbx, v + 24\n        jb  otra\n        sub eax, edx\n"
+  en: "section .data\nv: dd 8, 3, 11, 5, 9, 4\nsection .text\n        lea rbx, [v]\n        mov eax, [rbx]\
+    \          ; largest\n        mov edx, eax            ; smallest\notra:   mov ecx, [rbx]\n       \
+    \ cmp ecx, eax\n        cmovg eax, ecx\n        cmp ecx, edx\n        cmovl edx, ecx\n        add\
+    \ rbx, 4\n        cmp rbx, v + 24\n        jb  otra\n        sub eax, edx\n"
+casos:
+- espera:
+    registros:
+      eax: 8
+- datos:
+    v:
+    - -5
+    - -5
+    - -5
+    - -9
+    - -1
+    - -5
+  espera:
+    registros:
+      eax: 8
+- datos:
+    v:
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: Guarda el mayor y el menor a la vez.
+  en: Keep the largest and the smallest at the same time.
+explicacion:
+  es: Los dos empiezan con el primer elemento. Ver [[recorrer-con-puntero]].
+  en: Both start with the first element. See [[recorrer-con-puntero]].

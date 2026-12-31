@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- campos-de-una-estructura
+enunciado:
+  es: Completa el desplazamiento de cada campo.
+  en: Complete the offset of each field.
+figura:
+  codigo:
+    es: "struct Jugador {\n    int x;\n    int y;\n    long puntos;\n    char vidas;\n};"
+    en: "struct Jugador {\n    int x;\n    int y;\n    long puntos;\n    char vidas;\n};"
+columnas:
+- es: Campo
+  en: Field
+- es: Desplazamiento
+  en: Offset
+filas:
+- - '`x`'
+  - ?0
+- - '`y`'
+  - ?4
+- - '`puntos`'
+  - ?8
+- - '`vidas`'
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Aquí no hay relleno entre campos.
+  en: There is no padding between fields here.
+explicacion:
+  es: 4, 4, 8 y 1 bytes, uno tras otro. Ver [[campos-de-una-estructura]].
+  en: 4, 4, 8 and 1 bytes, one after another. See [[campos-de-una-estructura]].

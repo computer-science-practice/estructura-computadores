@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- relleno-de-una-estructura
+enunciado:
+  es: Un vector tiene 1000 de estas estructuras. ¿Cuántos **bytes** se ahorran en total si los campos
+    se ordenan de mayor a menor?
+  en: An array has 1000 of these structures. How many **bytes** are saved in total if the fields are ordered
+    from largest to smallest?
+figura:
+  codigo:
+    es: "struct Cosa {\n    char a;\n    long b;\n    char c;\n    int d;\n    char e;\n};"
+    en: "struct Cosa {\n    char a;\n    long b;\n    char c;\n    int d;\n    char e;\n};"
+base: 10
+solucion: '16000'
+pistas:
+- es: Calcula el tamaño de las dos formas.
+  en: Work out the size both ways.
+explicacion:
+  es: '32 bytes así y 16 ordenados: 16 menos cada una. Ver [[relleno-de-una-estructura]].'
+  en: '32 bytes like this and 16 when ordered: 16 fewer each. See [[relleno-de-una-estructura]].'

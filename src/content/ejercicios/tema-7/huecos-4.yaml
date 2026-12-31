@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- campos-de-una-estructura
+enunciado:
+  es: '`rbx` señala un `struct Punto { int x; int y; }`. Completa.'
+  en: '`rbx` points to a `struct Punto { int x; int y; }`. Complete it.'
+codigo: "x   equ <<0>>\ny   equ <<4>>\nsection .data\np: dd 3, 8\nsection .text\n        lea rbx, [p]\n\
+  \        mov eax, [rbx + <<x>>]\n        add [rbx + <<y>>], eax"
+c: p->y = p->y + p->x;
+casos:
+- espera:
+    datos:
+      p:
+      - 3
+      - 11
+- datos:
+    p:
+    - -1
+    - 5
+  espera:
+    datos:
+      p:
+      - -1
+      - 4
+pistas:
+- es: Un `int` ocupa 4 bytes.
+  en: An `int` takes 4 bytes.
+explicacion:
+  es: Con nombres, el código se lee mejor. Ver [[campos-de-una-estructura]].
+  en: With names, the code reads better. See [[campos-de-una-estructura]].

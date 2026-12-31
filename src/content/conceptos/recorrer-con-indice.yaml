@@ -1,0 +1,6 @@
+nombre: { es: "Recorrer un vector con un índice", en: "Going through an array with an index" }
+tipo: metodo
+definicion:
+  es: "Un registro va de 0 a n − 1 y se lee con [v + rcx*tamaño]."
+  en: "A register goes from 0 to n − 1 and [v + rcx*size] is read."
+relacionados: [recorrer-con-puntero, traducir-for]

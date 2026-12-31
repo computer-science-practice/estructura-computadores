@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- relleno-de-una-estructura
+enunciado:
+  es: Una estructura tiene un `char`, un `long`, un `short` y un `int`. ¿En qué orden ocupa menos?
+  en: A structure has a `char`, a `long`, a `short` and an `int`. In which order does it take least?
+opciones:
+- texto:
+    es: '`char`, `long`, `short`, `int`'
+    en: '`char`, `long`, `short`, `int`'
+  porque:
+    es: '24 bytes: 7 de relleno tras el `char`.'
+    en: '24 bytes: 7 of padding after the `char`.'
+- texto:
+    es: Da igual
+    en: It does not matter
+  porque:
+    es: El relleno depende del orden.
+    en: The padding depends on the order.
+- texto:
+    es: '`long`, `int`, `short`, `char`'
+    en: '`long`, `int`, `short`, `char`'
+  correcta: true
+  porque:
+    es: '16 bytes: solo hay relleno al final.'
+    en: '16 bytes: there is only padding at the end.'
+- texto:
+    es: '`char`, `int`, `short`, `long`'
+    en: '`char`, `int`, `short`, `long`'
+  porque:
+    es: 24 bytes.
+    en: 24 bytes.
+pistas:
+- es: Los más exigentes, primero.
+  en: The most demanding first.
+explicacion:
+  es: De mayor a menor. Ver [[relleno-de-una-estructura]].
+  en: From largest to smallest. See [[relleno-de-una-estructura]].

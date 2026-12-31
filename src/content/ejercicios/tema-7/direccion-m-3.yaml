@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`long m[4][8]` empieza en 0x5000. ¿En qué dirección está `m[1][3]`? En hexadecimal.'
+  en: '`long m[4][8]` starts at 0x5000. At which address is `m[1][3]`? In hexadecimal.'
+base: 16
+solucion: '5058'
+pistas:
+- es: (f × columnas + c) × tamaño.
+  en: (f × columns + c) × size.
+explicacion:
+  es: (1 · 8 + 3) · 8 = 88 = 0x58. Ver [[direccion-en-una-matriz]].
+  en: (1 · 8 + 3) · 8 = 88 = 0x58. See [[direccion-en-una-matriz]].

@@ -1,0 +1,6 @@
+nombre: { es: "Vector de estructuras", en: "Array of structures" }
+tipo: metodo
+definicion:
+  es: "El campo del elemento i está en principio + i × tamaño de la estructura + desplazamiento. Se usa imul o un puntero."
+  en: "The field of element i is at start + i × size of the structure + offset. Use imul or a pointer."
+relacionados: [campos-de-una-estructura, direccion-de-un-elemento]

@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- alineacion
+enunciado:
+  es: ¿Está alineado (1) o no (0) cada tipo en esa dirección?
+  en: Is each type aligned (1) or not (0) at that address?
+columnas:
+- es: Dirección
+  en: Address
+- '`short`'
+- '`int`'
+- '`long`'
+filas:
+- - '0x1004'
+  - ?1
+  - ?1
+  - ?0
+- - '0x1008'
+  - ?1
+  - ?1
+  - ?1
+- - '0x100A'
+  - ?1
+  - ?0
+  - ?0
+- - '0x100F'
+  - ?0
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+- bit
+titulos: true
+pistas:
+- es: ¿Es múltiplo de 2, de 4, de 8?
+  en: Is it a multiple of 2, of 4, of 8?
+explicacion:
+  es: Lo que está alineado para `long` lo está también para los demás. Ver [[alineacion]].
+  en: What is aligned for `long` is aligned for the others too. See [[alineacion]].

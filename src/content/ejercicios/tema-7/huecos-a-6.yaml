@@ -1,0 +1,52 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: 'Completa: junta al principio de `v` los que no son 0, sin cambiar su orden, y deja en `eax` cuántos
+    hay.'
+  en: 'Complete it: gather the non-zero ones at the start of `v`, without changing their order, and leave
+    in `eax` how many there are.'
+codigo:
+  es: "section .data\nv: dd 0, 4, 0, 0, 7, 9\nsection .text\n        lea rsi, [v]            ; por dónde\
+    \ se lee\n        lea rdi, [v]            ; por dónde se escribe\notra:   mov edx, [rsi]\n       \
+    \ add rsi, 4\n        test edx, edx\n        <<jz|je>> paso\n        mov <<[rdi]>>, edx\n        add\
+    \ <<rdi>>, 4\npaso:   cmp rsi, v + <<24|6*4>>\n        jb  otra\n        mov rax, rdi\n        sub\
+    \ rax, v\n        shr eax, <<2>>"
+  en: "section .data\nv: dd 0, 4, 0, 0, 7, 9\nsection .text\n        lea rsi, [v]            ; where we\
+    \ read\n        lea rdi, [v]            ; where we write\notra:   mov edx, [rsi]\n        add rsi,\
+    \ 4\n        test edx, edx\n        <<jz|je>> paso\n        mov <<[rdi]>>, edx\n        add <<rdi>>,\
+    \ 4\npaso:   cmp rsi, v + <<24|6*4>>\n        jb  otra\n        mov rax, rdi\n        sub rax, v\n\
+    \        shr eax, <<2>>"
+casos:
+- espera:
+    registros:
+      eax: 3
+- datos:
+    v:
+    - 1
+    - 2
+    - 0
+    - 0
+    - 0
+    - 3
+  espera:
+    registros:
+      eax: 3
+- datos:
+    v:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      eax: 0
+pistas:
+- es: El de escribir solo avanza cuando se escribe.
+  en: The writing one only moves on when something is written.
+explicacion:
+  es: Al restar el principio y dividir entre 4 salen elementos. Ver [[recorrer-con-puntero]].
+  en: Subtracting the start and dividing by 4 gives elements. See [[recorrer-con-puntero]].

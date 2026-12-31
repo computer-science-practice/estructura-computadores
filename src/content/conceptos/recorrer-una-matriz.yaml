@@ -1,0 +1,6 @@
+nombre: { es: "Recorrer una matriz", en: "Going through a matrix" }
+tipo: metodo
+definicion:
+  es: "Entera, con un solo bucle de filas × columnas. Con dos, el de dentro, el de las columnas."
+  en: "All of it, with a single loop of rows × columns. With two, the inner one is the one for columns."
+relacionados: [matriz-por-filas, recorrer-con-indice]

@@ -1,0 +1,36 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Completa el producto de una matriz de 2 × 3 por un vector de 3, todo `int`.
+  en: Complete the product of a 2 × 3 matrix by a vector of 3, all `int`.
+codigo: "section .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\nv:      dd 1, 0, 2\nr:      dd 0, 0\n\
+  section .text\n        lea rbx, [m]\n        xor edi, edi\nfila:   xor eax, eax\n        xor ecx, ecx\n\
+  col:    mov edx, [rbx]\n        <<imul>> edx, [v + <<rcx>>*4]\n        add eax, <<edx>>\n        add\
+  \ rbx, 4\n        inc ecx\n        cmp ecx, <<3>>\n        jl  col\n        mov <<[r + rdi*4]>>, eax\n\
+  \        inc edi\n        cmp edi, <<2>>\n        jl  fila"
+c: "for (i = 0; i < 2; i++) {\n    r[i] = 0;\n    for (j = 0; j < 3; j++)\n        r[i] += m[i][j] * v[j];\n\
+  }"
+casos:
+- espera:
+    datos:
+      r:
+      - 7
+      - 16
+- datos:
+    v:
+    - -1
+    - 1
+    - 1
+  espera:
+    datos:
+      r:
+      - 4
+      - 7
+pistas:
+- es: '`imul` puede leer de memoria.'
+  en: '`imul` can read from memory.'
+explicacion:
+  es: El puntero de la matriz no vuelve atrás; el índice del vector, sí. Ver [[recorrer-una-matriz]].
+  en: The matrix pointer never goes back; the vector index does. See [[recorrer-una-matriz]].

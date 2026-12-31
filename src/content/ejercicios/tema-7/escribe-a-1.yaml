@@ -1,0 +1,72 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+- direccion-en-una-matriz
+enunciado:
+  es: 'Gira una pieza: pasa la matriz `a` de 3 × 3 bytes a `d`, girada 90 grados en el sentido de las
+    agujas del reloj. Es `d[c][2 − f] = a[f][c]`.'
+  en: 'Rotate a piece: turn the 3 × 3 byte matrix `a` into `d`, rotated 90 degrees clockwise. It is `d[c][2
+    − f] = a[f][c]`.'
+inicio:
+  es: "section .data\na:      db 0, 1, 0\n        db 0, 1, 0\n        db 0, 1, 1\nd:      times 9 db 0\n\
+    section .text\n        ; escribe aquí\n"
+  en: "section .data\na:      db 0, 1, 0\n        db 0, 1, 0\n        db 0, 1, 1\nd:      times 9 db 0\n\
+    section .text\n        ; write here\n"
+solucion:
+  es: "section .data\na:      db 0, 1, 0\n        db 0, 1, 0\n        db 0, 1, 1\nd:      times 9 db 0\n\
+    section .text\n        lea rsi, [a]\n        xor edi, edi            ; f\nfila:   xor ecx, ecx   \
+    \         ; c\ncol:    mov al, [rsi]\n        inc rsi\n        lea edx, [rcx + rcx*2]  ; 3 * c\n \
+    \       add edx, 2\n        sub edx, edi            ; 3 * c + 2 - f\n        mov [d + rdx], al\n \
+    \       inc ecx\n        cmp ecx, 3\n        jl  col\n        inc edi\n        cmp edi, 3\n      \
+    \  jl  fila\n"
+  en: "section .data\na:      db 0, 1, 0\n        db 0, 1, 0\n        db 0, 1, 1\nd:      times 9 db 0\n\
+    section .text\n        lea rsi, [a]\n        xor edi, edi            ; f\nfila:   xor ecx, ecx   \
+    \         ; c\ncol:    mov al, [rsi]\n        inc rsi\n        lea edx, [rcx + rcx*2]  ; 3 * c\n \
+    \       add edx, 2\n        sub edx, edi            ; 3 * c + 2 - f\n        mov [d + rdx], al\n \
+    \       inc ecx\n        cmp ecx, 3\n        jl  col\n        inc edi\n        cmp edi, 3\n      \
+    \  jl  fila\n"
+casos:
+- espera:
+    datos:
+      d:
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+- datos:
+    a:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+  espera:
+    datos:
+      d:
+      - 7
+      - 4
+      - 1
+      - 8
+      - 5
+      - 2
+      - 9
+      - 6
+      - 3
+pistas:
+- es: La posición en `d` es 3 · c + 2 − f.
+  en: The position in `d` is 3 · c + 2 − f.
+- es: '`a` se lee en orden: basta un puntero.'
+  en: '`a` is read in order: one pointer is enough.'
+explicacion:
+  es: Las filas de `a` se vuelven columnas de `d`. Ver [[direccion-en-una-matriz]].
+  en: The rows of `a` become columns of `d`. See [[direccion-en-una-matriz]].

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: '`int v[50]` empieza en 0x402000. ¿En qué dirección está `v[9]`? En hexadecimal.'
+  en: '`int v[50]` starts at 0x402000. At which address is `v[9]`? In hexadecimal.'
+base: 16
+solucion: '402024'
+pistas:
+- es: Cada `int` ocupa 4 bytes.
+  en: Each `int` takes 4 bytes.
+explicacion:
+  es: 9 · 4 = 36 = 0x24. Ver [[direccion-de-un-elemento]].
+  en: 9 · 4 = 36 = 0x24. See [[direccion-de-un-elemento]].

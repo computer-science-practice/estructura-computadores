@@ -1,0 +1,43 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: Completa la suma de la diagonal de una matriz de 4 × 4 `int`.
+  en: Complete the sum of the diagonal of a 4 × 4 matrix of `int`.
+codigo: "section .data\nm:      dd 1, 2, 3, 4\n        dd 5, 6, 7, 8\n        dd 9, 10, 11, 12\n     \
+  \   dd 13, 14, 15, 16\nsection .text\n        lea rbx, [m]\n        lea rdi, [m + <<64|4*4*4>>]\n  \
+  \      xor eax, eax\notra:   add eax, [rbx]\n        add rbx, <<20|5*4>>\n        cmp rbx, rdi\n   \
+  \     <<jb>> otra"
+c: "for (i = 0; i < 4; i++)\n    s += m[i][i];"
+casos:
+- espera:
+    registros:
+      eax: 34
+- datos:
+    m:
+    - 5
+    - 9
+    - 9
+    - 9
+    - 9
+    - 5
+    - 9
+    - 9
+    - 9
+    - 9
+    - 5
+    - 9
+    - 9
+    - 9
+    - 9
+    - 5
+  espera:
+    registros:
+      eax: 20
+pistas:
+- es: Una fila más una columna.
+  en: One row plus one column.
+explicacion:
+  es: 5 elementos de 4 bytes. Ver [[pasos-en-una-matriz]].
+  en: 5 elements of 4 bytes. See [[pasos-en-una-matriz]].

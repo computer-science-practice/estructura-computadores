@@ -1,0 +1,6 @@
+nombre: { es: "Vector de punteros", en: "Array of pointers" }
+tipo: definicion
+definicion:
+  es: "Guarda direcciones: se lee primero la dirección y después el dato."
+  en: "It stores addresses: first the address is read and then the data."
+relacionados: [modo-indirecto, matriz-por-filas]

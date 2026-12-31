@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: ¿Cuántos bytes hacen falta para guardar el texto "tablero"?
+  en: How many bytes are needed to store the text "tablero"?
+opciones:
+- texto:
+    es: '28'
+    en: '28'
+  porque:
+    es: Cada letra es un byte, no un `int`.
+    en: Each letter is one byte, not an `int`.
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Falta el 0.
+    en: The 0 is missing.
+- texto:
+    es: '9'
+    en: '9'
+  porque:
+    es: Basta con uno de más.
+    en: One extra is enough.
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: Siete letras y el 0 del final.
+    en: Seven letters and the final 0.
+pistas:
+- es: ¿Cómo se sabe dónde acaba?
+  en: How is the end known?
+explicacion:
+  es: Ver [[recorrer-un-texto]].
+  en: See [[recorrer-un-texto]].

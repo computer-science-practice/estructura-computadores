@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Una matriz tiene 5 filas y 6 columnas. ¿Cuántos **elementos** hay antes de `m[1][5]`?
+  en: A matrix has 5 rows and 6 columns. How many **elements** are there before `m[1][5]`?
+base: 10
+solucion: '11'
+pistas:
+- es: Filas enteras y después columnas.
+  en: Whole rows and then columns.
+explicacion:
+  es: 1 · 6 + 5 = 11. Ver [[direccion-en-una-matriz]].
+  en: 1 · 6 + 5 = 11. See [[direccion-en-una-matriz]].

@@ -1,0 +1,160 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Pon un 1 en `tab[f][c]`, un tablero de bytes con 10 columnas. `f` está en `rdi` y `c`, en `rsi`.
+  en: Put a 1 in `tab[f][c]`, a board of bytes with 10 columns. `f` is in `rdi` and `c`, in `rsi`.
+inicio:
+  es: "section .data\ntab: times 40 db 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\ntab: times 40 db 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\ntab: times 40 db 0\nsection .text\n        imul rdi, rdi, 10\n        add rdi, rsi\n\
+    \        mov byte [tab + rdi], 1\n"
+  en: "section .data\ntab: times 40 db 0\nsection .text\n        imul rdi, rdi, 10\n        add rdi, rsi\n\
+    \        mov byte [tab + rdi], 1\n"
+casos:
+- registros:
+    rdi: 0
+    rsi: 3
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+- registros:
+    rdi: 2
+    rsi: 7
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+- registros:
+    rdi: 3
+    rsi: 9
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+pistas:
+- es: La posición es f × 10 + c.
+  en: The position is f × 10 + c.
+explicacion:
+  es: 'Los elementos miden 1 byte: no hace falta escala. Ver [[direccion-en-una-matriz]].'
+  en: 'The elements measure 1 byte: no scale is needed. See [[direccion-en-una-matriz]].'

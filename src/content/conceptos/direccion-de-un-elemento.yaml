@@ -1,0 +1,9 @@
+nombre: { es: "Dirección de un elemento de un vector", en: "Address of an array element" }
+tipo: regla
+definicion:
+  es: "El elemento i está en principio + i × tamaño. El procesador no comprueba que i esté dentro del vector."
+  en: "Element i is at start + i × size. The processor does not check that i is inside the array."
+ejemplo:
+  es: "int v[10] en 0x402100: v[6] está en 0x402118."
+  en: "int v[10] at 0x402100: v[6] is at 0x402118."
+relacionados: [recorrer-con-indice, modo-indexado]

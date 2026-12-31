@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- relleno-de-una-estructura
+- vector-de-estructuras
+enunciado:
+  es: Completa los desplazamientos, el tamaño y dónde está `v[3].x` si `struct Jugador v[8]` empieza en
+    0x1000 (en hexadecimal).
+  en: Complete the offsets, the size and where `v[3].x` is if `struct Jugador v[8]` starts at 0x1000 (in
+    hexadecimal).
+figura:
+  codigo:
+    es: "struct Jugador {\n    char nombre[10];\n    int nivel;\n    long puntos;\n    short x;\n    short\
+      \ y;\n    char vidas;\n};"
+    en: "struct Jugador {\n    char nombre[10];\n    int nivel;\n    long puntos;\n    short x;\n    short\
+      \ y;\n    char vidas;\n};"
+columnas:
+- es: Dato
+  en: Item
+- es: Valor
+  en: Value
+filas:
+- - '`nombre`'
+  - ?0
+- - '`nivel`'
+  - ?12
+- - '`puntos`'
+  - ?16
+- - '`x`'
+  - ?24
+- - '`y`'
+  - ?26
+- - '`vidas`'
+  - ?28
+- - es: Tamaño
+    en: Size
+  - ?32
+- - '`&v[3].x`'
+  - ?0x1078
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Con el tamaño bien, `v[3]` está a tres estructuras.
+  en: Once the size is right, `v[3]` is three structures in.
+explicacion:
+  es: 'Mide 32 bytes: 3 · 32 + 24 = 120. Ver [[relleno-de-una-estructura]].'
+  en: 'It takes 32 bytes: 3 · 32 + 24 = 120. See [[relleno-de-una-estructura]].'

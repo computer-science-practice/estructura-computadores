@@ -1,0 +1,37 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- campos-de-una-estructura
+enunciado:
+  es: '`rbx` señala un `struct Jugador { long puntos; int nivel; }`. Suma 100 a `puntos` y pon `nivel`
+    a 1.'
+  en: '`rbx` points to a `struct Jugador { long puntos; int nivel; }`. Add 100 to `puntos` and set `nivel`
+    to 1.'
+inicio:
+  es: "section .data\npuntos: dq 250\nnivel:  dd 7\nsection .text\n        lea rbx, [puntos]\n       \
+    \ ; escribe aquí\n"
+  en: "section .data\npuntos: dq 250\nnivel:  dd 7\nsection .text\n        lea rbx, [puntos]\n       \
+    \ ; write here\n"
+solucion:
+  es: "section .data\npuntos: dq 250\nnivel:  dd 7\nsection .text\n        lea rbx, [puntos]\n       \
+    \ add qword [rbx], 100\n        mov dword [rbx + 8], 1\n"
+  en: "section .data\npuntos: dq 250\nnivel:  dd 7\nsection .text\n        lea rbx, [puntos]\n       \
+    \ add qword [rbx], 100\n        mov dword [rbx + 8], 1\n"
+casos:
+- espera:
+    datos:
+      puntos: 350
+      nivel: 1
+- datos:
+    puntos: -100
+    nivel: 0
+  espera:
+    datos:
+      puntos: 0
+      nivel: 1
+pistas:
+- es: '`nivel` empieza detrás del `long`.'
+  en: '`nivel` starts after the `long`.'
+explicacion:
+  es: Desplazamientos 0 y 8, y cada uno con su tamaño. Ver [[campos-de-una-estructura]].
+  en: Offsets 0 and 8, and each one with its size. See [[campos-de-una-estructura]].

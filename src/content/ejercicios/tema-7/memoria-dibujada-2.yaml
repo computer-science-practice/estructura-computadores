@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: Una matriz de `short` tiene 9 columnas. Completa cuántos **bytes** hay que sumar a la dirección
+    para ir a cada sitio.
+  en: A matrix of `short` has 9 columns. Complete how many **bytes** must be added to the address to go
+    to each place.
+columnas:
+- es: Destino
+  en: Destination
+- Bytes
+filas:
+- - es: La columna siguiente
+    en: The next column
+  - ?2
+- - es: La fila siguiente
+    en: The next row
+  - ?18
+- - es: La diagonal siguiente
+    en: The next on the diagonal
+  - ?20
+- - es: Dos filas más arriba
+    en: Two rows up
+  - ?-36
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cuenta elementos y multiplica por 2.
+  en: Count elements and multiply by 2.
+explicacion:
+  es: 1, 9, 10 y −18 elementos. Ver [[pasos-en-una-matriz]].
+  en: 1, 9, 10 and −18 elements. See [[pasos-en-una-matriz]].

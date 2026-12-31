@@ -1,0 +1,41 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: Suma en `eax` la columna `c` (en `rdi`) de `m`, de 4 filas y 3 columnas de `int`.
+  en: Add in `eax` column `c` (in `rdi`) of `m`, with 4 rows and 3 columns of `int`.
+inicio:
+  es: "section .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\n        dd 10, 11, 12\n\
+    section .text\n        ; escribe aquí\n"
+  en: "section .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\n        dd 10, 11, 12\n\
+    section .text\n        ; write here\n"
+solucion:
+  es: "section .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\n        dd 10, 11, 12\n\
+    section .text\n        lea rbx, [m + rdi*4]\n        xor eax, eax\n        mov ecx, 4\notra:   add\
+    \ eax, [rbx]\n        add rbx, 12\n        dec ecx\n        jnz otra\n"
+  en: "section .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\n        dd 10, 11, 12\n\
+    section .text\n        lea rbx, [m + rdi*4]\n        xor eax, eax\n        mov ecx, 4\notra:   add\
+    \ eax, [rbx]\n        add rbx, 12\n        dec ecx\n        jnz otra\n"
+casos:
+- registros:
+    rdi: 0
+  espera:
+    registros:
+      eax: 22
+- registros:
+    rdi: 1
+  espera:
+    registros:
+      eax: 26
+- registros:
+    rdi: 2
+  espera:
+    registros:
+      eax: 30
+pistas:
+- es: Empieza en `m[0][c]` y avanza de fila en fila.
+  en: Start at `m[0][c]` and move on row by row.
+explicacion:
+  es: 'Tres columnas de 4 bytes: 12 por fila. Ver [[pasos-en-una-matriz]].'
+  en: 'Three columns of 4 bytes: 12 per row. See [[pasos-en-una-matriz]].'

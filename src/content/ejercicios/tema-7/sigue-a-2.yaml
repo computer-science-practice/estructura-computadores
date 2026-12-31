@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- vector-de-estructuras
+- vector-de-punteros
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "; struct { char *nombre; int puntos; }  16 bytes\nsection .data\na:      db 'Zoe', 0\nd:    \
+      \  db 'Iker', 0\ne:      db 'Ari', 0\nv:      dq a, 70, d, 95, e, 80\nsection .text\n        lea\
+      \ rbx, [v]\n        mov rsi, rbx\n        mov ecx, 2\notra:   add rbx, 16\n        mov eax, [rbx\
+      \ + 8]\n        cmp eax, [rsi + 8]\n        cmovg rsi, rbx\n        dec ecx\n        jnz otra\n\
+      \        mov rdi, [rsi]\n        movzx eax, byte [rdi + 1]\n        sub eax, 96"
+    en: "; struct { char *nombre; int puntos; }  16 bytes\nsection .data\na:      db 'Zoe', 0\nd:    \
+      \  db 'Iker', 0\ne:      db 'Ari', 0\nv:      dq a, 70, d, 95, e, 80\nsection .text\n        lea\
+      \ rbx, [v]\n        mov rsi, rbx\n        mov ecx, 2\notra:   add rbx, 16\n        mov eax, [rbx\
+      \ + 8]\n        cmp eax, [rsi + 8]\n        cmovg rsi, rbx\n        dec ecx\n        jnz otra\n\
+      \        mov rdi, [rsi]\n        movzx eax, byte [rdi + 1]\n        sub eax, 96"
+base: 10
+solucion: '11'
+pistas:
+- es: '`rsi` acaba señalando al que tiene más puntos.'
+  en: '`rsi` ends up pointing to the one with most points.'
+explicacion:
+  es: Gana Iker, con 95. Su segunda letra es la k, la 11 del alfabeto inglés. Ver [[vector-de-estructuras]].
+  en: Iker wins, with 95. The second letter is k, number 11 in the English alphabet. See [[vector-de-estructuras]].

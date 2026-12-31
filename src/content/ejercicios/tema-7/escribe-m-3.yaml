@@ -1,0 +1,59 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Pasa a mayúsculas las letras minúsculas del texto `t`, sin tocar lo demás.
+  en: Turn the lower-case letters of the text `t` into capitals, without touching the rest.
+inicio:
+  es: "section .data\nt: db 'nivel 3b', 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt: db 'nivel 3b', 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt: db 'nivel 3b', 0\nsection .text\n        lea rdi, [t]\notra:   mov al, [rdi]\n\
+    \        test al, al\n        jz  fin\n        cmp al, 'a'\n        jb  paso\n        cmp al, 'z'\n\
+    \        ja  paso\n        sub byte [rdi], 32\npaso:   inc rdi\n        jmp otra\nfin:\n"
+  en: "section .data\nt: db 'nivel 3b', 0\nsection .text\n        lea rdi, [t]\notra:   mov al, [rdi]\n\
+    \        test al, al\n        jz  fin\n        cmp al, 'a'\n        jb  paso\n        cmp al, 'z'\n\
+    \        ja  paso\n        sub byte [rdi], 32\npaso:   inc rdi\n        jmp otra\nfin:\n"
+casos:
+- espera:
+    datos:
+      t:
+      - 78
+      - 73
+      - 86
+      - 69
+      - 76
+      - 32
+      - 51
+      - 66
+      - 0
+- datos:
+    t:
+    - 122
+    - 97
+    - 64
+    - 123
+    - 90
+    - 0
+    - 97
+    - 97
+    - 0
+  espera:
+    datos:
+      t:
+      - 90
+      - 65
+      - 64
+      - 123
+      - 90
+      - 0
+      - 97
+      - 97
+      - 0
+pistas:
+- es: Solo las que están entre 'a' y 'z'.
+  en: Only those between 'a' and 'z'.
+explicacion:
+  es: Al llegar al 0 se para, aunque haya más letras detrás. Ver [[recorrer-un-texto]].
+  en: It stops at the 0, even if there are more letters after it. See [[recorrer-un-texto]].

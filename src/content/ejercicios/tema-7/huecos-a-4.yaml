@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- vector-de-estructuras
+- campos-de-una-estructura
+enunciado:
+  es: 'Las fichas son `struct { short x; short y; }`. Completa la búsqueda de una que esté en (`edi`,
+    `esi`): `eax` queda con su índice o con −1.'
+  en: 'The tiles are `struct { short x; short y; }`. Complete the search for one at (`edi`, `esi`): `eax`
+    ends up with its index or −1.'
+codigo: "section .data\nf: dw 1, 5, 2, 5, 2, 6, 3, 6\nsection .text\n        xor eax, eax\notra:   cmp\
+  \ [f + rax*<<4>>], <<di>>\n        jne paso\n        cmp [f + rax*4 + <<2>>], <<si>>\n        <<je|jz>>\
+  \ fin\npaso:   inc eax\n        cmp eax, 4\n        jl  otra\n        mov eax, <<-1>>\nfin:"
+casos:
+- registros:
+    rdi: 2
+    rsi: 6
+  espera:
+    registros:
+      eax: 2
+- registros:
+    rdi: 1
+    rsi: 5
+  espera:
+    registros:
+      eax: 0
+- registros:
+    rdi: 5
+    rsi: 2
+  espera:
+    registros:
+      eax: -1
+pistas:
+- es: 'Aquí la estructura mide 4 bytes: hay escala.'
+  en: 'Here the structure takes 4 bytes: there is a scale.'
+explicacion:
+  es: Se comparan 16 bits con `di` y `si`. Ver [[vector-de-estructuras]].
+  en: 16 bits are compared with `di` and `si`. See [[vector-de-estructuras]].

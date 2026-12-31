@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 5, 10, 15, 20\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   add eax, [v + rcx*4]\n        inc ecx\n        cmp ecx, 3\n        jl  otra"
+    en: "section .data\nv: dd 5, 10, 15, 20\nsection .text\n        xor eax, eax\n        xor ecx, ecx\n\
+      otra:   add eax, [v + rcx*4]\n        inc ecx\n        cmp ecx, 3\n        jl  otra"
+base: 10
+solucion: '30'
+pistas:
+- es: ¿Cuántos elementos suma?
+  en: How many elements does it add?
+explicacion:
+  es: 'Los tres primeros: 5 + 10 + 15 = 30. Ver [[recorrer-con-indice]].'
+  en: 'The first three: 5 + 10 + 15 = 30. See [[recorrer-con-indice]].'

@@ -1,0 +1,9 @@
+nombre: { es: "Relleno de una estructura", en: "Padding of a structure" }
+tipo: regla
+definicion:
+  es: "Bytes sin usar que C deja para alinear cada campo y para que el tamaño sea múltiplo del campo más exigente."
+  en: "Unused bytes that C leaves to align each field and to make the size a multiple of the most demanding field."
+relacionados: [alineacion, campos-de-una-estructura]
+errores:
+  - es: "Sumar los tamaños de los campos y olvidar el relleno."
+    en: "Adding up the field sizes and forgetting the padding."

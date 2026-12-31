@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-punteros
+enunciado:
+  es: '`char a[3][20]` y `char *b[3]`. ¿Qué diferencia hay al leer `a[1][4]` y `b[1][4]`?'
+  en: '`char a[3][20]` and `char *b[3]`. What is the difference between reading `a[1][4]` and `b[1][4]`?'
+opciones:
+- texto:
+    es: '`b[1][4]` no se puede escribir'
+    en: '`b[1][4]` cannot be written'
+  porque:
+    es: Es correcto en C.
+    en: It is correct in C.
+- texto:
+    es: '`a` necesita una lectura y `b`, dos'
+    en: '`a` needs one read and `b`, two'
+  correcta: true
+  porque:
+    es: En `b` primero se lee la dirección del texto.
+    en: In `b` the address of the text is read first.
+- texto:
+    es: 'Ninguna: las dos se leen igual'
+    en: 'None: both are read in the same way'
+  porque:
+    es: En C se escriben igual, pero la memoria es distinta.
+    en: They are written the same in C, but the memory is different.
+- texto:
+    es: '`a` necesita dos lecturas y `b`, una'
+    en: '`a` needs two reads and `b`, one'
+  porque:
+    es: En `a` la dirección se calcula, no se lee.
+    en: In `a` the address is worked out, not read.
+pistas:
+- es: ¿Qué guarda cada posición de `b`?
+  en: What does each position of `b` store?
+explicacion:
+  es: Ver [[vector-de-punteros]].
+  en: See [[vector-de-punteros]].

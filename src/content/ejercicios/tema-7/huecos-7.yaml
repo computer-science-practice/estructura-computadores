@@ -1,0 +1,21 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: Completa la suma de la columna 0 de un tablero de 3 × 4 `int`, sin multiplicar.
+  en: Complete the sum of column 0 of a 3 × 4 board of `int`, without multiplying.
+codigo: "section .data\nm:      dd 1, 2, 3, 4\n        dd 5, 6, 7, 8\n        dd 9, 10, 11, 12\nsection\
+  \ .text\n        lea rbx, [m]\n        xor eax, eax\n        mov ecx, <<3>>\notra:   add eax, [rbx]\n\
+  \        add rbx, <<16|4*4>>\n        dec ecx\n        jnz otra"
+c: "for (f = 0; f < 3; f++)\n    suma += m[f][0];"
+casos:
+- espera:
+    registros:
+      eax: 15
+pistas:
+- es: ¿Cuántos bytes mide una fila?
+  en: How many bytes does a row take?
+explicacion:
+  es: 4 columnas de 4 bytes. Ver [[pasos-en-una-matriz]].
+  en: 4 columns of 4 bytes. See [[pasos-en-una-matriz]].

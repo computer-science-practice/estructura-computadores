@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Completa `a = m[f][c];`, con `f` en `eax`, `c` en `ecx` y 5 columnas de `int`.
+  en: Complete `a = m[f][c];`, with `f` in `eax`, `c` in `ecx` and 5 columns of `int`.
+codigo: "section .data\nm:      dd 1, 2, 3, 4, 5\n        dd 6, 7, 8, 9, 10\nsection .text\n        imul\
+  \ eax, <<5>>\n        add eax, <<ecx>>\n        mov edx, [m + rax*<<4>>]"
+c: a = m[f][c];
+casos:
+- registros:
+    rax: 0
+    rcx: 3
+  espera:
+    registros:
+      edx: 4
+- registros:
+    rax: 1
+    rcx: 0
+  espera:
+    registros:
+      edx: 6
+- registros:
+    rax: 1
+    rcx: 4
+  espera:
+    registros:
+      edx: 10
+pistas:
+- es: f × columnas + c.
+  en: f × columns + c.
+explicacion:
+  es: La escala pone los bytes de cada elemento. Ver [[direccion-en-una-matriz]].
+  en: The scale supplies the bytes of each element. See [[direccion-en-una-matriz]].

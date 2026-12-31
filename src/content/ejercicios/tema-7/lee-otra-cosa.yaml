@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alineacion
+enunciado:
+  es: Un programa en ensamblador reserva `struct { char a; int b; }` como `db 0` seguido de `dd 5`, y
+    una función en C lee mal `b`. ¿Por qué?
+  en: An assembly program reserves `struct { char a; int b; }` as `db 0` followed by `dd 5`, and a C function
+    reads `b` wrongly. Why?
+opciones:
+- texto:
+    es: '`dd` reserva 8 bytes'
+    en: '`dd` reserves 8 bytes'
+  porque:
+    es: Reserva 4, como un `int`.
+    en: It reserves 4, like an `int`.
+- texto:
+    es: C no puede leer datos de ensamblador
+    en: C cannot read data from assembly
+  porque:
+    es: Puede, si están donde los espera.
+    en: It can, if they are where it expects them.
+- texto:
+    es: En C, `b` está en 4, y aquí, en 1
+    en: In C, `b` is at 4, and here, at 1
+  correcta: true
+  porque:
+    es: Faltan los tres bytes de relleno.
+    en: The three padding bytes are missing.
+- texto:
+    es: C guarda los números al revés
+    en: C stores numbers the other way round
+  porque:
+    es: Los dos usan el mismo procesador y el mismo orden.
+    en: Both use the same processor and the same order.
+pistas:
+- es: ¿Dónde espera C el campo `b`?
+  en: Where does C expect the field `b`?
+explicacion:
+  es: 'NASM no pone relleno: hay que escribirlo, con `times 3 db 0` o `align 4`. Ver [[relleno-de-una-estructura]].'
+  en: 'NASM adds no padding: it has to be written, with `times 3 db 0` or `align 4`. See [[relleno-de-una-estructura]].'

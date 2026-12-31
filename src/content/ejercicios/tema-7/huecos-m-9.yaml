@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: 'Completa la búsqueda de `rax` en un vector de 5 `long`: `rbx` queda con su dirección, o con 0 si
+    no está.'
+  en: 'Complete the search for `rax` in an array of 5 `long`: `rbx` ends up with its address, or with
+    0 if it is not there.'
+codigo: "section .data\nv: dq 4, 8, 15, 16, 23\nsection .text\n        lea rbx, [v]\notra:   cmp [rbx],\
+  \ rax\n        <<je|jz>> fin\n        add rbx, <<8>>\n        cmp rbx, v + <<40|5*8>>\n        <<jb|jne>>\
+  \ otra\n        xor ebx, <<ebx>>\nfin:    mov rcx, rbx\n        sub rcx, v"
+c: "for (p = v; p < v + 5; p++)\n    if (*p == a)\n        break;"
+casos:
+- registros:
+    rax: 4
+  espera:
+    registros:
+      rcx: 0
+- registros:
+    rax: 16
+  espera:
+    registros:
+      rcx: 24
+- registros:
+    rax: 5
+  espera:
+    registros:
+      rbx: 0
+pistas:
+- es: Se para al encontrarlo o al llegar al final.
+  en: Stop on finding it or on reaching the end.
+explicacion:
+  es: La dirección final es la de detrás del último. Ver [[recorrer-con-puntero]].
+  en: The end address is the one after the last. See [[recorrer-con-puntero]].

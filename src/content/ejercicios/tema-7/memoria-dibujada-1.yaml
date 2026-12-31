@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: 'Los vectores van seguidos desde 0x2000: `char a[3]`, `short b[4]` (alineado) e `int c[2]` (alineado).
+    Completa dónde empieza cada uno, en hexadecimal.'
+  en: 'The arrays go one after another from 0x2000: `char a[3]`, `short b[4]` (aligned) and `int c[2]`
+    (aligned). Complete where each one starts, in hexadecimal.'
+columnas:
+- es: Vector
+  en: Array
+- es: Dirección
+  en: Address
+filas:
+- - '`a`'
+  - ?0x2000
+- - '`b`'
+  - ?0x2004
+- - '`c`'
+  - ?0x200C
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada uno empieza en el primer múltiplo de su tamaño que quede libre.
+  en: Each one starts at the first free multiple of its size.
+explicacion:
+  es: '`a` acaba en 0x2002, así que `b` salta a 0x2004 y ocupa hasta 0x200B. Ver [[alineacion]].'
+  en: '`a` ends at 0x2002, so `b` jumps to 0x2004 and goes up to 0x200B. See [[alineacion]].'

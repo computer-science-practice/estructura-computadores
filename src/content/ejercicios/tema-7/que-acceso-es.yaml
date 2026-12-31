@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`int t[10][12]` y `f` en `rdi`. ¿A qué elemento va `[t + rax + 20]` tras `imul rax, rdi, 48`?'
+  en: '`int t[10][12]` and `f` in `rdi`. Which element does `[t + rax + 20]` go to after `imul rax, rdi,
+    48`?'
+opciones:
+- texto:
+    es: '`t[f][20]`'
+    en: '`t[f][20]`'
+  porque:
+    es: '20 son bytes: 5 elementos.'
+    en: '20 is bytes: 5 elements.'
+- texto:
+    es: '`t[f][5]`'
+    en: '`t[f][5]`'
+  correcta: true
+  porque:
+    es: 48 bytes son una fila de 12 `int`, y 20, cinco más.
+    en: 48 bytes are a row of 12 `int`, and 20, five more.
+- texto:
+    es: '`t[4 * f][5]`'
+    en: '`t[4 * f][5]`'
+  porque:
+    es: '48 = 12 · 4: una fila por cada `f`.'
+    en: '48 = 12 · 4: one row per `f`.'
+- texto:
+    es: '`t[5][f]`'
+    en: '`t[5][f]`'
+  porque:
+    es: '`f` multiplica una fila entera.'
+    en: '`f` multiplies a whole row.'
+pistas:
+- es: ¿Cuántos bytes mide una fila?
+  en: How many bytes does a row take?
+explicacion:
+  es: Los compiladores juntan columnas × tamaño en un solo número. Ver [[direccion-en-una-matriz]].
+  en: Compilers join columns × size into a single number. See [[direccion-en-una-matriz]].

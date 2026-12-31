@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: dd 10, 20, 30\nw: dd 40, 50\nsection .text\n        mov ecx, 4\n        mov\
+      \ eax, [v + rcx*4]"
+    en: "section .data\nv: dd 10, 20, 30\nw: dd 40, 50\nsection .text\n        mov ecx, 4\n        mov\
+      \ eax, [v + rcx*4]"
+base: 10
+solucion: '50'
+pistas:
+- es: '`v` solo tiene tres elementos. ¿Qué hay detrás?'
+  en: '`v` only has three elements. What is after it?'
+explicacion:
+  es: '`v[4]` cae en `w[1]` = 50. No da ningún error, y por eso es un fallo difícil de ver. Ver [[direccion-de-un-elemento]].'
+  en: '`v[4]` falls on `w[1]` = 50. There is no error, which is why this bug is hard to spot. See [[direccion-de-un-elemento]].'

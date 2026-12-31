@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- vector-de-punteros
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\na: db 'uno', 0\nd: db 'dos', 0\ne: db 'tres', 0\nt: dq d, e, a\nsection .text\n\
+      \        xor eax, eax\n        xor ecx, ecx\notra:   mov rbx, [t + rcx*8]\n        add al, [rbx\
+      \ + 2]\n        sub al, 96\n        inc ecx\n        cmp ecx, 3\n        jl  otra"
+    en: "section .data\na: db 'uno', 0\nd: db 'dos', 0\ne: db 'tres', 0\nt: dq d, e, a\nsection .text\n\
+      \        xor eax, eax\n        xor ecx, ecx\notra:   mov rbx, [t + rcx*8]\n        add al, [rbx\
+      \ + 2]\n        sub al, 96\n        inc ecx\n        cmp ecx, 3\n        jl  otra"
+base: 10
+solucion: '39'
+pistas:
+- es: Suma la tercera letra de cada texto, con a = 1.
+  en: It adds the third letter of each text, with a = 1.
+explicacion:
+  es: 's (19), e (5) y o (15): 39. Ver [[vector-de-punteros]].'
+  en: 's (19), e (5) and o (15): 39. See [[vector-de-punteros]].'

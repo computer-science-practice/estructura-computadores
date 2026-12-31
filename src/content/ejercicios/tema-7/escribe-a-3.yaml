@@ -1,0 +1,104 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Deja en `eax` el número de filas **llenas** (sin ningún 0) de un tablero de 5 × 6 bytes.
+  en: Leave in `eax` the number of **full** rows (with no 0) of a board of 5 × 6 bytes.
+inicio:
+  es: "section .data\ntab:    db 0, 0, 0, 0, 0, 0\n        db 1, 1, 1, 1, 1, 1\n        db 1, 1, 0, 1,\
+    \ 1, 1\n        db 2, 2, 2, 3, 3, 3\n        db 0, 1, 1, 1, 1, 1\nsection .text\n        ; escribe\
+    \ aquí\n"
+  en: "section .data\ntab:    db 0, 0, 0, 0, 0, 0\n        db 1, 1, 1, 1, 1, 1\n        db 1, 1, 0, 1,\
+    \ 1, 1\n        db 2, 2, 2, 3, 3, 3\n        db 0, 1, 1, 1, 1, 1\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\ntab:    db 0, 0, 0, 0, 0, 0\n        db 1, 1, 1, 1, 1, 1\n        db 1, 1, 0, 1,\
+    \ 1, 1\n        db 2, 2, 2, 3, 3, 3\n        db 0, 1, 1, 1, 1, 1\nsection .text\n        lea rbx,\
+    \ [tab]\n        xor eax, eax\n        mov edi, 5\nfila:   xor ecx, ecx\ncol:    cmp byte [rbx + rcx],\
+    \ 0\n        je  sig\n        inc ecx\n        cmp ecx, 6\n        jl  col\n        inc eax\nsig:\
+    \    add rbx, 6\n        dec edi\n        jnz fila\n"
+  en: "section .data\ntab:    db 0, 0, 0, 0, 0, 0\n        db 1, 1, 1, 1, 1, 1\n        db 1, 1, 0, 1,\
+    \ 1, 1\n        db 2, 2, 2, 3, 3, 3\n        db 0, 1, 1, 1, 1, 1\nsection .text\n        lea rbx,\
+    \ [tab]\n        xor eax, eax\n        mov edi, 5\nfila:   xor ecx, ecx\ncol:    cmp byte [rbx + rcx],\
+    \ 0\n        je  sig\n        inc ecx\n        cmp ecx, 6\n        jl  col\n        inc eax\nsig:\
+    \    add rbx, 6\n        dec edi\n        jnz fila\n"
+casos:
+- espera:
+    registros:
+      eax: 2
+- datos:
+    tab:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  espera:
+    registros:
+      eax: 5
+- datos:
+    tab:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  espera:
+    registros:
+      eax: 3
+pistas:
+- es: Deja la fila en cuanto encuentres un 0.
+  en: Leave the row as soon as you find a 0.
+explicacion:
+  es: El puntero de la fila avanza igual, esté llena o no. Ver [[recorrer-una-matriz]].
+  en: The row pointer moves on in the same way, whether it is full or not. See [[recorrer-una-matriz]].

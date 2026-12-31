@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pasos-en-una-matriz
+- recorrer-con-puntero
+enunciado:
+  es: '`rbx` = `&m[0][0]`, con `int m[8][8]`. ¿Qué recorre un bucle que suma 28 a `rbx` y empieza en `rbx
+    + 28`?'
+  en: '`rbx` = `&m[0][0]`, with `int m[8][8]`. What does a loop go through if it adds 28 to `rbx` and
+    starts at `rbx + 28`?'
+opciones:
+- texto:
+    es: La diagonal principal
+    en: The main diagonal
+  porque:
+    es: 'Avanza 9 elementos: 36 bytes.'
+    en: 'It moves by 9 elements: 36 bytes.'
+- texto:
+    es: La última columna
+    en: The last column
+  porque:
+    es: 'Avanza 8 elementos: 32 bytes.'
+    en: 'It moves by 8 elements: 32 bytes.'
+- texto:
+    es: La otra diagonal
+    en: The other diagonal
+  correcta: true
+  porque:
+    es: '28 bytes son 7 elementos: una fila más y una columna menos.'
+    en: '28 bytes is 7 elements: one more row and one less column.'
+- texto:
+    es: La fila 7
+    en: Row 7
+  porque:
+    es: Avanza de elemento en elemento.
+    en: It moves element by element.
+pistas:
+- es: ¿Cuántos elementos son 28 bytes?
+  en: How many elements are 28 bytes?
+explicacion:
+  es: Empieza en `m[0][7]` y va a `m[1][6]`, `m[2][5]`… Ver [[pasos-en-una-matriz]].
+  en: It starts at `m[0][7]` and goes to `m[1][6]`, `m[2][5]`… See [[pasos-en-una-matriz]].

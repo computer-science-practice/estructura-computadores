@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nt: db 'aabbbcad', 0\nsection .text\n        lea rsi, [t]\n        xor eax, eax\n\
+      \        mov ecx, 1\notra:   mov dl, [rsi]\n        inc rsi\n        test dl, dl\n        jz  fin\n\
+      \        cmp dl, [rsi]\n        jne corta\n        inc ecx\n        jmp otra\ncorta:  cmp ecx, eax\n\
+      \        cmovg eax, ecx\n        mov ecx, 1\n        jmp otra\nfin:"
+    en: "section .data\nt: db 'aabbbcad', 0\nsection .text\n        lea rsi, [t]\n        xor eax, eax\n\
+      \        mov ecx, 1\notra:   mov dl, [rsi]\n        inc rsi\n        test dl, dl\n        jz  fin\n\
+      \        cmp dl, [rsi]\n        jne corta\n        inc ecx\n        jmp otra\ncorta:  cmp ecx, eax\n\
+      \        cmovg eax, ecx\n        mov ecx, 1\n        jmp otra\nfin:"
+base: 10
+solucion: '3'
+pistas:
+- es: Compara cada letra con la siguiente.
+  en: It compares each letter with the next one.
+explicacion:
+  es: 'Es la racha más larga de letras iguales: "bbb", 3. Ver [[recorrer-un-texto]].'
+  en: 'It is the longest run of equal letters: "bbb", 3. See [[recorrer-un-texto]].'

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: '`short v[50]` empieza en 0x1000. ¿En qué dirección está `v[20]`? En hexadecimal.'
+  en: '`short v[50]` starts at 0x1000. At which address is `v[20]`? In hexadecimal.'
+base: 16
+solucion: '1028'
+pistas:
+- es: Cada `short` ocupa 2 bytes.
+  en: Each `short` takes 2 bytes.
+explicacion:
+  es: 20 · 2 = 40 = 0x28. Ver [[direccion-de-un-elemento]].
+  en: 20 · 2 = 40 = 0x28. See [[direccion-de-un-elemento]].

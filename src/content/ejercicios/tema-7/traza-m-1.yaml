@@ -1,0 +1,66 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: Completa los registros después de cada instrucción ejecutada, en decimal.
+  en: Complete the registers after each instruction executed, in decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rbx`'
+- '`rax`'
+- '`rcx`'
+filas:
+- - 1. `mov rbx, 1000`
+  - '1000'
+  - '0'
+  - '0'
+- - 2. `mov ecx, 2`
+  - '1000'
+  - '0'
+  - '2'
+- - 3. `add rbx, 12`
+  - ?1012
+  - ?0
+  - ?2
+- - 4. `lea rax, [rbx + 8]`
+  - ?1012
+  - ?1020
+  - ?2
+- - 5. `dec ecx`
+  - ?1012
+  - ?1020
+  - ?1
+- - 6. `jnz otra`
+  - ?1012
+  - ?1020
+  - ?1
+- - 7. `add rbx, 12`
+  - ?1024
+  - ?1020
+  - ?1
+- - 8. `lea rax, [rbx + 8]`
+  - ?1024
+  - ?1032
+  - ?1
+- - 9. `dec ecx`
+  - ?1024
+  - ?1032
+  - ?0
+- - 10. `jnz otra`
+  - ?1024
+  - ?1032
+  - ?0
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: Es como recorrer estructuras de 12 bytes y mirar un campo en 8.
+  en: It is like going through 12-byte structures and looking at a field at 8.
+explicacion:
+  es: El puntero avanza 12 y el campo queda siempre 8 más allá. Ver [[vector-de-estructuras]].
+  en: The pointer moves on by 12 and the field is always 8 further on. See [[vector-de-estructuras]].

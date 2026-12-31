@@ -1,0 +1,30 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: Completa la misma suma con un puntero. `v` tiene 4 `long`.
+  en: Complete the sum with a pointer. `v` has 4 `long`.
+codigo: "section .data\nv: dq 10, 20, 30, 40\nsection .text\n        xor eax, eax\n        lea rsi, [<<v>>]\n\
+  \        lea rdi, [v + <<32|4*8>>]\notra:   add rax, <<[rsi]>>\n        add rsi, <<8>>\n        cmp\
+  \ rsi, rdi\n        <<jb|jne>> otra"
+c: "p = v;\nfin = v + 4;\ndo {\n    suma += *p;\n    p++;\n} while (p < fin);"
+casos:
+- espera:
+    registros:
+      rax: 100
+- datos:
+    v:
+    - 1
+    - -2
+    - 3
+    - 5
+  espera:
+    registros:
+      rax: 7
+pistas:
+- es: Cuatro `long` son 32 bytes.
+  en: Four `long` are 32 bytes.
+explicacion:
+  es: El final es la dirección de detrás del último. Ver [[recorrer-con-puntero]].
+  en: The end is the address after the last one. See [[recorrer-con-puntero]].

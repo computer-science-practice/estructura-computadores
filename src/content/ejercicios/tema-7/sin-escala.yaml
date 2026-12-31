@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Cada elemento de un vector mide 24 bytes. ¿Por qué no vale `[v + rcx*24]`?
+  en: Each element of an array takes 24 bytes. Why does `[v + rcx*24]` not work?
+opciones:
+- texto:
+    es: La escala solo puede ser 1, 2, 4 u 8
+    en: The scale can only be 1, 2, 4 or 8
+  correcta: true
+  porque:
+    es: Hay que multiplicar antes o usar un puntero.
+    en: You have to multiply first or use a pointer.
+- texto:
+    es: El índice tiene que ser `rax`
+    en: The index has to be `rax`
+  porque:
+    es: Vale cualquiera menos `rsp`.
+    en: Any will do except `rsp`.
+- texto:
+    es: 24 no es una potencia de 10
+    en: 24 is not a power of 10
+  porque:
+    es: No tiene que ver con las potencias de 10.
+    en: It has nothing to do with powers of 10.
+- texto:
+    es: Falta decir el tamaño, `qword`
+    en: The size, `qword`, is missing
+  porque:
+    es: El problema está en la dirección.
+    en: The problem is in the address.
+pistas:
+- es: Recuerda la forma de una dirección.
+  en: Remember the shape of an address.
+explicacion:
+  es: Ver [[vector-de-estructuras]].
+  en: See [[vector-de-estructuras]].

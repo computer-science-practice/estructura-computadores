@@ -1,0 +1,9 @@
+nombre: { es: "Datos alineados", en: "Aligned data" }
+tipo: definicion
+definicion:
+  es: "Un dato está alineado si su dirección es múltiplo de su tamaño."
+  en: "Data is aligned if its address is a multiple of its size."
+ejemplo:
+  es: "Un int en 0x402004 está alineado; en 0x402006, no."
+  en: "An int at 0x402004 is aligned; at 0x402006, it is not."
+relacionados: [relleno-de-una-estructura]

@@ -1,0 +1,28 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- matriz-por-filas
+- recorrer-una-matriz
+enunciado:
+  es: ¿Qué número queda en `r8d` al final? En decimal, con signo.
+  en: What number is left in `r8d` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nm: dd 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8    ; 3 × 4\nsection .text\n        mov\
+      \ r8d, -1000000\n        xor ecx, ecx\ncol:    lea rbx, [m + rcx*4]\n        xor eax, eax\n    \
+      \    mov edx, 3\nbaja:   add eax, [rbx]\n        add rbx, 16\n        dec edx\n        jnz baja\n\
+      \        cmp eax, r8d\n        cmovg r8d, eax\n        inc ecx\n        cmp ecx, 4\n        jl \
+      \ col"
+    en: "section .data\nm: dd 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8    ; 3 × 4\nsection .text\n        mov\
+      \ r8d, -1000000\n        xor ecx, ecx\ncol:    lea rbx, [m + rcx*4]\n        xor eax, eax\n    \
+      \    mov edx, 3\nbaja:   add eax, [rbx]\n        add rbx, 16\n        dec edx\n        jnz baja\n\
+      \        cmp eax, r8d\n        cmovg r8d, eax\n        inc ecx\n        cmp ecx, 4\n        jl \
+      \ col"
+base: 10
+solucion: '15'
+pistas:
+- es: Suma cada columna y se queda con la mayor.
+  en: It adds each column and keeps the largest.
+explicacion:
+  es: 'Columnas: 13, 13, 11 y 15. Queda 15. Ver [[pasos-en-una-matriz]].'
+  en: 'Columns: 13, 13, 11 and 15. 15 is left. See [[pasos-en-una-matriz]].'

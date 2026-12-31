@@ -1,0 +1,37 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Cada jugador es `struct { long puntos; int nivel; }`, con 16 bytes. Completa el recuento de los
+    que tienen más de 1000 puntos.
+  en: Each player is `struct { long puntos; int nivel; }`, with 16 bytes. Complete the count of those
+    with more than 1000 points.
+codigo: "section .data\nj:      dq 500, 1\n        dq 1500, 2\n        dq 1000, 3\n        dq 9999, 4\n\
+  section .text\n        lea rbx, [j]\n        xor eax, eax\n        mov ecx, <<4>>\notra:   cmp <<qword>>\
+  \ [rbx], 1000\n        <<jle>> paso\n        inc eax\npaso:   add rbx, <<16>>\n        dec ecx\n   \
+  \     jnz otra"
+c: "for (i = 0; i < 4; i++)\n    if (j[i].puntos > 1000)\n        n++;"
+casos:
+- espera:
+    registros:
+      eax: 2
+- datos:
+    j:
+    - 1001
+    - 0
+    - 1001
+    - 0
+    - 1001
+    - 0
+    - -5
+    - 0
+  espera:
+    registros:
+      eax: 3
+pistas:
+- es: El puntero avanza una estructura entera.
+  en: The pointer moves on by a whole structure.
+explicacion:
+  es: 8 + 4 + 4 de relleno = 16 bytes. Ver [[vector-de-estructuras]].
+  en: 8 + 4 + 4 of padding = 16 bytes. See [[vector-de-estructuras]].

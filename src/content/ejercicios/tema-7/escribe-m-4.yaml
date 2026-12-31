@@ -1,0 +1,56 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Cuenta en `eax` las casillas ocupadas (distintas de 0) de un tablero de 4 × 5 bytes.
+  en: Count in `eax` the occupied squares (different from 0) of a board of 4 × 5 bytes.
+inicio:
+  es: "section .data\ntab:    db 0, 0, 1, 0, 0\n        db 0, 2, 2, 0, 0\n        db 0, 0, 2, 0, 3\n \
+    \       db 1, 1, 1, 1, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\ntab:    db 0, 0, 1, 0, 0\n        db 0, 2, 2, 0, 0\n        db 0, 0, 2, 0, 3\n \
+    \       db 1, 1, 1, 1, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\ntab:    db 0, 0, 1, 0, 0\n        db 0, 2, 2, 0, 0\n        db 0, 0, 2, 0, 3\n \
+    \       db 1, 1, 1, 1, 0\nsection .text\n        xor eax, eax\n        xor ecx, ecx\notra:   cmp byte\
+    \ [tab + rcx], 0\n        je  paso\n        inc eax\npaso:   inc ecx\n        cmp ecx, 20\n      \
+    \  jl  otra\n"
+  en: "section .data\ntab:    db 0, 0, 1, 0, 0\n        db 0, 2, 2, 0, 0\n        db 0, 0, 2, 0, 3\n \
+    \       db 1, 1, 1, 1, 0\nsection .text\n        xor eax, eax\n        xor ecx, ecx\notra:   cmp byte\
+    \ [tab + rcx], 0\n        je  paso\n        inc eax\npaso:   inc ecx\n        cmp ecx, 20\n      \
+    \  jl  otra\n"
+casos:
+- espera:
+    registros:
+      eax: 9
+- datos:
+    tab:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 5
+  espera:
+    registros:
+      eax: 1
+pistas:
+- es: Con un solo bucle basta.
+  en: A single loop is enough.
+explicacion:
+  es: 20 casillas seguidas. Ver [[recorrer-una-matriz]].
+  en: 20 consecutive squares. See [[recorrer-una-matriz]].

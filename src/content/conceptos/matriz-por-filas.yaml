@@ -1,0 +1,6 @@
+nombre: { es: "Matriz guardada por filas", en: "Matrix stored by rows" }
+tipo: definicion
+definicion:
+  es: "Las filas van una detrás de otra en memoria: m[0][0], m[0][1]…, m[1][0]…"
+  en: "The rows go one after another in memory: m[0][0], m[0][1]…, m[1][0]…"
+relacionados: [direccion-en-una-matriz, recorrer-una-matriz]

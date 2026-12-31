@@ -1,0 +1,55 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recorrer-un-texto
+- direccion-de-un-elemento
+enunciado:
+  es: Cuenta en `n` cuántas veces sale cada letra del texto `t`, que solo tiene letras de la 'a' a la
+    'e'.
+  en: Count in `n` how many times each letter appears in the text `t`, which only has letters from 'a'
+    to 'e'.
+inicio:
+  es: "section .data\nt: db 'abeadcaeb', 0\nn: dd 0, 0, 0, 0, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt: db 'abeadcaeb', 0\nn: dd 0, 0, 0, 0, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt: db 'abeadcaeb', 0\nn: dd 0, 0, 0, 0, 0\nsection .text\n        lea rsi, [t]\n\
+    otra:   movzx eax, byte [rsi]\n        test eax, eax\n        jz  fin\n        inc dword [n + rax*4\
+    \ - 'a'*4]\n        inc rsi\n        jmp otra\nfin:\n"
+  en: "section .data\nt: db 'abeadcaeb', 0\nn: dd 0, 0, 0, 0, 0\nsection .text\n        lea rsi, [t]\n\
+    otra:   movzx eax, byte [rsi]\n        test eax, eax\n        jz  fin\n        inc dword [n + rax*4\
+    \ - 'a'*4]\n        inc rsi\n        jmp otra\nfin:\n"
+casos:
+- espera:
+    datos:
+      n:
+      - 3
+      - 2
+      - 1
+      - 1
+      - 2
+- datos:
+    t:
+    - 101
+    - 101
+    - 101
+    - 0
+    - 97
+    - 97
+    - 97
+    - 97
+    - 97
+    - 0
+  espera:
+    datos:
+      n:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 3
+pistas:
+- es: El índice es la letra menos 'a'.
+  en: The index is the letter minus 'a'.
+explicacion:
+  es: El dato que se lee sirve de índice en otro vector. Ver [[direccion-de-un-elemento]].
+  en: The data read is used as an index into another array. See [[direccion-de-un-elemento]].

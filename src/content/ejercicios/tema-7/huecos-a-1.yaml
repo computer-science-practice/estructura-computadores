@@ -1,0 +1,68 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- pasos-en-una-matriz
+- recorrer-una-matriz
+enunciado:
+  es: 'Completa: la fila `f` (en `rdi`) de un tablero de 4 columnas de bytes se borra, y las de encima
+    bajan una posición. La fila 0 queda a ceros.'
+  en: 'Complete it: row `f` (in `rdi`) of a board with 4 columns of bytes is removed, and those above
+    move down one position. Row 0 becomes zeros.'
+codigo:
+  es: "section .data\ntab:    db 1, 0, 0, 0\n        db 2, 2, 0, 0\n        db 3, 3, 3, 3\n        db\
+    \ 4, 0, 4, 4\nsection .text\nfila:   test rdi, rdi\n        <<jz|je>> cero\n        mov eax, [tab\
+    \ + rdi*4 - <<4>>]   ; la fila de encima, entera\n        mov [tab + <<rdi>>*4], <<eax>>\n       \
+    \ <<dec>> rdi\n        jmp fila\ncero:   mov <<dword>> [tab], 0"
+  en: "section .data\ntab:    db 1, 0, 0, 0\n        db 2, 2, 0, 0\n        db 3, 3, 3, 3\n        db\
+    \ 4, 0, 4, 4\nsection .text\nfila:   test rdi, rdi\n        <<jz|je>> cero\n        mov eax, [tab\
+    \ + rdi*4 - <<4>>]   ; the whole row above\n        mov [tab + <<rdi>>*4], <<eax>>\n        <<dec>>\
+    \ rdi\n        jmp fila\ncero:   mov <<dword>> [tab], 0"
+casos:
+- registros:
+    rdi: 2
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 0
+      - 0
+      - 4
+      - 0
+      - 4
+      - 4
+- registros:
+    rdi: 0
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - 2
+      - 0
+      - 0
+      - 3
+      - 3
+      - 3
+      - 3
+      - 4
+      - 0
+      - 4
+      - 4
+pistas:
+- es: Una fila de 4 bytes cabe en un registro de 32 bits.
+  en: A row of 4 bytes fits in a 32-bit register.
+explicacion:
+  es: Se va de abajo arriba para no pisar filas sin copiar. Ver [[pasos-en-una-matriz]].
+  en: Go from bottom to top so as not to overwrite rows not yet copied. See [[pasos-en-una-matriz]].

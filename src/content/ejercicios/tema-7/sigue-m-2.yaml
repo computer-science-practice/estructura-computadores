@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: ¿Qué número queda en `edx` al final? En decimal, con signo.
+  en: What number is left in `edx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "; struct { int x; int y; char tipo; }  12 bytes\nsection .data\nf:      dd 1, 2, 7\n        dd\
+      \ 3, 4, 8\n        dd 5, 6, 9\nsection .text\n        mov ecx, 2\n        imul eax, ecx, 12\n  \
+      \      mov edx, [f + rax + 4]\n        add dl, [f + rax + 8]"
+    en: "; struct { int x; int y; char tipo; }  12 bytes\nsection .data\nf:      dd 1, 2, 7\n        dd\
+      \ 3, 4, 8\n        dd 5, 6, 9\nsection .text\n        mov ecx, 2\n        imul eax, ecx, 12\n  \
+      \      mov edx, [f + rax + 4]\n        add dl, [f + rax + 8]"
+base: 10
+solucion: '15'
+pistas:
+- es: '`f[2].y` y `f[2].tipo`.'
+  en: '`f[2].y` and `f[2].tipo`.'
+explicacion:
+  es: 6 + 9 = 15. Ver [[vector-de-estructuras]].
+  en: 6 + 9 = 15. See [[vector-de-estructuras]].

@@ -1,0 +1,6 @@
+nombre: { es: "Campos de una estructura", en: "Fields of a structure" }
+tipo: definicion
+definicion:
+  es: "Cada campo está a una distancia fija del principio, su desplazamiento: con la dirección en rbx, j->nivel es [rbx + 8]."
+  en: "Each field is at a fixed distance from the start, its offset: with the address in rbx, j->nivel is [rbx + 8]."
+relacionados: [relleno-de-una-estructura, modo-base-y-desplazamiento]

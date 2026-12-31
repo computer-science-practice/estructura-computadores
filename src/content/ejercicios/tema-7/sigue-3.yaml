@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "columnas equ 3\nsection .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\nsection\
+      \ .text\n        lea rbx, [m + 4]\n        add rbx, columnas * 4\n        mov eax, [rbx]"
+    en: "columnas equ 3\nsection .data\nm:      dd 1, 2, 3\n        dd 4, 5, 6\n        dd 7, 8, 9\nsection\
+      \ .text\n        lea rbx, [m + 4]\n        add rbx, columnas * 4\n        mov eax, [rbx]"
+base: 10
+solucion: '5'
+pistas:
+- es: Se empieza en `m[0][1]` y se baja una fila.
+  en: It starts at `m[0][1]` and goes down one row.
+explicacion:
+  es: '`m[1][1]` = 5. Ver [[pasos-en-una-matriz]].'
+  en: '`m[1][1]` = 5. See [[pasos-en-una-matriz]].'

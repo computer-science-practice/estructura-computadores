@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: ¿Qué número queda en `cl` al final? En decimal, con signo.
+  en: What number is left in `cl` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nm: db 1, 2, 3, 4, 5, 6, 7, 8    ; 2 × 4\nsection .text\n        mov eax, 1\n \
+      \       shl eax, 2\n        add eax, 2\n        mov cl, [m + rax]"
+    en: "section .data\nm: db 1, 2, 3, 4, 5, 6, 7, 8    ; 2 × 4\nsection .text\n        mov eax, 1\n \
+      \       shl eax, 2\n        add eax, 2\n        mov cl, [m + rax]"
+base: 10
+solucion: '7'
+pistas:
+- es: Con 4 columnas, multiplicar por 4 es desplazar 2.
+  en: With 4 columns, multiplying by 4 is shifting by 2.
+explicacion:
+  es: '`m[1][2]`, la posición 6: 7. Ver [[direccion-en-una-matriz]].'
+  en: '`m[1][2]`, position 6: 7. See [[direccion-en-una-matriz]].'

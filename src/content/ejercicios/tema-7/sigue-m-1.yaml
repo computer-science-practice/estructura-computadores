@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: media
+conceptos:
+- pasos-en-una-matriz
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "n equ 4\nsection .data\nm:      dd 1, 2, 3, 4\n        dd 5, 6, 7, 8\n        dd 9, 10, 11, 12\n\
+      \        dd 13, 14, 15, 16\nsection .text\n        lea rbx, [m + (n - 1) * 4]\n        xor eax,\
+      \ eax\n        mov ecx, n\notra:   add eax, [rbx]\n        add rbx, (n - 1) * 4\n        dec ecx\n\
+      \        jnz otra"
+    en: "n equ 4\nsection .data\nm:      dd 1, 2, 3, 4\n        dd 5, 6, 7, 8\n        dd 9, 10, 11, 12\n\
+      \        dd 13, 14, 15, 16\nsection .text\n        lea rbx, [m + (n - 1) * 4]\n        xor eax,\
+      \ eax\n        mov ecx, n\notra:   add eax, [rbx]\n        add rbx, (n - 1) * 4\n        dec ecx\n\
+      \        jnz otra"
+base: 10
+solucion: '34'
+pistas:
+- es: Empieza en la esquina de arriba a la derecha.
+  en: It starts in the top right corner.
+explicacion:
+  es: 'Es la otra diagonal: 4 + 7 + 10 + 13 = 34. Ver [[pasos-en-una-matriz]].'
+  en: 'It is the other diagonal: 4 + 7 + 10 + 13 = 34. See [[pasos-en-una-matriz]].'

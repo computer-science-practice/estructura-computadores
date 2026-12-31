@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- vector-de-punteros
+enunciado:
+  es: Completa para leer la primera letra de `modos[i]`, con `i` en `rcx`.
+  en: Complete it to read the first letter of `modos[i]`, with `i` in `rcx`.
+codigo: "section .data\na: db 'Tranquilo', 0\nd: db 'Contrarreloj', 0\nmodos: dq a, d\nsection .text\n\
+  \        mov rbx, [modos + rcx*<<8>>]\n        mov al, <<[rbx]>>"
+c: 'char *modos[2] = {a, d};
+
+  letra = modos[i][0];'
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      al: 84
+- registros:
+    rcx: 1
+  espera:
+    registros:
+      al: 67
+pistas:
+- es: 'Dos lecturas: la dirección y la letra.'
+  en: 'Two reads: the address and the letter.'
+explicacion:
+  es: Una dirección ocupa 8 bytes. Ver [[vector-de-punteros]].
+  en: An address takes 8 bytes. See [[vector-de-punteros]].

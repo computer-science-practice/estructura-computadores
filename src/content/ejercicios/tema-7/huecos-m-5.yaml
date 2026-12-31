@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: 'Completa: `v[i] = v[i + 1]` para los cuatro primeros, y un 0 al final.'
+  en: 'Complete it: `v[i] = v[i + 1]` for the first four, and a 0 at the end.'
+codigo: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        xor ecx, ecx\notra:   mov eax, [v\
+  \ + rcx*4 + <<4>>]\n        mov <<[v + rcx*4]>>, eax\n        inc ecx\n        cmp ecx, <<4>>\n    \
+  \    jl  otra\n        mov <<dword>> [v + 16], 0"
+c: "for (i = 0; i < 4; i++)\n    v[i] = v[i + 1];\nv[4] = 0;"
+casos:
+- espera:
+    datos:
+      v:
+      - 2
+      - 3
+      - 4
+      - 5
+      - 0
+pistas:
+- es: De izquierda a derecha, para no pisar lo que falta por copiar.
+  en: From left to right, so as not to overwrite what is still to be copied.
+explicacion:
+  es: Para mover en el otro sentido habría que ir de derecha a izquierda. Ver [[recorrer-con-indice]].
+  en: To move the other way, you would have to go from right to left. See [[recorrer-con-indice]].

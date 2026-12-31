@@ -1,0 +1,48 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Completa la copia del texto `a` en `d`, con su 0.
+  en: Complete the copy of the text `a` into `d`, with its 0.
+codigo: "section .data\na: db 'marea', 0\nd: times 8 db 9\nsection .text\n        lea rsi, [a]\n     \
+  \   lea rdi, [d]\notra:   mov <<al>>, [rsi]\n        mov [rdi], <<al>>\n        inc rsi\n        <<inc>>\
+  \ rdi\n        test al, <<al>>\n        <<jnz|jne>> otra"
+c: "while ((*q++ = *p++) != 0)\n    ;"
+casos:
+- espera:
+    datos:
+      d:
+      - 109
+      - 97
+      - 114
+      - 101
+      - 97
+      - 0
+      - 9
+      - 9
+- datos:
+    a:
+    - 0
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+  espera:
+    datos:
+      d:
+      - 0
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+pistas:
+- es: 'Se copia primero y se mira después: así el 0 también pasa.'
+  en: 'Copy first and check later: that way the 0 goes too.'
+explicacion:
+  es: Es `strcpy`. Ver [[recorrer-un-texto]].
+  en: It is `strcpy`. See [[recorrer-un-texto]].

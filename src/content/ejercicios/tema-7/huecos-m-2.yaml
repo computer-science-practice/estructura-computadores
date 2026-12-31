@@ -1,0 +1,46 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Completa la suma de cada fila de `m` (3 × 4) en `s`.
+  en: Complete the sum of each row of `m` (3 × 4) into `s`.
+codigo: "section .data\nm:      dd 1, 2, 3, 4\n        dd 5, 6, 7, 8\n        dd 9, 10, 11, 12\ns:   \
+  \   dd 0, 0, 0\nsection .text\n        lea rbx, [m]\n        xor edi, edi\nfila:   xor eax, eax\n  \
+  \      xor ecx, ecx\ncol:    add eax, [rbx]\n        add rbx, <<4>>\n        inc ecx\n        cmp ecx,\
+  \ <<4>>\n        jl  <<col>>\n        mov [s + rdi*4], <<eax>>\n        inc edi\n        cmp edi, <<3>>\n\
+  \        jl  <<fila>>"
+c: "for (f = 0; f < 3; f++) {\n    s[f] = 0;\n    for (c = 0; c < 4; c++)\n        s[f] += m[f][c];\n}"
+casos:
+- espera:
+    datos:
+      s:
+      - 10
+      - 26
+      - 42
+- datos:
+    m:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0
+    - -1
+    - -1
+    - -1
+    - -1
+  espera:
+    datos:
+      s:
+      - 4
+      - 0
+      - -4
+pistas:
+- es: 'El puntero avanza siempre de uno en uno: las filas van seguidas.'
+  en: 'The pointer always moves one at a time: the rows are consecutive.'
+explicacion:
+  es: Al acabar una fila, el puntero ya está en la siguiente. Ver [[recorrer-una-matriz]].
+  en: On finishing a row, the pointer is already at the next one. See [[recorrer-una-matriz]].

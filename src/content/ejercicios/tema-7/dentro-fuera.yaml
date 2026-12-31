@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: Para sumar una matriz grande con dos bucles, ¿cuál va por dentro?
+  en: To add up a large matrix with two loops, which one goes inside?
+opciones:
+- texto:
+    es: Da lo mismo en tiempo
+    en: It takes the same time
+  porque:
+    es: El resultado es igual, pero no el tiempo.
+    en: The result is the same, but not the time.
+- texto:
+    es: El de las filas
+    en: The one for rows
+  porque:
+    es: Saltaría una fila entera en cada paso.
+    en: It would skip a whole row on each step.
+- texto:
+    es: El que tenga menos vueltas
+    en: The one with fewer iterations
+  porque:
+    es: No es lo que más importa.
+    en: It is not what matters most.
+- texto:
+    es: El de las columnas
+    en: The one for columns
+  correcta: true
+  porque:
+    es: Se leen posiciones seguidas de la memoria.
+    en: Consecutive memory positions are read.
+pistas:
+- es: C guarda las matrices por filas.
+  en: C stores matrices by rows.
+explicacion:
+  es: Ver [[recorrer-una-matriz]].
+  en: See [[recorrer-una-matriz]].

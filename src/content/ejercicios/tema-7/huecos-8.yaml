@@ -1,0 +1,43 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- recorrer-una-matriz
+enunciado:
+  es: 'Completa: llena con el valor 9 un tablero de 4 × 6 bytes con un solo bucle.'
+  en: 'Complete it: fill a board of 4 × 6 bytes with the value 9 using a single loop.'
+codigo: "section .bss\ntab: resb 4 * 6\nsection .text\n        xor ecx, ecx\notra:   mov byte [tab + rcx],\
+  \ 9\n        inc ecx\n        cmp ecx, <<24|4*6>>\n        <<jl|jne|jb>> otra"
+casos:
+- espera:
+    datos:
+      tab:
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+      - 9
+pistas:
+- es: La matriz es un vector de filas × columnas.
+  en: The matrix is an array of rows × columns.
+explicacion:
+  es: No importa en qué fila está cada uno. Ver [[recorrer-una-matriz]].
+  en: It does not matter which row each one is in. See [[recorrer-una-matriz]].

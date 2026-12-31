@@ -1,0 +1,30 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recorrer-una-matriz
+- pasos-en-una-matriz
+enunciado:
+  es: ¿Qué número queda en la posición 5 de `m` al final? En decimal, con signo.
+  en: What number is left in position 5 of `m` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nm: dd 1, 2, 3, 4, 5, 6, 7, 8, 9    ; 3 × 3\nsection .text\n        xor edi, edi\n\
+      fila:   lea esi, [rdi + 1]\ncol:    cmp esi, 3\n        jge sig\n        lea eax, [rdi + rdi*2]\n\
+      \        add eax, esi\n        lea ecx, [rsi + rsi*2]\n        add ecx, edi\n        mov edx, [m\
+      \ + rax*4]\n        xchg edx, [m + rcx*4]\n        mov [m + rax*4], edx\n        inc esi\n     \
+      \   jmp col\nsig:    inc edi\n        cmp edi, 3\n        jl  fila"
+    en: "section .data\nm: dd 1, 2, 3, 4, 5, 6, 7, 8, 9    ; 3 × 3\nsection .text\n        xor edi, edi\n\
+      fila:   lea esi, [rdi + 1]\ncol:    cmp esi, 3\n        jge sig\n        lea eax, [rdi + rdi*2]\n\
+      \        add eax, esi\n        lea ecx, [rsi + rsi*2]\n        add ecx, edi\n        mov edx, [m\
+      \ + rax*4]\n        xchg edx, [m + rcx*4]\n        mov [m + rax*4], edx\n        inc esi\n     \
+      \   jmp col\nsig:    inc edi\n        cmp edi, 3\n        jl  fila"
+base: 10
+solucion: '8'
+pistas:
+- es: '`eax` es la posición de `m[f][c]` y `ecx`, la de `m[c][f]`.'
+  en: '`eax` is the position of `m[f][c]` and `ecx`, that of `m[c][f]`.'
+- es: Las filas pasan a ser columnas.
+  en: Rows become columns.
+explicacion:
+  es: 'La matriz queda traspuesta: 1 4 7 / 2 5 8 / 3 6 9, y la posición 5 vale 8. Ver [[recorrer-una-matriz]].'
+  en: 'The matrix is transposed: 1 4 7 / 2 5 8 / 3 6 9, and position 5 is 8. See [[recorrer-una-matriz]].'

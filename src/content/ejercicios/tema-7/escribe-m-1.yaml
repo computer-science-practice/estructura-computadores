@@ -1,0 +1,53 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: Copia los 5 `int` de `v` en `w`, pero en orden **contrario**.
+  en: Copy the 5 `int` of `v` into `w`, but in **reverse** order.
+inicio:
+  es: "section .data\nv: dd 1, 2, 3, 4, 5\nw: dd 0, 0, 0, 0, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 1, 2, 3, 4, 5\nw: dd 0, 0, 0, 0, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 1, 2, 3, 4, 5\nw: dd 0, 0, 0, 0, 0\nsection .text\n        xor ecx, ecx\n\
+    \        mov edx, 4\notra:   mov eax, [v + rcx*4]\n        mov [w + rdx*4], eax\n        inc ecx\n\
+    \        dec edx\n        jns otra\n"
+  en: "section .data\nv: dd 1, 2, 3, 4, 5\nw: dd 0, 0, 0, 0, 0\nsection .text\n        xor ecx, ecx\n\
+    \        mov edx, 4\notra:   mov eax, [v + rcx*4]\n        mov [w + rdx*4], eax\n        inc ecx\n\
+    \        dec edx\n        jns otra\n"
+casos:
+- espera:
+    datos:
+      w:
+      - 5
+      - 4
+      - 3
+      - 2
+      - 1
+      v:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+- datos:
+    v:
+    - 9
+    - 0
+    - 0
+    - 0
+    - -9
+  espera:
+    datos:
+      w:
+      - -9
+      - 0
+      - 0
+      - 0
+      - 9
+pistas:
+- es: Un índice sube y el otro baja.
+  en: One index goes up and the other goes down.
+explicacion:
+  es: '`jns` sigue mientras el que baja no sea negativo. Ver [[recorrer-con-indice]].'
+  en: '`jns` goes on while the one going down is not negative. See [[recorrer-con-indice]].'

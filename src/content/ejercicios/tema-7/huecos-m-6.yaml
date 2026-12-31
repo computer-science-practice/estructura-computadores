@@ -1,0 +1,39 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- campos-de-una-estructura
+- alineacion
+enunciado:
+  es: Completa los desplazamientos y el uso de `struct Ficha { char tipo; short x; short y; int color;
+    }`.
+  en: Complete the offsets and the use of `struct Ficha { char tipo; short x; short y; int color; }`.
+codigo: "tipo    equ 0\nx       equ <<2>>\ny       equ <<4>>\ncolor   equ <<8>>\nsection .data\nf:   \
+  \   times 12 db 0\nsection .text\n        lea rbx, [f]\n        mov word [rbx + x], 5\n        mov <<word>>\
+  \ [rbx + y], 6\n        mov <<dword>> [rbx + color], 7"
+c: 'f.x = 5;
+
+  f.y = 6;
+
+  f.color = 7;'
+casos:
+- espera:
+    datos:
+      f:
+      - 0
+      - 0
+      - 5
+      - 0
+      - 6
+      - 0
+      - 0
+      - 0
+      - 7
+      - 0
+      - 0
+      - 0
+pistas:
+- es: Un `short` empieza en múltiplo de 2; un `int`, de 4.
+  en: A `short` starts at a multiple of 2; an `int`, of 4.
+explicacion:
+  es: Un byte de relleno tras `tipo` y dos tras `y`. Ver [[relleno-de-una-estructura]].
+  en: One padding byte after `tipo` and two after `y`. See [[relleno-de-una-estructura]].

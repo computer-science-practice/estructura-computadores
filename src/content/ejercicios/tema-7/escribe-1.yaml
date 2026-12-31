@@ -1,0 +1,45 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- recorrer-con-indice
+enunciado:
+  es: Suma 1 a cada uno de los 5 `int` de `v`.
+  en: Add 1 to each of the 5 `int` in `v`.
+inicio:
+  es: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        xor ecx, ecx\notra:   inc dword [v +\
+    \ rcx*4]\n        inc ecx\n        cmp ecx, 5\n        jl  otra\n"
+  en: "section .data\nv: dd 1, 2, 3, 4, 5\nsection .text\n        xor ecx, ecx\notra:   inc dword [v +\
+    \ rcx*4]\n        inc ecx\n        cmp ecx, 5\n        jl  otra\n"
+casos:
+- espera:
+    datos:
+      v:
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+- datos:
+    v:
+    - -1
+    - 0
+    - 9
+    - 9
+    - 9
+  espera:
+    datos:
+      v:
+      - 0
+      - 1
+      - 10
+      - 10
+      - 10
+pistas:
+- es: Un bucle de 0 a 4.
+  en: A loop from 0 to 4.
+explicacion:
+  es: '`inc` también trabaja en memoria. Ver [[recorrer-con-indice]].'
+  en: '`inc` also works in memory. See [[recorrer-con-indice]].'

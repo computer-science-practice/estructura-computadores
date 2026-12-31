@@ -1,0 +1,51 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- recorrer-un-texto
+enunciado:
+  es: Cuenta en `rax` las letras del texto `t`, sin el 0 final.
+  en: Count in `rax` the letters of the text `t`, without the final 0.
+inicio:
+  es: "section .data\nt: db 'fichas', 0, 0\nsection .text\n        ; escribe aquí\n"
+  en: "section .data\nt: db 'fichas', 0, 0\nsection .text\n        ; write here\n"
+solucion:
+  es: "section .data\nt: db 'fichas', 0, 0\nsection .text\n        xor eax, eax\notra:   cmp byte [t +\
+    \ rax], 0\n        je  fin\n        inc rax\n        jmp otra\nfin:\n"
+  en: "section .data\nt: db 'fichas', 0, 0\nsection .text\n        xor eax, eax\notra:   cmp byte [t +\
+    \ rax], 0\n        je  fin\n        inc rax\n        jmp otra\nfin:\n"
+casos:
+- espera:
+    registros:
+      rax: 6
+- datos:
+    t:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      rax: 0
+- datos:
+    t:
+    - 65
+    - 0
+    - 65
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  espera:
+    registros:
+      rax: 1
+pistas:
+- es: Avanza hasta el byte 0.
+  en: Move on until the 0 byte.
+explicacion:
+  es: Es `strlen`. Ver [[recorrer-un-texto]].
+  en: It is `strlen`. See [[recorrer-un-texto]].

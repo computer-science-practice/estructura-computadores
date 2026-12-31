@@ -1,0 +1,9 @@
+nombre: { es: "Dirección de un elemento de una matriz", en: "Address of a matrix element" }
+tipo: regla
+definicion:
+  es: "m[f][c] está en principio + (f × columnas + c) × tamaño."
+  en: "m[f][c] is at start + (f × columns + c) × size."
+relacionados: [matriz-por-filas, pasos-en-una-matriz]
+errores:
+  - es: "Multiplicar por el número de filas."
+    en: "Multiplying by the number of rows."

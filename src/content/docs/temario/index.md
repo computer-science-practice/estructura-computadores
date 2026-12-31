@@ -19,7 +19,7 @@ Explicación completa de cada tema de la asignatura.
 4. [Mover datos: los modos de direccionamiento](tema-4/)
 5. [Operaciones aritméticas y con bits](tema-5/)
 6. [Decisiones y bucles](tema-6/)
-7. Vectores, matrices y estructuras
+7. [Vectores, matrices y estructuras](tema-7/)
 8. La pila y las subrutinas
 9. Unir C y ensamblador, y llamar al sistema
 

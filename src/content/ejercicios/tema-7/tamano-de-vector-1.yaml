@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: media
+conceptos:
+- relleno-de-una-estructura
+- vector-de-estructuras
+enunciado:
+  es: ¿Cuántos bytes ocupa `struct Nodo v[50]`?
+  en: How many bytes does `struct Nodo v[50]` take?
+figura:
+  codigo:
+    es: "struct Nodo {\n    int valor;\n    struct Nodo *sig;\n};"
+    en: "struct Nodo {\n    int valor;\n    struct Nodo *sig;\n};"
+base: 10
+solucion: '800'
+pistas:
+- es: Un puntero empieza en múltiplo de 8.
+  en: A pointer starts at a multiple of 8.
+explicacion:
+  es: 4 + 4 de relleno + 8 = 16 bytes, por 50 = 800. Ver [[relleno-de-una-estructura]].
+  en: 4 + 4 of padding + 8 = 16 bytes, times 50 = 800. See [[relleno-de-una-estructura]].

@@ -1,0 +1,9 @@
+nombre: { es: "Recorrer un vector con un puntero", en: "Going through an array with a pointer" }
+tipo: metodo
+definicion:
+  es: "Un registro lleva la dirección del elemento y avanza su tamaño hasta la dirección de detrás del último."
+  en: "A register holds the address of the element and moves on by its size until the address after the last one."
+relacionados: [recorrer-con-indice, avanzar-un-puntero]
+errores:
+  - es: "Comparar las direcciones con saltos con signo."
+    en: "Comparing addresses with signed jumps."

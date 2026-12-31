@@ -1,0 +1,39 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- direccion-en-una-matriz
+- pasos-en-una-matriz
+enunciado:
+  es: Completa cuántas de las cuatro casillas vecinas (arriba, abajo, izquierda y derecha) están ocupadas.
+    El tablero tiene un borde de ceros, así que no hay que mirar límites.
+  en: Complete how many of the four neighbouring squares (up, down, left and right) are occupied. The
+    board has a border of zeros, so there is no need to check limits.
+codigo: "cols    equ 6\nsection .data\ntab:    db 0, 0, 0, 0, 0, 0\n        db 0, 1, 1, 0, 1, 0\n    \
+  \    db 0, 0, 1, 1, 0, 0\n        db 0, 0, 0, 0, 0, 0\nsection .text\n        imul edi, edi, <<cols|6>>\n\
+  \        lea ebx, [rdi + rsi]\n        movzx eax, byte [tab + rbx - 1]\n        add al, [tab + rbx +\
+  \ <<1>>]\n        add al, [tab + rbx - <<cols|6>>]\n        add al, [tab + rbx + <<cols|6>>]"
+casos:
+- registros:
+    rdi: 1
+    rsi: 2
+  espera:
+    registros:
+      eax: 2
+- registros:
+    rdi: 1
+    rsi: 3
+  espera:
+    registros:
+      eax: 3
+- registros:
+    rdi: 2
+    rsi: 1
+  espera:
+    registros:
+      eax: 2
+pistas:
+- es: La vecina de arriba está una fila antes.
+  en: The neighbour above is one row earlier.
+explicacion:
+  es: −1, +1, −columnas y +columnas. Ver [[pasos-en-una-matriz]].
+  en: −1, +1, −columns and +columns. See [[pasos-en-una-matriz]].

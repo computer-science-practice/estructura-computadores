@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: ¿Qué número queda en `ecx` al final? En decimal, con signo.
+  en: What number is left in `ecx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\nv: db 3, 0, 4, 1, 5, 2\nsection .text\n        xor eax, eax\n        xor ecx,\
+      \ ecx\notra:   movzx eax, byte [v + rax]\n        inc ecx\n        test eax, eax\n        jnz otra"
+    en: "section .data\nv: db 3, 0, 4, 1, 5, 2\nsection .text\n        xor eax, eax\n        xor ecx,\
+      \ ecx\notra:   movzx eax, byte [v + rax]\n        inc ecx\n        test eax, eax\n        jnz otra"
+base: 10
+solucion: '3'
+pistas:
+- es: Cada valor dice qué posición se lee después.
+  en: Each value says which position is read next.
+explicacion:
+  es: '0 → 3 → 1 → 0: 3 pasos. Ver [[direccion-de-un-elemento]].'
+  en: '0 → 3 → 1 → 0: 3 steps. See [[direccion-de-un-elemento]].'

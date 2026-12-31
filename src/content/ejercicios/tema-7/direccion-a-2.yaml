@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Con los mismos datos, `&m[2][3]` = 0x402044 y 6 columnas de `int`, ¿dónde empieza `m`? En hexadecimal.
+  en: With `&m[2][3]` = 0x402044 and 6 columns of `int`, where does `m` start? In hexadecimal.
+base: 16
+solucion: '402008'
+pistas:
+- es: Resta lo que hay antes de `m[2][3]`.
+  en: Subtract what comes before `m[2][3]`.
+explicacion:
+  es: (2 · 6 + 3) · 4 = 60 = 0x3C. Ver [[direccion-en-una-matriz]].
+  en: (2 · 6 + 3) · 4 = 60 = 0x3C. See [[direccion-en-una-matriz]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-de-un-elemento
+enunciado:
+  es: '`int v[5]` y un programa en ensamblador lee `v[5]`. ¿Qué pasa?'
+  en: '`int v[5]` and an assembly program reads `v[5]`. What happens?'
+opciones:
+- texto:
+    es: Lee un 0
+    en: It reads a 0
+  porque:
+    es: Lee lo que haya.
+    en: It reads whatever is there.
+- texto:
+    es: Lee los 4 bytes de detrás del vector
+    en: It reads the 4 bytes after the array
+  correcta: true
+  porque:
+    es: La dirección se calcula igual, y nadie comprueba el límite.
+    en: The address is worked out in the same way, and nobody checks the limit.
+- texto:
+    es: El procesador avisa de que no existe
+    en: The processor warns that it does not exist
+  porque:
+    es: No sabe dónde acaba el vector.
+    en: It does not know where the array ends.
+- texto:
+    es: Lee `v[4]`, el último
+    en: It reads `v[4]`, the last one
+  porque:
+    es: '`v[4]` está 4 bytes antes.'
+    en: '`v[4]` is 4 bytes earlier.'
+pistas:
+- es: ¿Cuál es el último índice?
+  en: Which is the last index?
+explicacion:
+  es: Los índices van de 0 a 4. Ver [[direccion-de-un-elemento]].
+  en: Indices go from 0 to 4. See [[direccion-de-un-elemento]].

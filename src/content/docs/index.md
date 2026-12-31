@@ -43,7 +43,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 4. [Mover datos: los modos de direccionamiento](temario/tema-4/) · [resumen](resumen/tema-4/) · [ejercicios](ejercicios/tema-4/) · [examen](ejercicios/tema-4/examen/)
 5. [Operaciones aritméticas y con bits](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 6. [Decisiones y bucles](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
-7. Vectores, matrices y estructuras
+7. [Vectores, matrices y estructuras](temario/tema-7/) · [resumen](resumen/tema-7/) · [ejercicios](ejercicios/tema-7/) · [examen](ejercicios/tema-7/examen/)
 8. La pila y las subrutinas
 9. Unir C y ensamblador, y llamar al sistema
 

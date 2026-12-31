@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: '`char m[20][10]` empieza en 0x404100. ¿En qué dirección está `m[12][7]`? En hexadecimal.'
+  en: '`char m[20][10]` starts at 0x404100. At which address is `m[12][7]`? In hexadecimal.'
+base: 16
+solucion: 40417F
+pistas:
+- es: (f × columnas + c) × tamaño.
+  en: (f × columns + c) × size.
+explicacion:
+  es: (12 · 10 + 7) · 1 = 127 = 0x7F. Ver [[direccion-en-una-matriz]].
+  en: (12 · 10 + 7) · 1 = 127 = 0x7F. See [[direccion-en-una-matriz]].

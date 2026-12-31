@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- direccion-en-una-matriz
+enunciado:
+  es: Una matriz tiene 5 filas y 8 columnas. ¿Cuántos **elementos** hay antes de `m[2][3]`?
+  en: A matrix has 5 rows and 8 columns. How many **elements** are there before `m[2][3]`?
+base: 10
+solucion: '19'
+pistas:
+- es: Filas enteras y después columnas.
+  en: Whole rows and then columns.
+explicacion:
+  es: 2 · 8 + 3 = 19. Ver [[direccion-en-una-matriz]].
+  en: 2 · 8 + 3 = 19. See [[direccion-en-una-matriz]].

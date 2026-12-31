@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- alineacion
+enunciado:
+  es: ¿Cuál de estas direcciones está alineada para un `long`?
+  en: Which of these addresses is aligned for a `long`?
+opciones:
+- texto:
+    es: '0x403A'
+    en: '0x403A'
+  porque:
+    es: Solo es múltiplo de 2.
+    en: It is only a multiple of 2.
+- texto:
+    es: '0x4031'
+    en: '0x4031'
+  porque:
+    es: Es impar.
+    en: It is odd.
+- texto:
+    es: '0x4034'
+    en: '0x4034'
+  porque:
+    es: Es múltiplo de 4, no de 8.
+    en: It is a multiple of 4, not of 8.
+- texto:
+    es: '0x4038'
+    en: '0x4038'
+  correcta: true
+  porque:
+    es: 0x38 = 56 = 7 · 8.
+    en: 0x38 = 56 = 7 · 8.
+pistas:
+- es: En hexadecimal, un múltiplo de 8 acaba en 0 o en 8.
+  en: In hexadecimal, a multiple of 8 ends in 0 or 8.
+explicacion:
+  es: Ver [[alineacion]].
+  en: See [[alineacion]].

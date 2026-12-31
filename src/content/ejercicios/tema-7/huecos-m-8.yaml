@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- vector-de-punteros
+- recorrer-un-texto
+enunciado:
+  es: Completa la longitud del texto `modos[i]`, con `i` en `rcx`.
+  en: Complete the length of the text `modos[i]`, with `i` in `rcx`.
+codigo: "section .data\na: db 'Facil', 0\nd: db 'Normal', 0\ne: db 'Pro', 0\nmodos: dq a, d, e\nsection\
+  \ .text\n        mov rbx, <<[modos + rcx*8]>>\n        xor eax, eax\notra:   cmp byte [<<rbx>> + rax],\
+  \ 0\n        <<je|jz>> fin\n        <<inc>> rax\n        jmp otra\nfin:"
+c: n = strlen(modos[i]);
+casos:
+- registros:
+    rcx: 0
+  espera:
+    registros:
+      rax: 5
+- registros:
+    rcx: 1
+  espera:
+    registros:
+      rax: 6
+- registros:
+    rcx: 2
+  espera:
+    registros:
+      rax: 3
+pistas:
+- es: Primero, la dirección del texto.
+  en: First, the address of the text.
+explicacion:
+  es: Después ya es un texto como cualquier otro. Ver [[vector-de-punteros]].
+  en: After that it is a text like any other. See [[vector-de-punteros]].

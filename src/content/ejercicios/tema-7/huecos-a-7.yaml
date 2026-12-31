@@ -1,0 +1,29 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- vector-de-punteros
+- recorrer-un-texto
+enunciado:
+  es: 'Completa: imprime `modos[i]` (con `i` en `r12`) y acaba.'
+  en: 'Complete it: print `modos[i]` (with `i` in `r12`) and finish.'
+codigo: "section .data\na: db 'Tranquilo', 0\nd: db 'Rapido', 0\nmodos: dq a, d\nelige: dq 1\nsection\
+  \ .text\nglobal _start\n_start:\n        mov rcx, [elige]\n        mov rsi, [modos + rcx*<<8>>]\n  \
+  \      xor edx, edx\notra:   cmp byte [<<rsi>> + rdx], 0\n        je  pinta\n        <<inc>> edx\n \
+  \       jmp otra\npinta:  mov eax, <<1>>\n        mov edi, 1\n        syscall\n        mov eax, <<60>>\n\
+  \        xor edi, edi\n        syscall"
+c: puts(modos[elige]);
+casos:
+- espera:
+    salida: Rapido
+    codigo: 0
+- datos:
+    elige: 0
+  espera:
+    salida: Tranquilo
+    codigo: 0
+pistas:
+- es: La longitud se cuenta justo en el registro donde hace falta.
+  en: The length is counted right in the register where it is needed.
+explicacion:
+  es: '`rsi` ya tiene la dirección y `rdx`, la longitud. Ver [[vector-de-punteros]].'
+  en: '`rsi` already has the address and `rdx`, the length. See [[vector-de-punteros]].'

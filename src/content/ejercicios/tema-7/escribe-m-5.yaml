@@ -1,0 +1,63 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- vector-de-estructuras
+enunciado:
+  es: Cada ficha es `struct { int x; int y; int color; }`. Baja una fila (suma 1 a `y`) las 3 fichas de
+    `f`.
+  en: Each tile is `struct { int x; int y; int color; }`. Move the 3 tiles of `f` down one row (add 1
+    to `y`).
+inicio:
+  es: "section .data\nf:      dd 4, 0, 7\n        dd 5, 0, 7\n        dd 5, 1, 7\nsection .text\n    \
+    \    ; escribe aquí\n"
+  en: "section .data\nf:      dd 4, 0, 7\n        dd 5, 0, 7\n        dd 5, 1, 7\nsection .text\n    \
+    \    ; write here\n"
+solucion:
+  es: "section .data\nf:      dd 4, 0, 7\n        dd 5, 0, 7\n        dd 5, 1, 7\nsection .text\n    \
+    \    lea rbx, [f]\n        mov ecx, 3\notra:   inc dword [rbx + 4]\n        add rbx, 12\n        dec\
+    \ ecx\n        jnz otra\n"
+  en: "section .data\nf:      dd 4, 0, 7\n        dd 5, 0, 7\n        dd 5, 1, 7\nsection .text\n    \
+    \    lea rbx, [f]\n        mov ecx, 3\notra:   inc dword [rbx + 4]\n        add rbx, 12\n        dec\
+    \ ecx\n        jnz otra\n"
+casos:
+- espera:
+    datos:
+      f:
+      - 4
+      - 1
+      - 7
+      - 5
+      - 1
+      - 7
+      - 5
+      - 2
+      - 7
+- datos:
+    f:
+    - 1
+    - 8
+    - 1
+    - 2
+    - 9
+    - 1
+    - 3
+    - -1
+    - 1
+  espera:
+    datos:
+      f:
+      - 1
+      - 9
+      - 1
+      - 2
+      - 10
+      - 1
+      - 3
+      - 0
+      - 1
+pistas:
+- es: '`y` está a 4 bytes y cada ficha mide 12.'
+  en: '`y` is 4 bytes in and each tile takes 12.'
+explicacion:
+  es: El puntero avanza de estructura en estructura. Ver [[vector-de-estructuras]].
+  en: The pointer moves from structure to structure. See [[vector-de-estructuras]].

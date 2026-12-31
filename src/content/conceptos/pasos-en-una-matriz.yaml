@@ -1,0 +1,6 @@
+nombre: { es: "Avanzar por filas, columnas y diagonales", en: "Moving along rows, columns and diagonals" }
+tipo: regla
+definicion:
+  es: "La columna siguiente está a 1 elemento; la fila siguiente, a tantos como columnas, y la diagonal, a columnas + 1."
+  en: "The next column is 1 element away; the next row, as many as there are columns, and the diagonal, columns + 1."
+relacionados: [direccion-en-una-matriz]

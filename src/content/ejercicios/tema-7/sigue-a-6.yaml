@@ -1,0 +1,27 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recorrer-con-puntero
+enunciado:
+  es: ¿Qué número queda en `eax` al final? En decimal, con signo.
+  en: What number is left in `eax` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: "section .data\na: dd 1, 4, 6, 9\nc: dd 2, 4, 7, 9\nsection .text\n        lea rsi, [a]\n    \
+      \    lea rdi, [c]\n        xor eax, eax\notra:   cmp rsi, a + 16\n        jae fin\n        cmp rdi,\
+      \ c + 16\n        jae fin\n        mov edx, [rsi]\n        cmp edx, [rdi]\n        jl  avA\n   \
+      \     jg  avC\n        inc eax\n        add rdi, 4\navA:    add rsi, 4\n        jmp otra\navC: \
+      \   add rdi, 4\n        jmp otra\nfin:"
+    en: "section .data\na: dd 1, 4, 6, 9\nc: dd 2, 4, 7, 9\nsection .text\n        lea rsi, [a]\n    \
+      \    lea rdi, [c]\n        xor eax, eax\notra:   cmp rsi, a + 16\n        jae fin\n        cmp rdi,\
+      \ c + 16\n        jae fin\n        mov edx, [rsi]\n        cmp edx, [rdi]\n        jl  avA\n   \
+      \     jg  avC\n        inc eax\n        add rdi, 4\navA:    add rsi, 4\n        jmp otra\navC: \
+      \   add rdi, 4\n        jmp otra\nfin:"
+base: 10
+solucion: '2'
+pistas:
+- es: Los dos vectores están ordenados, y avanza el puntero del menor.
+  en: Both arrays are sorted, and the pointer of the smaller one moves on.
+explicacion:
+  es: 'Cuenta los que están en los dos, 4 y 9: 2. Ver [[recorrer-con-puntero]].'
+  en: 'It counts those in both, 4 and 9: 2. See [[recorrer-con-puntero]].'
