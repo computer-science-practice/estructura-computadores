@@ -38,7 +38,7 @@ Explicación completa de cada tema de la asignatura.
 17. [Tipos de memoria y jerarquía](tema-17/)
 18. [La caché: dónde se guarda cada bloque](tema-18/)
 19. [La caché: reemplazo, escritura y rendimiento](tema-19/)
-20. Memoria virtual
+20. [Memoria virtual](tema-20/)
 
 ## Entrada y salida
 

@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- traducir-una-direccion
+- tlb-y-cache
+- campos-de-la-direccion
+enunciado:
+  es: Páginas de 4 KiB. La página 0x12 está en el marco 0x5A. La L1 tiene 64 conjuntos de 8 vías y bloques
+    de 64 bytes. El programa lee la dirección virtual 0x12A74. Completa; todo en hexadecimal menos el
+    conjunto.
+  en: 4 KiB pages. Page 0x12 is in frame 0x5A. L1 has 64 sets of 8 ways and 64-byte blocks. The program
+    reads virtual address 0x12A74. Complete it; all in hexadecimal except the set.
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Dirección física
+    en: Physical address
+  - ?0x5AA74
+- - es: Conjunto
+    en: Set
+  - ?41
+- - es: Byte dentro del bloque
+    en: Byte within the block
+  - ?0x34
+- - es: Etiqueta
+    en: Tag
+  - ?0x5A
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Conjunto y byte salen de los 12 bits que no cambian.
+  en: Set and byte come from the 12 bits that do not change.
+explicacion:
+  es: '0xA74 = 101001 110100: conjunto 41, byte 52. La etiqueta es el marco. Ver [[tlb-y-cache]].'
+  en: '0xA74 = 101001 110100: set 41, byte 52. The tag is the frame. See [[tlb-y-cache]].'

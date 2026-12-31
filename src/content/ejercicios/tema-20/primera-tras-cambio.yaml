@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cambiar-de-programa
+- tlb
+enunciado:
+  es: Al volver a un programa que llevaba un rato parado, sus primeros accesos son más lentos. ¿Por qué?
+  en: On going back to a program that had been stopped for a while, its first accesses are slower. Why?
+opciones:
+- texto:
+    es: Sus traducciones y sus datos ya no están en la TLB ni en la caché
+    en: Its translations and data are no longer in the TLB or the cache
+  correcta: true
+  porque:
+    es: Los ha echado el otro programa.
+    en: The other program has thrown them out.
+- texto:
+    es: Su tabla de páginas se ha borrado y hay que rehacerla entera
+    en: Its page table has been erased and has to be rebuilt in full
+  porque:
+    es: Sigue en la memoria.
+    en: It is still in memory.
+- texto:
+    es: El sistema operativo tiene que volver a compilarlo entero desde el principio
+    en: The operating system has to compile it all over again from scratch
+  porque:
+    es: El ejecutable no cambia.
+    en: The executable does not change.
+- texto:
+    es: El procesador baja la frecuencia cada vez que cambia de programa
+    en: The processor lowers its frequency each time it switches program
+  porque:
+    es: No tiene por qué.
+    en: There is no reason to.
+pistas:
+- es: ¿Qué memorias pequeñas comparten los dos programas?
+  en: Which small memories do both programs share?
+explicacion:
+  es: Ver [[cambiar-de-programa]].
+  en: See [[cambiar-de-programa]].

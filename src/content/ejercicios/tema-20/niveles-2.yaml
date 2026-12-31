@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: La dirección virtual 0x08402ABC se corta en 10 + 10 + 12 bits. ¿Qué fila se mira en cada tabla?
+    Escríbelas en decimal, y el desplazamiento, en hexadecimal.
+  en: Virtual address 0x08402ABC is cut into 10 + 10 + 12 bits. Which row is looked at in each table?
+    Write them in decimal, and the offset, in hexadecimal.
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Primer nivel
+    en: First level
+  - ?33
+- - es: Segundo nivel
+    en: Second level
+  - ?2
+- - es: Desplazamiento (hex)
+    en: Offset (hex)
+  - ?0xABC
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Pasa a binario y corta desde la derecha.
+  en: Convert to binary and cut from the right.
+explicacion:
+  es: La página es 0x8402; en ella, 33 · 1024 + 2. Ver [[tabla-de-varios-niveles]].
+  en: The page is 0x8402; in it, 33 · 1024 + 2. See [[tabla-de-varios-niveles]].

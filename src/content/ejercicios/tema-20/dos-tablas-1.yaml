@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- compartir-marcos
+- traducir-una-direccion
+- tabla-de-paginas
+enunciado:
+  es: 'Páginas de 4 KiB. Tabla del programa A (página → marco, en decimal): 0 → 5, 1 → 9, 2 → 3. Tabla
+    del programa B: 0 → 7, 1 → 9, 2 → 6. Traduce cada dirección virtual en los dos, en hexadecimal. ¿Cuántos
+    marcos comparten?'
+  en: '4 KiB pages. Program A''s table (page → frame, in decimal): 0 → 5, 1 → 9, 2 → 3. Program B''s table:
+    0 → 7, 1 → 9, 2 → 6. Translate each virtual address in both, in hexadecimal. How many frames do they
+    share?'
+columnas:
+- es: Qué
+  en: What
+- A
+- B
+filas:
+- - '0x1040'
+  - ?0x9040
+  - ?0x9040
+- - '0x2040'
+  - ?0x3040
+  - ?0x6040
+- - es: Marcos compartidos
+    en: Shared frames
+  - ?1
+  - —
+casillas:
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Un marco es compartido si sale en las dos tablas.
+  en: A frame is shared if it appears in both tables.
+explicacion:
+  es: Comparten el marco 9. Ver [[compartir-marcos]].
+  en: They share frame 9. See [[compartir-marcos]].

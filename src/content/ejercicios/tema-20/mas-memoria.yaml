@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tamano-de-la-tabla
+- pagina-y-marco
+enunciado:
+  es: Se dobla la memoria física de un ordenador de 32 bits con páginas de 4 KiB y tabla de un solo nivel.
+    ¿Cuántas entradas más tiene la tabla de cada programa?
+  en: The physical memory of a 32-bit computer with 4 KiB pages and a single-level table is doubled. How
+    many more entries does each program's table have?
+opciones:
+- texto:
+    es: Una por cada marco nuevo
+    en: One for each new frame
+  porque:
+    es: Las entradas son de páginas.
+    en: Entries belong to pages.
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: Hay una por página virtual, y esas no cambian.
+    en: There is one per virtual page, and those do not change.
+- texto:
+    es: El doble
+    en: Twice as many
+  porque:
+    es: Eso sería si contara los marcos.
+    en: That would be if it counted frames.
+- texto:
+    es: La mitad
+    en: Half as many
+  porque:
+    es: El número no depende de la memoria.
+    en: The number does not depend on memory.
+pistas:
+- es: ¿Qué cuenta la tabla, páginas o marcos?
+  en: What does the table count, pages or frames?
+explicacion:
+  es: Ver [[tamano-de-la-tabla]].
+  en: See [[tamano-de-la-tabla]].

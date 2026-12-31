@@ -1,0 +1,6 @@
+nombre: { es: "Dirección virtual y dirección física", en: "Virtual address and physical address" }
+tipo: definicion
+definicion:
+  es: "Virtual, la que usa el programa. Física, la que llega a la memoria. La traducción la hace la MMU, dentro del procesador."
+  en: "Virtual, the one the program uses. Physical, the one that reaches memory. The MMU, inside the processor, does the translation."
+relacionados: [traducir-una-direccion, tabla-de-paginas]

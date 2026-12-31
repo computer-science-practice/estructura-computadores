@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de páginas", en: "Page table" }
+tipo: definicion
+definicion:
+  es: "Dice en qué marco está cada página de un programa. Está en la memoria principal y hay una por programa."
+  en: "It says which frame each page of a program is in. It is in main memory and there is one per program."
+relacionados: [bits-de-una-entrada, tlb, tabla-de-varios-niveles]

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tiempo-con-tlb
+- tiempo-medio-de-acceso
+- tres-cosas-distintas
+enunciado:
+  es: 'La TLB tarda 1 ns y falla el 2 %; la tabla tiene 3 niveles, que se leen de la memoria (80 ns cada
+    uno). Después se mira la caché: 1 ns, y el 4 % de las veces hay que ir además a la memoria. No hay
+    fallos de página. ¿Cuánto tarda de media un acceso?'
+  en: 'The TLB takes 1 ns and misses 2%; the table has 3 levels, read from memory (80 ns each). Then the
+    cache is looked at: 1 ns, and 4% of the time memory is needed as well. There are no page faults. How
+    long does an access take on average?'
+columnas:
+- es: Parte
+  en: Part
+- ns
+filas:
+- - es: Traducir
+    en: Translating
+  - es: ?5,8
+    en: ?5.8
+- - es: Leer el dato
+    en: Reading the data
+  - es: ?4,2
+    en: ?4.2
+- - Total
+  - ?10
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Son dos tiempos medios que se suman.
+  en: They are two average times added together.
+explicacion:
+  es: 1 + 0,02 · 240 y 1 + 0,04 · 80. Ver [[tiempo-con-tlb]].
+  en: 1 + 0.02 · 240 and 1 + 0.04 · 80. See [[tiempo-con-tlb]].

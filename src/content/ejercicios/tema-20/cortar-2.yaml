@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traducir-una-direccion
+- pagina-y-marco
+enunciado:
+  es: Con páginas de 1 KiB, ¿cuáles son la página y el desplazamiento de la dirección virtual 0x1C2D?
+    Escríbelos en hexadecimal.
+  en: With 1 KiB pages, what are the page and the offset of virtual address 0x1C2D? Write them in hexadecimal.
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Página
+    en: Page
+  - ?0x7
+- - es: Desplazamiento
+    en: Offset
+  - ?0x2D
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: El desplazamiento tiene 10 bits.
+  en: The offset has 10 bits.
+explicacion:
+  es: 0x1C2D = 0x7 · 0x400 + 0x2D. Ver [[traducir-una-direccion]].
+  en: 0x1C2D = 0x7 · 0x400 + 0x2D. See [[traducir-una-direccion]].

@@ -1,0 +1,6 @@
+nombre: { es: "Alcance de la TLB y páginas grandes", en: "TLB reach and large pages" }
+tipo: regla
+definicion:
+  es: "Entradas por tamaño de página: la memoria que se cubre sin fallos. Con páginas de 2 MiB en vez de 4 KiB, 512 veces más."
+  en: "Entries times page size: the memory covered without misses. With 2 MiB pages instead of 4 KiB, 512 times more."
+relacionados: [tlb, pagina-y-marco]

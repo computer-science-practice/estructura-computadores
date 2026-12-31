@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- traducir-una-direccion
+- pagina-y-marco
+enunciado:
+  es: Con páginas de 16 KiB, ¿cuáles son la página y el desplazamiento de la dirección virtual 0x25000?
+    Escríbelos en hexadecimal.
+  en: With 16 KiB pages, what are the page and the offset of virtual address 0x25000? Write them in hexadecimal.
+columnas:
+- es: Parte
+  en: Part
+- es: Valor
+  en: Value
+filas:
+- - es: Página
+    en: Page
+  - ?0x9
+- - es: Desplazamiento
+    en: Offset
+  - ?0x1000
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: El desplazamiento tiene 14 bits.
+  en: The offset has 14 bits.
+explicacion:
+  es: 0x25000 = 0x9 · 0x4000 + 0x1000. Ver [[traducir-una-direccion]].
+  en: 0x25000 = 0x9 · 0x4000 + 0x1000. See [[traducir-una-direccion]].

@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- tiempo-con-tlb
+enunciado:
+  es: La TLB tarda 1 ns y falla el 2 %. Recorrer la tabla cuesta 200 ns. ¿Cuántos nanosegundos añade de
+    media la traducción?
+  en: The TLB takes 1 ns and misses 2%. Walking the table costs 200 ns. How many nanoseconds does translation
+    add on average?
+casillas:
+- respuesta: 5
+pistas:
+- es: Tiempo de la TLB + fallos × recorrido.
+  en: TLB time + misses × walk.
+explicacion:
+  es: 1 + 0,02 · 200 = 5. Ver [[tiempo-con-tlb]].
+  en: 1 + 0.02 · 200 = 5. See [[tiempo-con-tlb]].

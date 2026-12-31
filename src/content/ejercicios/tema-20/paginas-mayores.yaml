@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- alcance-de-la-tlb
+- pagina-y-marco
+enunciado:
+  es: ¿Qué inconveniente tienen las páginas de 2 MiB?
+  en: What drawback do 2 MiB pages have?
+opciones:
+- texto:
+    es: Si se usan unos pocos bytes, se gasta la página entera
+    en: If only a few bytes are used, the whole page is spent
+  correcta: true
+  porque:
+    es: Un marco no se reparte.
+    en: A frame is not shared out.
+- texto:
+    es: La TLB cubre menos memoria que con las de 4 KiB
+    en: The TLB covers less memory than with 4 KiB ones
+  porque:
+    es: Cubre 512 veces más.
+    en: It covers 512 times more.
+- texto:
+    es: El desplazamiento cambia al traducir la dirección
+    en: The offset changes when the address is translated
+  porque:
+    es: No cambia nunca.
+    en: It never changes.
+- texto:
+    es: Hacen falta más niveles en la tabla de páginas
+    en: More levels are needed in the page table
+  porque:
+    es: Hace falta uno menos.
+    en: One fewer is needed.
+pistas:
+- es: Piensa en un programa de 10 KiB.
+  en: Think of a 10 KiB program.
+explicacion:
+  es: Ver [[alcance-de-la-tlb]].
+  en: See [[alcance-de-la-tlb]].

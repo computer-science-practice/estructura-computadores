@@ -1,0 +1,6 @@
+nombre: { es: "TLB", en: "TLB" }
+tipo: definicion
+definicion:
+  es: "Caché pequeña con las últimas traducciones de página a marco. Si acierta, no se mira la tabla."
+  en: "Small cache with the latest translations from page to frame. On a hit, the table is not looked at."
+relacionados: [tabla-de-paginas, alcance-de-la-tlb]

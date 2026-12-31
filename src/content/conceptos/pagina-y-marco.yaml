@@ -1,0 +1,6 @@
+nombre: { es: "Página y marco", en: "Page and frame" }
+tipo: definicion
+definicion:
+  es: "Página, trozo de tamaño fijo del espacio virtual. Marco, hueco de la memoria física donde cabe una. Casi siempre, de 4 KiB."
+  en: "Page, a fixed-size piece of the virtual space. Frame, a slot in physical memory where one fits. Almost always 4 KiB."
+relacionados: [traducir-una-direccion, bloques-entre-niveles]

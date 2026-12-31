@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-una-direccion
+- tabla-de-paginas
+- fallo-de-pagina
+enunciado:
+  es: 'Páginas de 4 KiB. Tabla de páginas (página → marco, en decimal): 0 → 26, 1 → 47, 2 → no válida,
+    3 → 8, 4 → 17, 5 → 48. Traduce estas direcciones virtuales; los resultados, en hexadecimal. Si hay
+    fallo de página, escribe -.'
+  en: '4 KiB pages. Page table (page → frame, in decimal): 0 → 26, 1 → 47, 2 → not valid, 3 → 8, 4 → 17,
+    5 → 48. Translate these virtual addresses; the results, in hexadecimal. If there is a page fault,
+    write -.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '0x1FFC'
+  - ?0x1
+  - ?0x2FFFC
+- - '0x2000'
+  - ?0x2
+  - ?-
+- - '0x4804'
+  - ?0x4
+  - ?0x11804
+- - '0x5ABC'
+  - ?0x5
+  - ?0x30ABC
+casillas:
+- texto
+- hex
+- texto
+titulos: true
+pistas:
+- es: El desplazamiento son los 12 bits de la derecha.
+  en: The offset is the 12 bits on the right.
+explicacion:
+  es: '0x1FFC: página 1, desplazamiento 0xFFC. Ver [[traducir-una-direccion]].'
+  en: '0x1FFC: page 1, offset 0xFFC. See [[traducir-una-direccion]].'

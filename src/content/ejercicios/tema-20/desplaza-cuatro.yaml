@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+- alcance-de-la-tlb
+enunciado:
+  es: En x86-64 (9 + 9 + 9 + 9 + 12 bits), ¿cuánta memoria cubre **una entrada** de cada nivel?
+  en: In x86-64 (9 + 9 + 9 + 9 + 12 bits), how much memory does **one entry** at each level cover?
+columnas:
+- es: Nivel
+  en: Level
+- es: Cubre
+  en: Covers
+- es: Unidad
+  en: Unit
+filas:
+- - es: 4, el último
+    en: 4, the last
+  - ?4
+  - KiB
+- - '3'
+  - ?2
+  - MiB
+- - '2'
+  - ?1
+  - GiB
+- - es: 1, el primero
+    en: 1, the first
+  - ?512
+  - GiB
+casillas:
+- texto
+- valor
+- texto
+titulos: true
+pistas:
+- es: Cada nivel cubre 512 veces más que el siguiente.
+  en: Each level covers 512 times more than the next.
+explicacion:
+  es: 'Por eso las páginas grandes son de 2 MiB y 1 GiB: se deja de bajar un nivel o dos antes. Ver [[tabla-de-varios-niveles]].'
+  en: 'That is why large pages are 2 MiB and 1 GiB: the walk stops one or two levels early. See [[tabla-de-varios-niveles]].'

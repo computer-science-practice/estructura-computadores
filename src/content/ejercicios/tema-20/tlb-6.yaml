@@ -1,0 +1,60 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tlb
+- tabla-de-paginas
+- tres-cosas-distintas
+- bits-de-una-entrada
+enunciado:
+  es: 'Páginas de 1 KiB. Tabla de páginas: 0 → 4 (solo lectura), 1 → 9, 2 → 2, 3 → no válida, 4 → 7 (solo
+    lectura), 5 → 0, 6 → 3. La TLB tiene 2 entradas, usa LRU y está vacía. Para cada acceso, ¿acierta
+    la TLB (1) o no (0)? Fallo: 0 si no hay, 1 si es de página y 2 si es de permiso.'
+  en: '1 KiB pages. Page table: 0 → 4 (read-only), 1 → 9, 2 → 2, 3 → not valid, 4 → 7 (read-only), 5 →
+    0, 6 → 3. The TLB has 2 entries, uses LRU and is empty. For each access, does the TLB hit (1) or not
+    (0)? Fault: 0 if there is none, 1 for a page fault and 2 for a permission one.'
+columnas:
+- es: Acceso
+  en: Access
+- TLB
+- es: Fallo
+  en: Fault
+filas:
+- - es: 0x0400 lee
+    en: 0x0400 read
+  - ?0
+  - ?0
+- - es: 0x07FC escribe
+    en: 0x07FC write
+  - ?1
+  - ?0
+- - es: 0x0800 escribe
+    en: 0x0800 write
+  - ?0
+  - ?0
+- - es: 0x1000 escribe
+    en: 0x1000 write
+  - ?0
+  - ?2
+- - es: 0x0404 lee
+    en: 0x0404 read
+  - ?0
+  - ?0
+- - es: 0x0C00 escribe
+    en: 0x0C00 write
+  - ?0
+  - ?1
+- - es: 0x1004 lee
+    en: 0x1004 read
+  - ?1
+  - ?0
+casillas:
+- texto
+- bit
+- valor
+titulos: true
+pistas:
+- es: En la TLB solo entran páginas que están en la memoria.
+  en: Only pages that are in memory go into the TLB.
+explicacion:
+  es: 2 aciertos de TLB en 7 accesos. Ver [[tlb]].
+  en: 2 TLB hits in 7 accesses. See [[tlb]].

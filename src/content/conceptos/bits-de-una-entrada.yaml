@@ -1,0 +1,6 @@
+nombre: { es: "Entrada de la tabla de páginas", en: "Page table entry" }
+tipo: definicion
+definicion:
+  es: "El marco y unos bits: válida, permisos de escritura, ejecución y usuario, usada y modificada."
+  en: "The frame and some bits: valid, write, execute and user permissions, accessed and dirty."
+relacionados: [tabla-de-paginas, fallo-de-pagina]

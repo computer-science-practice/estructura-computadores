@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-virtual-y-fisica
+enunciado:
+  es: ¿Qué clase de dirección guarda un puntero de C?
+  en: What kind of address does a C pointer hold?
+opciones:
+- texto:
+    es: Física
+    en: Physical
+  porque:
+    es: Esa sale al traducir.
+    en: That one comes from translating.
+- texto:
+    es: Virtual
+    en: Virtual
+  correcta: true
+  porque:
+    es: El programa solo ve direcciones virtuales.
+    en: The program only sees virtual addresses.
+- texto:
+    es: La posición en la caché
+    en: The position in the cache
+  porque:
+    es: Tampoco la ve.
+    en: It does not see that either.
+- texto:
+    es: El número de marco
+    en: The frame number
+  porque:
+    es: El programa no lo conoce.
+    en: The program does not know it.
+pistas:
+- es: ¿Quién usa el puntero?
+  en: Who uses the pointer?
+explicacion:
+  es: Ver [[direccion-virtual-y-fisica]].
+  en: See [[direccion-virtual-y-fisica]].

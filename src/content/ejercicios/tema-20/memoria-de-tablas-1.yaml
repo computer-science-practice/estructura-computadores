@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tamano-de-la-tabla
+- tabla-de-varios-niveles
+enunciado:
+  es: Un programa de 32 bits usa 6 MiB seguidos desde la dirección 0. Páginas de 4 KiB y entradas de 4 bytes.
+    ¿Cuántos KiB ocupa su tabla si es de un solo nivel? ¿Y con dos niveles de 10 bits?
+  en: A 32-bit program uses 6 consecutive MiB from address 0. 4 KiB pages and 4-byte entries. How many
+    KiB does its table take with a single level? And with two levels of 10 bits?
+columnas:
+- es: Tabla
+  en: Table
+- KiB
+filas:
+- - es: Un nivel
+    en: One level
+  - ?4096
+- - es: Dos niveles
+    en: Two levels
+  - ?12
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una tabla de segundo nivel cubre 1024 · 4 KiB = 4 MiB.
+  en: One second-level table covers 1024 · 4 KiB = 4 MiB.
+explicacion:
+  es: 'La de primer nivel y dos de segundo: 3 tablas de 4 KiB. Ver [[tabla-de-varios-niveles]].'
+  en: 'The first-level one and two second-level ones: 3 tables of 4 KiB. See [[tabla-de-varios-niveles]].'

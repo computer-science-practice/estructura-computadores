@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- coste-de-traducir
+enunciado:
+  es: Una tabla de páginas tiene 3 niveles y no hay TLB. ¿Cuántos accesos a la memoria cuesta leer un
+    dato?
+  en: A page table has 3 levels and there is no TLB. How many memory accesses does reading one piece of
+    data cost?
+casillas:
+- respuesta: 4
+pistas:
+- es: Uno por nivel, y el dato.
+  en: One per level, plus the data.
+explicacion:
+  es: 3 + 1 = 4. Ver [[coste-de-traducir]].
+  en: 3 + 1 = 4. See [[coste-de-traducir]].

@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tlb-y-cache
+enunciado:
+  es: Las páginas son de 16 KiB y la L1 tiene 8 vías. ¿Cuántos KiB puede tener como mucho para empezar
+    a mirarla sin esperar a la traducción? ¿Cuántos conjuntos son, con bloques de 64 bytes?
+  en: Pages are 16 KiB and L1 has 8 ways. How many KiB can it have at most so that looking at it can start
+    without waiting for the translation? How many sets is that, with 64-byte blocks?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - KiB
+  - ?128
+- - es: Conjuntos
+    en: Sets
+  - ?256
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Conjunto y desplazamiento tienen que caber en 14 bits.
+  en: Set and offset have to fit in 14 bits.
+explicacion:
+  es: 'Cada vía puede medir lo que una página: 8 · 16 KiB. Ver [[tlb-y-cache]].'
+  en: 'Each way can be as large as a page: 8 · 16 KiB. See [[tlb-y-cache]].'

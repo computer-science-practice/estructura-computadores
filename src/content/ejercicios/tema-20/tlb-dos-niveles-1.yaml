@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tiempo-con-tlb
+- varios-niveles
+enunciado:
+  es: La TLB de primer nivel tarda 1 ns y falla el 2 %. La de segundo, 6 ns más, y falla el 20 % de lo
+    que le llega. Recorrer la tabla son 4 accesos de 90 ns. ¿Cuánto añade de media la traducción? ¿Y sin
+    la TLB de segundo nivel?
+  en: The first-level TLB takes 1 ns and misses 2%. The second-level one, 6 ns more, and misses 20% of
+    what reaches it. Walking the table is 4 accesses of 90 ns. How much does translation add on average?
+    And without the second-level TLB?
+columnas:
+- es: Caso
+  en: Case
+- ns
+filas:
+- - es: Con las dos
+    en: With both
+  - es: ?2,56
+    en: ?2.56
+- - es: Solo con la primera
+    en: With only the first
+  - es: ?8,2
+    en: ?8.2
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Igual que con dos niveles de caché.
+  en: Just as with two levels of cache.
+explicacion:
+  es: 1 + 0,02 · (6 + 0,2 · 360). Ver [[tiempo-con-tlb]].
+  en: 1 + 0.02 · (6 + 0.2 · 360). See [[tiempo-con-tlb]].

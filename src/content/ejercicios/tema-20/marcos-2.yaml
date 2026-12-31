@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: ¿Cuántos marcos de 16 KiB hay en 8 GiB de memoria física?
+  en: How many 16 KiB frames are there in 8 GiB of physical memory?
+base: 10
+solucion: '524288'
+pistas:
+- es: Divide la memoria entre el tamaño del marco.
+  en: Divide the memory by the frame size.
+explicacion:
+  es: 2³³ / 2¹⁴ = 2¹⁹. Ver [[pagina-y-marco]].
+  en: 2³³ / 2¹⁴ = 2¹⁹. See [[pagina-y-marco]].

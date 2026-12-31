@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: media
+conceptos:
+- traducir-una-direccion
+- tabla-de-paginas
+enunciado:
+  es: Páginas de 4 KiB. La página 9 de un programa está en el marco 0x2C. ¿Qué dirección virtual lleva
+    a la dirección física 0x2C3B8?
+  en: 4 KiB pages. Page 9 of a program is in frame 0x2C. Which virtual address leads to physical address
+    0x2C3B8?
+base: 16
+solucion: 93B8
+pistas:
+- es: El desplazamiento es el mismo en las dos.
+  en: The offset is the same in both.
+explicacion:
+  es: 'Desplazamiento 0x3B8, y página 9: 9 · 4096 + 952. Ver [[traducir-una-direccion]].'
+  en: 'Offset 0x3B8, and page 9: 9 · 4096 + 952. See [[traducir-una-direccion]].'

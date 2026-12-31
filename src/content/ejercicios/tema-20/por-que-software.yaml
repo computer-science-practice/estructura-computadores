@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fallo-de-pagina
+enunciado:
+  es: ¿Por qué atiende los fallos de página un programa y no un circuito?
+  en: Why does a program, and not a circuit, deal with page faults?
+opciones:
+- texto:
+    es: El disco tarda muchísimo más que el programa
+    en: The disk takes far longer than the program
+  correcta: true
+  porque:
+    es: Unas instrucciones de más no se notan.
+    en: A few extra instructions go unnoticed.
+- texto:
+    es: Un programa es más rápido que un circuito
+    en: A program is faster than a circuit
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Un circuito no puede leer la memoria principal
+    en: A circuit cannot read main memory
+  porque:
+    es: La MMU la lee.
+    en: The MMU reads it.
+- texto:
+    es: Porque ocurren en casi todos los accesos
+    en: Because they happen on almost every access
+  porque:
+    es: Son muy raros.
+    en: They are very rare.
+pistas:
+- es: Compara los tiempos.
+  en: Compare the times.
+explicacion:
+  es: Ver [[fallo-de-pagina]].
+  en: See [[fallo-de-pagina]].

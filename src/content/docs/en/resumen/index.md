@@ -38,7 +38,7 @@ A condensed version of each topic, for revision.
 17. [Types of memory and the hierarchy](tema-17/)
 18. [The cache: where each block is stored](tema-18/)
 19. [The cache: replacement, writing and performance](tema-19/)
-20. Virtual memory
+20. [Virtual memory](tema-20/)
 
 ## Input and output
 

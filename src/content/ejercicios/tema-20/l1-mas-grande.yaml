@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tlb-y-cache
+- mas-vias
+enunciado:
+  es: Un fabricante quiere una L1 de 48 KiB en vez de 32, con páginas de 4 KiB, y seguir mirándola a la
+    vez que la TLB. ¿Qué tiene que hacer?
+  en: A manufacturer wants a 48 KiB L1 instead of 32, with 4 KiB pages, and still look at it together
+    with the TLB. What does it have to do?
+opciones:
+- texto:
+    es: Usar bloques de 32 bytes
+    en: Use 32-byte blocks
+  porque:
+    es: Conjunto y desplazamiento sumarían lo mismo.
+    en: Set and offset would add up to the same.
+- texto:
+    es: Pasar de 8 a 12 vías
+    en: Go from 8 to 12 ways
+  correcta: true
+  porque:
+    es: Los conjuntos siguen siendo 64.
+    en: There are still 64 sets.
+- texto:
+    es: Pasar de 8 a 4 vías
+    en: Go from 8 to 4 ways
+  porque:
+    es: Harían falta más conjuntos y más bits.
+    en: More sets and more bits would be needed.
+- texto:
+    es: Doblar las entradas de la TLB
+    en: Double the TLB entries
+  porque:
+    es: El límite no está ahí.
+    en: The limit is not there.
+pistas:
+- es: Cada vía no puede pasar de una página.
+  en: Each way cannot be larger than a page.
+explicacion:
+  es: Ver [[tlb-y-cache]].
+  en: See [[tlb-y-cache]].

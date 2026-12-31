@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- pagina-y-marco
+- traducir-una-direccion
+- alineacion
+enunciado:
+  es: Páginas de 4 KiB. Una instrucción de x86-64 lee 8 bytes desde cada una de estas direcciones virtuales.
+    ¿Cuántas páginas hay que traducir en cada caso?
+  en: 4 KiB pages. An x86-64 instruction reads 8 bytes from each of these virtual addresses. How many
+    pages have to be translated in each case?
+columnas:
+- es: Dirección
+  en: Address
+- es: Páginas
+  en: Pages
+filas:
+- - '0x1FFE'
+  - ?2
+- - '0x0FF0'
+  - ?1
+- - '0x3FFC'
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Mira la página del primer byte y la del último.
+  en: Look at the page of the first byte and that of the last.
+explicacion:
+  es: El último byte de 0x1FFE es 0x2005. Con datos alineados no pasa nunca. Ver [[pagina-y-marco]].
+  en: The last byte of 0x1FFE is 0x2005. With aligned data it never happens. See [[pagina-y-marco]].

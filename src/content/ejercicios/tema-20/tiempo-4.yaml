@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tiempo-con-tlb
+- coste-de-traducir
+enunciado:
+  es: Una TLB tarda 1 ns y falla el 0,5 %. La tabla tiene 4 niveles y leer cada uno cuesta 100 ns. Completa.
+  en: A TLB takes 1 ns and misses 0.5%. The table has 4 levels and reading each costs 100 ns. Complete
+    it.
+columnas:
+- es: Qué
+  en: What
+- ns
+filas:
+- - es: Traducir siempre sin TLB
+    en: Always translating without a TLB
+  - ?400
+- - es: Media con TLB
+    en: Average with the TLB
+  - ?3
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Sin TLB, un acceso por nivel.
+  en: Without a TLB, one access per level.
+explicacion:
+  es: 1 + 0,005 · 400. Ver [[tiempo-con-tlb]].
+  en: 1 + 0.005 · 400. See [[tiempo-con-tlb]].

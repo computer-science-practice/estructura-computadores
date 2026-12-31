@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-una-entrada
+- para-que-memoria-virtual
+enunciado:
+  es: En Linux la página 0 de cada programa está marcada como no válida. ¿Para qué?
+  en: On Linux page 0 of each program is marked as not valid. What for?
+opciones:
+- texto:
+    es: Para que el programa ocupe una página menos
+    en: So that the program takes one page less
+  porque:
+    es: No es por ahorrar.
+    en: It is not to save room.
+- texto:
+    es: Para que usar un puntero nulo falle en el acto
+    en: So that using a null pointer fails at once
+  correcta: true
+  porque:
+    es: '`NULL` es la dirección 0.'
+    en: '`NULL` is address 0.'
+- texto:
+    es: Para guardar en ella la tabla de páginas
+    en: To keep the page table in it
+  porque:
+    es: No se guarda en el espacio del programa.
+    en: It is not kept in the program's space.
+- texto:
+    es: Para que la TLB tenga siempre una entrada libre
+    en: So that the TLB always has a free entry
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+pistas:
+- es: ¿Qué dirección tiene `NULL`?
+  en: What address does `NULL` have?
+explicacion:
+  es: Ver [[bits-de-una-entrada]].
+  en: See [[bits-de-una-entrada]].

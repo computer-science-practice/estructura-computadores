@@ -62,7 +62,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 17. [Tipos de memoria y jerarquía](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
 18. [La caché: dónde se guarda cada bloque](temario/tema-18/) · [resumen](resumen/tema-18/) · [ejercicios](ejercicios/tema-18/) · [examen](ejercicios/tema-18/examen/)
 19. [La caché: reemplazo, escritura y rendimiento](temario/tema-19/) · [resumen](resumen/tema-19/) · [ejercicios](ejercicios/tema-19/) · [examen](ejercicios/tema-19/examen/)
-20. Memoria virtual
+20. [Memoria virtual](temario/tema-20/) · [resumen](resumen/tema-20/) · [ejercicios](ejercicios/tema-20/) · [examen](ejercicios/tema-20/examen/)
 
 ### Entrada y salida
 

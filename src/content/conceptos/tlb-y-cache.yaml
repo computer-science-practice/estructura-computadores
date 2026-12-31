@@ -1,0 +1,6 @@
+nombre: { es: "Mirar la caché mientras se traduce", en: "Looking at the cache while translating" }
+tipo: regla
+definicion:
+  es: "Si el conjunto se elige con bits del desplazamiento, la L1 y la TLB se miran a la vez. Límite: vías por tamaño de página."
+  en: "If the set is chosen with offset bits, L1 and the TLB are looked at together. Limit: ways times page size."
+relacionados: [tlb, campos-de-la-direccion, mas-vias]

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: ¿Cuántos marcos de 4 KiB hay en 512 MiB de memoria física?
+  en: How many 4 KiB frames are there in 512 MiB of physical memory?
+base: 10
+solucion: '131072'
+pistas:
+- es: Divide la memoria entre el tamaño del marco.
+  en: Divide the memory by the frame size.
+explicacion:
+  es: 2²⁹ / 2¹² = 2¹⁷. Ver [[pagina-y-marco]].
+  en: 2²⁹ / 2¹² = 2¹⁷. See [[pagina-y-marco]].

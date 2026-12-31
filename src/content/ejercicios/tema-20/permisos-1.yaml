@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bits-de-una-entrada
+enunciado:
+  es: ¿Qué permisos deberían tener las páginas de cada zona de un programa? Escribe 1 si hace falta y
+    0 si no.
+  en: Which permissions should the pages of each area of a program have? Write 1 if needed and 0 if not.
+columnas:
+- es: Zona
+  en: Area
+- es: Escribir
+  en: Write
+- es: Ejecutar
+  en: Execute
+filas:
+- - es: Instrucciones
+    en: Instructions
+  - ?0
+  - ?1
+- - es: Variables globales
+    en: Global variables
+  - ?1
+  - ?0
+- - es: Pila
+    en: Stack
+  - ?1
+  - ?0
+- - es: Textos constantes
+    en: Constant texts
+  - ?0
+  - ?0
+casillas:
+- texto
+- bit
+- bit
+titulos: true
+pistas:
+- es: Se da solo lo imprescindible.
+  en: Only what is essential is given.
+explicacion:
+  es: Así, un ataque que meta instrucciones en la pila no puede ejecutarlas. Ver [[bits-de-una-entrada]].
+  en: That way, an attack that puts instructions on the stack cannot run them. See [[bits-de-una-entrada]].

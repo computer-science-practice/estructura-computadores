@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- pagina-y-marco
+- traducir-una-direccion
+enunciado:
+  es: Direcciones virtuales de 40 bits y páginas de 64 KiB. ¿Cuántos bits tiene cada parte?
+  en: 40-bit virtual addresses and 64 KiB pages. How many bits does each part have?
+columnas:
+- es: Parte
+  en: Part
+- Bits
+filas:
+- - es: Página
+    en: Page
+  - ?24
+- - es: Desplazamiento
+    en: Offset
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 65536 = 2¹⁶.
+  en: 65536 = 2¹⁶.
+explicacion:
+  es: 40 − 16 = 24. Ver [[pagina-y-marco]].
+  en: 40 − 16 = 24. See [[pagina-y-marco]].

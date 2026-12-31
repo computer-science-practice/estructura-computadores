@@ -1,0 +1,6 @@
+nombre: { es: "Compartir marcos", en: "Sharing frames" }
+tipo: regla
+definicion:
+  es: "Páginas de programas distintos pueden llevar al mismo marco: una biblioteca está una sola vez en la memoria."
+  en: "Pages of different programs can lead to the same frame: a library is in memory only once."
+relacionados: [tabla-de-paginas]

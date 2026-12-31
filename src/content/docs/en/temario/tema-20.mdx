@@ -1,0 +1,232 @@
+---
+title: 'Topic 20. Virtual memory'
+description: 'Why each program believes it has memory to itself: pages, the page table, the TLB and what happens when a page is not there.'
+sidebar:
+  label: '20. Virtual memory'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+On the console the game, the music and the menu run at the same time. All three programs use address 0x401000, and none steps on the others. This is possible because those addresses are not the ones in memory: the processor translates them on every access.
+
+What the **processor** does is explained here. How the operating system shares out memory is covered in Operating Systems.
+
+## Two kinds of addresses
+
+<Explica concepto="direccion-virtual-y-fisica">
+
+
+- **Virtual address**: the one the program uses, in `mov`, in `lw` or in a C pointer.
+- **Physical address**: the one that really reaches main memory.
+
+The translation is done by a part of the processor, the **MMU** (*memory management unit*), without the program noticing.
+
+
+</Explica>
+
+<Explica concepto="para-que-memoria-virtual">
+
+
+Translating makes three things possible:
+
+- **Isolating**: a program can neither read nor damage another's memory, because none of its addresses leads there.
+- **Placing**: each program sees its memory as consecutive and starting at the same address, even if underneath it is spread out in pieces.
+- **Using the disk**: what does not fit in main memory is left on the disk and brought when needed.
+
+
+</Explica>
+
+<Explica concepto="pagina-y-marco">
+
+
+Memory is translated in pieces of a fixed size, almost always **4 KiB**:
+
+- **page**: a piece of the virtual space;
+- **frame**: a slot in physical memory where one page fits.
+
+Any page can be in any frame.
+
+
+</Explica>
+
+## Translating
+
+<Explica concepto="traducir-una-direccion">
+
+
+The virtual address is cut in two, just as in the cache:
+
+- on the left, the **page number**;
+- on the right, the **offset**. With 4 KiB pages it is 12 bits: three hexadecimal digits.
+
+The page is replaced by its frame and the offset is **left alone**.
+
+**Example.** 0x2A3C is page 0x2, offset 0xA3C. If page 2 is in frame 7, the physical address is **0x7A3C**.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-paginas">
+
+
+The **page table** says which frame each page is in. It has one row, or **entry**, per page, and it is in main memory. Each program has its own. The operating system prepares it and the processor looks things up in it, keeping where it starts in a register (`cr3` in x86-64).
+
+<Diagrama nombre="tema-20/traduccion" />
+
+
+</Explica>
+
+<Explica concepto="bits-de-una-entrada">
+
+
+Besides the frame, each entry carries some bits:
+
+| Bit | What it says |
+|---|---|
+| Valid or present | whether the page is in memory |
+| Write | whether it can be written |
+| Execute | whether its instructions can be run |
+| User | whether a program can use it, or only the operating system |
+| Accessed | whether it has been accessed |
+| Dirty | whether it has been written, like the dirty bit of the cache |
+
+If the access is not allowed, the processor does not do it and warns the operating system. On Linux, the program ends with *Segmentation fault*.
+
+
+</Explica>
+
+<Explica concepto="fallo-de-pagina">
+
+
+If the entry is not valid there is a **page fault**: the processor stops the instruction and hands control to the operating system (with an exception, topic 22). It can:
+
+- bring the page from the disk to a free frame, note it down in the table and **repeat** the instruction;
+- close the program, if the address does not belong to it.
+
+Bringing it from the disk costs thousands of times more than a normal access. Software takes care of it, and not a circuit, because compared with the disk it takes little time.
+
+
+</Explica>
+
+<Explica concepto="compartir-marcos">
+
+
+Two pages from different programs can lead to the **same frame**. That way a library such as the one with `printf` is in memory only once even if a hundred programs use it, marked as not writable.
+
+
+</Explica>
+
+## A huge table
+
+<Explica concepto="tamano-de-la-tabla">
+
+
+With 32-bit addresses and 4 KiB pages there are 2³² / 2¹² = 2²⁰ pages. At 4 bytes per entry, the table takes **4 MiB**, and there is one per program, even if it only uses a few pages.
+
+With 48 bits and 8-byte entries it would be 2³⁶ · 8 bytes: **512 GiB**. That cannot be done.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-varios-niveles">
+
+
+The solution is a table of tables. The page number is cut into several pieces: the first chooses a row of the first-level table, which says where the second-level one is, and so on to the last, which gives the frame.
+
+If a whole area is not used, one invalid entry at the top is enough: the tables below it **do not exist**.
+
+x86-64 has four levels, with 9 bits each: 9 + 9 + 9 + 9 + 12 = 48 bits. Each table has 512 entries of 8 bytes, and takes up exactly one page.
+
+**Example.** With 10 + 10 + 12 bits, address 0x00403025 is cut into 1, 3 and 0x025.
+
+
+</Explica>
+
+<Explica concepto="coste-de-traducir">
+
+
+Now each access by the program first needs **one access per level**: with four levels, five accesses instead of one. It would be five times slower.
+
+
+</Explica>
+
+## The TLB
+
+<Explica concepto="tlb">
+
+
+The **TLB** (*translation lookaside buffer*) is a small cache of **translations**: it keeps the latest entries used, from page to frame. It usually has several dozen in the first level and one or two thousand in the second.
+
+- **Hit**: the frame is available in the same cycle, without looking at the table.
+- **Miss**: the table is walked and the result noted down in the TLB. In x86-64 and ARM a circuit does it.
+
+It misses very little, because a single entry serves the 4096 bytes of the page.
+
+
+</Explica>
+
+<Explica concepto="tres-cosas-distintas">
+
+
+Do not mix up three different events:
+
+| Event | What is missing | Where it is looked for | What it costs |
+|---|---|---|---|
+| Cache miss | the block, in the cache | in memory | about 100 ns |
+| TLB miss | the translation, in the TLB | in the page table | from a few to hundreds of ns |
+| Page fault | the page, in memory | on the disk | 100 µs or more |
+
+A TLB miss is not a page fault: the page may be in memory with only the translation missing.
+
+
+</Explica>
+
+<Explica concepto="tiempo-con-tlb">
+
+
+The average time added by translating is:
+
+**TLB time + TLB misses × time to walk the table**
+
+**Example.** A 1 ns TLB with 1% misses, a 4-level table and 100 ns per access: 1 + 0.01 · 4 · 100 = **5 ns**, instead of 400.
+
+
+</Explica>
+
+<Explica concepto="alcance-de-la-tlb">
+
+
+The **reach** of the TLB is how much memory its entries cover: number of entries × page size.
+
+**Example.** 64 entries of 4 KiB cover 256 KiB. A program that jumps around many megabytes misses in the TLB even if its data is in the cache.
+
+That is what **large pages** are for: in x86-64, of 2 MiB or 1 GiB. With the 2 MiB ones, the same 64 entries cover 128 MiB.
+
+
+</Explica>
+
+<Explica concepto="cambiar-de-programa">
+
+
+On going from one program to another, the operating system changes the register that says where the table is. The translations in the TLB are no longer valid: they are erased, or each entry notes down which program it belongs to.
+
+That is why, after each switch, the program starts off more slowly.
+
+
+</Explica>
+
+<Explica concepto="tlb-y-cache">
+
+
+The cache works with **physical** addresses, so translation should come first. To avoid losing time, L1 starts being looked at simultaneously: if the set is chosen only with **offset** bits, which do not change on translating, there is no need to wait. The frame is used afterwards, to compare the tag.
+
+That limits the size: ways × page size. With 4 KiB pages and 8 ways, **32 KiB**. It is one reason why L1 caches are so small.
+
+
+</Explica>
+
+## To practise
+
+On Linux, `getconf PAGE_SIZE` gives the page size, and `/proc/self/maps` shows a program's virtual memory areas, with their permissions.

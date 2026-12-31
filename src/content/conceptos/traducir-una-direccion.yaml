@@ -1,0 +1,9 @@
+nombre: { es: "Traducir una dirección", en: "Translating an address" }
+tipo: metodo
+definicion:
+  es: "Se corta en página y desplazamiento, se cambia la página por su marco y el desplazamiento se deja igual."
+  en: "It is cut into page and offset, the page is replaced by its frame and the offset is left the same."
+ejemplo:
+  es: "Página 2 en el marco 7: 0x2A3C pasa a 0x7A3C."
+  en: "Page 2 in frame 7: 0x2A3C becomes 0x7A3C."
+relacionados: [tabla-de-paginas, numero-de-bloque]

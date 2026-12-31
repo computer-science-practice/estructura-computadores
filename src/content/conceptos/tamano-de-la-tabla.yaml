@@ -1,0 +1,9 @@
+nombre: { es: "Tamaño de la tabla de páginas", en: "Size of the page table" }
+tipo: regla
+definicion:
+  es: "Número de páginas virtuales por bytes de cada entrada."
+  en: "Number of virtual pages times bytes per entry."
+ejemplo:
+  es: "32 bits, 4 KiB y 4 bytes: 4 MiB."
+  en: "32 bits, 4 KiB and 4 bytes: 4 MiB."
+relacionados: [tabla-de-varios-niveles]

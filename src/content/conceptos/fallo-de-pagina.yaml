@@ -1,0 +1,6 @@
+nombre: { es: "Fallo de página", en: "Page fault" }
+tipo: definicion
+definicion:
+  es: "La página pedida no está en la memoria. El procesador avisa al sistema operativo, que la trae y hace repetir la instrucción."
+  en: "The requested page is not in memory. The processor warns the operating system, which brings it and has the instruction repeated."
+relacionados: [tres-cosas-distintas, bits-de-una-entrada]

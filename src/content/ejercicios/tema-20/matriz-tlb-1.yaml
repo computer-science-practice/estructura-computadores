@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- alcance-de-la-tlb
+- tlb
+- recorrer-por-filas
+enunciado:
+  es: La matriz de C `int m[1024][1024]` empieza al principio de una página de 4 KiB, y cada elemento
+    ocupa 4 bytes. La TLB, vacía, tiene 64 entradas y usa LRU. ¿Cuántos fallos de TLB hay al recorrerla
+    entera?
+  en: The C matrix `int m[1024][1024]` starts at the beginning of a 4 KiB page, and each element takes
+    4 bytes. The TLB, empty, has 64 entries and uses LRU. How many TLB misses are there when going through
+    all of it?
+columnas:
+- es: Recorrido
+  en: Traversal
+- es: Fallos
+  en: Misses
+filas:
+- - es: Por filas
+    en: By rows
+  - ?1024
+- - es: Por columnas
+    en: By columns
+  - ?1048576
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una fila ocupa 4096 bytes.
+  en: One row takes 4096 bytes.
+explicacion:
+  es: Por filas, una vez por página. Por columnas, cada acceso cambia de página y hay 1024 páginas para
+    64 entradas. Ver [[alcance-de-la-tlb]].
+  en: By rows, once per page. By columns, each access changes page and there are 1024 pages for 64 entries.
+    See [[alcance-de-la-tlb]].

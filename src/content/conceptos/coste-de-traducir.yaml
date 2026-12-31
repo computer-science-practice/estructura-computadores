@@ -1,0 +1,6 @@
+nombre: { es: "Coste de traducir sin TLB", en: "Cost of translating without a TLB" }
+tipo: regla
+definicion:
+  es: "Un acceso a la memoria por cada nivel de la tabla, antes del acceso que pide el programa."
+  en: "One memory access for each level of the table, before the access the program asks for."
+relacionados: [tlb, tiempo-con-tlb]

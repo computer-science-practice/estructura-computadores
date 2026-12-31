@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tlb
+enunciado:
+  es: ¿Qué guarda la TLB?
+  en: What does the TLB hold?
+opciones:
+- texto:
+    es: Las páginas del disco
+    en: The pages on the disk
+  porque:
+    es: No caben en ella.
+    en: They do not fit in it.
+- texto:
+    es: Los últimos saltos
+    en: The latest jumps
+  porque:
+    es: Eso es la tabla de destinos.
+    en: That is the branch target buffer.
+- texto:
+    es: Las últimas traducciones
+    en: The latest translations
+  correcta: true
+  porque:
+    es: De página a marco.
+    en: From page to frame.
+- texto:
+    es: Los últimos datos leídos
+    en: The latest data read
+  porque:
+    es: Eso es la caché.
+    en: That is the cache.
+pistas:
+- es: Es una caché, pero no de datos.
+  en: It is a cache, but not of data.
+explicacion:
+  es: Ver [[tlb]].
+  en: See [[tlb]].

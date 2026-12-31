@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo de traducir con TLB", en: "Translation time with a TLB" }
+tipo: regla
+definicion:
+  es: "Tiempo de la TLB más sus fallos por el tiempo de recorrer la tabla."
+  en: "TLB time plus its misses times the time to walk the table."
+relacionados: [tlb, tiempo-medio-de-acceso]

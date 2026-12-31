@@ -1,0 +1,9 @@
+nombre: { es: "Fallo de caché, de TLB y de página", en: "Cache miss, TLB miss and page fault" }
+tipo: regla
+definicion:
+  es: "Falta el bloque en la caché, la traducción en la TLB o la página en la memoria. Son cosas distintas, y su coste también."
+  en: "The block is missing from the cache, the translation from the TLB or the page from memory. They are different things, and so is their cost."
+relacionados: [acierto-y-fallo, tlb, fallo-de-pagina]
+errores:
+  - es: "Creer que un fallo de TLB obliga a ir al disco."
+    en: "Thinking that a TLB miss means going to the disk."

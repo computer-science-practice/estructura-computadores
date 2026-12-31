@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- tamano-de-la-tabla
+enunciado:
+  es: Direcciones virtuales de 24 bits y páginas de 4 KiB. ¿Cuántas entradas tiene una tabla de páginas
+    de un solo nivel?
+  en: 24-bit virtual addresses and 4 KiB pages. How many entries does a single-level page table have?
+base: 10
+solucion: '4096'
+pistas:
+- es: 24 − 12 bits de página.
+  en: 24 − 12 page bits.
+explicacion:
+  es: 2¹² = 4096. Ver [[tamano-de-la-tabla]].
+  en: 2¹² = 4096. See [[tamano-de-la-tabla]].

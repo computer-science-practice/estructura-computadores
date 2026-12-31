@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tres-cosas-distintas
+- alcance-de-la-tlb
+enunciado:
+  es: Un programa lee 4 bytes de cada una de 1000 páginas distintas, una y otra vez. La caché tiene 4096
+    líneas y la TLB, 64 entradas. ¿Qué ocurre?
+  en: A program reads 4 bytes from each of 1000 different pages, over and over. The cache has 4096 lines
+    and the TLB, 64 entries. What happens?
+opciones:
+- texto:
+    es: Hay un fallo de página en cada acceso, porque cambia de página
+    en: There is a page fault on each access, because the page changes
+  porque:
+    es: Las páginas están en la memoria.
+    en: The pages are in memory.
+- texto:
+    es: Aciertan siempre las dos, porque solo se leen 4000 bytes
+    en: Both always hit, because only 4000 bytes are read
+  porque:
+    es: La TLB cuenta páginas, no bytes.
+    en: The TLB counts pages, not bytes.
+- texto:
+    es: La caché falla siempre, pero la TLB acierta casi siempre
+    en: The cache always misses, but the TLB almost always hits
+  porque:
+    es: 1000 traducciones no caben en 64 entradas.
+    en: 1000 translations do not fit in 64 entries.
+- texto:
+    es: Los datos pueden caber en la caché, pero la TLB falla sin parar
+    en: The data may fit in the cache, but the TLB misses constantly
+  correcta: true
+  porque:
+    es: Son 1000 bloques y 1000 traducciones.
+    en: That is 1000 blocks and 1000 translations.
+pistas:
+- es: Cuenta bloques y cuenta páginas.
+  en: Count blocks and count pages.
+explicacion:
+  es: Ver [[alcance-de-la-tlb]].
+  en: See [[alcance-de-la-tlb]].

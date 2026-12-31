@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- fallo-de-pagina
+- tiempo-medio-de-acceso
+enunciado:
+  es: Un acceso normal tarda 80 ns. Uno de cada 200000 provoca un fallo de página, que cuesta 0,2 ms más.
+    ¿Cuál es el tiempo medio de acceso, en nanosegundos? ¿Cuántas veces más lento es que sin fallos de
+    página?
+  en: A normal access takes 80 ns. One in 200000 causes a page fault, which costs 0.2 ms more. What is
+    the average access time, in nanoseconds? How many times slower is it than without page faults?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Media (ns)
+    en: Average (ns)
+  - ?81
+- - es: Veces
+    en: Times
+  - es: ?1,013
+    en: ?1.013
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 1 ms son 1 000 000 ns.
+  en: 1 ms is 1,000,000 ns.
+explicacion:
+  es: 80 + 200 000 / 200000. Ver [[fallo-de-pagina]].
+  en: 80 + 200,000 / 200000. See [[fallo-de-pagina]].

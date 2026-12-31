@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fallo-de-pagina
+enunciado:
+  es: ¿Quién trae la página del disco cuando hay un fallo de página?
+  en: Who brings the page from the disk on a page fault?
+opciones:
+- texto:
+    es: La TLB
+    en: The TLB
+  porque:
+    es: Solo guarda traducciones.
+    en: It only holds translations.
+- texto:
+    es: La caché
+    en: The cache
+  porque:
+    es: Trae bloques de la memoria.
+    en: It brings blocks from memory.
+- texto:
+    es: El sistema operativo
+    en: The operating system
+  correcta: true
+  porque:
+    es: Le avisa el procesador.
+    en: The processor warns it.
+- texto:
+    es: El programa que ha fallado
+    en: The program that faulted
+  porque:
+    es: Está parado y no se entera.
+    en: It is stopped and does not notice.
+pistas:
+- es: Es un trabajo de software.
+  en: It is a job for software.
+explicacion:
+  es: Ver [[fallo-de-pagina]].
+  en: See [[fallo-de-pagina]].

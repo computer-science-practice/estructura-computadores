@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- tres-cosas-distintas
+enunciado:
+  es: ¿Puede pasar cada combinación en un mismo acceso? Escribe 1 si es posible y 0 si no.
+  en: Can each combination happen in a single access? Write 1 if it is possible and 0 if not.
+columnas:
+- es: Combinación
+  en: Combination
+- es: Posible
+  en: Possible
+filas:
+- - es: Acierta la TLB y falla la caché
+    en: TLB hit and cache miss
+  - ?1
+- - es: Falla la TLB y acierta la caché
+    en: TLB miss and cache hit
+  - ?1
+- - es: Acierta la TLB y la página no está en la memoria
+    en: TLB hit and the page is not in memory
+  - ?0
+- - es: Falla la TLB y la página está en la memoria
+    en: TLB miss and the page is in memory
+  - ?1
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: En la TLB solo hay páginas que están en la memoria.
+  en: The TLB only holds pages that are in memory.
+explicacion:
+  es: Al llevar una página al disco se borra su entrada de la TLB. Ver [[tres-cosas-distintas]].
+  en: When a page is taken to the disk, its TLB entry is erased. See [[tres-cosas-distintas]].

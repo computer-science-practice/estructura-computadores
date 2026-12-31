@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- bits-de-una-entrada
+- pagina-y-marco
+enunciado:
+  es: Direcciones virtuales de 39 bits, físicas de 36 y páginas de 4 KiB. ¿Cuántos bits tiene el número
+    de página? ¿Y el de marco? ¿Cuántos quedan para otros usos en una entrada de 64 bits?
+  en: 39-bit virtual addresses, 36-bit physical ones and 4 KiB pages. How many bits does the page number
+    have? And the frame number? How many are left for other uses in a 64-bit entry?
+columnas:
+- es: Qué
+  en: What
+- Bits
+filas:
+- - es: Página
+    en: Page
+  - ?27
+- - es: Marco
+    en: Frame
+  - ?24
+- - es: Libres
+    en: Left
+  - ?40
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El desplazamiento no se guarda en la tabla.
+  en: The offset is not stored in the table.
+explicacion:
+  es: 36 − 12 = 24 bits de marco. Ver [[bits-de-una-entrada]].
+  en: 36 − 12 = 24 frame bits. See [[bits-de-una-entrada]].

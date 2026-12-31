@@ -1,0 +1,6 @@
+nombre: { es: "Tabla de páginas de varios niveles", en: "Multi-level page table" }
+tipo: definicion
+definicion:
+  es: "El número de página se corta en trozos, uno por nivel. Las tablas de las zonas sin usar no existen. x86-64 usa cuatro, de 9 bits."
+  en: "The page number is cut into pieces, one per level. The tables for unused areas do not exist. x86-64 uses four, of 9 bits."
+relacionados: [tamano-de-la-tabla, coste-de-traducir]

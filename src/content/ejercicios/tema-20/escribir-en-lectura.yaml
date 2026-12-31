@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bits-de-una-entrada
+enunciado:
+  es: Un programa escribe en una página marcada como solo de lectura. ¿Qué hace el procesador?
+  en: A program writes to a page marked read-only. What does the processor do?
+opciones:
+- texto:
+    es: Escribe, pero solo en la caché
+    en: It writes, but only in the cache
+  porque:
+    es: El permiso se mira antes.
+    en: The permission is checked first.
+- texto:
+    es: No escribe y avisa al sistema operativo
+    en: It does not write, and warns the operating system
+  correcta: true
+  porque:
+    es: Lo dicen los bits de permiso.
+    en: The permission bits say so.
+- texto:
+    es: Escribe en otra página libre
+    en: It writes to another free page
+  porque:
+    es: El procesador no elige marcos.
+    en: The processor does not choose frames.
+- texto:
+    es: Cambia el permiso y escribe
+    en: It changes the permission and writes
+  porque:
+    es: Solo lo cambia el sistema operativo.
+    en: Only the operating system changes it.
+pistas:
+- es: ¿Para qué están los permisos?
+  en: What are permissions for?
+explicacion:
+  es: Ver [[bits-de-una-entrada]].
+  en: See [[bits-de-una-entrada]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- tabla-de-paginas
+- tlb
+- cambiar-de-programa
+enunciado:
+  es: El sistema operativo cambia en la tabla el marco de una página que está en la TLB y no hace nada
+    más. ¿Qué puede pasar?
+  en: The operating system changes in the table the frame of a page that is in the TLB and does nothing
+    else. What can happen?
+opciones:
+- texto:
+    es: El programa usa el marco nuevo en el siguiente acceso
+    en: The program uses the new frame on the next access
+  porque:
+    es: Si acierta la TLB, no se mira la tabla.
+    en: If the TLB hits, the table is not looked at.
+- texto:
+    es: La TLB avisa con un fallo de página al programa
+    en: The TLB warns the program with a page fault
+  porque:
+    es: Para ella, la traducción es válida.
+    en: To it, the translation is valid.
+- texto:
+    es: La página se queda sin marco hasta reiniciar
+    en: The page is left without a frame until a restart
+  porque:
+    es: Tiene dos, según a quién se pregunte.
+    en: It has two, depending on who is asked.
+- texto:
+    es: El programa sigue usando el marco antiguo
+    en: The program keeps using the old frame
+  correcta: true
+  porque:
+    es: 'La TLB no se entera sola: hay que borrar esa entrada.'
+    en: 'The TLB does not find out by itself: that entry has to be erased.'
+pistas:
+- es: La TLB guarda copias.
+  en: The TLB keeps copies.
+explicacion:
+  es: Ver [[tlb]].
+  en: See [[tlb]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pagina-y-marco
+enunciado:
+  es: ¿Qué diferencia hay entre una página y un marco?
+  en: What is the difference between a page and a frame?
+opciones:
+- texto:
+    es: La página está siempre en el disco
+    en: The page is always on the disk
+  porque:
+    es: Puede estar en la memoria.
+    en: It may be in memory.
+- texto:
+    es: El marco es más grande
+    en: The frame is larger
+  porque:
+    es: En un marco cabe justo una página.
+    en: Exactly one page fits in a frame.
+- texto:
+    es: La página es virtual y el marco, físico
+    en: The page is virtual and the frame, physical
+  correcta: true
+  porque:
+    es: Miden lo mismo.
+    en: They are the same size.
+- texto:
+    es: 'Ninguna: son sinónimos'
+    en: 'None: they are synonyms'
+  porque:
+    es: Uno es el contenido y el otro, el hueco.
+    en: One is the contents and the other, the slot.
+pistas:
+- es: ¿Cuál es el hueco?
+  en: Which one is the slot?
+explicacion:
+  es: Ver [[pagina-y-marco]].
+  en: See [[pagina-y-marco]].

@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- alcance-de-la-tlb
+enunciado:
+  es: Un procesador tiene 64 entradas de TLB para páginas de 4 KiB y otras 1024 para páginas de 4 KiB.
+    ¿Cuántos KiB cubre cada grupo?
+  en: A processor has 64 TLB entries for 4 KiB pages and another 1024 for 4 KiB pages. How many KiB does
+    each group cover?
+columnas:
+- es: Grupo
+  en: Group
+- KiB
+filas:
+- - es: 64 de 4 KiB
+    en: 64 of 4 KiB
+  - ?256
+- - es: 1024 de 4 KiB
+    en: 1024 of 4 KiB
+  - ?4096
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 1 MiB son 1024 KiB.
+  en: 1 MiB is 1024 KiB.
+explicacion:
+  es: 64 · 4 y 1024 · 4. Ver [[alcance-de-la-tlb]].
+  en: 64 · 4 and 1024 · 4. See [[alcance-de-la-tlb]].

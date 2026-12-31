@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-virtual-y-fisica
+enunciado:
+  es: ¿Quién traduce las direcciones en cada acceso?
+  en: Who translates the addresses on each access?
+opciones:
+- texto:
+    es: La MMU
+    en: The MMU
+  correcta: true
+  porque:
+    es: Es un circuito del procesador.
+    en: It is a circuit in the processor.
+- texto:
+    es: El propio programa
+    en: The program itself
+  porque:
+    es: No se entera.
+    en: It does not notice.
+- texto:
+    es: El compilador de C
+    en: The C compiler
+  porque:
+    es: Al compilar no se sabe dónde caerá el programa.
+    en: At compile time nobody knows where the program will end up.
+- texto:
+    es: El disco duro
+    en: The hard disk
+  porque:
+    es: Solo guarda páginas.
+    en: It only stores pages.
+pistas:
+- es: Ocurre millones de veces por segundo.
+  en: It happens millions of times per second.
+explicacion:
+  es: Ver [[direccion-virtual-y-fisica]].
+  en: See [[direccion-virtual-y-fisica]].

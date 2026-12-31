@@ -1,0 +1,6 @@
+nombre: { es: "La TLB al cambiar de programa", en: "The TLB on switching programs" }
+tipo: regla
+definicion:
+  es: "Cambia la tabla de páginas y las traducciones guardadas dejan de valer, salvo que cada una lleve apuntado su programa."
+  en: "The page table changes and the stored translations are no longer valid, unless each one notes down its program."
+relacionados: [tlb, tabla-de-paginas]

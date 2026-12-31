@@ -1,0 +1,232 @@
+---
+title: 'Tema 20. Memoria virtual'
+description: 'Por qué cada programa cree tener la memoria para él solo: páginas, tabla de páginas, TLB y qué pasa cuando una página no está.'
+sidebar:
+  label: '20. Memoria virtual'
+  order: 20
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En la consola funcionan a la vez el juego, la música y el menú. Los tres programas usan la dirección 0x401000, y ninguno pisa a los otros. Es posible porque esas direcciones no son las de la memoria: el procesador las traduce en cada acceso.
+
+Aquí se explica lo que hace el **procesador**. Cómo reparte el sistema operativo la memoria se ve en Sistemas Operativos.
+
+## Dos clases de direcciones
+
+<Explica concepto="direccion-virtual-y-fisica">
+
+
+- **Dirección virtual**: la que usa el programa, en `mov`, en `lw` o en un puntero de C.
+- **Dirección física**: la que llega de verdad a la memoria principal.
+
+La traducción la hace una parte del procesador, la **MMU** (*memory management unit*), sin que el programa lo note.
+
+
+</Explica>
+
+<Explica concepto="para-que-memoria-virtual">
+
+
+Traducir permite tres cosas:
+
+- **Aislar**: un programa no puede leer ni estropear la memoria de otro, porque ninguna de sus direcciones lleva a ella.
+- **Colocar**: cada programa ve su memoria seguida y desde la misma dirección, aunque por debajo esté repartida en trozos.
+- **Usar el disco**: lo que no cabe en la memoria principal se deja en el disco y se trae cuando hace falta.
+
+
+</Explica>
+
+<Explica concepto="pagina-y-marco">
+
+
+La memoria se traduce por trozos de tamaño fijo, casi siempre de **4 KiB**:
+
+- **página**: un trozo del espacio virtual;
+- **marco** (*frame*): un hueco de la memoria física donde cabe una página.
+
+Cualquier página puede estar en cualquier marco.
+
+
+</Explica>
+
+## Traducir
+
+<Explica concepto="traducir-una-direccion">
+
+
+La dirección virtual se corta en dos, igual que en la caché:
+
+- a la izquierda, el **número de página**;
+- a la derecha, el **desplazamiento**. Con páginas de 4 KiB son 12 bits: tres cifras hexadecimales.
+
+Se cambia la página por su marco y el desplazamiento **no se toca**.
+
+**Ejemplo.** 0x2A3C es la página 0x2, desplazamiento 0xA3C. Si la página 2 está en el marco 7, la dirección física es **0x7A3C**.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-paginas">
+
+
+La **tabla de páginas** dice en qué marco está cada página. Tiene una fila, o **entrada**, por página, y está en la memoria principal. Cada programa tiene la suya. La prepara el sistema operativo y la consulta el procesador, que guarda en un registro dónde empieza (en x86-64, `cr3`).
+
+<Diagrama nombre="tema-20/traduccion" />
+
+
+</Explica>
+
+<Explica concepto="bits-de-una-entrada">
+
+
+Además del marco, cada entrada lleva unos bits:
+
+| Bit | Qué dice |
+|---|---|
+| Válida o presente | si la página está en la memoria |
+| Escritura | si se puede escribir en ella |
+| Ejecución | si se pueden ejecutar sus instrucciones |
+| Usuario | si la puede usar un programa, o solo el sistema operativo |
+| Usada | si se ha accedido a ella |
+| Modificada | si se ha escrito en ella, como el bit de sucio de la caché |
+
+Si el acceso no está permitido, el procesador no lo hace y avisa al sistema operativo. En Linux, el programa acaba con *Segmentation fault*.
+
+
+</Explica>
+
+<Explica concepto="fallo-de-pagina">
+
+
+Si la entrada no es válida hay un **fallo de página**: el procesador para la instrucción y pasa el control al sistema operativo (con una excepción, tema 22). Este puede:
+
+- traer la página del disco a un marco libre, apuntarlo en la tabla y **repetir** la instrucción;
+- cerrar el programa, si la dirección no es suya.
+
+Traerla del disco cuesta miles de veces más que un acceso normal. De eso se ocupa el software, y no un circuito, porque comparado con el disco tarda poco.
+
+
+</Explica>
+
+<Explica concepto="compartir-marcos">
+
+
+Dos páginas de programas distintos pueden llevar al **mismo marco**. Así una biblioteca como la de `printf` está una sola vez en la memoria aunque la usen cien programas, marcada como que no se puede escribir.
+
+
+</Explica>
+
+## Una tabla enorme
+
+<Explica concepto="tamano-de-la-tabla">
+
+
+Con direcciones de 32 bits y páginas de 4 KiB hay 2³² / 2¹² = 2²⁰ páginas. A 4 bytes por entrada, la tabla ocupa **4 MiB**, y hay una por programa, aunque solo use unas pocas páginas.
+
+Con 48 bits y entradas de 8 bytes serían 2³⁶ · 8 bytes: **512 GiB**. Así no se puede.
+
+
+</Explica>
+
+<Explica concepto="tabla-de-varios-niveles">
+
+
+La solución es una tabla de tablas. El número de página se corta en varios trozos: el primero elige una fila de la tabla de primer nivel, que dice dónde está la de segundo nivel, y así hasta la última, que da el marco.
+
+Si una zona entera no se usa, basta con una entrada no válida arriba: las tablas de debajo **no existen**.
+
+x86-64 tiene cuatro niveles, con 9 bits cada uno: 9 + 9 + 9 + 9 + 12 = 48 bits. Cada tabla tiene 512 entradas de 8 bytes, y ocupa justo una página.
+
+**Ejemplo.** Con 10 + 10 + 12 bits, la dirección 0x00403025 se corta en 1, 3 y 0x025.
+
+
+</Explica>
+
+<Explica concepto="coste-de-traducir">
+
+
+Ahora cada acceso del programa necesita antes **un acceso por nivel**: con cuatro niveles, cinco accesos en vez de uno. Sería cinco veces más lento.
+
+
+</Explica>
+
+## La TLB
+
+<Explica concepto="tlb">
+
+
+La **TLB** (*translation lookaside buffer*) es una caché pequeña de **traducciones**: guarda las últimas entradas usadas, de página a marco. Suele tener varias decenas en el primer nivel y uno o dos millares en el segundo.
+
+- **Acierto**: se tiene el marco en el mismo ciclo, sin mirar la tabla.
+- **Fallo**: se recorre la tabla y se apunta el resultado en la TLB. En x86-64 y en ARM lo hace un circuito.
+
+Falla muy poco, porque una sola entrada sirve para los 4096 bytes de la página.
+
+
+</Explica>
+
+<Explica concepto="tres-cosas-distintas">
+
+
+No confundas tres fallos distintos:
+
+| Fallo | Qué no está | Dónde se busca | Cuánto cuesta |
+|---|---|---|---|
+| De caché | el bloque, en la caché | en la memoria | unos 100 ns |
+| De TLB | la traducción, en la TLB | en la tabla de páginas | de unos pocos a cientos de ns |
+| De página | la página, en la memoria | en el disco | 100 µs o más |
+
+Un fallo de TLB no es un fallo de página: la página puede estar en la memoria y faltar solo la traducción.
+
+
+</Explica>
+
+<Explica concepto="tiempo-con-tlb">
+
+
+El tiempo medio que añade traducir es:
+
+**tiempo de la TLB + fallos de TLB × tiempo de recorrer la tabla**
+
+**Ejemplo.** TLB de 1 ns con un 1 % de fallos, tabla de 4 niveles y 100 ns por acceso: 1 + 0,01 · 4 · 100 = **5 ns**, en vez de 400.
+
+
+</Explica>
+
+<Explica concepto="alcance-de-la-tlb">
+
+
+El **alcance** de la TLB es cuánta memoria cubren sus entradas: número de entradas × tamaño de página.
+
+**Ejemplo.** 64 entradas de 4 KiB cubren 256 KiB. Un programa que salta por muchos megabytes falla en la TLB aunque sus datos estén en la caché.
+
+Para eso hay **páginas grandes**: en x86-64, de 2 MiB o de 1 GiB. Con las de 2 MiB, las mismas 64 entradas cubren 128 MiB.
+
+
+</Explica>
+
+<Explica concepto="cambiar-de-programa">
+
+
+Al pasar de un programa a otro, el sistema operativo cambia el registro que dice dónde está la tabla. Las traducciones de la TLB ya no valen: se borran, o cada entrada lleva apuntado de qué programa es.
+
+Por eso, después de cada cambio, el programa empieza más despacio.
+
+
+</Explica>
+
+<Explica concepto="tlb-y-cache">
+
+
+La caché trabaja con direcciones **físicas**, así que primero habría que traducir. Para no perder tiempo, la L1 se empieza a mirar a la vez: si el conjunto se elige solo con bits del **desplazamiento**, que no cambian al traducir, no hace falta esperar. El marco se usa después, para comparar la etiqueta.
+
+Eso limita el tamaño: vías × tamaño de página. Con páginas de 4 KiB y 8 vías, **32 KiB**. Es una razón por la que las L1 son tan pequeñas.
+
+
+</Explica>
+
+## Para practicar
+
+En Linux, `getconf PAGE_SIZE` dice el tamaño de página, y `/proc/self/maps` muestra las zonas de memoria virtual de un programa, con sus permisos.

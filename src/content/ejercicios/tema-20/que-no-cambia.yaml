@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- traducir-una-direccion
+enunciado:
+  es: ¿Qué parte de la dirección no cambia al traducirla?
+  en: Which part of the address does not change on translation?
+opciones:
+- texto:
+    es: El desplazamiento
+    en: The offset
+  correcta: true
+  porque:
+    es: Dice el byte dentro de la página.
+    en: It says which byte within the page.
+- texto:
+    es: El número de página
+    en: The page number
+  porque:
+    es: Se cambia por el marco.
+    en: It is replaced by the frame.
+- texto:
+    es: Los bits de la izquierda
+    en: The bits on the left
+  porque:
+    es: Son el número de página.
+    en: They are the page number.
+- texto:
+    es: 'Ninguna: cambia toda'
+    en: 'None: all of it changes'
+  porque:
+    es: La página se copia entera al marco.
+    en: The page is copied whole into the frame.
+pistas:
+- es: La página y el marco miden lo mismo.
+  en: Page and frame are the same size.
+explicacion:
+  es: Ver [[traducir-una-direccion]].
+  en: See [[traducir-una-direccion]].

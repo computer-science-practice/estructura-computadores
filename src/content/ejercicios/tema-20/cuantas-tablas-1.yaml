@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+- tamano-de-la-tabla
+enunciado:
+  es: El número de página se corta en 10 + 10 bits, cada entrada ocupa 4 bytes y las páginas son de 4 KiB.
+    Un programa usa solo las tres primeras páginas y la última. ¿Cuántas tablas existen, contando todos
+    los niveles? ¿Cuántos KiB ocupan?
+  en: The page number is cut into 10 + 10 bits, each entry takes 4 bytes and pages are 4 KiB. A program
+    uses only the first three pages and the last one. How many tables exist, counting all levels? How
+    many KiB do they take?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Tablas
+    en: Tables
+  - ?3
+- - KiB
+  - ?12
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una tabla del último nivel cubre 1024 páginas.
+  en: One last-level table covers 1024 pages.
+explicacion:
+  es: 'Cada tabla ocupa 1024 · 4 bytes: 4 KiB. Ver [[tabla-de-varios-niveles]].'
+  en: 'Each table takes 1024 · 4 bytes: 4 KiB. See [[tabla-de-varios-niveles]].'

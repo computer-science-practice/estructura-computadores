@@ -1,0 +1,6 @@
+nombre: { es: "Para qué sirve la memoria virtual", en: "What virtual memory is for" }
+tipo: regla
+definicion:
+  es: "Aislar los programas, colocarlos en cualquier parte de la memoria y dejar en el disco lo que no cabe."
+  en: "Isolating programs, placing them anywhere in memory and leaving on the disk what does not fit."
+relacionados: [direccion-virtual-y-fisica, fallo-de-pagina]

@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- traducir-una-direccion
+- tabla-de-paginas
+enunciado:
+  es: 'Páginas de 16 KiB. Tabla de páginas (página → marco, en decimal): 0 → 3, 1 → 0, 2 → 9, 3 → 6. Traduce
+    estas direcciones virtuales; los resultados, en hexadecimal.'
+  en: '16 KiB pages. Page table (page → frame, in decimal): 0 → 3, 1 → 0, 2 → 9, 3 → 6. Translate these
+    virtual addresses; the results, in hexadecimal.'
+columnas:
+- Virtual
+- es: Página
+  en: Page
+- es: Física
+  en: Physical
+filas:
+- - '0x4321'
+  - ?0x1
+  - ?0x321
+- - '0xBEEF'
+  - ?0x2
+  - ?0x27EEF
+- - '0xC004'
+  - ?0x3
+  - ?0x18004
+- - '0x3FFF'
+  - ?0x0
+  - ?0xFFFF
+casillas:
+- texto
+- hex
+- texto
+titulos: true
+pistas:
+- es: El desplazamiento son los 14 bits de la derecha.
+  en: The offset is the 14 bits on the right.
+explicacion:
+  es: '0x4321: página 1, desplazamiento 0x321. Ver [[traducir-una-direccion]].'
+  en: '0x4321: page 1, offset 0x321. See [[traducir-una-direccion]].'

@@ -62,7 +62,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 17. [Types of memory and the hierarchy](temario/tema-17/) · [summary](resumen/tema-17/) · [exercises](ejercicios/tema-17/) · [exam](ejercicios/tema-17/examen/)
 18. [The cache: where each block is stored](temario/tema-18/) · [summary](resumen/tema-18/) · [exercises](ejercicios/tema-18/) · [exam](ejercicios/tema-18/examen/)
 19. [The cache: replacement, writing and performance](temario/tema-19/) · [summary](resumen/tema-19/) · [exercises](ejercicios/tema-19/) · [exam](ejercicios/tema-19/examen/)
-20. Virtual memory
+20. [Virtual memory](temario/tema-20/) · [summary](resumen/tema-20/) · [exercises](ejercicios/tema-20/) · [exam](ejercicios/tema-20/examen/)
 
 ### Input and output
 

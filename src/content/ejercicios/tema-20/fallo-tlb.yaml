@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tres-cosas-distintas
+enunciado:
+  es: Un acceso falla en la TLB. ¿Qué se mira a continuación?
+  en: An access misses in the TLB. What is looked at next?
+opciones:
+- texto:
+    es: 'Nada: el programa se cierra'
+    en: 'Nothing: the program is closed'
+  porque:
+    es: Un fallo de TLB es normal.
+    en: A TLB miss is normal.
+- texto:
+    es: La tabla de páginas
+    en: The page table
+  correcta: true
+  porque:
+    es: Allí está la traducción.
+    en: The translation is there.
+- texto:
+    es: La caché de instrucciones
+    en: The instruction cache
+  porque:
+    es: No guarda traducciones.
+    en: It holds no translations.
+- texto:
+    es: El disco
+    en: The disk
+  porque:
+    es: Solo si la página no está en la memoria.
+    en: Only if the page is not in memory.
+pistas:
+- es: ¿De dónde copia la TLB sus entradas?
+  en: Where does the TLB copy its entries from?
+explicacion:
+  es: Ver [[tres-cosas-distintas]].
+  en: See [[tres-cosas-distintas]].

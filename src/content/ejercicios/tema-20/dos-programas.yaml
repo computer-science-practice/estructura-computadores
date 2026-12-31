@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- para-que-memoria-virtual
+enunciado:
+  es: Dos programas guardan un número en la dirección 0x5000. ¿Se pisan?
+  en: Two programs store a number at address 0x5000. Do they step on each other?
+opciones:
+- texto:
+    es: 'No: van a marcos distintos'
+    en: 'No: they go to different frames'
+  correcta: true
+  porque:
+    es: Cada uno tiene su tabla de páginas.
+    en: Each has its own page table.
+- texto:
+    es: Sí, y se cierran los dos
+    en: Yes, and both are closed
+  porque:
+    es: Es lo normal que usen las mismas.
+    en: It is normal for them to use the same ones.
+- texto:
+    es: 'Sí: gana el último'
+    en: 'Yes: the last one wins'
+  porque:
+    es: Es la misma dirección virtual, no la misma física.
+    en: It is the same virtual address, not the same physical one.
+- texto:
+    es: Solo si usan la misma caché
+    en: Only if they use the same cache
+  porque:
+    es: La caché usa la dirección física.
+    en: The cache uses the physical address.
+pistas:
+- es: ¿Quién dice dónde está la página 5 de cada uno?
+  en: Who says where each one's page 5 is?
+explicacion:
+  es: Ver [[para-que-memoria-virtual]].
+  en: See [[para-que-memoria-virtual]].

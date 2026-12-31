@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-paginas
+enunciado:
+  es: ¿Dónde está la tabla de páginas?
+  en: Where is the page table?
+opciones:
+- texto:
+    es: En el banco de registros
+    en: In the register file
+  porque:
+    es: No cabe.
+    en: It does not fit.
+- texto:
+    es: En la memoria principal
+    en: In main memory
+  correcta: true
+  porque:
+    es: Un registro dice dónde empieza.
+    en: A register says where it starts.
+- texto:
+    es: En el ejecutable del programa
+    en: In the program's executable file
+  porque:
+    es: La prepara el sistema operativo.
+    en: The operating system prepares it.
+- texto:
+    es: En la ALU
+    en: In the ALU
+  porque:
+    es: La ALU solo hace cuentas.
+    en: The ALU only does calculations.
+pistas:
+- es: Puede ocupar megabytes.
+  en: It may take megabytes.
+explicacion:
+  es: Ver [[tabla-de-paginas]].
+  en: See [[tabla-de-paginas]].

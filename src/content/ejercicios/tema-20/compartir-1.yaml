@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- compartir-marcos
+- para-que-memoria-virtual
+enunciado:
+  es: Tres programas ocupan 20, 35 y 15 páginas propias, y además comparten una biblioteca de 40. ¿Cuántos
+    marcos hacen falta si se comparte? ¿Y si cada uno tuviera su copia?
+  en: Three programs take 20, 35 and 15 pages of their own, and also share a library of 40. How many frames
+    are needed if it is shared? And if each had its own copy?
+columnas:
+- es: Caso
+  en: Case
+- es: Marcos
+  en: Frames
+filas:
+- - es: Compartida
+    en: Shared
+  - ?110
+- - es: Una copia por programa
+    en: One copy per program
+  - ?190
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: La biblioteca se cuenta una vez o tres.
+  en: The library is counted once or three times.
+explicacion:
+  es: 70 + 40 y 70 + 3 · 40. Ver [[compartir-marcos]].
+  en: 70 + 40 and 70 + 3 · 40. See [[compartir-marcos]].

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- fallo-de-pagina
+enunciado:
+  es: Tras traer la página del disco, ¿por qué se **repite** la instrucción y no se sigue con la siguiente?
+  en: After bringing the page from the disk, why is the instruction **repeated** instead of going on with
+    the next one?
+opciones:
+- texto:
+    es: Porque así se guarda la traducción en la tabla de páginas
+    en: Because that is how the translation gets into the page table
+  porque:
+    es: La apunta el sistema operativo.
+    en: The operating system notes it down.
+- texto:
+    es: Porque la instrucción se borra de la memoria al fallar
+    en: Because the instruction is erased from memory on faulting
+  porque:
+    es: Sigue en su sitio.
+    en: It is still in place.
+- texto:
+    es: Porque la primera vez no llegó a hacer su trabajo
+    en: Because the first time it did not get to do its job
+  correcta: true
+  porque:
+    es: El dato no estaba y no se leyó ni escribió nada.
+    en: The data was not there and nothing was read or written.
+- texto:
+    es: Porque el disco puede haber dado un dato equivocado
+    en: Because the disk may have given the wrong data
+  porque:
+    es: No es una comprobación.
+    en: It is not a check.
+pistas:
+- es: ¿Qué había hecho el `lw` antes de pararse?
+  en: What had the `lw` done before stopping?
+explicacion:
+  es: Ver [[fallo-de-pagina]].
+  en: See [[fallo-de-pagina]].

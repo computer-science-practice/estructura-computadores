@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compartir-marcos
+enunciado:
+  es: Diez programas usan la misma biblioteca, y está una sola vez en la memoria. ¿Cómo se consigue?
+  en: Ten programs use the same library, and it is in memory only once. How is that done?
+opciones:
+- texto:
+    es: Sus tablas llevan a los mismos marcos
+    en: Their tables lead to the same frames
+  correcta: true
+  porque:
+    es: Con permiso solo de lectura y ejecución.
+    en: With read and execute permission only.
+- texto:
+    es: Se turnan para cargarla
+    en: They take turns loading it
+  porque:
+    es: La usan a la vez.
+    en: They use it at the same time.
+- texto:
+    es: Cada uno la guarda en su caché
+    en: Each keeps it in its own cache
+  porque:
+    es: Los programas no tienen caché propia.
+    en: Programs have no cache of their own.
+- texto:
+    es: La copian en los registros
+    en: They copy it into the registers
+  porque:
+    es: No cabe.
+    en: It does not fit.
+pistas:
+- es: ¿Pueden dos páginas tener el mismo marco?
+  en: Can two pages have the same frame?
+explicacion:
+  es: Ver [[compartir-marcos]].
+  en: See [[compartir-marcos]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: ¿Qué se gana con una tabla de páginas de varios niveles?
+  en: What is gained with a multi-level page table?
+opciones:
+- texto:
+    es: Que se lea en menos accesos
+    en: It is read in fewer accesses
+  porque:
+    es: 'Al contrario: uno por nivel.'
+    en: 'The opposite: one per level.'
+- texto:
+    es: Que ocupe mucho menos
+    en: It takes up much less
+  correcta: true
+  porque:
+    es: No existen las tablas de lo que no se usa.
+    en: The tables for unused areas do not exist.
+- texto:
+    es: Que no haga falta la TLB
+    en: The TLB is not needed
+  porque:
+    es: Hace falta más que nunca.
+    en: It is needed more than ever.
+- texto:
+    es: Que las páginas sean más pequeñas
+    en: Pages are smaller
+  porque:
+    es: El tamaño de página no cambia.
+    en: The page size does not change.
+pistas:
+- es: Piensa en un programa que usa tres páginas.
+  en: Think of a program using three pages.
+explicacion:
+  es: Ver [[tabla-de-varios-niveles]].
+  en: See [[tabla-de-varios-niveles]].

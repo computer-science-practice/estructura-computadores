@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- bits-de-una-entrada
+- fallo-de-pagina
+enunciado:
+  es: Hay que dejar libre un marco. ¿Para qué se mira el bit de modificada de su página?
+  en: A frame has to be freed. Why is the dirty bit of its page checked?
+opciones:
+- texto:
+    es: Para saber si la página está en la memoria
+    en: To know whether the page is in memory
+  porque:
+    es: Eso es el de válida.
+    en: That is the valid bit.
+- texto:
+    es: Para saber si el programa tiene permiso de escritura
+    en: To know whether the program has write permission
+  porque:
+    es: Eso es otro bit.
+    en: That is another bit.
+- texto:
+    es: Para saber en qué marco está guardada
+    en: To know which frame it is stored in
+  porque:
+    es: Eso es el número de marco.
+    en: That is the frame number.
+- texto:
+    es: Para saber si hay que guardarla en el disco
+    en: To know whether it has to be saved to disk
+  correcta: true
+  porque:
+    es: Si no ha cambiado, la copia del disco vale.
+    en: If it has not changed, the copy on the disk is good.
+pistas:
+- es: Se parece a la escritura posterior.
+  en: It is like write-back.
+explicacion:
+  es: Ver [[bits-de-una-entrada]].
+  en: See [[bits-de-una-entrada]].

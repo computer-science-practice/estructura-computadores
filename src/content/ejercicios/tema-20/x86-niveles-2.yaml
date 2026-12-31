@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- tabla-de-varios-niveles
+enunciado:
+  es: En x86-64, la dirección virtual 0x00003FC01FF8 se corta en 9 + 9 + 9 + 9 + 12 bits. ¿Qué fila se
+    mira en cada nivel? En decimal; el desplazamiento, en hexadecimal.
+  en: In x86-64, virtual address 0x00003FC01FF8 is cut into 9 + 9 + 9 + 9 + 12 bits. Which row is looked
+    at on each level? In decimal; the offset, in hexadecimal.
+columnas:
+- es: Nivel
+  en: Level
+- es: Fila
+  en: Row
+filas:
+- - '1'
+  - ?0
+- - '2'
+  - ?0
+- - '3'
+  - ?510
+- - '4'
+  - ?1
+- - es: Desplazamiento
+    en: Offset
+  - ?0xFF8
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Escribe los 36 bits de la página y corta de 9 en 9.
+  en: Write the 36 bits of the page and cut every 9.
+explicacion:
+  es: La página es 0x3FC01. Ver [[tabla-de-varios-niveles]].
+  en: The page is 0x3FC01. See [[tabla-de-varios-niveles]].

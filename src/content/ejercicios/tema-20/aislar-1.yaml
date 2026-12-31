@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- para-que-memoria-virtual
+- bits-de-una-entrada
+- tabla-de-paginas
+enunciado:
+  es: ¿Por qué un programa no puede cambiar su propia tabla de páginas para leer la memoria de otro?
+  en: Why can a program not change its own page table to read another's memory?
+opciones:
+- texto:
+    es: Porque está en páginas que solo puede usar el sistema operativo
+    en: Because it is in pages only the operating system can use
+  correcta: true
+  porque:
+    es: Lo dice el bit de usuario.
+    en: The user bit says so.
+- texto:
+    es: Porque el compilador no deja escribir un programa que lo intente
+    en: Because the compiler does not allow a program that tries to be written
+  porque:
+    es: El ensamblador no lo impide; lo impide el procesador.
+    en: The assembler does not prevent it; the processor does.
+- texto:
+    es: Porque la tabla está dentro de la TLB y no tiene ninguna dirección
+    en: Because the table is inside the TLB and has no address at all
+  porque:
+    es: La TLB solo guarda copias.
+    en: The TLB only holds copies.
+- texto:
+    es: Porque la tabla está en el disco y los programas no pueden leer el disco
+    en: Because the table is on the disk and programs cannot read the disk
+  porque:
+    es: Está en la memoria principal.
+    en: It is in main memory.
+pistas:
+- es: ¿Qué bit de la entrada distingue quién accede?
+  en: Which bit of the entry tells who is accessing?
+explicacion:
+  es: Ver [[bits-de-una-entrada]].
+  en: See [[bits-de-una-entrada]].
