@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un enlace tiene 16 carriles, y cada uno envía 8 · 10⁹ bits por segundo. De cada 130 bits, 128 son
+    datos. ¿Cuántos GB/s de datos lleva?
+  en: A link has 16 lanes, each sending 8 · 10⁹ bits per second. Of every 130 bits, 128 are data. How
+    many GB/s of data does it carry?
+casillas:
+- respuesta: 15.75384615
+pistas:
+- es: Parte útil, entre 8 y por los carriles.
+  en: Useful part, divided by 8, times the lanes.
+explicacion:
+  es: 8 · 128 / 130 / 8 · 16 ≈ 15,75. Ver [[ancho-de-banda-de-un-enlace]].
+  en: 8 · 128 / 130 / 8 · 16 ≈ 15.75. See [[ancho-de-banda-de-un-enlace]].

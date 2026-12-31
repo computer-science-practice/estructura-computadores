@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sincrono-y-asincrono
+enunciado:
+  es: En un bus asíncrono, ¿cómo sabe el procesador que ya está el dato?
+  en: On an asynchronous bus, how does the processor know that the data is there?
+opciones:
+- texto:
+    es: Porque pasa un número fijo de ciclos
+    en: Because a fixed number of cycles goes by
+  porque:
+    es: Eso es el síncrono.
+    en: That is the synchronous one.
+- texto:
+    es: Lo adivina con una predicción
+    en: It guesses it with a prediction
+  porque:
+    es: No se adivina nada.
+    en: Nothing is guessed.
+- texto:
+    es: Porque el dato es distinto de 0
+    en: Because the data is not 0
+  porque:
+    es: Un 0 también es un dato.
+    en: A 0 is data too.
+- texto:
+    es: Por una señal de "listo"
+    en: By a "ready" signal
+  correcta: true
+  porque:
+    es: La pone el que envía el dato.
+    en: Whoever sends the data sets it.
+pistas:
+- es: No hay reloj común.
+  en: There is no common clock.
+explicacion:
+  es: Ver [[sincrono-y-asincrono]].
+  en: See [[sincrono-y-asincrono]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- instrucciones-de-entrada-salida
+enunciado:
+  es: ¿Qué hace `in al, 0x60` en x86-64?
+  en: What does `in al, 0x60` do in x86-64?
+opciones:
+- texto:
+    es: Suma 0x60 al registro `al`
+    en: It adds 0x60 to register `al`
+  porque:
+    es: Eso es `add`.
+    en: That is `add`.
+- texto:
+    es: Lee un byte de la dirección de memoria 0x60
+    en: It reads a byte from memory address 0x60
+  porque:
+    es: Los puertos se numeran aparte.
+    en: Ports are numbered separately.
+- texto:
+    es: Escribe `al` en el puerto 0x60
+    en: It writes `al` to port 0x60
+  porque:
+    es: Eso es `out`.
+    en: That is `out`.
+- texto:
+    es: Lee un byte del puerto 0x60
+    en: It reads a byte from port 0x60
+  correcta: true
+  porque:
+    es: Lo deja en `al`.
+    en: It leaves it in `al`.
+pistas:
+- es: '*In*: hacia dentro del procesador.'
+  en: 'In: into the processor.'
+explicacion:
+  es: Ver [[instrucciones-de-entrada-salida]].
+  en: See [[instrucciones-de-entrada-salida]].

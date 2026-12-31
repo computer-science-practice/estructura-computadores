@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- entrada-salida-en-memoria
+- instrucciones-de-entrada-salida
+enunciado:
+  es: ¿Qué ventaja tiene el mapa de memoria sobre los puertos?
+  en: What advantage does memory mapping have over ports?
+opciones:
+- texto:
+    es: El dispositivo contesta más deprisa
+    en: The device answers faster
+  porque:
+    es: El dispositivo es el mismo.
+    en: The device is the same.
+- texto:
+    es: Sirve cualquier instrucción que use la memoria
+    en: Any instruction that uses memory works
+  correcta: true
+  porque:
+    es: Y las páginas ya dan la protección.
+    en: And pages already give the protection.
+- texto:
+    es: Los datos se guardan solos en la caché
+    en: The data is cached by itself
+  porque:
+    es: 'Al contrario: no se deben guardar.'
+    en: 'The opposite: it must not be cached.'
+- texto:
+    es: No gasta direcciones de la memoria principal
+    en: It uses up no main memory addresses
+  porque:
+    es: 'Sí que gasta: esa es la ventaja de los puertos.'
+    en: 'It does: that is the advantage of ports.'
+pistas:
+- es: ¿Cuántas instrucciones pueden usar un puerto?
+  en: How many instructions can use a port?
+explicacion:
+  es: Ver [[entrada-salida-en-memoria]].
+  en: See [[entrada-salida-en-memoria]].

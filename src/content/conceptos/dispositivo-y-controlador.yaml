@@ -1,0 +1,6 @@
+nombre: { es: "Dispositivo, controlador y driver", en: "Device, controller and driver" }
+tipo: definicion
+definicion:
+  es: "El controlador es el circuito que maneja el dispositivo. El driver es el programa del sistema operativo que le da órdenes."
+  en: "The controller is the circuit that handles the device. The driver is the operating system program that gives it orders."
+relacionados: [registros-del-controlador]

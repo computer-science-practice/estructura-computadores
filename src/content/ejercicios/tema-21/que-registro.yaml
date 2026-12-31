@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-del-controlador
+enunciado:
+  es: ¿En qué registro del controlador se ve si hay un dato listo?
+  en: In which register of the controller can you see whether data is ready?
+opciones:
+- texto:
+    es: En el de control
+    en: The control one
+  porque:
+    es: En ese se dan órdenes.
+    en: That one takes orders.
+- texto:
+    es: En el de estado
+    en: The status one
+  correcta: true
+  porque:
+    es: Tiene un bit para eso.
+    en: It has a bit for that.
+- texto:
+    es: En el contador de programa
+    en: The program counter
+  porque:
+    es: Es del procesador.
+    en: It belongs to the processor.
+- texto:
+    es: En el de datos
+    en: The data one
+  porque:
+    es: Ahí está el dato, bueno o viejo.
+    en: The data is there, new or old.
+pistas:
+- es: ¿Cuál informa?
+  en: Which one informs?
+explicacion:
+  es: Ver [[registros-del-controlador]].
+  en: See [[registros-del-controlador]].

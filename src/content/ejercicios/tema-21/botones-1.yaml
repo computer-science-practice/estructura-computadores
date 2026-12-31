@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- registros-del-controlador
+enunciado:
+  es: 'El registro de datos de un mando tiene un bit por botón: el bit 0 es el botón 0, y así hasta el
+    7. Vale 00100001 en binario. ¿Qué botones están pulsados? Escríbelos de menor a mayor, separados por
+    comas.'
+  en: 'The data register of a gamepad has one bit per button: bit 0 is button 0, and so on up to 7. It
+    holds 00100001 in binary. Which buttons are pressed? Write them from smallest to largest, separated
+    by commas.'
+respuestas:
+  es:
+  - 0, 5
+  en:
+  - 0, 5
+pistas:
+- es: El bit 0 es el de la derecha.
+  en: Bit 0 is the rightmost one.
+explicacion:
+  es: Hay 2 bits a 1. Ver [[registros-del-controlador]].
+  en: There are 2 bits set to 1. See [[registros-del-controlador]].

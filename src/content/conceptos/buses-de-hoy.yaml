@@ -1,0 +1,6 @@
+nombre: { es: "Buses actuales", en: "Current buses" }
+tipo: definicion
+definicion:
+  es: "PCI Express para tarjetas y SSD, USB para lo que se enchufa, SATA para discos, HDMI para pantallas, I²C y SPI dentro de los aparatos."
+  en: "PCI Express for cards and SSDs, USB for what is plugged in, SATA for disks, HDMI for screens, I²C and SPI inside devices."
+relacionados: [paralelo-y-serie]

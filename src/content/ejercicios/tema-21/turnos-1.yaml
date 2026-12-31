@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- arbitraje
+enunciado:
+  es: Tres dispositivos, A, B y C, quieren siempre usar un bus. Cada uso dura lo mismo. ¿Quién lo usa
+    en cada uno de los seis primeros turnos con prioridad fija (A antes que B, y B antes que C)? ¿Y por
+    turnos, empezando por A? Desde el turno 4, A ya no pide.
+  en: Three devices, A, B and C, always want to use a bus. Each use lasts the same. Who uses it in each
+    of the first six slots with fixed priority (A before B, and B before C)? And taking turns, starting
+    with A? From slot 4 on, A no longer asks.
+columnas:
+- es: Reparto
+  en: Sharing
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+filas:
+- - es: Prioridad fija
+    en: Fixed priority
+  - ?A
+  - ?A
+  - ?A
+  - ?B
+  - ?B
+  - ?B
+- - es: Por turnos
+    en: In turns
+  - ?A
+  - ?B
+  - ?C
+  - ?B
+  - ?C
+  - ?B
+casillas:
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+- texto
+titulos: true
+pistas:
+- es: Por turnos, se pregunta al siguiente del último que lo usó.
+  en: Taking turns, the one after the last user is asked next.
+explicacion:
+  es: Con prioridad fija, C no lo usa nunca. Ver [[arbitraje]].
+  en: With fixed priority, C never uses it. See [[arbitraje]].

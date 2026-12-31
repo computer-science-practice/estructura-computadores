@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un enlace serie envía 6 · 10⁹ bits por segundo, y de cada 10 bits, 8 son datos. ¿Cuántos MB/s de
+    datos son?
+  en: A serial link sends 6 · 10⁹ bits per second, and of every 10 bits, 8 are data. How many MB/s of
+    data is that?
+casillas:
+- respuesta: 600
+pistas:
+- es: Quita los bits de más y pasa a bytes.
+  en: Remove the extra bits and convert to bytes.
+explicacion:
+  es: 6000 · 8 / 10 / 8 = 600. Ver [[ancho-de-banda-de-un-enlace]].
+  en: 6000 · 8 / 10 / 8 = 600. See [[ancho-de-banda-de-un-enlace]].

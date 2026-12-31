@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sondeo
+enunciado:
+  es: ¿Qué es el sondeo?
+  en: What is polling?
+opciones:
+- texto:
+    es: Decidir quién usa el bus
+    en: Deciding who uses the bus
+  porque:
+    es: Eso es el arbitraje.
+    en: That is arbitration.
+- texto:
+    es: Copiar un bloque sin el procesador
+    en: Copying a block without the processor
+  porque:
+    es: Aquí lo hace todo el procesador.
+    en: Here the processor does everything.
+- texto:
+    es: Mirar el estado una y otra vez
+    en: Looking at the status again and again
+  correcta: true
+  porque:
+    es: Hasta que el dispositivo esté listo.
+    en: Until the device is ready.
+- texto:
+    es: Esperar a que el dispositivo avise
+    en: Waiting for the device to give notice
+  porque:
+    es: Eso será una interrupción.
+    en: That will be an interrupt.
+pistas:
+- es: También se llama espera activa.
+  en: It is also called busy waiting.
+explicacion:
+  es: Ver [[sondeo]].
+  en: See [[sondeo]].

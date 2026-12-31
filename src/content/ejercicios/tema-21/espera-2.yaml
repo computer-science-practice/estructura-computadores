@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- coste-del-sondeo
+enunciado:
+  es: Un dispositivo da un dato cada 500 ns. El procesador, a 2 GHz, hace sondeo continuo, y recoger cada
+    dato le cuesta 50 ciclos de los que hay entre dato y dato. ¿Cuántos ciclos hay entre dos datos? ¿Qué
+    porcentaje se va en preguntar?
+  en: A device gives one piece of data every 500 ns. The processor, at 2 GHz, polls continuously, and
+    collecting each one takes 50 of the cycles between one and the next. How many cycles are there between
+    two of them? What percentage goes on asking?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclos
+    en: Cycles
+  - ?1000
+- - '%'
+  - ?95
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 2 GHz son 2 ciclos por nanosegundo.
+  en: 2 GHz is 2 cycles per nanosecond.
+explicacion:
+  es: (1000 − 50) / 1000. Ver [[coste-del-sondeo]].
+  en: (1000 − 50) / 1000. See [[coste-del-sondeo]].

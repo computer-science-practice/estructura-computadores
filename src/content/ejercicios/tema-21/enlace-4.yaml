@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un enlace tiene 1 carril, y cada uno envía 5 · 10⁹ bits por segundo. De cada 10 bits, 8 son datos.
+    ¿Cuántos GB/s de datos lleva?
+  en: A link has 1 lane, each sending 5 · 10⁹ bits per second. Of every 10 bits, 8 are data. How many
+    GB/s of data does it carry?
+casillas:
+- respuesta: 0.5
+pistas:
+- es: Parte útil, entre 8 y por los carriles.
+  en: Useful part, divided by 8, times the lanes.
+explicacion:
+  es: 5 · 8 / 10 / 8 · 1 ≈ 0,5. Ver [[ancho-de-banda-de-un-enlace]].
+  en: 5 · 8 / 10 / 8 · 1 ≈ 0.5. See [[ancho-de-banda-de-un-enlace]].

@@ -1,0 +1,6 @@
+nombre: { es: "Sondeo o espera activa", en: "Polling or busy waiting" }
+tipo: metodo
+definicion:
+  es: "Leer el registro de estado en un bucle hasta que el dispositivo esté listo, y entonces transferir el dato."
+  en: "Reading the status register in a loop until the device is ready, and then transferring the data."
+relacionados: [coste-del-sondeo, registros-del-controlador]

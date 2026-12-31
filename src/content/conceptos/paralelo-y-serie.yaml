@@ -1,0 +1,6 @@
+nombre: { es: "Bus paralelo y bus serie", en: "Parallel and serial bus" }
+tipo: definicion
+definicion:
+  es: "Paralelo, varios bits a la vez por varios hilos. Serie, uno tras otro; admite más frecuencia, y es el de USB, SATA y PCI Express."
+  en: "Parallel, several bits at once over several wires. Serial, one after another; it allows higher frequency, and is the one in USB, SATA and PCI Express."
+relacionados: [bus-del-sistema, ancho-de-banda-de-un-enlace]

@@ -1,0 +1,6 @@
+nombre: { es: "Registros sin caché y volatile", en: "Uncached registers and volatile" }
+tipo: regla
+definicion:
+  es: "Los registros de un controlador cambian solos: no se guardan en la caché y en C se declaran volatile."
+  en: "A controller's registers change by themselves: they are not cached and in C they are declared volatile."
+relacionados: [entrada-salida-en-memoria, sondeo]

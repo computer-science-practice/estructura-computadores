@@ -1,0 +1,6 @@
+nombre: { es: "Entrada/salida en el mapa de memoria", en: "Memory-mapped I/O" }
+tipo: definicion
+definicion:
+  es: "Los registros de los controladores tienen direcciones de memoria y se usan con las instrucciones normales."
+  en: "The controllers' registers have memory addresses and are used with the normal instructions."
+relacionados: [instrucciones-de-entrada-salida, no-guardar-en-la-cache, espacio-de-direcciones]

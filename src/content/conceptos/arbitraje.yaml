@@ -1,0 +1,6 @@
+nombre: { es: "Arbitraje del bus", en: "Bus arbitration" }
+tipo: definicion
+definicion:
+  es: "Decidir quién usa un bus compartido: con prioridad fija o por turnos. En un enlace punto a punto no hace falta."
+  en: "Deciding who uses a shared bus: with fixed priority or in turns. A point-to-point link does not need it."
+relacionados: [bus-del-sistema]

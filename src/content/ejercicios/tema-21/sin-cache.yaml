@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-guardar-en-la-cache
+enunciado:
+  es: ¿Por qué no se guarda en la caché un registro de estado?
+  en: Why is a status register not kept in the cache?
+opciones:
+- texto:
+    es: Porque solo se lee una vez
+    en: Because it is read only once
+  porque:
+    es: Se lee sin parar.
+    en: It is read constantly.
+- texto:
+    es: Porque es demasiado pequeño para una línea
+    en: Because it is too small for a line
+  porque:
+    es: El tamaño no es el problema.
+    en: Size is not the problem.
+- texto:
+    es: Porque cambia sin que el programa lo escriba
+    en: Because it changes without the program writing to it
+  correcta: true
+  porque:
+    es: La copia se quedaría vieja.
+    en: The copy would become old.
+- texto:
+    es: Porque la caché es más lenta que el dispositivo
+    en: Because the cache is slower than the device
+  porque:
+    es: Es mucho más rápida.
+    en: It is much faster.
+pistas:
+- es: ¿Quién cambia el bit de "listo"?
+  en: Who changes the "ready" bit?
+explicacion:
+  es: Ver [[no-guardar-en-la-cache]].
+  en: See [[no-guardar-en-la-cache]].

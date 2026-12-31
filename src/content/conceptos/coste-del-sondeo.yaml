@@ -1,0 +1,6 @@
+nombre: { es: "Lo que cuesta el sondeo", en: "What polling costs" }
+tipo: regla
+definicion:
+  es: "El procesador está ocupado todo el tiempo que tarda el dispositivo, aunque no haga nada útil."
+  en: "The processor is busy for as long as the device takes, even if it does nothing useful."
+relacionados: [sondeo, sondeo-de-vez-en-cuando]

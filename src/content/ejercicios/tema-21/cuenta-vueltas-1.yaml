@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo
+- coste-del-sondeo
+enunciado:
+  es: Un dispositivo da un dato en los ciclos 50, 100, 150. El procesador empieza a preguntar en el ciclo
+    0. Cada pregunta ocupa 6 ciclos, y ve los datos que hayan llegado **cuando empieza** la pregunta.
+    Si hay dato, tarda 10 ciclos más en guardarlo; después vuelve a preguntar. ¿Cuántas preguntas hace
+    hasta recoger el último dato? ¿En qué ciclo acaba de guardarlo?
+  en: A device gives one piece of data at cycles 50, 100, 150. The processor starts asking at cycle 0.
+    Each question takes 6 cycles, and sees the data that has arrived **when the question starts**. If
+    there is data, it takes 10 more cycles to store it; then it asks again. How many questions does it
+    ask until it collects the last one? At which cycle does it finish storing it?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Preguntas
+    en: Questions
+  - ?23
+- - es: Ciclo final
+    en: Final cycle
+  - ?168
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Avanza de pregunta en pregunta.
+  en: Move from question to question.
+explicacion:
+  es: La primera pregunta que ve el dato del ciclo 50 empieza en el 54. Ver [[sondeo]].
+  en: The first question that sees the data of cycle 50 starts at 54. See [[sondeo]].

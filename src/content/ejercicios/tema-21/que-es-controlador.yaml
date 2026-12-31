@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dispositivo-y-controlador
+enunciado:
+  es: ¿Qué diferencia hay entre un controlador y un driver?
+  en: What is the difference between a controller and a driver?
+opciones:
+- texto:
+    es: 'Ninguna: son dos nombres para lo mismo'
+    en: 'None: they are two names for the same thing'
+  porque:
+    es: Uno es hardware y otro, software.
+    en: One is hardware and the other, software.
+- texto:
+    es: El controlador es un circuito y el driver, un programa
+    en: The controller is a circuit and the driver, a program
+  correcta: true
+  porque:
+    es: El programa le da órdenes al circuito.
+    en: The program gives orders to the circuit.
+- texto:
+    es: El driver está dentro del dispositivo y mueve sus piezas
+    en: The driver is inside the device and moves its parts
+  porque:
+    es: El driver lo ejecuta el procesador.
+    en: The driver is run by the processor.
+- texto:
+    es: El controlador es un programa y el driver, un circuito
+    en: The controller is a program and the driver, a circuit
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Cuál se instala?
+  en: Which one is installed?
+explicacion:
+  es: Ver [[dispositivo-y-controlador]].
+  en: See [[dispositivo-y-controlador]].

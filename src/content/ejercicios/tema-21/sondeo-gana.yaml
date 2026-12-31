@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- coste-del-sondeo
+- sondeo
+enunciado:
+  es: ¿En qué caso es **buena** idea el sondeo continuo?
+  en: In which case is continuous polling a **good** idea?
+opciones:
+- texto:
+    es: Hay otros programas esperando a usar el procesador
+    en: Other programs are waiting to use the processor
+  porque:
+    es: Se quedarían parados.
+    en: They would be left stuck.
+- texto:
+    es: El aparato funciona con una batería pequeña
+    en: The gadget runs on a small battery
+  porque:
+    es: El bucle gasta energía sin parar.
+    en: The loop uses energy constantly.
+- texto:
+    es: El dispositivo contesta cuando alguien pulsa una tecla
+    en: The device answers when somebody presses a key
+  porque:
+    es: Pueden pasar minutos.
+    en: Minutes may go by.
+- texto:
+    es: El dispositivo contesta siempre en menos de un microsegundo
+    en: The device always answers in under a microsecond
+  correcta: true
+  porque:
+    es: No da tiempo a hacer otra cosa.
+    en: There is no time to do anything else.
+pistas:
+- es: ¿Cuándo no se desperdicia casi nada?
+  en: When is almost nothing wasted?
+explicacion:
+  es: Ver [[coste-del-sondeo]].
+  en: See [[coste-del-sondeo]].

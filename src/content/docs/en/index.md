@@ -66,7 +66,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Input and output
 
-21. Buses, devices and programmed input/output
+21. [Buses, devices and programmed input/output](temario/tema-21/) · [summary](resumen/tema-21/) · [exercises](ejercicios/tema-21/) · [exam](ejercicios/tema-21/examen/)
 22. Interrupts and exceptions
 23. Direct memory access (DMA)
 

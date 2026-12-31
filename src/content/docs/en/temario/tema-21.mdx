@@ -1,0 +1,243 @@
+---
+title: 'Topic 21. Buses, devices and programmed input/output'
+description: 'How the processor talks to the screen, the buttons or the disk: buses, controllers, their registers and the simplest way of waiting for a device.'
+sidebar:
+  label: '21. Buses, devices and programmed input/output'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A processor with nothing connected is not much use. The console has buttons, a screen, a speaker and a memory card, each with its own way of working and its own speed. This topic explains how it communicates with all of them in the same way.
+
+## The devices
+
+<Explica concepto="dispositivo-y-controlador">
+
+
+Between the processor and each **device** there is a **controller**, a circuit that knows its details. The processor does not move the arm of a disk: it tells the controller "read block 500", and the controller takes care of it.
+
+The **driver** is something else: the program in the operating system that knows how to talk to that controller.
+
+
+</Explica>
+
+<Explica concepto="velocidades-muy-distintas">
+
+
+The speeds are nothing like each other:
+
+| Device | Data per second, approximate |
+|---|---|
+| Buttons or keyboard | tens of bytes |
+| Uncompressed stereo sound | 0.2 MB |
+| Memory card | tens of MB |
+| SSD | several GB |
+| 1920 × 1080 screen at 60 frames per second | 0.5 GB |
+
+The controller keeps the data in a **buffer**, a small memory, so that the slow one and the fast one do not have to go at the same pace.
+
+
+</Explica>
+
+<Explica concepto="registros-del-controlador">
+
+
+The processor sees a controller as a few registers:
+
+- **data**: what is read or written;
+- **status**: whether there is data ready, whether it is busy, whether there has been an error. Each bit says one thing;
+- **control**: where it is given orders.
+
+**Example.** The controller of the console's buttons has one bit per button in its data register. If it is 0b00000101, buttons 0 and 2 are pressed.
+
+
+</Explica>
+
+## Reaching the registers
+
+<Explica concepto="entrada-salida-en-memoria">
+
+
+How are those registers read? The most common way is **memory-mapped I/O**: they are given addresses, as if they were memory. The usual instructions are used, `mov` or `lw` and `sw`. On seeing that address, it is not memory that answers, but the controller.
+
+```asm
+; rdi = 0x10000000, where the controller is: data at +0, status at +4
+        mov  eax, [rdi+4]        ; reads the status register
+```
+
+
+</Explica>
+
+<Explica concepto="instrucciones-de-entrada-salida">
+
+
+The other way is **ports**, with separate numbering and two instructions of their own. x86-64 still has them: `in` reads from a port and `out` writes.
+
+```asm
+        in   al, 0x60            ; the keyboard of old PCs
+        out  0x20, al
+```
+
+They use up instructions and fixed registers, but take no addresses away from memory. Today they are used only with old devices.
+
+
+</Explica>
+
+<Explica concepto="solo-el-nucleo">
+
+
+A normal program cannot touch the controllers. With memory mapping, it is enough for those pages to belong only to the operating system (topic 20). `in` and `out` are forbidden outside kernel mode. Whoever wants to read a button asks for it with `syscall`.
+
+
+</Explica>
+
+<Explica concepto="no-guardar-en-la-cache">
+
+
+A status register changes by itself, without the program writing to it. If it were kept in the cache, the program would always read the old copy. That is why those addresses are marked as **not cacheable**.
+
+Nor can the compiler keep the value in a register. In C it is told with `volatile`:
+
+```c
+volatile unsigned *estado = (volatile unsigned *) 0x10000004;
+while ((*estado & 1) == 0);      // really reads on each pass
+```
+
+
+</Explica>
+
+## Programmed input/output
+
+<Explica concepto="pasos-de-una-operacion">
+
+
+An input/output operation has three parts:
+
+1. **Setting it up**: checking that the device is able to do it and giving the order.
+2. **Transferring** the data, one by one or in a block.
+3. **Finishing**: checking that there have been no errors.
+
+The techniques in this topic and the next two differ in who does the second part and who waits.
+
+
+</Explica>
+
+<Explica concepto="sondeo">
+
+
+In **programmed input/output** the processor does everything. To find out whether there is data, it looks at the status register over and over: this is **polling**, or busy waiting.
+
+```asm
+; reads n = rcx items from the controller at rdi into [rsi]
+siguiente:
+        mov  eax, [rdi+4]        ; status
+        test eax, 1              ; bit 0 set: data ready?
+        jz   siguiente
+        mov  eax, [rdi]          ; the data
+        mov  [rsi], eax
+        add  rsi, 4
+        dec  rcx
+        jnz  siguiente
+```
+
+Reading the data sets the status bit to 0 until the next one arrives.
+
+
+</Explica>
+
+<Explica concepto="coste-del-sondeo">
+
+
+It is simple, and it responds at once. But while it waits, the processor does **nothing else**. With a slow device it is a waste.
+
+**Example.** One piece of data every 1 ms and a 2 GHz processor. Between one and the next, 2,000,000 cycles go by. If collecting it costs 20, 99.999% of the time goes on asking.
+
+
+</Explica>
+
+<Explica concepto="sondeo-de-vez-en-cuando">
+
+
+It is possible to ask **every so often** and work in the meantime:
+
+**busy time = checks per second × time of each one**
+
+The checks have to be as frequent as data can arrive. Otherwise some is lost when the buffer fills up.
+
+**Example.** Looking at the buttons 60 times per second, at 400 cycles each, is 24,000 cycles per second: 0.0012% of a 2 GHz processor. A disk that gives 16 bytes each time at 200 MB/s would demand 12.5 million checks per second, and there are not enough cycles for that.
+
+
+</Explica>
+
+<Explica concepto="varios-dispositivos">
+
+
+With several devices, they are asked one after another. The **order** is the priority: the first to be asked is the first to be served. The one in the greatest hurry, or with the smallest buffer, goes first.
+
+
+</Explica>
+
+## The buses
+
+<Explica concepto="paralelo-y-serie">
+
+
+- In a **parallel** bus several bits travel at once, one per wire.
+- In a **serial** one they go one after another along a single path.
+
+Parallel looks faster, and inside a chip it is. But over longer distances the bits do not all arrive together, and it has to go slowly to wait for the last one. A serial link does not have that problem and allows extremely high frequencies. That is why USB, SATA and PCI Express are serial.
+
+
+</Explica>
+
+<Explica concepto="sincrono-y-asincrono">
+
+
+How does one know when the data is on the bus?
+
+- **Synchronous**: there is a common clock, and each step lasts a fixed number of cycles. It is fast, but everyone goes at its pace.
+- **Asynchronous**: there is no common clock; they agree by means of signals. One asks, the other answers "ready", the first says "received" and the other takes it away. It allows devices of any speed.
+
+
+</Explica>
+
+<Explica concepto="arbitraje">
+
+
+If several can use the bus, an **arbiter** is needed to decide who goes first. It can always favour the same one, which is simple but leaves somebody without a turn; or share it out in **turns**.
+
+On a **point-to-point** link, which joins only two, there is nothing to decide. That is what PCI Express does: each card has its own link, and a switch joins them.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-banda-de-un-enlace">
+
+
+A serial link sends extra bits so that the receiver does not lose the rhythm. Only part of them are data:
+
+**data per second = bits per second × useful part / 8**
+
+**Example.** PCI Express 4.0 sends 16 · 10⁹ bits per second per lane, and of every 130 bits, 128 are data: 16 · 128 / 130 / 8 ≈ **1.97 GB/s**. An SSD with four lanes has 7.88 GB/s.
+
+
+</Explica>
+
+<Explica concepto="buses-de-hoy">
+
+
+| Bus | What for |
+|---|---|
+| PCI Express | graphics cards, SSDs, network |
+| USB | keyboards, memory sticks, cameras: plugged in without switching off |
+| SATA | disks |
+| HDMI, DisplayPort | screens |
+| I²C, SPI | sensors, buttons and small screens inside a device |
+
+
+</Explica>
+
+## To practise
+
+On Linux, `lspci` and `lsusb` show what is connected to the two main buses of your computer, and `/proc/iomem`, which addresses each controller takes.

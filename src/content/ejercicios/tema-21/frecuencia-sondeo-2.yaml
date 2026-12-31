@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sondeo-de-vez-en-cuando
+enunciado:
+  es: Un dispositivo da 40 MB/s en trozos de 16 bytes, y solo puede guardar uno. Cada consulta cuesta
+    300 ciclos a 3 GHz. ¿Cuántas consultas por segundo hacen falta como mínimo para no perder nada? ¿Qué
+    porcentaje del procesador es?
+  en: A device gives 40 MB/s in pieces of 16 bytes, and can hold only one. Each check costs 300 cycles
+    at 3 GHz. How many checks per second are needed at least to lose nothing? What percentage of the processor
+    is that?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Consultas por segundo
+    en: Checks per second
+  - ?2500000
+- - '%'
+  - ?25
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Una consulta por cada trozo que llega.
+  en: One check for each piece that arrives.
+explicacion:
+  es: 2500000 · 300 ciclos de 3 · 10⁹. Ver [[sondeo-de-vez-en-cuando]].
+  en: 2500000 · 300 cycles out of 3 · 10⁹. See [[sondeo-de-vez-en-cuando]].

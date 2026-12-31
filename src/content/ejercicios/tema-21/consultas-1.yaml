@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- sondeo-de-vez-en-cuando
+enunciado:
+  es: Un programa mira un sensor 100 veces por segundo, y cada consulta dura 5 µs. ¿Cuántos microsegundos
+    por segundo está ocupado el procesador?
+  en: A program looks at a sensor 100 times per second, and each check lasts 5 µs. How many microseconds
+    per second is the processor busy?
+casillas:
+- respuesta: 500
+pistas:
+- es: Consultas por tiempo de cada una.
+  en: Checks times the time of each.
+explicacion:
+  es: '100 · 5 = 500 µs: el 0,05 %. Ver [[sondeo-de-vez-en-cuando]].'
+  en: '100 · 5 = 500 µs: 0.05%. See [[sondeo-de-vez-en-cuando]].'

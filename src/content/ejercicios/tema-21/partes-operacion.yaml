@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- pasos-de-una-operacion
+enunciado:
+  es: Numera del 1 al 3 los pasos de una operación de entrada/salida.
+  en: Number from 1 to 3 the steps of an input/output operation.
+columnas:
+- es: Paso
+  en: Step
+- es: Orden
+  en: Order
+filas:
+- - es: Mover los datos
+    en: Moving the data
+  - ?2
+- - es: Comprobar si ha habido errores
+    en: Checking for errors
+  - ?3
+- - es: Dar la orden al controlador
+    en: Giving the order to the controller
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Antes de mover nada hay que pedirlo.
+  en: Before moving anything it has to be asked for.
+explicacion:
+  es: Programar, transferir y acabar. Ver [[pasos-de-una-operacion]].
+  en: Set up, transfer and finish. See [[pasos-de-una-operacion]].

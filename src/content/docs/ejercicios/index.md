@@ -41,3 +41,7 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 18. [La caché: dónde se guarda cada bloque](tema-18/) · [examen](tema-18/examen/)
 19. [La caché: reemplazo, escritura y rendimiento](tema-19/) · [examen](tema-19/examen/)
 20. [Memoria virtual](tema-20/) · [examen](tema-20/examen/)
+
+## Entrada y salida
+
+21. [Buses, dispositivos y entrada/salida programada](tema-21/) · [examen](tema-21/examen/)

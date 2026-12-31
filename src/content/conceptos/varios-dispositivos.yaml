@@ -1,0 +1,6 @@
+nombre: { es: "Sondeo de varios dispositivos", en: "Polling several devices" }
+tipo: regla
+definicion:
+  es: "Se pregunta a uno tras otro, y el orden de las preguntas es la prioridad."
+  en: "They are asked one after another, and the order of the questions is the priority."
+relacionados: [sondeo]

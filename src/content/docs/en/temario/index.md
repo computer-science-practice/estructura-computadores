@@ -42,6 +42,6 @@ A full explanation of each topic in the subject.
 
 ## Input and output
 
-21. Buses, devices and programmed input/output
+21. [Buses, devices and programmed input/output](tema-21/)
 22. Interrupts and exceptions
 23. Direct memory access (DMA)

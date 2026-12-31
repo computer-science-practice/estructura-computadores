@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- solo-el-nucleo
+enunciado:
+  es: Un juego quiere saber si un botón está pulsado. ¿Qué hace?
+  en: A game wants to know whether a button is pressed. What does it do?
+opciones:
+- texto:
+    es: Se lo pide al sistema operativo
+    en: It asks the operating system
+  correcta: true
+  porque:
+    es: Con una llamada al sistema.
+    en: With a system call.
+- texto:
+    es: Lee él mismo el registro del controlador
+    en: It reads the controller's register itself
+  porque:
+    es: Esa página es solo del núcleo.
+    en: That page belongs to the kernel only.
+- texto:
+    es: Lo busca en la caché
+    en: It looks for it in the cache
+  porque:
+    es: Esos registros no se guardan ahí.
+    en: Those registers are not kept there.
+- texto:
+    es: Usa la instrucción `in`
+    en: It uses the `in` instruction
+  porque:
+    es: Está prohibida fuera del núcleo.
+    en: It is forbidden outside the kernel.
+pistas:
+- es: ¿Quién puede tocar los controladores?
+  en: Who can touch the controllers?
+explicacion:
+  es: Ver [[solo-el-nucleo]].
+  en: See [[solo-el-nucleo]].

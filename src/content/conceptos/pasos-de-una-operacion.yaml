@@ -1,0 +1,6 @@
+nombre: { es: "Pasos de una operación de entrada/salida", en: "Steps of an input/output operation" }
+tipo: regla
+definicion:
+  es: "Programarla, transferir los datos y comprobar cómo ha acabado."
+  en: "Setting it up, transferring the data and checking how it ended."
+relacionados: [sondeo]

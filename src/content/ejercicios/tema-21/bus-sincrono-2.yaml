@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sincrono-y-asincrono
+enunciado:
+  es: Un bus síncrono de 32 bits de datos va a 200 MHz, y cada transferencia ocupa 3 ciclos. ¿Cuántos
+    nanosegundos dura una? ¿Cuántos MB/s se pueden mover?
+  en: A synchronous bus with 32 data bits runs at 200 MHz, and each transfer takes 3 cycles. How many
+    nanoseconds does one last? How many MB/s can be moved?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - ns
+  - ?15
+- - MB/s
+  - es: ?266,67
+    en: ?266.67
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Un ciclo son 1000 / 200 ns.
+  en: One cycle is 1000 / 200 ns.
+explicacion:
+  es: 4 bytes cada 15 ns. Ver [[sincrono-y-asincrono]].
+  en: 4 bytes every 15 ns. See [[sincrono-y-asincrono]].

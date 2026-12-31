@@ -1,0 +1,243 @@
+---
+title: 'Tema 21. Buses, dispositivos y entrada/salida programada'
+description: 'Cómo habla el procesador con la pantalla, los botones o el disco: buses, controladores, sus registros y la forma más sencilla de esperar a un dispositivo.'
+sidebar:
+  label: '21. Buses, dispositivos y entrada/salida programada'
+  order: 21
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Un procesador sin nada conectado no sirve para mucho. La consola tiene botones, pantalla, altavoz y una tarjeta de memoria, cada uno con su forma de funcionar y su velocidad. Este tema explica cómo se comunica con todos de la misma manera.
+
+## Los dispositivos
+
+<Explica concepto="dispositivo-y-controlador">
+
+
+Entre el procesador y cada **dispositivo** hay un **controlador**, un circuito que conoce sus detalles. El procesador no mueve el brazo de un disco: le dice al controlador "lee el bloque 500", y él se encarga.
+
+El **driver** es otra cosa: el programa del sistema operativo que sabe hablar con ese controlador.
+
+
+</Explica>
+
+<Explica concepto="velocidades-muy-distintas">
+
+
+Las velocidades no se parecen en nada:
+
+| Dispositivo | Datos por segundo, aproximados |
+|---|---|
+| Botones o teclado | decenas de bytes |
+| Sonido estéreo sin comprimir | 0,2 MB |
+| Tarjeta de memoria | decenas de MB |
+| SSD | varios GB |
+| Pantalla de 1920 × 1080 a 60 imágenes por segundo | 0,5 GB |
+
+El controlador guarda los datos en un **búfer**, una memoria pequeña, para que el lento y el rápido no tengan que ir al mismo paso.
+
+
+</Explica>
+
+<Explica concepto="registros-del-controlador">
+
+
+El procesador ve un controlador como unos pocos registros:
+
+- **de datos**: lo que se lee o se escribe;
+- **de estado**: si hay un dato listo, si está ocupado, si ha habido un error. Cada bit dice una cosa;
+- **de control**: donde se le dan las órdenes.
+
+**Ejemplo.** El controlador de los botones de la consola tiene en su registro de datos un bit por botón. Si vale 0b00000101, están pulsados el 0 y el 2.
+
+
+</Explica>
+
+## Llegar a los registros
+
+<Explica concepto="entrada-salida-en-memoria">
+
+
+¿Cómo se leen esos registros? Lo más usado es la **entrada/salida en el mapa de memoria** (*memory-mapped I/O*): se les dan direcciones, como si fueran memoria. Se usan las instrucciones de siempre, `mov` o `lw` y `sw`. Al ver esa dirección, no contesta la memoria, sino el controlador.
+
+```asm
+; rdi = 0x10000000, donde está el controlador: datos en +0, estado en +4
+        mov  eax, [rdi+4]        ; lee el registro de estado
+```
+
+
+</Explica>
+
+<Explica concepto="instrucciones-de-entrada-salida">
+
+
+La otra forma son **puertos** con numeración aparte y dos instrucciones propias. x86-64 las conserva: `in` lee de un puerto y `out` escribe.
+
+```asm
+        in   al, 0x60            ; el teclado de los PC antiguos
+        out  0x20, al
+```
+
+Gastan instrucciones y registros fijos, pero no quitan direcciones a la memoria. Hoy se usan solo con dispositivos antiguos.
+
+
+</Explica>
+
+<Explica concepto="solo-el-nucleo">
+
+
+Un programa normal no puede tocar los controladores. Con el mapa de memoria, basta con que esas páginas sean solo del sistema operativo (tema 20). `in` y `out` están prohibidas fuera del modo núcleo. Quien quiera leer un botón lo pide con `syscall`.
+
+
+</Explica>
+
+<Explica concepto="no-guardar-en-la-cache">
+
+
+Un registro de estado cambia solo, sin que el programa escriba en él. Si se guardase en la caché, el programa leería siempre la copia vieja. Por eso esas direcciones se marcan como **no guardables en la caché**.
+
+Tampoco vale que el compilador se quede con el valor en un registro. En C se avisa con `volatile`:
+
+```c
+volatile unsigned *estado = (volatile unsigned *) 0x10000004;
+while ((*estado & 1) == 0);      // lee de verdad en cada vuelta
+```
+
+
+</Explica>
+
+## Entrada/salida programada
+
+<Explica concepto="pasos-de-una-operacion">
+
+
+Una operación de entrada/salida tiene tres partes:
+
+1. **Programarla**: comprobar que el dispositivo puede y darle la orden.
+2. **Transferir** los datos, uno a uno o en bloque.
+3. **Acabar**: comprobar que no ha habido errores.
+
+Las técnicas de este tema y de los dos siguientes se distinguen por quién hace la segunda y quién espera.
+
+
+</Explica>
+
+<Explica concepto="sondeo">
+
+
+En la **entrada/salida programada** lo hace todo el procesador. Para saber si hay un dato, mira el registro de estado una y otra vez: es el **sondeo** (*polling*), o espera activa.
+
+```asm
+; lee n = rcx datos del controlador en rdi y los deja en [rsi]
+siguiente:
+        mov  eax, [rdi+4]        ; estado
+        test eax, 1              ; ¿bit 0 a 1: dato listo?
+        jz   siguiente
+        mov  eax, [rdi]          ; el dato
+        mov  [rsi], eax
+        add  rsi, 4
+        dec  rcx
+        jnz  siguiente
+```
+
+Leer el dato pone el bit de estado a 0 hasta que llegue el siguiente.
+
+
+</Explica>
+
+<Explica concepto="coste-del-sondeo">
+
+
+Es sencillo, y responde enseguida. Pero mientras espera, el procesador **no hace nada más**. Con un dispositivo lento es un desperdicio.
+
+**Ejemplo.** Un dato cada 1 ms y un procesador a 2 GHz. Entre dato y dato pasan 2 000 000 de ciclos. Si recogerlo cuesta 20, el 99,999 % del tiempo se va en preguntar.
+
+
+</Explica>
+
+<Explica concepto="sondeo-de-vez-en-cuando">
+
+
+Se puede preguntar **cada cierto tiempo** y trabajar mientras tanto:
+
+**tiempo ocupado = consultas por segundo × tiempo de cada una**
+
+Hay que preguntar tan a menudo como pueda llegar un dato. Si no, se pierde alguno cuando se llena el búfer.
+
+**Ejemplo.** Mirar los botones 60 veces por segundo, a 400 ciclos cada vez, son 24 000 ciclos por segundo: el 0,0012 % de un procesador a 2 GHz. Un disco que da 16 bytes cada vez a 200 MB/s exigiría 12,5 millones de consultas por segundo, y no hay ciclos para tanto.
+
+
+</Explica>
+
+<Explica concepto="varios-dispositivos">
+
+
+Con varios dispositivos se pregunta a uno tras otro. El **orden** es la prioridad: el primero al que se pregunta es el primero que se atiende. El que más prisa tenga, o el que tenga menos búfer, va delante.
+
+
+</Explica>
+
+## Los buses
+
+<Explica concepto="paralelo-y-serie">
+
+
+- En un bus **paralelo** van varios bits a la vez, uno por hilo.
+- En uno **serie** van uno detrás de otro por un solo camino.
+
+El paralelo parece más rápido, y dentro de un chip lo es. Pero en distancias mayores los bits no llegan todos a la vez, y hay que ir despacio para esperar al último. Un enlace serie no tiene ese problema y admite frecuencias altísimas. Por eso USB, SATA y PCI Express son serie.
+
+
+</Explica>
+
+<Explica concepto="sincrono-y-asincrono">
+
+
+¿Cómo se sabe cuándo está el dato en el bus?
+
+- **Síncrono**: hay un reloj común, y cada paso dura un número fijo de ciclos. Es rápido, pero todos van a su ritmo.
+- **Asíncrono**: no hay reloj común; se ponen de acuerdo con señales. Uno pide, el otro contesta "listo", el primero dice "recibido" y el otro lo retira. Admite dispositivos de cualquier velocidad.
+
+
+</Explica>
+
+<Explica concepto="arbitraje">
+
+
+Si varios pueden usar el bus, hace falta un **árbitro** que decida quién va primero. Puede dar siempre preferencia al mismo, que es sencillo, pero deja a alguno sin turno; o repartir por **turnos**.
+
+En un enlace **punto a punto**, que une solo a dos, no hay que decidir nada. Es lo que hace PCI Express: cada tarjeta tiene su propio enlace, y un conmutador los une.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-banda-de-un-enlace">
+
+
+Un enlace serie envía bits de más para que el receptor no pierda el ritmo. Solo una parte son datos:
+
+**datos por segundo = bits por segundo × parte útil / 8**
+
+**Ejemplo.** PCI Express 4.0 envía 16 · 10⁹ bits por segundo por carril, y de cada 130 bits, 128 son datos: 16 · 128 / 130 / 8 ≈ **1,97 GB/s**. Un SSD con cuatro carriles tiene 7,88 GB/s.
+
+
+</Explica>
+
+<Explica concepto="buses-de-hoy">
+
+
+| Bus | Para qué |
+|---|---|
+| PCI Express | tarjetas gráficas, SSD, red |
+| USB | teclados, memorias, cámaras: se enchufan sin apagar |
+| SATA | discos |
+| HDMI, DisplayPort | pantallas |
+| I²C, SPI | sensores, botones y pantallas pequeñas dentro de un aparato |
+
+
+</Explica>
+
+## Para practicar
+
+En Linux, `lspci` y `lsusb` enseñan lo que hay conectado a los dos buses principales de tu ordenador, y `/proc/iomem`, qué direcciones ocupa cada controlador.

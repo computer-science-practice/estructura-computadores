@@ -1,0 +1,6 @@
+nombre: { es: "Puertos de entrada/salida", en: "I/O ports" }
+tipo: definicion
+definicion:
+  es: "Numeración aparte de la memoria, con instrucciones propias: in y out en x86-64."
+  en: "Numbering separate from memory, with its own instructions: in and out in x86-64."
+relacionados: [entrada-salida-en-memoria]

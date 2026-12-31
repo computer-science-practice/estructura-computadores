@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- coste-del-sondeo
+enunciado:
+  es: Un dispositivo da un dato cada 20000 ns. El procesador, a 3 GHz, hace sondeo continuo, y recoger
+    cada dato le cuesta 600 ciclos de los que hay entre dato y dato. ¿Cuántos ciclos hay entre dos datos?
+    ¿Qué porcentaje se va en preguntar?
+  en: A device gives one piece of data every 20000 ns. The processor, at 3 GHz, polls continuously, and
+    collecting each one takes 600 of the cycles between one and the next. How many cycles are there between
+    two of them? What percentage goes on asking?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Ciclos
+    en: Cycles
+  - ?60000
+- - '%'
+  - ?99
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 3 GHz son 3 ciclos por nanosegundo.
+  en: 3 GHz is 3 cycles per nanosecond.
+explicacion:
+  es: (60000 − 600) / 60000. Ver [[coste-del-sondeo]].
+  en: (60000 − 600) / 60000. See [[coste-del-sondeo]].

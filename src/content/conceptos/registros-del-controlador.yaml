@@ -1,0 +1,6 @@
+nombre: { es: "Registros de un controlador", en: "Registers of a controller" }
+tipo: definicion
+definicion:
+  es: "De datos, de estado y de control. En el de estado, cada bit dice una cosa."
+  en: "Data, status and control. In the status one, each bit says one thing."
+relacionados: [entrada-salida-en-memoria, sondeo]

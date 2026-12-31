@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo-de-vez-en-cuando
+- coste-del-sondeo
+enunciado:
+  es: Atender cada trozo de 32 bytes de un disco cuesta 400 ciclos, preguntando a 2 GHz. ¿Qué porcentaje
+    del procesador se gasta si el disco da 100 MB/s? ¿Cuál es la máxima velocidad de disco que se podría
+    atender sin hacer nada más, en GB/s?
+  en: Serving each 32-byte piece from a disk costs 400 cycles, polling at 2 GHz. What percentage of the
+    processor is spent if the disk gives 100 MB/s? What is the highest disk speed that could be served
+    doing nothing else, in GB/s?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - '%'
+  - es: ?62,5
+    en: ?62.5
+- - es: GB/s máximos
+    en: Maximum GB/s
+  - es: ?0,16
+    en: ?0.16
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: El máximo es cuando el porcentaje llega a 100.
+  en: The maximum is when the percentage reaches 100.
+explicacion:
+  es: 3125000 trozos por segundo · 400 ciclos. Ver [[sondeo-de-vez-en-cuando]].
+  en: 3125000 pieces per second · 400 cycles. See [[sondeo-de-vez-en-cuando]].

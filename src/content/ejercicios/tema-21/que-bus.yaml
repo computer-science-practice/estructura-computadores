@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- buses-de-hoy
+enunciado:
+  es: ¿Qué bus une la tarjeta gráfica con el procesador en un ordenador de sobremesa?
+  en: Which bus joins the graphics card to the processor in a desktop computer?
+opciones:
+- texto:
+    es: I²C
+    en: I²C
+  porque:
+    es: Es para sensores, muy lento.
+    en: It is for sensors, very slow.
+- texto:
+    es: PCI Express
+    en: PCI Express
+  correcta: true
+  porque:
+    es: También une los SSD rápidos.
+    en: It also joins fast SSDs.
+- texto:
+    es: HDMI
+    en: HDMI
+  porque:
+    es: Une la tarjeta con la pantalla.
+    en: It joins the card to the screen.
+- texto:
+    es: SATA
+    en: SATA
+  porque:
+    es: Es para discos.
+    en: It is for disks.
+pistas:
+- es: El que tiene carriles.
+  en: The one with lanes.
+explicacion:
+  es: Ver [[buses-de-hoy]].
+  en: See [[buses-de-hoy]].

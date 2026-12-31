@@ -1,0 +1,6 @@
+nombre: { es: "Quién puede usar los dispositivos", en: "Who can use the devices" }
+tipo: regla
+definicion:
+  es: "Solo el sistema operativo. Los programas se lo piden con una llamada al sistema."
+  en: "Only the operating system. Programs ask it with a system call."
+relacionados: [llamada-al-sistema, bits-de-una-entrada]

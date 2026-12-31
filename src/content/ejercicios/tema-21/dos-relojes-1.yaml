@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo-de-vez-en-cuando
+- varios-dispositivos
+enunciado:
+  es: Un programa consulta los botones cada 10 ms (3 µs cada vez), el sonido cada 2 ms (25 µs) y la red
+    cada 0,1 ms (4 µs). ¿Qué porcentaje del procesador gasta en cada uno? ¿Y en total?
+  en: A program checks the buttons every 10 ms (3 µs each time), the sound every 2 ms (25 µs) and the
+    network every 0.1 ms (4 µs). What percentage of the processor does it spend on each? And in total?
+columnas:
+- es: Dispositivo
+  en: Device
+- '%'
+filas:
+- - es: Botones
+    en: Buttons
+  - es: ?0,03
+    en: ?0.03
+- - es: Sonido
+    en: Sound
+  - es: ?1,25
+    en: ?1.25
+- - es: Red
+    en: Network
+  - ?4
+- - Total
+  - es: ?5,28
+    en: ?5.28
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Tiempo de una consulta entre su periodo.
+  en: Time of one check divided by its period.
+explicacion:
+  es: 3 / 10 000, 25 / 2000 y 4 / 100. Lo que más pesa es lo más frecuente. Ver [[sondeo-de-vez-en-cuando]].
+  en: 3 / 10,000, 25 / 2000 and 4 / 100. What weighs most is the most frequent one. See [[sondeo-de-vez-en-cuando]].

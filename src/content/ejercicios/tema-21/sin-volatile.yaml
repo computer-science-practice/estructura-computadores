@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-guardar-en-la-cache
+enunciado:
+  es: Un programa en C espera con `while ((*estado & 1) == 0);`. Sin optimizar funciona, y con `-O2` no
+    acaba nunca. ¿Qué falta?
+  en: A C program waits with `while ((*estado & 1) == 0);`. Without optimisation it works, and with `-O2`
+    it never ends. What is missing?
+opciones:
+- texto:
+    es: Poner algo dentro del bucle, como un `printf`
+    en: Putting something inside the loop, such as a `printf`
+  porque:
+    es: Puede taparlo, pero no lo arregla.
+    en: It may hide it, but it does not fix it.
+- texto:
+    es: Usar una caché más grande para `estado`
+    en: Using a larger cache for `estado`
+  porque:
+    es: No es un problema de tamaño.
+    en: It is not a matter of size.
+- texto:
+    es: Declarar `estado` como `volatile`
+    en: Declaring `estado` as `volatile`
+  correcta: true
+  porque:
+    es: El compilador leyó una vez y se quedó con el valor.
+    en: The compiler read it once and kept the value.
+- texto:
+    es: Leer el registro de datos en lugar del de estado
+    en: Reading the data register instead of the status one
+  porque:
+    es: El que avisa es el de estado.
+    en: The status one gives notice.
+pistas:
+- es: El compilador no sabe que el valor cambia solo.
+  en: The compiler does not know that the value changes by itself.
+explicacion:
+  es: Ver [[no-guardar-en-la-cache]].
+  en: See [[no-guardar-en-la-cache]].

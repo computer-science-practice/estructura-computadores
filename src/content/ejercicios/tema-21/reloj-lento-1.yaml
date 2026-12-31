@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sincrono-y-asincrono
+enunciado:
+  es: A un bus síncrono se conecta un dispositivo diez veces más lento que los demás. ¿Cómo se evita que
+    el bus entero vaya a su paso?
+  en: A device ten times slower than the rest is connected to a synchronous bus. How is the whole bus
+    kept from going at its pace?
+opciones:
+- texto:
+    es: Con una señal que pide ciclos de espera
+    en: With a signal asking for wait cycles
+  correcta: true
+  porque:
+    es: Solo se alargan sus transferencias.
+    en: Only its transfers get longer.
+- texto:
+    es: Quitando el árbitro del bus compartido
+    en: Removing the arbiter from the shared bus
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Leyendo sus datos antes de que estén
+    en: Reading its data before it is there
+  porque:
+    es: Se leería basura.
+    en: Rubbish would be read.
+- texto:
+    es: Bajando la frecuencia del reloj común
+    en: Lowering the frequency of the common clock
+  porque:
+    es: Eso frena a todos.
+    en: That slows everyone down.
+pistas:
+- es: ¿Quién necesita más tiempo?
+  en: Who needs more time?
+explicacion:
+  es: 'Es una mezcla de los dos sistemas: reloj común y una señal de "listo". Ver [[sincrono-y-asincrono]].'
+  en: 'It is a mix of both systems: a common clock and a "ready" signal. See [[sincrono-y-asincrono]].'

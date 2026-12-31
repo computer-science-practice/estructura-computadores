@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- pasos-de-una-operacion
+- sondeo
+enunciado:
+  es: Con sondeo, ¿quién hace cada cosa? Escribe P (procesador) o C (controlador).
+  en: With polling, who does each thing? Write P (processor) or C (controller).
+columnas:
+- es: Tarea
+  en: Task
+- es: Quién
+  en: Who
+filas:
+- - es: Poner a 1 el bit de "dato listo"
+    en: Setting the "data ready" bit to 1
+  - ?C
+- - es: Mirar si el bit está a 1
+    en: Checking whether the bit is 1
+  - ?P
+- - es: Llevar el dato del controlador a la memoria
+    en: Taking the data from the controller to memory
+  - ?P
+- - es: Mover el brazo del disco
+    en: Moving the disk arm
+  - ?C
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El dispositivo solo lo toca su controlador.
+  en: Only its controller touches the device.
+explicacion:
+  es: Todo lo que pasa por el bus lo mueve el procesador. Ver [[sondeo]].
+  en: Everything that goes over the bus is moved by the processor. See [[sondeo]].

@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ancho-de-banda-de-un-enlace
+- velocidades-muy-distintas
+enunciado:
+  es: Por un enlace de 4 GB/s van a la vez una pantalla de 2560 × 1440 puntos de 4 bytes a 144 imágenes
+    por segundo y las lecturas de un SSD. ¿Cuántos GB/s gasta la pantalla? ¿Cuántos quedan para el SSD?
+  en: A 4 GB/s link carries at the same time a screen of 2560 × 1440 dots of 4 bytes at 144 frames per
+    second and the reads of an SSD. How many GB/s does the screen use? How many are left for the SSD?
+columnas:
+- es: Qué
+  en: What
+- GB/s
+filas:
+- - es: Pantalla
+    en: Screen
+  - es: ?2,12
+    en: ?2.12
+- - SSD
+  - es: ?1,88
+    en: ?1.88
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Puntos por bytes por imágenes.
+  en: Dots times bytes times frames.
+explicacion:
+  es: 2560 · 1440 · 4 · 144 ≈ 2,12 · 10⁹ bytes por segundo. Ver [[ancho-de-banda-de-un-enlace]].
+  en: 2560 · 1440 · 4 · 144 ≈ 2.12 · 10⁹ bytes per second. See [[ancho-de-banda-de-un-enlace]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- varios-dispositivos
+enunciado:
+  es: La consola sondea la red, los botones y el sonido, en ese orden y empezando siempre por la red.
+    Cuando hay mucha red, el sonido se corta. ¿Qué cambio ayuda más?
+  en: The console polls the network, the buttons and the sound, in that order and always starting with
+    the network. When there is a lot of network traffic, the sound cuts out. Which change helps most?
+opciones:
+- texto:
+    es: Preguntar dos veces a la red
+    en: Asking the network twice
+  porque:
+    es: El sonido esperaría aún más.
+    en: The sound would wait even longer.
+- texto:
+    es: Quitar el búfer del sonido
+    en: Removing the sound buffer
+  porque:
+    es: Se cortaría antes.
+    en: It would cut out sooner.
+- texto:
+    es: Preguntar menos a menudo a todos
+    en: Asking everyone less often
+  porque:
+    es: Empeoraría para todos.
+    en: It would be worse for everyone.
+- texto:
+    es: Preguntar primero al sonido
+    en: Asking the sound first
+  correcta: true
+  porque:
+    es: Es el que no puede esperar.
+    en: It is the one that cannot wait.
+pistas:
+- es: ¿Qué decide el orden?
+  en: What does the order decide?
+explicacion:
+  es: Ver [[varios-dispositivos]].
+  en: See [[varios-dispositivos]].

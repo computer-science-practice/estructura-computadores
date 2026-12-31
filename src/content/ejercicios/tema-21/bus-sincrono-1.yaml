@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sincrono-y-asincrono
+enunciado:
+  es: Un bus síncrono de 64 bits de datos va a 100 MHz, y cada transferencia ocupa 4 ciclos. ¿Cuántos
+    nanosegundos dura una? ¿Cuántos MB/s se pueden mover?
+  en: A synchronous bus with 64 data bits runs at 100 MHz, and each transfer takes 4 cycles. How many
+    nanoseconds does one last? How many MB/s can be moved?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - ns
+  - ?40
+- - MB/s
+  - ?200
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Un ciclo son 1000 / 100 ns.
+  en: One cycle is 1000 / 100 ns.
+explicacion:
+  es: 8 bytes cada 40 ns. Ver [[sincrono-y-asincrono]].
+  en: 8 bytes every 40 ns. See [[sincrono-y-asincrono]].

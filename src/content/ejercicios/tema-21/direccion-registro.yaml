@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- entrada-salida-en-memoria
+enunciado:
+  es: 'Los registros de un controlador empiezan en 0x20001000: datos en +0, estado en +4 y control en
+    +8. ¿Qué dirección tiene el de control?'
+  en: 'The registers of a controller start at 0x20001000: data at +0, status at +4 and control at +8.
+    What address does the control one have?'
+base: 16
+solucion: '20001008'
+pistas:
+- es: Suma el desplazamiento.
+  en: Add the offset.
+explicacion:
+  es: 0x20001000 + 8. Ver [[entrada-salida-en-memoria]].
+  en: 0x20001000 + 8. See [[entrada-salida-en-memoria]].

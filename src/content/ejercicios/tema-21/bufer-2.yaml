@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo-de-vez-en-cuando
+- velocidades-muy-distintas
+enunciado:
+  es: 'Un controlador recibe 400000 muestras de 4 bytes por segundo y tiene un búfer de 512 bytes. Se
+    le consulta justo cada vez que se llena: 1200 ciclos fijos, más 10 por cada 4 bytes que se copian.
+    El procesador va a 3 GHz. Completa.'
+  en: 'A controller receives 400000 samples of 4 bytes per second and has a 512-byte buffer. It is checked
+    exactly each time it fills up: 1200 fixed cycles, plus 10 for every 4 bytes copied. The processor
+    runs at 3 GHz. Complete it.'
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Tiempo hasta llenarse (µs)
+    en: Time to fill up (µs)
+  - ?320
+- - es: Consultas por segundo
+    en: Checks per second
+  - ?3125
+- - es: Ciclos por consulta
+    en: Cycles per check
+  - ?2480
+- - es: '% del procesador'
+    en: '% of the processor'
+  - es: ?0,258
+    en: ?0.258
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Bytes por segundo entre bytes del búfer.
+  en: Bytes per second divided by bytes in the buffer.
+explicacion:
+  es: 1600000 bytes por segundo entre 512. Ver [[sondeo-de-vez-en-cuando]].
+  en: 1600000 bytes per second divided by 512. See [[sondeo-de-vez-en-cuando]].

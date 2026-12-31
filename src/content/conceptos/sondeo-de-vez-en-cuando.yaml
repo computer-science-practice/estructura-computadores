@@ -1,0 +1,6 @@
+nombre: { es: "Sondeo cada cierto tiempo", en: "Polling every so often" }
+tipo: metodo
+definicion:
+  es: "Consultas por segundo por el tiempo de cada una. Hay que consultar al menos tan a menudo como puedan llegar los datos."
+  en: "Checks per second times the time of each. The checks have to be at least as frequent as data can arrive."
+relacionados: [coste-del-sondeo, velocidades-muy-distintas]

@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un SSD lee 7 GB/s. Cada carril de PCI Express envía, según la versión, 8, 16 o 32 · 10⁹ bits por
+    segundo, con 128 bits útiles de cada 130. Los enlaces pueden tener 1, 2, 4, 8 o 16 carriles. ¿Cuántos
+    hacen falta como mínimo con cada versión?
+  en: An SSD reads 7 GB/s. Each PCI Express lane sends, depending on the version, 8, 16 or 32 · 10⁹ bits
+    per second, with 128 useful bits out of every 130. Links can have 1, 2, 4, 8 or 16 lanes. How many
+    are needed at least with each version?
+columnas:
+- es: Versión
+  en: Version
+- es: Carriles
+  en: Lanes
+filas:
+- - 3.0 (8 · 10⁹)
+  - ?8
+- - 4.0 (16 · 10⁹)
+  - ?4
+- - 5.0 (32 · 10⁹)
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Calcula los GB/s de un carril.
+  en: Work out the GB/s of one lane.
+explicacion:
+  es: 0,98, 1,97 y 3,94 GB/s por carril. Ver [[ancho-de-banda-de-un-enlace]].
+  en: 0.98, 1.97 and 3.94 GB/s per lane. See [[ancho-de-banda-de-un-enlace]].

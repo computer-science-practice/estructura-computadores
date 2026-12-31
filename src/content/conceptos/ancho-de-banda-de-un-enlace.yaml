@@ -1,0 +1,9 @@
+nombre: { es: "Ancho de banda de un enlace serie", en: "Bandwidth of a serial link" }
+tipo: regla
+definicion:
+  es: "Bits por segundo por la parte útil, entre 8, y por el número de carriles."
+  en: "Bits per second times the useful part, divided by 8, times the number of lanes."
+ejemplo:
+  es: "PCI Express 4.0: 1,97 GB/s por carril."
+  en: "PCI Express 4.0: 1.97 GB/s per lane."
+relacionados: [paralelo-y-serie, ancho-de-banda-de-memoria]

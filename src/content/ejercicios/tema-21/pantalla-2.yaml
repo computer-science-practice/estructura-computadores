@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- velocidades-muy-distintas
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Una pantalla de 3840 × 2160 puntos, de 4 bytes cada uno, se redibuja 60 veces por segundo. ¿Cuántos
+    GB/s hay que enviarle? ¿Qué porcentaje es de un enlace de 8 GB/s?
+  en: A screen of 3840 × 2160 dots, of 4 bytes each, is redrawn 60 times per second. How many GB/s have
+    to be sent to it? What percentage of a 8 GB/s link is that?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - GB/s
+  - es: ?1,99
+    en: ?1.99
+- - '%'
+  - es: ?24,88
+    en: ?24.88
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Puntos por bytes por veces por segundo.
+  en: Dots times bytes times times per second.
+explicacion:
+  es: 3840 · 2160 · 4 · 60 bytes. Ver [[velocidades-muy-distintas]].
+  en: 3840 · 2160 · 4 · 60 bytes. See [[velocidades-muy-distintas]].

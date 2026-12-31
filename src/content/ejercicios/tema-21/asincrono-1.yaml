@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sincrono-y-asincrono
+enunciado:
+  es: Un bus síncrono a 50 MHz lee un dato en un ciclo de petición, los ciclos completos que hagan falta
+    para que conteste la memoria y otro para el dato. Uno asíncrono gasta 40 ns en señales, más lo que
+    tarde la memoria. ¿Cuánto tarda cada uno, en nanosegundos, con cada memoria?
+  en: A synchronous bus at 50 MHz reads data in one request cycle, as many whole cycles as memory needs
+    to answer and one more for the data. An asynchronous one spends 40 ns on signals, plus whatever memory
+    takes. How long does each take, in nanoseconds, with each memory?
+columnas:
+- es: Memoria
+  en: Memory
+- es: Síncrono
+  en: Synchronous
+- es: Asíncrono
+  en: Asynchronous
+filas:
+- - 60 ns
+  - ?100
+  - ?100
+- - 65 ns
+  - ?120
+  - ?105
+- - 10 ns
+  - ?60
+  - ?50
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Un ciclo son 20 ns, y los ciclos no se parten.
+  en: One cycle is 20 ns, and cycles cannot be split.
+explicacion:
+  es: 'El síncrono redondea siempre hacia arriba: 65 ns son 4 ciclos. Ver [[sincrono-y-asincrono]].'
+  en: 'The synchronous one always rounds up: 65 ns is 4 cycles. See [[sincrono-y-asincrono]].'

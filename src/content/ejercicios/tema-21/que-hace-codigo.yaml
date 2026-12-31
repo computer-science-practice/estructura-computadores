@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- sondeo
+- registros-del-controlador
+enunciado:
+  es: 'En el estado de un controlador, el bit 0 dice "hay un dato" y el bit 1, "ha habido un error". `rdi`
+    señala sus registros: datos en +0 y estado en +4. ¿Qué hace este código? `otra: mov eax, [rdi+4]`
+    · `test eax, 3` · `jz otra`'
+  en: 'In a controller''s status, bit 0 says "there is data" and bit 1, "there has been an error". `rdi`
+    points to its registers: data at +0 and status at +4. What does this code do? `otra: mov eax, [rdi+4]`
+    · `test eax, 3` · `jz otra`'
+opciones:
+- texto:
+    es: Espera a que haya un dato y un error
+    en: It waits until there is data and an error
+  porque:
+    es: Con uno basta para que no sea cero.
+    en: One is enough for it not to be zero.
+- texto:
+    es: Espera a que lleguen tres datos seguidos
+    en: It waits until three pieces of data arrive
+  porque:
+    es: El 3 es una máscara, no una cuenta.
+    en: The 3 is a mask, not a count.
+- texto:
+    es: Espera a que haya un dato o un error
+    en: It waits until there is data or an error
+  correcta: true
+  porque:
+    es: '3 es 11 en binario: mira los dos bits.'
+    en: '3 is 11 in binary: it looks at both bits.'
+- texto:
+    es: Espera a que no haya ni dato ni error
+    en: It waits until there is neither data nor error
+  porque:
+    es: Repite justo en ese caso.
+    en: That is exactly when it repeats.
+pistas:
+- es: ¿Cuándo da cero `test eax, 3`?
+  en: When does `test eax, 3` give zero?
+explicacion:
+  es: Ver [[registros-del-controlador]].
+  en: See [[registros-del-controlador]].

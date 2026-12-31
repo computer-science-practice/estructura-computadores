@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- sondeo
+- registros-del-controlador
+enunciado:
+  es: El bit 0 del estado vale 1 cuando hay un dato. En cinco preguntas seguidas se lee 0b10, 0b00, 0b10,
+    0b01 y 0b11. ¿En qué pregunta (1 a 5) se recoge el primer dato?
+  en: Bit 0 of the status is 1 when there is data. Five consecutive questions read 0b10, 0b00, 0b10, 0b01
+    and 0b11. At which question (1 to 5) is the first data collected?
+base: 10
+solucion: '4'
+pistas:
+- es: Mira solo el bit de la derecha.
+  en: Look only at the rightmost bit.
+explicacion:
+  es: El bit 1 dice otra cosa, y no cuenta. Ver [[sondeo]].
+  en: Bit 1 says something else, and does not count. See [[sondeo]].

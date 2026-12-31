@@ -1,0 +1,36 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo
+- velocidades-muy-distintas
+enunciado:
+  es: 'Llegan datos en los ciclos 5, 12, 18, 25, 60, y el controlador solo guarda 2: si llega otro con
+    el búfer lleno, se pierde. El procesador pregunta desde el ciclo 0; cada pregunta ocupa 5 ciclos y
+    ve lo que haya **cuando empieza**; recoger un dato ocupa 10 más, y al acabar deja libre su hueco.
+    ¿Cuántos datos se guardan y cuántos se pierden?'
+  en: 'Data arrives at cycles 5, 12, 18, 25, 60, and the controller holds only 2: if another arrives with
+    the buffer full, it is lost. The processor asks from cycle 0; each question takes 5 cycles and sees
+    what is there **when it starts**; collecting one takes 10 more, and frees its slot on finishing. How
+    many are stored and how many are lost?'
+columnas:
+- es: Qué
+  en: What
+- es: Cuántos
+  en: How many
+filas:
+- - es: Guardados
+    en: Stored
+  - ?4
+- - es: Perdidos
+    en: Lost
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: ¿Qué llega mientras se recoge el anterior?
+  en: What arrives while the previous one is being collected?
+explicacion:
+  es: El primero se ve en la pregunta del ciclo 5 y se acaba de recoger en el 20. Ver [[sondeo]].
+  en: The first is seen by the question of cycle 5 and its collection ends at 20. See [[sondeo]].

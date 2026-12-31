@@ -42,6 +42,6 @@ Explicación completa de cada tema de la asignatura.
 
 ## Entrada y salida
 
-21. Buses, dispositivos y entrada/salida programada
+21. [Buses, dispositivos y entrada/salida programada](tema-21/)
 22. Interrupciones y excepciones
 23. Acceso directo a memoria (DMA)

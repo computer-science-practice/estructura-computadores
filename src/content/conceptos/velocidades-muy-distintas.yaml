@@ -1,0 +1,6 @@
+nombre: { es: "Velocidades y búfer", en: "Speeds and buffer" }
+tipo: regla
+definicion:
+  es: "Los dispositivos van de decenas de bytes a gigabytes por segundo. Un búfer evita que rápido y lento vayan al mismo paso."
+  en: "Devices range from tens of bytes to gigabytes per second. A buffer keeps the fast and the slow from having to go at the same pace."
+relacionados: [dispositivo-y-controlador]

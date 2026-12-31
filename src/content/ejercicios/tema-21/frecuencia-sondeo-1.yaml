@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sondeo-de-vez-en-cuando
+enunciado:
+  es: Un dispositivo da 0,5 MB/s en trozos de 4 bytes, y solo puede guardar uno. Cada consulta cuesta
+    500 ciclos a 2 GHz. ¿Cuántas consultas por segundo hacen falta como mínimo para no perder nada? ¿Qué
+    porcentaje del procesador es?
+  en: A device gives 0.5 MB/s in pieces of 4 bytes, and can hold only one. Each check costs 500 cycles
+    at 2 GHz. How many checks per second are needed at least to lose nothing? What percentage of the processor
+    is that?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Consultas por segundo
+    en: Checks per second
+  - ?125000
+- - '%'
+  - es: ?3,13
+    en: ?3.13
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: Una consulta por cada trozo que llega.
+  en: One check for each piece that arrives.
+explicacion:
+  es: 125000 · 500 ciclos de 2 · 10⁹. Ver [[sondeo-de-vez-en-cuando]].
+  en: 125000 · 500 cycles out of 2 · 10⁹. See [[sondeo-de-vez-en-cuando]].

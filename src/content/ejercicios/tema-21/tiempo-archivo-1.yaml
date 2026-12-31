@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- velocidades-muy-distintas
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un juego de 6 GB se copia desde una tarjeta que lee 80 MB/s por un enlace USB de 400 MB/s. ¿Cuántos
+    segundos tarda?
+  en: A 6 GB game is copied from a card that reads 80 MB/s over a 400 MB/s USB link. How many seconds
+    does it take?
+casillas:
+- respuesta: 75
+pistas:
+- es: Manda el más lento.
+  en: The slowest one rules.
+explicacion:
+  es: '6000 / 80 = 75 s: el enlace espera a la tarjeta. Ver [[velocidades-muy-distintas]].'
+  en: '6000 / 80 = 75 s: the link waits for the card. See [[velocidades-muy-distintas]].'

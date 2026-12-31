@@ -1,0 +1,6 @@
+nombre: { es: "Bus síncrono y asíncrono", en: "Synchronous and asynchronous bus" }
+tipo: definicion
+definicion:
+  es: "Síncrono, con un reloj común. Asíncrono, con señales de petición y respuesta."
+  en: "Synchronous, with a common clock. Asynchronous, with request and answer signals."
+relacionados: [arbitraje]

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- paralelo-y-serie
+- ancho-de-banda-de-un-enlace
+enunciado:
+  es: Un bus paralelo de 32 bits hace una transferencia por ciclo a 66 MHz. Un enlace serie envía 5 ·
+    10⁹ bits por segundo, con 8 bits útiles de cada 10. ¿Cuántos MB/s mueve cada uno? ¿Cuántas veces más
+    rápido es el serie?
+  en: A 32-bit parallel bus makes one transfer per cycle at 66 MHz. A serial link sends 5 · 10⁹ bits per
+    second, with 8 useful bits out of every 10. How many MB/s does each move? How many times faster is
+    the serial one?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Paralelo (MB/s)
+    en: Parallel (MB/s)
+  - ?264
+- - es: Serie (MB/s)
+    en: Serial (MB/s)
+  - ?500
+- - es: Veces
+    en: Times
+  - es: ?1,89
+    en: ?1.89
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 32 bits son 4 bytes.
+  en: 32 bits are 4 bytes.
+explicacion:
+  es: 66 · 4 y 5000 · 0,8 / 8. Un solo camino gana a 32 hilos. Ver [[paralelo-y-serie]].
+  en: 66 · 4 and 5000 · 0.8 / 8. A single path beats 32 wires. See [[paralelo-y-serie]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- solo-el-nucleo
+- entrada-salida-en-memoria
+enunciado:
+  es: Un sistema quiere que un programa de confianza maneje un controlador **sin** llamadas al sistema.
+    Los registros están en el mapa de memoria. ¿Cómo se hace?
+  en: A system wants a trusted program to handle a controller **without** system calls. The registers
+    are memory-mapped. How is it done?
+opciones:
+- texto:
+    es: Dándole una página que lleve a esos registros
+    en: Giving it a page that leads to those registers
+  correcta: true
+  porque:
+    es: La tabla de páginas da permiso solo a ese programa.
+    en: The page table gives permission to that program only.
+- texto:
+    es: Pasando todos los programas a modo núcleo
+    en: Moving every program to kernel mode
+  porque:
+    es: Se perdería toda la protección.
+    en: All protection would be lost.
+- texto:
+    es: Copiando los registros en la pila del programa
+    en: Copying the registers onto the program's stack
+  porque:
+    es: Una copia no maneja nada.
+    en: A copy handles nothing.
+- texto:
+    es: Guardando esos registros en la caché de datos
+    en: Keeping those registers in the data cache
+  porque:
+    es: No hay que guardarlos ahí.
+    en: They must not be kept there.
+pistas:
+- es: ¿Qué decide a qué direcciones físicas llega un programa?
+  en: What decides which physical addresses a program reaches?
+explicacion:
+  es: Ver [[solo-el-nucleo]].
+  en: See [[solo-el-nucleo]].

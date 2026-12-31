@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arbitraje
+enunciado:
+  es: ¿Cuándo hace falta un árbitro?
+  en: When is an arbiter needed?
+opciones:
+- texto:
+    es: Si el dispositivo es lento
+    en: If the device is slow
+  porque:
+    es: Eso no obliga a elegir.
+    en: That does not force a choice.
+- texto:
+    es: En un enlace punto a punto
+    en: On a point-to-point link
+  porque:
+    es: Solo hay dos, y no se estorban.
+    en: There are only two, and they do not get in each other's way.
+- texto:
+    es: Si varios comparten el bus
+    en: If several share the bus
+  correcta: true
+  porque:
+    es: Solo puede hablar uno a la vez.
+    en: Only one can talk at a time.
+- texto:
+    es: Si el bus es síncrono
+    en: If the bus is synchronous
+  porque:
+    es: Lo decide el que se comparta, no el reloj.
+    en: It depends on sharing, not on the clock.
+pistas:
+- es: ¿Cuándo hay que elegir?
+  en: When does a choice have to be made?
+explicacion:
+  es: Ver [[arbitraje]].
+  en: See [[arbitraje]].

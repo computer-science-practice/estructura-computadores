@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- paralelo-y-serie
+enunciado:
+  es: ¿Por qué USB envía los bits de uno en uno y aun así es rápido?
+  en: Why does USB send bits one at a time and still go fast?
+opciones:
+- texto:
+    es: Porque admite frecuencias muy altas
+    en: Because it allows very high frequencies
+  correcta: true
+  porque:
+    es: No hay que esperar a que lleguen varios hilos a la vez.
+    en: There is no need to wait for several wires to arrive together.
+- texto:
+    es: Porque cada bit lleva un byte dentro
+    en: Because each bit carries a byte inside
+  porque:
+    es: Un bit es un bit.
+    en: A bit is a bit.
+- texto:
+    es: Porque no usa cables
+    en: Because it uses no cables
+  porque:
+    es: Sí los usa.
+    en: It does.
+- texto:
+    es: Porque solo envía datos pequeños
+    en: Because it only sends small data
+  porque:
+    es: Envía archivos enormes.
+    en: It sends huge files.
+pistas:
+- es: ¿Qué limita a un bus paralelo largo?
+  en: What limits a long parallel bus?
+explicacion:
+  es: Ver [[paralelo-y-serie]].
+  en: See [[paralelo-y-serie]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- coste-del-sondeo
+enunciado:
+  es: ¿Qué inconveniente tiene el sondeo con un dispositivo lento?
+  en: What drawback does polling have with a slow device?
+opciones:
+- texto:
+    es: Hace falta más memoria
+    en: More memory is needed
+  porque:
+    es: No cambia.
+    en: It does not change.
+- texto:
+    es: Se pierden los datos siempre
+    en: Data is always lost
+  porque:
+    es: Con sondeo continuo no se pierden.
+    en: With continuous polling none is lost.
+- texto:
+    es: El procesador pierde el tiempo
+    en: The processor wastes its time
+  correcta: true
+  porque:
+    es: Solo pregunta.
+    en: It just asks.
+- texto:
+    es: El dispositivo va aún más lento
+    en: The device goes even slower
+  porque:
+    es: Va a su ritmo.
+    en: It goes at its own pace.
+pistas:
+- es: ¿Qué hace el procesador mientras espera?
+  en: What does the processor do while it waits?
+explicacion:
+  es: Ver [[coste-del-sondeo]].
+  en: See [[coste-del-sondeo]].

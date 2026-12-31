@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- sondeo
+- registros-del-controlador
+enunciado:
+  es: En un controlador, leer el registro de datos pone a 0 el bit de "dato listo". Un programa lee el
+    dato **antes** de mirar el estado. ¿Qué puede fallar?
+  en: In a controller, reading the data register sets the "data ready" bit to 0. A program reads the data
+    **before** looking at the status. What can go wrong?
+opciones:
+- texto:
+    es: Borra el aviso de un dato bueno creyendo que era viejo
+    en: It clears the notice for good data, taking it for old
+  correcta: true
+  porque:
+    es: Al mirar el estado ya no verá nada.
+    en: When it looks at the status it will see nothing.
+- texto:
+    es: 'Nada: el orden de los dos registros no importa'
+    en: 'Nothing: the order of the two registers does not matter'
+  porque:
+    es: Leer tiene un efecto en el controlador.
+    en: Reading has an effect on the controller.
+- texto:
+    es: El dato se guarda dos veces en la memoria
+    en: The data is stored twice in memory
+  porque:
+    es: Se podría perder, no repetir.
+    en: It could be lost, not repeated.
+- texto:
+    es: El controlador se para hasta que se reinicie entero
+    en: The controller stops until it is fully restarted
+  porque:
+    es: Sigue funcionando.
+    en: It keeps working.
+pistas:
+- es: Leer un registro de un controlador no es como leer la memoria.
+  en: Reading a controller's register is not like reading memory.
+explicacion:
+  es: Ver [[registros-del-controlador]].
+  en: See [[registros-del-controlador]].

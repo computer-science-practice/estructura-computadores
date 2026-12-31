@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sondeo-de-vez-en-cuando
+enunciado:
+  es: Un controlador recibe 9600 bits por segundo, y cada byte viaja con 10 bits. Guarda hasta 16 bytes.
+    Cada consulta cuesta 2 µs, más 0,5 µs por byte recogido. ¿Cuántos bytes llegan por segundo? ¿Cada
+    cuántos milisegundos, como mucho, hay que consultarlo? ¿Qué porcentaje del procesador se gasta con
+    ese periodo?
+  en: A controller receives 9600 bits per second, and each byte travels with 10 bits. It holds up to 16 bytes.
+    Each check costs 2 µs, plus 0.5 µs per byte collected. How many bytes arrive per second? How many
+    milliseconds at most can go by between checks? What percentage of the processor is spent with that
+    period?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Bytes por segundo
+    en: Bytes per second
+  - ?960
+- - es: Periodo (ms)
+    en: Period (ms)
+  - es: ?16,67
+    en: ?16.67
+- - '%'
+  - es: ?0,06
+    en: ?0.06
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: El búfer se llena con 16 bytes.
+  en: The buffer fills up with 16 bytes.
+explicacion:
+  es: 960 / 16 = 60 consultas por segundo de 2 + 8 = 10 µs. Ver [[sondeo-de-vez-en-cuando]].
+  en: 960 / 16 = 60 checks per second of 2 + 8 = 10 µs. See [[sondeo-de-vez-en-cuando]].

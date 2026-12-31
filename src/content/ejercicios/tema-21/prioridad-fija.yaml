@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- arbitraje
+enunciado:
+  es: En un bus compartido, un árbitro da siempre preferencia al mismo dispositivo. ¿Qué puede pasar?
+  en: On a shared bus, an arbiter always favours the same device. What can happen?
+opciones:
+- texto:
+    es: Que cada dispositivo necesite su propio bus
+    en: That each device needs its own bus
+  porque:
+    es: Lo siguen compartiendo.
+    en: They still share it.
+- texto:
+    es: Que el bus pase a ser asíncrono
+    en: That the bus becomes asynchronous
+  porque:
+    es: No tiene relación con el reloj.
+    en: It has nothing to do with the clock.
+- texto:
+    es: Que otro no llegue a usar el bus nunca
+    en: That another one never gets to use the bus
+  correcta: true
+  porque:
+    es: Si el primero no para de pedir.
+    en: If the first one keeps asking.
+- texto:
+    es: Que dos dispositivos hablen a la vez
+    en: That two devices talk at once
+  porque:
+    es: Para evitarlo está el árbitro.
+    en: The arbiter is there to prevent it.
+pistas:
+- es: ¿Qué pasa si el preferido no deja de pedir?
+  en: What happens if the favourite never stops asking?
+explicacion:
+  es: Ver [[arbitraje]].
+  en: See [[arbitraje]].

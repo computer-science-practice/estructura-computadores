@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- entrada-salida-en-memoria
+enunciado:
+  es: En la consola, las direcciones de 0x00000000 a 0x1FFFFFFF son de la memoria; de 0x20000000 a 0x200000FF,
+    de los botones; y de 0x20000100 a 0x200001FF, del sonido. ¿Quién contesta a cada acceso? Escribe M,
+    B, S o - si nadie.
+  en: On the console, addresses 0x00000000 to 0x1FFFFFFF belong to memory; 0x20000000 to 0x200000FF, to
+    the buttons; and 0x20000100 to 0x200001FF, to the sound. Who answers each access? Write M (memory),
+    B (buttons), S (sound) or - if nobody.
+columnas:
+- es: Dirección
+  en: Address
+- es: Contesta
+  en: Answers
+filas:
+- - '0x20000004'
+  - ?B
+- - '0x1FFFFFFC'
+  - ?M
+- - '0x20000104'
+  - ?S
+- - '0x20000200'
+  - ?-
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Compara con los extremos de cada zona.
+  en: Compare with the ends of each area.
+explicacion:
+  es: 0x20000200 está justo después de la última del sonido. Ver [[entrada-salida-en-memoria]].
+  en: 0x20000200 is right after the last one for the sound. See [[entrada-salida-en-memoria]].

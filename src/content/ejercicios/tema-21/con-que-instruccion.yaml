@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- entrada-salida-en-memoria
+enunciado:
+  es: Con la entrada/salida en el mapa de memoria, ¿con qué instrucción de RISC-V se lee un registro de
+    un controlador?
+  en: With memory-mapped I/O, which RISC-V instruction reads a controller's register?
+opciones:
+- texto:
+    es: '`lw`'
+    en: '`lw`'
+  correcta: true
+  porque:
+    es: El registro tiene una dirección, como la memoria.
+    en: The register has an address, like memory.
+- texto:
+    es: '`in`'
+    en: '`in`'
+  porque:
+    es: Esa es de x86-64, para puertos.
+    en: That is an x86-64 one, for ports.
+- texto:
+    es: '`add`'
+    en: '`add`'
+  porque:
+    es: Solo usa los registros del procesador.
+    en: It only uses the processor's registers.
+- texto:
+    es: '`beq`'
+    en: '`beq`'
+  porque:
+    es: Eso es un salto.
+    en: That is a jump.
+pistas:
+- es: Se usan las instrucciones de siempre.
+  en: The usual instructions are used.
+explicacion:
+  es: Ver [[entrada-salida-en-memoria]].
+  en: See [[entrada-salida-en-memoria]].
