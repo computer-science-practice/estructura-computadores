@@ -27,6 +27,19 @@ sometimes uses another processor. The content may also vary: compare it with the
 - **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
   with the definition, without leaving the page.
 - **Summary**: each topic on one page, for revision.
+- **[Exercises](ejercicios/)**: between 60 and 100 per topic, easy, intermediate and hard, with hints and instant checking. You write code
+  that runs on the page, complete programs and fill in tables. Each topic also has an exam.
+- **[Quick practice](practica-rapida/)**: random exercises one at a time, for when you have a
+  moment. You choose the topics and the level, and stop whenever you want.
+- **[Final exam](examen-final/)**: ten intermediate and hard questions from the topics you
+  choose, without knowing which topic each one comes from.
+- **[Simulator](simulador/)**: write x86-64 assembly and watch it run, with its registers, its stack and its memory.
+- **[Instructions](instrucciones/)**: the x86-64 ones used in the subject, with an example of each, and the role of the registers.
+- **[Equivalents](equivalencias/)**: the same thing in x86-64, ARM and RISC-V, in columns.
+- **[Projects](proyectos/)**: assembly and C programs for your own computer, with tests and a solution.
+- **[Resources](recursos/)**: open books, videos and free tools.
+- **[References](referencias/)**: where the material comes from, with the subject's bibliography.
+
 
 Each topic builds on the previous ones, so it is best to follow the order.
 

@@ -27,6 +27,19 @@ usa otro procesador. El contenido también puede variar: compáralo con la guía
 - **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
   una ventanita con la definición, sin salir de la página.
 - **Resumen**: cada tema en una página, para repasar.
+- **[Ejercicios](ejercicios/)**: entre 60 y 100 por tema, de nivel fácil, medio y difícil, con pistas y corrección al momento. Escribes
+  código que se ejecuta en la página, completas programas y rellenas tablas. Cada tema tiene además un examen.
+- **[Práctica rápida](practica-rapida/)**: ejercicios al azar de uno en uno, para un rato suelto.
+  Eliges los temas y el nivel, y lo dejas cuando quieras.
+- **[Examen final](examen-final/)**: diez preguntas de nivel medio y difícil de los temas que
+  elijas, sin saber de cuál es cada una.
+- **[Simulador](simulador/)**: escribe ensamblador x86-64 y míralo ejecutarse, con sus registros, su pila y su memoria.
+- **[Instrucciones](instrucciones/)**: las de x86-64 que usa la asignatura, con un ejemplo de cada una, y el papel de los registros.
+- **[Equivalencias](equivalencias/)**: lo mismo en x86-64, ARM y RISC-V, en columnas.
+- **[Proyectos](proyectos/)**: programas en ensamblador y C para tu ordenador, con pruebas y solución.
+- **[Recursos](recursos/)**: libros abiertos, vídeos y herramientas gratuitas.
+- **[Referencias](referencias/)**: de dónde sale el material, con la bibliografía de la asignatura.
+
 
 Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
