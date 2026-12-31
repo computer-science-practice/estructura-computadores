@@ -1,0 +1,50 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- push-y-pop
+enunciado:
+  es: Sin usar `mov`, `xchg` ni `lea`, copia `rax` en `rbx`.
+  en: Without using `mov`, `xchg` or `lea`, copy `rax` into `rbx`.
+inicio:
+  es: '; escribe aquí
+
+    '
+  en: '; write here
+
+    '
+solucion:
+  es: 'push rax
+
+    pop rbx
+
+    '
+  en: 'push rax
+
+    pop rbx
+
+    '
+casos:
+- registros:
+    rax: 8
+    rbx: 1
+  espera:
+    registros:
+      rax: 8
+      rbx: 8
+- registros:
+    rax: -3
+    rbx: 5
+  espera:
+    registros:
+      rax: -3
+      rbx: -3
+sin:
+- mov
+- xchg
+- lea
+pistas:
+- es: Guárdalo en la pila y sácalo en otro sitio.
+  en: Store it on the stack and take it out somewhere else.
+explicacion:
+  es: '`pop` no tiene por qué usar el mismo registro que `push`. Ver [[push-y-pop]].'
+  en: '`pop` does not have to use the same register as `push`. See [[push-y-pop]].'

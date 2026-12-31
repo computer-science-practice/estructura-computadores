@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- call-y-ret
+- pila-equilibrada
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .text\nglobal _start\n_start:\n        mov edi, 2\n        call a1\n        mov eax,\
+      \ 60\n        syscall\n\na1:     add edi, 10\n        call a2\n        add edi, 10\n        ret\n\
+      a2:     add edi, edi\n        ret"
+    en: "section .text\nglobal _start\n_start:\n        mov edi, 2\n        call a1\n        mov eax,\
+      \ 60\n        syscall\n\na1:     add edi, 10\n        call a2\n        add edi, 10\n        ret\n\
+      a2:     add edi, edi\n        ret"
+base: 10
+solucion: '34'
+pistas:
+- es: '`a2` vuelve a `a1`, y `a1`, al programa.'
+  en: '`a2` returns to `a1`, and `a1`, to the program.'
+explicacion:
+  es: (2 + 10) · 2 + 10 = 34. Ver [[call-y-ret]].
+  en: (2 + 10) · 2 + 10 = 34. See [[call-y-ret]].

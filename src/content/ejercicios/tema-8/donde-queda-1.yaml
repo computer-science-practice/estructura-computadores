@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- marco-de-pila
+enunciado:
+  es: 'Después de `push rbp` y `mov rbp, rsp`, completa qué hay en cada sitio: el desplazamiento respecto
+    a `rbp`.'
+  en: 'After `push rbp` and `mov rbp, rsp`, complete where each thing is: the offset from `rbp`.'
+columnas:
+- es: Dato
+  en: Data
+- es: Desplazamiento
+  en: Offset
+filas:
+- - es: '`rbp` de quien llama'
+    en: the caller's `rbp`
+  - ?0
+- - es: Dirección de vuelta
+    en: Return address
+  - ?8
+- - es: Séptimo parámetro
+    en: Seventh parameter
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: De abajo arriba, de 8 en 8.
+  en: From bottom to top, in steps of 8.
+explicacion:
+  es: Primero los parámetros, después `call` guarda la vuelta y `push` guarda `rbp`. Ver [[marco-de-pila]].
+  en: First the parameters, then `call` stores the return address and `push` stores `rbp`. See [[marco-de-pila]].

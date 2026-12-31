@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-equilibrada
+enunciado:
+  es: Una subrutina hace `push rbx` al entrar y en uno de sus caminos llega a `ret` sin el `pop`. ¿Qué
+    pasa por ese camino?
+  en: A subroutine does `push rbx` on entry and along one of its paths reaches `ret` without the `pop`.
+    What happens along that path?
+opciones:
+- texto:
+    es: Vuelve bien, pero `rbx` queda cambiado
+    en: It returns correctly, but `rbx` is changed
+  porque:
+    es: 'No llega a volver: la dirección buena está 8 bytes más arriba.'
+    en: 'It never returns: the right address is 8 bytes higher.'
+- texto:
+    es: Salta a la dirección que diga el valor de `rbx`
+    en: It jumps to the address given by the value of `rbx`
+  correcta: true
+  porque:
+    es: '`ret` toma por dirección lo que haya en la cima.'
+    en: '`ret` takes whatever is at the top for an address.'
+- texto:
+    es: El ensamblador avisa del error
+    en: The assembler reports the error
+  porque:
+    es: NASM no cuenta los `push` y los `pop`.
+    en: NASM does not count the `push` and `pop`.
+- texto:
+    es: '`ret` se salta el dato de más'
+    en: '`ret` skips the extra value'
+  porque:
+    es: No sabe que sobra.
+    en: It does not know it is extra.
+pistas:
+- es: ¿Qué hay en la cima en ese momento?
+  en: What is at the top at that moment?
+explicacion:
+  es: Es mejor que todos los caminos salgan por el mismo final. Ver [[pila-equilibrada]].
+  en: It is better for all paths to leave through the same ending. See [[pila-equilibrada]].

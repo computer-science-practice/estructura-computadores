@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- push-y-pop
+enunciado:
+  es: Al empezar, `rax` = 3, `rbx` = 8. Completa lo que hay después de cada instrucción, en decimal con
+    signo.
+  en: At the start, `rax` = 3, `rbx` = 8. Complete what is there after each instruction, in signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+filas:
+- - 1. `push rax`
+  - ?3
+  - ?8
+- - 2. `push rbx`
+  - ?3
+  - ?8
+- - 3. `pop rax`
+  - ?8
+  - ?8
+- - 4. `pop rbx`
+  - ?8
+  - ?3
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: Se saca lo último que se guardó.
+  en: The last value stored comes out first.
+explicacion:
+  es: Los dos registros quedan intercambiados. Ver [[push-y-pop]].
+  en: The two registers end up swapped. See [[push-y-pop]].

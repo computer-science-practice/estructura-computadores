@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: '`f(n)` se llama a sí misma dos veces, con n − 1, y acaba si n = 0. Con `f(6)`, completa.'
+  en: '`f(n)` calls itself twice, with n − 1, and ends if n = 0. With `f(6)`, complete it.'
+columnas:
+- es: Pregunta
+  en: Question
+- es: Valor
+  en: Value
+filas:
+- - es: Llamadas en total
+    en: Calls in total
+  - ?127
+- - es: Llamadas a la vez en la pila, como mucho
+    en: Calls on the stack at once, at most
+  - ?7
+- - es: Llamadas con n = 0
+    en: Calls with n = 0
+  - ?64
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada nivel dobla las llamadas; la pila solo guarda un camino.
+  en: Each level doubles the calls; the stack only holds one path.
+explicacion:
+  es: 1 + 2 + 4 + … + 64 = 127. A la vez, una por cada n de 6 a 0. Ver [[recursividad-en-la-pila]].
+  en: 1 + 2 + 4 + … + 64 = 127. At once, one for each n from 6 to 0. See [[recursividad-en-la-pila]].

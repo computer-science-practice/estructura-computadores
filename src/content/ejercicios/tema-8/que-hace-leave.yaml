@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- marco-de-pila
+enunciado:
+  es: '`leave` hace lo mismo que…'
+  en: '`leave` does the same as…'
+opciones:
+- texto:
+    es: '`pop rbp` y `ret`'
+    en: '`pop rbp` and `ret`'
+  porque:
+    es: '`leave` no vuelve: después va `ret`.'
+    en: '`leave` does not return: `ret` comes next.'
+- texto:
+    es: '`sub rsp, 16`'
+    en: '`sub rsp, 16`'
+  porque:
+    es: Eso reserva sitio.
+    en: That reserves room.
+- texto:
+    es: '`push rbp` y `mov rbp, rsp`'
+    en: '`push rbp` and `mov rbp, rsp`'
+  porque:
+    es: Eso lo crea.
+    en: That creates it.
+- texto:
+    es: '`mov rsp, rbp` y `pop rbp`'
+    en: '`mov rsp, rbp` and `pop rbp`'
+  correcta: true
+  porque:
+    es: Suelta el marco.
+    en: It releases the frame.
+pistas:
+- es: Deshace el principio de la subrutina.
+  en: It undoes the start of the subroutine.
+explicacion:
+  es: Ver [[marco-de-pila]].
+  en: See [[marco-de-pila]].

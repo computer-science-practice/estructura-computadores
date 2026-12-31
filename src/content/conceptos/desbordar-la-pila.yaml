@@ -1,0 +1,6 @@
+nombre: { es: "Desbordamiento de pila", en: "Stack overflow" }
+tipo: definicion
+definicion:
+  es: "La pila tiene un tamaño máximo: una recursividad sin fin o una variable enorme lo superan y el programa se corta."
+  en: "The stack has a maximum size: endless recursion or a huge variable go beyond it and the program is cut off."
+relacionados: [recursividad-en-la-pila, variables-locales]

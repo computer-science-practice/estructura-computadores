@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- variables-locales
+enunciado:
+  es: ¿Verdadero o falso? Una función de C puede devolver sin problemas la dirección de una de sus variables
+    locales.
+  en: True or false? A C function can safely return the address of one of its local variables.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué pasa con el marco al volver?
+  en: What happens to the frame on returning?
+explicacion:
+  es: Al volver, ese sitio queda libre y lo usará la siguiente llamada. Ver [[variables-locales]].
+  en: On returning, that place is free and the next call will use it. See [[variables-locales]].

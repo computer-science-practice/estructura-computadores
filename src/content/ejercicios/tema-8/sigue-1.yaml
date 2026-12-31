@@ -1,0 +1,47 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- push-y-pop
+enunciado:
+  es: ¿Qué número queda en `rbx` al final? En decimal, con signo.
+  en: What number is left in `rbx` at the end? In decimal, signed.
+figura:
+  codigo:
+    es: 'mov rax, 4
+
+      push rax
+
+      add rax, 10
+
+      push rax
+
+      add rax, 10
+
+      pop rbx
+
+      pop rcx
+
+      sub rbx, rcx'
+    en: 'mov rax, 4
+
+      push rax
+
+      add rax, 10
+
+      push rax
+
+      add rax, 10
+
+      pop rbx
+
+      pop rcx
+
+      sub rbx, rcx'
+base: 10
+solucion: '10'
+pistas:
+- es: ¿Qué se guardó en cada `push`?
+  en: What did each `push` store?
+explicacion:
+  es: 'Salen 14 y 4: 14 − 4 = 10. Ver [[push-y-pop]].'
+  en: '14 and 4 come out: 14 − 4 = 10. See [[push-y-pop]].'

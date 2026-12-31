@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- pila-equilibrada
+enunciado:
+  es: Se llama a `vuelta` con la dirección del texto "nave". ¿Qué escribe?
+  en: '`vuelta` is called with the address of the text "nave". What does it write?'
+figura:
+  codigo:
+    es: "vuelta: movzx eax, byte [rdi]\n        test eax, eax\n        jz  fin\n        push rax\n   \
+      \     inc rdi\n        call vuelta\n        mov rsi, rsp\n        mov eax, 1\n        mov edi, 1\n\
+      \        mov edx, 1\n        syscall\n        add rsp, 8\nfin:    ret"
+    en: "vuelta: movzx eax, byte [rdi]\n        test eax, eax\n        jz  fin\n        push rax\n   \
+      \     inc rdi\n        call vuelta\n        mov rsi, rsp\n        mov eax, 1\n        mov edi, 1\n\
+      \        mov edx, 1\n        syscall\n        add rsp, 8\nfin:    ret"
+respuestas:
+  es:
+  - evan
+  en:
+  - evan
+pistas:
+- es: Cada llamada guarda su letra y la escribe **después** de la siguiente.
+  en: Each call stores its letter and writes it **after** the next one.
+explicacion:
+  es: 'La última letra es la primera en escribirse: "evan". Ver [[recursividad-en-la-pila]].'
+  en: 'The last letter is the first to be written: "evan". See [[recursividad-en-la-pila]].'

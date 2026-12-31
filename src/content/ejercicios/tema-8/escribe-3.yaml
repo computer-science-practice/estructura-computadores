@@ -1,0 +1,41 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Escribe `void vacia(int *p)`, que pone a 0 el `int` que señala `p`.
+  en: Write `void vacia(int *p)`, which sets to 0 the `int` that `p` points to.
+inicio:
+  es: "vacia:\n        ; escribe aquí\n        ret\n"
+  en: "vacia:\n        ; write here\n        ret\n"
+solucion:
+  es: "vacia:  mov dword [rdi], 0\n        ret\n"
+  en: "vacia:  mov dword [rdi], 0\n        ret\n"
+casos:
+- args:
+  - dd:
+    - 7
+    - 8
+  espera:
+    args:
+      '0':
+        dd:
+        - 0
+        - 8
+- args:
+  - dd:
+    - -1
+    - -1
+  espera:
+    args:
+      '0':
+        dd:
+        - 0
+        - -1
+subrutina: vacia
+pistas:
+- es: 'Solo 4 bytes: di el tamaño.'
+  en: 'Only 4 bytes: state the size.'
+explicacion:
+  es: Con `qword` se borraría también el dato siguiente. Ver [[valor-o-direccion]].
+  en: With `qword` the next value would be erased too. See [[valor-o-direccion]].

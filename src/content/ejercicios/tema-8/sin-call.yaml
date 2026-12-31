@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- call-y-ret
+enunciado:
+  es: ¿Qué hace `push rax` seguido de `ret`?
+  en: What does `push rax` followed by `ret` do?
+opciones:
+- texto:
+    es: Guarda `rax` y vuelve
+    en: It saves `rax` and returns
+  porque:
+    es: '`ret` no llega a la dirección buena: usa la que se acaba de guardar.'
+    en: '`ret` does not get to the right address: it uses the one just stored.'
+- texto:
+    es: Devuelve `rax` a quien llamó
+    en: It returns `rax` to the caller
+  porque:
+    es: Para eso basta con dejarlo en `rax`.
+    en: For that, leaving it in `rax` is enough.
+- texto:
+    es: Salta a la dirección de `rax`
+    en: It jumps to the address in `rax`
+  correcta: true
+  porque:
+    es: Es lo mismo que `jmp rax`.
+    en: It is the same as `jmp rax`.
+- texto:
+    es: 'Nada: se anulan'
+    en: 'Nothing: they cancel out'
+  porque:
+    es: La pila queda igual, pero el salto sí se hace.
+    en: The stack is left the same, but the jump does take place.
+pistas:
+- es: '`ret` salta a lo que haya en la cima.'
+  en: '`ret` jumps to whatever is at the top.'
+explicacion:
+  es: Ver [[call-y-ret]] y [[pila-equilibrada]].
+  en: See [[call-y-ret]] and [[pila-equilibrada]].

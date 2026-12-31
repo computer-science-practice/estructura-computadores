@@ -1,0 +1,287 @@
+---
+title: 'Tema 8. La pila y las subrutinas'
+description: 'La pila y las subrutinas en x86-64: push y pop, call y ret, el convenio de llamada de Linux, el marco de pila, las variables locales y la recursividad.'
+sidebar:
+  label: '8. La pila y las subrutinas'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Una función de C es, por debajo, un trozo de código al que se salta y del que se vuelve. Para saber **adónde volver**, y para guardar lo que no cabe en los registros, el procesador usa una zona de la memoria: la pila.
+
+## La pila
+
+<Explica concepto="la-pila">
+
+
+La **pila** es memoria en la que lo último que se guarda es lo primero que se saca. El registro `rsp` tiene la dirección de la **cima**, que es lo último guardado.
+
+En x86-64 la pila **crece hacia direcciones más bajas**: guardar resta a `rsp` y sacar le suma.
+
+<Diagrama nombre="tema-8/pila-crece" />
+
+
+</Explica>
+
+<Explica concepto="push-y-pop">
+
+
+| Instrucción | Qué hace |
+|---|---|
+| `push x` | resta 8 a `rsp` y guarda `x` en `[rsp]` |
+| `pop x` | copia `[rsp]` en `x` y suma 8 a `rsp` |
+
+Con registros se usan siempre los de **64 bits**: `push eax` no existe en este modo. `push` admite también una constante o un dato de la memoria, como `push qword [n]`.
+
+```asm
+mov rax, 5
+mov rbx, 9
+push rax
+push rbx
+pop rax          ; 9, lo último guardado
+pop rbx          ; 5
+```
+
+Se saca **en orden contrario** al que se guardó. Aquí se ha hecho al revés a propósito, y los registros han quedado intercambiados.
+
+
+</Explica>
+
+<Explica concepto="reservar-en-la-pila">
+
+
+Para reservar sitio sin guardar nada, se resta a `rsp`; para soltarlo, se suma lo mismo:
+
+```asm
+sub rsp, 24              ; sitio para tres datos de 8 bytes
+mov qword [rsp], 1
+mov qword [rsp + 8], 2
+mov qword [rsp + 16], 3
+mov rax, [rsp + 8]       ; se lee sin sacar nada
+add rsp, 24
+```
+
+Lo soltado no se borra: sigue en la memoria hasta que otro lo pisa, y no se debe contar con ello.
+
+
+</Explica>
+
+## Llamar y volver
+
+<Explica concepto="call-y-ret">
+
+
+- `call sub` guarda en la pila la dirección de la instrucción **siguiente**, la **dirección de vuelta**, y salta a `sub`.
+- `ret` saca de la pila esa dirección y salta a ella.
+
+```asm
+section .text
+global _start
+_start:
+        mov edi, 7
+        call doble               ; al volver, sigue aquí debajo
+        mov edi, eax             ; 14
+        mov eax, 60
+        syscall
+
+doble:  lea eax, [rdi + rdi]
+        ret
+```
+
+Las subrutinas van **detrás** del final del programa. Si estuvieran en medio, el programa entraría en ellas sin haberlas llamado.
+
+
+</Explica>
+
+<Explica concepto="pila-equilibrada">
+
+
+`ret` no comprueba nada: salta a lo que haya en la cima. Por eso, al llegar a `ret`, `rsp` tiene que valer **lo mismo que al entrar**: tantos `pop` como `push`, y sumado todo lo que se restó.
+
+Si sobra un `push`, `ret` toma ese dato por una dirección y el programa salta a cualquier sitio.
+
+
+</Explica>
+
+## El convenio de llamada
+
+Quien llama y quien es llamado pueden estar escritos por personas distintas, o en lenguajes distintos. Para entenderse siguen un acuerdo, que en Linux se llama **System V AMD64 ABI**.
+
+<Explica concepto="pasar-parametros">
+
+
+Los parámetros enteros y los punteros van en estos registros, por orden:
+
+| 1.º | 2.º | 3.º | 4.º | 5.º | 6.º | del 7.º en adelante |
+|---|---|---|---|---|---|---|
+| `rdi` | `rsi` | `rdx` | `rcx` | `r8` | `r9` | en la pila |
+
+El resultado se deja en `rax`. Si el dato es un `int`, solo vale la parte de 32 bits: `edi`, `esi`, `eax`…, y no se puede contar con lo que haya en la otra mitad.
+
+```asm
+; int resta(int a, int b)
+resta:  mov eax, edi
+        sub eax, esi
+        ret
+```
+
+Windows usa otro convenio, con otros registros.
+
+
+</Explica>
+
+<Explica concepto="registros-que-se-conservan">
+
+
+Una subrutina necesita registros, y quien la llama también tiene datos en ellos. El reparto es:
+
+| | Registros | Regla |
+|---|---|---|
+| **Se conservan** | `rbx` `rbp` `r12` a `r15`, y `rsp` | si la subrutina los usa, los deja como estaban |
+| **Se pueden perder** | todos los demás | quien llama los guarda antes, si los necesita después |
+
+```asm
+sub1:   push rbx                 ; lo va a usar
+        mov rbx, rdi
+        call otra                ; rbx sigue igual; rdi, quizá no
+        add rax, rbx
+        pop rbx                  ; lo devuelve
+        ret
+```
+
+Un contador que tiene que sobrevivir a una llamada va en un registro que se conserva, o en la pila.
+
+
+</Explica>
+
+<Explica concepto="valor-o-direccion">
+
+
+- **Por valor**: se pasa una copia del dato. Cambiarla no afecta al original.
+- **Por dirección**: se pasa dónde está. La subrutina puede leer y cambiar el original.
+
+En C, `f(n)` pasa el valor y `f(&n)`, la dirección. Un vector se pasa siempre por dirección: en `rdi` llega dónde empieza, no sus datos.
+
+```asm
+; void suma_uno(int *p)
+suma_uno:
+        inc dword [rdi]
+        ret
+```
+
+
+</Explica>
+
+<Explica concepto="pila-alineada">
+
+
+Justo **antes de cada `call`**, `rsp` tiene que ser múltiplo de **16**. Como `call` guarda 8 bytes, al entrar en una subrutina no lo es: vale 8 más que un múltiplo de 16.
+
+Una subrutina que llama a otra lo arregla guardando un número **impar** de registros, o restando 8:
+
+```asm
+f:      sub rsp, 8
+        call g
+        add rsp, 8
+        ret
+```
+
+El procesador no lo exige, pero algunas funciones de C fallan si no se cumple.
+
+
+</Explica>
+
+## El marco de pila
+
+<Explica concepto="marco-de-pila">
+
+
+El **marco de pila** es el trozo de pila que usa una llamada: los registros que guarda, sus variables locales y su dirección de vuelta. Se suele señalar con `rbp`, que no se mueve mientras dura la subrutina, aunque `rsp` sí lo haga:
+
+```asm
+f:      push rbp                 ; guarda el marco de quien llama
+        mov rbp, rsp
+        sub rsp, 16              ; 16 bytes para variables
+        ; …
+        mov rsp, rbp
+        pop rbp
+        ret
+```
+
+`leave` hace en una sola instrucción `mov rsp, rbp` y `pop rbp`.
+
+<Diagrama nombre="tema-8/marco" />
+
+Los compiladores suelen ahorrarse `rbp` y contar todo desde `rsp`. A mano es más fácil equivocarse.
+
+
+</Explica>
+
+<Explica concepto="variables-locales">
+
+
+Una variable local vive en un registro o en el marco, por debajo de `rbp`. Al volver se suelta el marco y la variable **deja de existir**: por eso una función de C no puede devolver la dirección de una variable local.
+
+Tampoco se pone a cero: empieza con lo que hubiera en ese sitio de la pila.
+
+
+</Explica>
+
+<Explica concepto="parametros-en-la-pila">
+
+
+A partir del séptimo, los parámetros los deja quien llama en la pila, el **último primero**, con 8 bytes cada uno. Después de `push rbp` y `mov rbp, rsp`, el séptimo está en `[rbp + 16]` y el octavo en `[rbp + 24]`: en medio quedan el `rbp` guardado y la dirección de vuelta.
+
+Al volver, quien llama los quita: `add rsp, 16` si eran dos.
+
+
+</Explica>
+
+## Subrutinas que se llaman a sí mismas
+
+<Explica concepto="recursividad-en-la-pila">
+
+
+Una subrutina **recursiva** funciona porque cada llamada tiene **su propio marco**. Lo que haga falta después de la llamada se guarda en la pila:
+
+```asm
+section .text
+global _start
+_start: mov edi, 5
+        call fact
+        mov edi, eax
+        mov eax, 60
+        syscall
+
+; int fact(int n)
+fact:   mov eax, 1
+        cmp edi, 1
+        jle fin                  ; el caso sencillo
+        push rdi                 ; n hará falta después
+        dec edi
+        call fact                ; eax = fact(n − 1)
+        pop rdi
+        imul eax, edi
+fin:    ret
+```
+
+Con `n` = 5 hay cinco llamadas a la vez en la pila: la de `n` = 1 es la primera en volver.
+
+
+</Explica>
+
+<Explica concepto="desbordar-la-pila">
+
+
+La pila tiene un tamaño máximo; en Linux, normalmente, 8 MiB. Una recursividad que no acaba, o una variable local enorme, lo supera: es un **desbordamiento de pila** (*stack overflow*) y el programa se corta.
+
+Otro fallo, distinto, es escribir **fuera de un vector local**. Por encima de él está la dirección de vuelta: si se pisa, `ret` salta a otro sitio. Muchos ataques se han basado en eso.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 8](../../ejercicios/tema-8/) sigues la pila paso a paso y escribes subrutinas que se prueban con varios datos.

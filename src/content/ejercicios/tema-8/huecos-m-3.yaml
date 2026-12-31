@@ -1,0 +1,43 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- pasar-parametros
+enunciado:
+  es: Completa la suma de un vector de `int` que llega con su longitud.
+  en: Complete the sum of an array of `int` that arrives with its length.
+codigo: "suma:   xor eax, eax\n        xor ecx, ecx\notra:   cmp ecx, <<esi>>\n        <<jge>> fin\n \
+  \       add eax, [<<rdi>> + rcx*4]\n        inc ecx\n        jmp <<otra>>\nfin:    ret"
+c: "int suma(int v[], int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++)\n        s += v[i];\n\
+  \    return s;\n}"
+subrutina: suma
+devuelve: 4
+casos:
+- args:
+  - dd:
+    - 1
+    - 2
+    - 3
+    - 4
+  - 4
+  espera:
+    devuelve: 10
+- args:
+  - dd:
+    - -5
+    - 5
+    - 7
+  - 3
+  espera:
+    devuelve: 7
+- args:
+  - dd:
+    - 9
+  - 0
+  espera:
+    devuelve: 0
+pistas:
+- es: La dirección en `rdi` y la longitud en `esi`.
+  en: The address in `rdi` and the length in `esi`.
+explicacion:
+  es: Con n = 0 no se entra en el bucle. Ver [[pasar-parametros]].
+  en: With n = 0 the loop is not entered. See [[pasar-parametros]].

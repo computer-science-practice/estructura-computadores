@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- pila-equilibrada
+- registros-que-se-conservan
+enunciado:
+  es: ¿Qué falla en esta función?
+  en: What is wrong with this function?
+figura:
+  codigo:
+    es: "f:      push rbx\n        xor eax, eax\n        test edi, edi\n        jz  nada\n        mov\
+      \ ebx, edi\n        lea eax, [rbx + rbx*2]\n        pop rbx\nnada:   ret"
+    en: "f:      push rbx\n        xor eax, eax\n        test edi, edi\n        jz  nada\n        mov\
+      \ ebx, edi\n        lea eax, [rbx + rbx*2]\n        pop rbx\nnada:   ret"
+opciones:
+- texto:
+    es: El resultado debería ir en `ebx`
+    en: The result should go in `ebx`
+  porque:
+    es: Va en `eax`, y está bien.
+    en: It goes in `eax`, and that is right.
+- texto:
+    es: Falta conservar `ecx`
+    en: '`ecx` should be preserved'
+  porque:
+    es: '`ecx` se puede perder.'
+    en: '`ecx` may be lost.'
+- texto:
+    es: Con `edi` = 0, la pila queda mal
+    en: With `edi` = 0, the stack is wrong
+  correcta: true
+  porque:
+    es: El salto a `nada` se salta el `pop`.
+    en: The jump to `nada` skips the `pop`.
+- texto:
+    es: Falla con cualquier valor de `edi`
+    en: It fails for any value of `edi`
+  porque:
+    es: Si no es 0, la pila queda equilibrada.
+    en: If it is not 0, the stack ends up balanced.
+pistas:
+- es: Sigue los dos caminos contando `push` y `pop`.
+  en: Follow both paths counting `push` and `pop`.
+explicacion:
+  es: La etiqueta `nada` tendría que ir delante de `pop rbx`. Ver [[pila-equilibrada]].
+  en: The label `nada` should go before `pop rbx`. See [[pila-equilibrada]].

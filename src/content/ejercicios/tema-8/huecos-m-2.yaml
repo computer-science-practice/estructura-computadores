@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Completa el intercambio de dos variables.
+  en: Complete the swap of two variables.
+codigo: "cambia: mov eax, <<[rdi]>>\n        mov ecx, <<[rsi]>>\n        mov [rdi], <<ecx>>\n        mov\
+  \ [rsi], <<eax>>\n        ret"
+c: "void cambia(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}"
+subrutina: cambia
+casos:
+- args:
+  - dd:
+    - 3
+  - dd:
+    - 9
+  espera:
+    args:
+      '0':
+        dd:
+        - 9
+      '1':
+        dd:
+        - 3
+- args:
+  - dd:
+    - -1
+  - dd:
+    - 0
+  espera:
+    args:
+      '0':
+        dd:
+        - 0
+      '1':
+        dd:
+        - -1
+pistas:
+- es: Lee los dos antes de escribir.
+  en: Read both before writing.
+explicacion:
+  es: Con los valores en lugar de las direcciones no se podría hacer. Ver [[valor-o-direccion]].
+  en: With the values instead of the addresses it could not be done. See [[valor-o-direccion]].

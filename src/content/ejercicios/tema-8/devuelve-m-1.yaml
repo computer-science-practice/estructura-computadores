@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: ¿Qué devuelve `f(4)`?
+  en: What does `f(4)` return?
+figura:
+  codigo:
+    es: "; int f(int n)\nf:      xor eax, eax\n        test edi, edi\n        jz  fin\n        push rdi\n\
+      \        dec edi\n        call f\n        pop rdi\n        lea eax, [rax + rdi*2]\nfin:    ret"
+    en: "; int f(int n)\nf:      xor eax, eax\n        test edi, edi\n        jz  fin\n        push rdi\n\
+      \        dec edi\n        call f\n        pop rdi\n        lea eax, [rax + rdi*2]\nfin:    ret"
+base: 10
+solucion: '20'
+pistas:
+- es: f(n) = f(n − 1) + 2n, y f(0) = 0.
+  en: f(n) = f(n − 1) + 2n, and f(0) = 0.
+explicacion:
+  es: 2 + 4 + 6 + 8 = 20. Ver [[recursividad-en-la-pila]].
+  en: 2 + 4 + 6 + 8 = 20. See [[recursividad-en-la-pila]].

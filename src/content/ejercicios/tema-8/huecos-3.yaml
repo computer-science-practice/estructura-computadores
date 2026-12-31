@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: La función usa `rbx`, que se tiene que conservar. Complétala.
+  en: The function uses `rbx`, which must be preserved. Complete it.
+codigo: "f:      <<push>> rbx\n        mov rbx, rdi\n        imul rbx, rbx\n        lea rax, [rbx + 1]\n\
+  \        <<pop>> <<rbx>>\n        ret"
+c: "long f(long a) {\n    return a * a + 1;\n}"
+subrutina: f
+casos:
+- args:
+  - 4
+  espera:
+    devuelve: 17
+- args:
+  - -3
+  espera:
+    devuelve: 10
+pistas:
+- es: Se guarda al entrar y se saca al salir.
+  en: Save it on entry and take it out on leaving.
+explicacion:
+  es: Quien llama puede tener algo en `rbx`. Ver [[registros-que-se-conservan]].
+  en: The caller may have something in `rbx`. See [[registros-que-se-conservan]].

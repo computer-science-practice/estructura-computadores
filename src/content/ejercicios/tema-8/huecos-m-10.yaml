@@ -1,0 +1,31 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- pila-alineada
+- registros-que-se-conservan
+enunciado:
+  es: Completa `f(a, b) = g(a) + g(b)`, dejando la pila alineada en cada llamada.
+  en: Complete `f(a, b) = g(a) + g(b)`, leaving the stack aligned at each call.
+codigo: "f:      push rbx\n        push r12\n        sub rsp, <<8>>\n        mov rbx, <<rsi>>\n      \
+  \  call g\n        mov r12, <<rax>>\n        mov rdi, <<rbx>>\n        call g\n        add rax, r12\n\
+  \        add rsp, 8\n        pop <<r12>>\n        pop rbx\n        ret\n\ng:      lea rax, [rdi*8 +\
+  \ 1]\n        ret"
+c: "long f(long a, long b) {\n    return g(a) + g(b);\n}"
+subrutina: f
+casos:
+- args:
+  - 1
+  - 2
+  espera:
+    devuelve: 26
+- args:
+  - 0
+  - -1
+  espera:
+    devuelve: -6
+pistas:
+- es: Vuelta y dos registros son 24 bytes.
+  en: The return address and two registers make 24 bytes.
+explicacion:
+  es: '`b` se guarda en `rbx` antes de la primera llamada. Ver [[pila-alineada]].'
+  en: '`b` is kept in `rbx` before the first call. See [[pila-alineada]].'

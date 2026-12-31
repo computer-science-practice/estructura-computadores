@@ -1,0 +1,32 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: 'Completa: suma `doble(i)` para i de 1 a n. El contador y la suma tienen que sobrevivir a la llamada.'
+  en: 'Complete it: add `doble(i)` for i from 1 to n. The counter and the sum must survive the call.'
+codigo: "f:      push rbx\n        push r12\n        mov ebx, edi\n        xor <<r12d>>, <<r12d>>\notra:\
+  \   test ebx, ebx\n        jle fin\n        mov edi, <<ebx>>\n        call doble\n        add r12d,\
+  \ <<eax>>\n        dec ebx\n        jmp otra\nfin:    mov eax, r12d\n        pop <<r12>>\n        pop\
+  \ <<rbx>>\n        ret\n\ndoble:  lea eax, [rdi + rdi]\n        mov edi, 0\n        ret"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 3
+  espera:
+    devuelve: 12
+- args:
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - 10
+  espera:
+    devuelve: 110
+pistas:
+- es: Se sacan en orden contrario.
+  en: They are taken out in reverse order.
+explicacion:
+  es: '`doble` estropea `edi`, y tiene derecho a hacerlo. Ver [[registros-que-se-conservan]].'
+  en: '`doble` ruins `edi`, and it is allowed to. See [[registros-que-se-conservan]].'

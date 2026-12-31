@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: Se llama a `baja(4)`. ¿Cuánto vale `veces` al volver?
+  en: '`baja(4)` is called. What is `veces` on returning?'
+figura:
+  codigo:
+    es: "baja:   push rbx\n        mov ebx, edi\n        inc dword [veces]\n        cmp ebx, 1\n     \
+      \   jle fin\n        lea edi, [rbx - 1]\n        call baja\n        lea edi, [rbx - 2]\n       \
+      \ call baja\nfin:    pop rbx\n        ret\nsection .data\nveces:  dd 0"
+    en: "baja:   push rbx\n        mov ebx, edi\n        inc dword [veces]\n        cmp ebx, 1\n     \
+      \   jle fin\n        lea edi, [rbx - 1]\n        call baja\n        lea edi, [rbx - 2]\n       \
+      \ call baja\nfin:    pop rbx\n        ret\nsection .data\nveces:  dd 0"
+base: 10
+solucion: '9'
+pistas:
+- es: 'Cuenta las llamadas con n = 4: 1 + las de 3 + las de 2.'
+  en: 'Count the calls with n = 4: 1 + those for 3 + those for 2.'
+explicacion:
+  es: 'Llamadas: n = 0 o 1, una; n = 2, tres; n = 3, cinco; n = 4, 9. Ver [[recursividad-en-la-pila]].'
+  en: 'Calls: n = 0 or 1, one; n = 2, three; n = 3, five; n = 4, 9. See [[recursividad-en-la-pila]].'

@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: Completa la suma de 1 a n, recursiva.
+  en: Complete the sum from 1 to n, recursively.
+codigo: "suma:   mov eax, edi\n        cmp edi, 1\n        jle <<fin>>\n        <<push>> rdi\n       \
+  \ dec edi\n        <<call>> suma\n        <<pop>> rdi\n        add eax, <<edi>>\nfin:    ret"
+c: "int suma(int n) {\n    if (n <= 1) return n;\n    return n + suma(n - 1);\n}"
+subrutina: suma
+devuelve: 4
+casos:
+- args:
+  - 1
+  espera:
+    devuelve: 1
+- args:
+  - 4
+  espera:
+    devuelve: 10
+- args:
+  - 10
+  espera:
+    devuelve: 55
+- args:
+  - 0
+  espera:
+    devuelve: 0
+pistas:
+- es: '`n` hace falta después de la llamada.'
+  en: '`n` is needed after the call.'
+explicacion:
+  es: '`rdi` cambia en la llamada: por eso se guarda antes. Ver [[recursividad-en-la-pila]].'
+  en: '`rdi` changes in the call: that is why it is saved first. See [[recursividad-en-la-pila]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: Una subrutina usa `r12` y `r10`, y no llama a nadie. ¿Qué tiene que guardar?
+  en: A subroutine uses `r12` and `r10`, and calls nobody. What must it save?
+opciones:
+- texto:
+    es: Solo `r10`
+    en: Only `r10`
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: Los dos
+    en: Both
+  porque:
+    es: Guardar `r10` no estropea nada, pero no hace falta.
+    en: Saving `r10` does no harm, but it is not needed.
+- texto:
+    es: Solo `r12`
+    en: Only `r12`
+  correcta: true
+  porque:
+    es: '`r10` se puede perder.'
+    en: '`r10` may be lost.'
+- texto:
+    es: Ninguno
+    en: Neither
+  porque:
+    es: '`r12` tiene que quedar como estaba.'
+    en: '`r12` must be left as it was.'
+pistas:
+- es: '`r12` a `r15` se conservan.'
+  en: '`r12` to `r15` are preserved.'
+explicacion:
+  es: Ver [[registros-que-se-conservan]].
+  en: See [[registros-que-se-conservan]].

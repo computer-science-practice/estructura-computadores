@@ -1,0 +1,9 @@
+nombre: { es: "Variables locales", en: "Local variables" }
+tipo: definicion
+definicion:
+  es: "Están en un registro o en el marco, por debajo de rbp. Al volver dejan de existir."
+  en: "They are in a register or in the frame, below rbp. On returning they no longer exist."
+relacionados: [marco-de-pila, reservar-en-la-pila]
+errores:
+  - es: "Devolver la dirección de una variable local."
+    en: "Returning the address of a local variable."

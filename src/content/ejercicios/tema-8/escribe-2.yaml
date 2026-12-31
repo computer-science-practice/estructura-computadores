@@ -1,0 +1,36 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: Escribe `long area(long ancho, long alto)`, que devuelve el producto.
+  en: Write `long area(long ancho, long alto)`, which returns the product.
+inicio:
+  es: "area:\n        ; escribe aquí\n        ret\n"
+  en: "area:\n        ; write here\n        ret\n"
+solucion:
+  es: "area:   mov rax, rdi\n        imul rax, rsi\n        ret\n"
+  en: "area:   mov rax, rdi\n        imul rax, rsi\n        ret\n"
+casos:
+- args:
+  - 10
+  - 12
+  espera:
+    devuelve: 120
+- args:
+  - 100000
+  - 100000
+  espera:
+    devuelve: 10000000000
+- args:
+  - -4
+  - 5
+  espera:
+    devuelve: -20
+subrutina: area
+pistas:
+- es: 'Son `long`: usa los registros de 64 bits.'
+  en: 'They are `long`: use the 64-bit registers.'
+explicacion:
+  es: Con `eax` no cabría un producto tan grande. Ver [[pasar-parametros]].
+  en: With `eax` such a large product would not fit. See [[pasar-parametros]].

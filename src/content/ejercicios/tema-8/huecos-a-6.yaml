@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- pila-equilibrada
+- push-y-pop
+enunciado:
+  es: 'Completa: comprueba si un texto de paréntesis está equilibrado usando la pila. Devuelve 1 si lo
+    está.'
+  en: 'Complete it: check whether a text of brackets is balanced using the stack. It returns 1 if it is.'
+codigo:
+  es: "f:      push rbp\n        mov rbp, rsp\notra:   movzx eax, byte [rdi]\n        inc rdi\n      \
+    \  test al, al\n        jz  acaba\n        cmp al, '('\n        jne cierra\n        push <<rax>>\n\
+    \        jmp otra\ncierra: cmp rsp, <<rbp>>          ; ¿queda alguno abierto?\n        <<je|jz>> mal\n\
+    \        <<add>> rsp, 8\n        jmp otra\nacaba:  xor eax, eax\n        cmp rsp, rbp\n        <<sete|setz>>\
+    \ al\n        jmp fin\nmal:    xor eax, eax\nfin:    <<leave>>\n        ret"
+  en: "f:      push rbp\n        mov rbp, rsp\notra:   movzx eax, byte [rdi]\n        inc rdi\n      \
+    \  test al, al\n        jz  acaba\n        cmp al, '('\n        jne cierra\n        push <<rax>>\n\
+    \        jmp otra\ncierra: cmp rsp, <<rbp>>          ; is any still open?\n        <<je|jz>> mal\n\
+    \        <<add>> rsp, 8\n        jmp otra\nacaba:  xor eax, eax\n        cmp rsp, rbp\n        <<sete|setz>>\
+    \ al\n        jmp fin\nmal:    xor eax, eax\nfin:    <<leave>>\n        ret"
+subrutina: f
+casos:
+- args:
+  - txt: (())()
+  espera:
+    devuelve: 1
+- args:
+  - txt: (()
+  espera:
+    devuelve: 0
+- args:
+  - txt: ())(
+  espera:
+    devuelve: 0
+- args:
+  - txt: ''
+  espera:
+    devuelve: 1
+pistas:
+- es: Cada "(" guarda algo y cada ")" lo quita.
+  en: Each "(" stores something and each ")" removes it.
+explicacion:
+  es: '`leave` deja bien la pila aunque queden datos dentro. Ver [[pila-equilibrada]].'
+  en: '`leave` puts the stack right even if values are left in it. See [[pila-equilibrada]].'

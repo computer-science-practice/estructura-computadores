@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- registros-que-se-conservan
+enunciado:
+  es: 'Completa Fibonacci: f(0) = 0, f(1) = 1 y f(n) = f(n − 1) + f(n − 2).'
+  en: 'Complete Fibonacci: f(0) = 0, f(1) = 1 and f(n) = f(n − 1) + f(n − 2).'
+codigo: "fib:    mov eax, edi\n        cmp edi, 2\n        <<jl|jb>> sale\n        push rbx\n        push\
+  \ r12\n        mov ebx, edi\n        lea edi, [rbx - 1]\n        call fib\n        mov r12d, <<eax>>\n\
+  \        lea edi, [<<rbx>> - 2]\n        call fib\n        add eax, <<r12d>>\n        pop <<r12>>\n\
+  \        pop <<rbx>>\nsale:   ret"
+c: "int fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}"
+subrutina: fib
+devuelve: 4
+casos:
+- args:
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - 1
+  espera:
+    devuelve: 1
+- args:
+  - 7
+  espera:
+    devuelve: 13
+- args:
+  - 10
+  espera:
+    devuelve: 55
+pistas:
+- es: '`n` y el primer resultado tienen que sobrevivir a una llamada.'
+  en: '`n` and the first result have to survive a call.'
+explicacion:
+  es: 'El camino corto sale antes de los `push`: por eso `sale` va detrás de los `pop`. Ver [[recursividad-en-la-pila]].'
+  en: 'The short path leaves before the `push`: that is why `sale` goes after the `pop`. See [[recursividad-en-la-pila]].'

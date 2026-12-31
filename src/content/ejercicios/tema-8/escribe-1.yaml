@@ -1,0 +1,37 @@
+tipo: codigo
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: Escribe `int resta(int a, int b)`, que devuelve `a − b`.
+  en: Write `int resta(int a, int b)`, which returns `a − b`.
+inicio:
+  es: "resta:\n        ; escribe aquí\n        ret\n"
+  en: "resta:\n        ; write here\n        ret\n"
+solucion:
+  es: "resta:  mov eax, edi\n        sub eax, esi\n        ret\n"
+  en: "resta:  mov eax, edi\n        sub eax, esi\n        ret\n"
+casos:
+- args:
+  - 10
+  - 3
+  espera:
+    devuelve: 7
+- args:
+  - 3
+  - 10
+  espera:
+    devuelve: -7
+- args:
+  - 0
+  - 0
+  espera:
+    devuelve: 0
+subrutina: resta
+devuelve: 4
+pistas:
+- es: '`a` llega en `edi` y `b`, en `esi`.'
+  en: '`a` arrives in `edi` and `b`, in `esi`.'
+explicacion:
+  es: El resultado se deja en `eax`. Ver [[pasar-parametros]].
+  en: The result is left in `eax`. See [[pasar-parametros]].

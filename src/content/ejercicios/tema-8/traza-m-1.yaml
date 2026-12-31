@@ -1,0 +1,52 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- push-y-pop
+enunciado:
+  es: Al empezar, `rax` = 1, `rbx` = 2, `rcx` = 3. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 1, `rbx` = 2, `rcx` = 3. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+- '`rcx`'
+filas:
+- - 1. `push rax`
+  - ?1
+  - ?2
+  - ?3
+- - 2. `push rbx`
+  - ?1
+  - ?2
+  - ?3
+- - 3. `push rcx`
+  - ?1
+  - ?2
+  - ?3
+- - 4. `pop rax`
+  - ?3
+  - ?2
+  - ?3
+- - 5. `pop rbx`
+  - ?3
+  - ?2
+  - ?3
+- - 6. `pop rcx`
+  - ?3
+  - ?2
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: El primero en salir es el valor de `rcx`.
+  en: The first to come out is the value of `rcx`.
+explicacion:
+  es: '`rax` y `rcx` se intercambian, y `rbx` se queda igual. Ver [[push-y-pop]].'
+  en: '`rax` and `rcx` are swapped, and `rbx` stays the same. See [[push-y-pop]].'

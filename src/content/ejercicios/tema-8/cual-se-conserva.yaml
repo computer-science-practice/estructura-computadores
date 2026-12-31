@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: ¿Cuál de estos registros tiene que dejar **como estaba** una subrutina que lo usa?
+  en: Which of these registers must a subroutine leave **as it was** if it uses it?
+opciones:
+- texto:
+    es: '`rbx`'
+    en: '`rbx`'
+  correcta: true
+  porque:
+    es: Se guarda con `push` al entrar y se saca antes de volver.
+    en: It is saved with `push` on entry and taken out before returning.
+- texto:
+    es: '`rax`'
+    en: '`rax`'
+  porque:
+    es: Ahí va el resultado.
+    en: The result goes there.
+- texto:
+    es: '`rcx`'
+    en: '`rcx`'
+  porque:
+    es: Se puede perder.
+    en: It may be lost.
+- texto:
+    es: '`r10`'
+    en: '`r10`'
+  porque:
+    es: Se puede perder.
+    en: It may be lost.
+pistas:
+- es: Son `rbx`, `rbp` y `r12` a `r15`.
+  en: They are `rbx`, `rbp` and `r12` to `r15`.
+explicacion:
+  es: Ver [[registros-que-se-conservan]].
+  en: See [[registros-que-se-conservan]].

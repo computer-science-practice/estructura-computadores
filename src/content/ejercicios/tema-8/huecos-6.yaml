@@ -1,0 +1,19 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- call-y-ret
+enunciado:
+  es: Completa para que el código de salida sea el triple de 5.
+  en: Complete it so that the exit code is three times 5.
+codigo: "section .text\nglobal _start\n_start:\n        mov <<edi|rdi>>, 5\n        <<call>> triple\n\
+  \        mov edi, <<eax>>\n        mov eax, 60\n        syscall\n\ntriple: lea eax, [rdi + rdi*2]\n\
+  \        ret"
+casos:
+- espera:
+    codigo: 15
+pistas:
+- es: ¿Dónde deja `triple` el resultado?
+  en: Where does `triple` leave the result?
+explicacion:
+  es: El parámetro va en `edi` y el resultado vuelve en `eax`. Ver [[call-y-ret]].
+  en: The parameter goes in `edi` and the result comes back in `eax`. See [[call-y-ret]].

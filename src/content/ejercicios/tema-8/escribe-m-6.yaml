@@ -1,0 +1,81 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Escribe `void extremos(int *v, int n, int *menor, int *mayor)`, con n ≥ 1, que deja el menor y el
+    mayor en las dos direcciones.
+  en: Write `void extremos(int *v, int n, int *menor, int *mayor)`, with n ≥ 1, which leaves the smallest
+    and the largest in the two addresses.
+inicio:
+  es: "extremos:\n        ; escribe aquí\n        ret\n"
+  en: "extremos:\n        ; write here\n        ret\n"
+solucion:
+  es: "extremos:\n        mov eax, [rdi]          ; menor\n        mov r8d, eax            ; mayor\n \
+    \       mov r9d, 1\notra:   cmp r9d, esi\n        jge fin\n        mov r10d, [rdi + r9*4]\n      \
+    \  cmp r10d, eax\n        cmovl eax, r10d\n        cmp r10d, r8d\n        cmovg r8d, r10d\n      \
+    \  inc r9d\n        jmp otra\nfin:    mov [rdx], eax\n        mov [rcx], r8d\n        ret\n"
+  en: "extremos:\n        mov eax, [rdi]          ; smallest\n        mov r8d, eax            ; largest\n\
+    \        mov r9d, 1\notra:   cmp r9d, esi\n        jge fin\n        mov r10d, [rdi + r9*4]\n     \
+    \   cmp r10d, eax\n        cmovl eax, r10d\n        cmp r10d, r8d\n        cmovg r8d, r10d\n     \
+    \   inc r9d\n        jmp otra\nfin:    mov [rdx], eax\n        mov [rcx], r8d\n        ret\n"
+casos:
+- args:
+  - dd:
+    - 4
+    - -2
+    - 9
+    - 3
+  - 4
+  - dd:
+    - 0
+  - dd:
+    - 0
+  espera:
+    args:
+      '2':
+        dd:
+        - -2
+      '3':
+        dd:
+        - 9
+- args:
+  - dd:
+    - 7
+  - 1
+  - dd:
+    - 0
+  - dd:
+    - 0
+  espera:
+    args:
+      '2':
+        dd:
+        - 7
+      '3':
+        dd:
+        - 7
+- args:
+  - dd:
+    - -1
+    - -5
+  - 2
+  - dd:
+    - 0
+  - dd:
+    - 0
+  espera:
+    args:
+      '2':
+        dd:
+        - -5
+      '3':
+        dd:
+        - -1
+subrutina: extremos
+pistas:
+- es: 'Las direcciones llegan en `rdx` y `rcx`: no los uses de contador.'
+  en: 'The addresses arrive in `rdx` and `rcx`: do not use them as a counter.'
+explicacion:
+  es: Es la forma de devolver más de un resultado. Ver [[valor-o-direccion]].
+  en: It is the way to return more than one result. See [[valor-o-direccion]].

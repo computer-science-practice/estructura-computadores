@@ -22,3 +22,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 5. [Arithmetic and bitwise operations](tema-5/) · [exam](tema-5/examen/)
 6. [Decisions and loops](tema-6/) · [exam](tema-6/examen/)
 7. [Arrays, matrices and structures](tema-7/) · [exam](tema-7/examen/)
+8. [The stack and subroutines](tema-8/) · [exam](tema-8/examen/)

@@ -1,0 +1,48 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: Escribe `long f(long a, long b)`, que devuelve `cuadrado(a) + b`. Llama a `cuadrado`, que puede
+    cambiar cualquier registro de los que se pueden perder.
+  en: Write `long f(long a, long b)`, which returns `cuadrado(a) + b`. Call `cuadrado`, which may change
+    any of the registers that may be lost.
+inicio:
+  es: "f:\n        ; escribe aquí\n        ret\n\ncuadrado:\n        mov rax, rdi\n        imul rax, rdi\n\
+    \        xor esi, esi\n        xor edi, edi\n        ret\n"
+  en: "f:\n        ; write here\n        ret\n\ncuadrado:\n        mov rax, rdi\n        imul rax, rdi\n\
+    \        xor esi, esi\n        xor edi, edi\n        ret\n"
+solucion:
+  es: "f:      push rbx\n        mov rbx, rsi\n        call cuadrado\n        add rax, rbx\n        pop\
+    \ rbx\n        ret\n\ncuadrado:\n        mov rax, rdi\n        imul rax, rdi\n        xor esi, esi\n\
+    \        xor edi, edi\n        ret\n"
+  en: "f:      push rbx\n        mov rbx, rsi\n        call cuadrado\n        add rax, rbx\n        pop\
+    \ rbx\n        ret\n\ncuadrado:\n        mov rax, rdi\n        imul rax, rdi\n        xor esi, esi\n\
+    \        xor edi, edi\n        ret\n"
+casos:
+- args:
+  - 3
+  - 1
+  espera:
+    devuelve: 10
+- args:
+  - -4
+  - 100
+  espera:
+    devuelve: 116
+- args:
+  - 0
+  - -8
+  espera:
+    devuelve: -8
+subrutina: f
+con:
+- call
+pistas:
+- es: '`b` no puede quedarse en `rsi`.'
+  en: '`b` cannot stay in `rsi`.'
+- es: Guárdalo en `rbx`, y guarda antes `rbx`; o usa la pila.
+  en: Keep it in `rbx`, and save `rbx` first; or use the stack.
+explicacion:
+  es: También vale `push rsi`, la llamada y `pop rsi`. Ver [[registros-que-se-conservan]].
+  en: '`push rsi`, the call and `pop rsi` also works. See [[registros-que-se-conservan]].'

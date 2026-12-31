@@ -1,0 +1,51 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Escribe `void llena(char *t, int n, char c)`, que pone el byte `c` en los `n` primeros de `t`.
+  en: Write `void llena(char *t, int n, char c)`, which puts the byte `c` in the first `n` of `t`.
+inicio:
+  es: "llena:\n        ; escribe aquí\n        ret\n"
+  en: "llena:\n        ; write here\n        ret\n"
+solucion:
+  es: "llena:  xor ecx, ecx\notra:   cmp ecx, esi\n        jge fin\n        mov [rdi + rcx], dl\n    \
+    \    inc ecx\n        jmp otra\nfin:    ret\n"
+  en: "llena:  xor ecx, ecx\notra:   cmp ecx, esi\n        jge fin\n        mov [rdi + rcx], dl\n    \
+    \    inc ecx\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - db:
+    - 1
+    - 1
+    - 1
+    - 1
+  - 3
+  - 46
+  espera:
+    args:
+      '0':
+        db:
+        - 46
+        - 46
+        - 46
+        - 1
+- args:
+  - db:
+    - 1
+    - 1
+  - 0
+  - 46
+  espera:
+    args:
+      '0':
+        db:
+        - 1
+        - 1
+subrutina: llena
+pistas:
+- es: '`t` en `rdi`, `n` en `esi` y `c` en `dl`.'
+  en: '`t` in `rdi`, `n` in `esi` and `c` in `dl`.'
+explicacion:
+  es: Con n = 0 no se escribe nada. Ver [[valor-o-direccion]].
+  en: With n = 0 nothing is written. See [[valor-o-direccion]].

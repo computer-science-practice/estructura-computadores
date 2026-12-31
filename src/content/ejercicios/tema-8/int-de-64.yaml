@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- pasar-parametros
+enunciado:
+  es: '`int f(int a, int b)` empieza con `lea rax, [rdi + rsi]` y devuelve bien. En cambio, `long g(int
+    a)` con `mov rax, rdi` a veces falla. ¿Por qué?'
+  en: '`int f(int a, int b)` starts with `lea rax, [rdi + rsi]` and returns correctly. But `long g(int
+    a)` with `mov rax, rdi` sometimes fails. Why?'
+opciones:
+- texto:
+    es: '`mov` no puede copiar `rdi`'
+    en: '`mov` cannot copy `rdi`'
+  porque:
+    es: Puede copiar cualquier registro.
+    en: It can copy any register.
+- texto:
+    es: '`g` tendría que devolver en `rdi`'
+    en: '`g` should return in `rdi`'
+  porque:
+    es: El resultado va en `rax`.
+    en: The result goes in `rax`.
+- texto:
+    es: Un `int` llega por la pila
+    en: An `int` arrives on the stack
+  porque:
+    es: Llega en `edi`.
+    en: It arrives in `edi`.
+- texto:
+    es: La mitad alta de `rdi` no es de fiar
+    en: The upper half of `rdi` cannot be trusted
+  correcta: true
+  porque:
+    es: En `f` esa mitad no se usa; en `g`, sí. Falta `movsxd rax, edi`.
+    en: In `f` that half is not used; in `g`, it is. `movsxd rax, edi` is needed.
+pistas:
+- es: ¿Cuántos bits usa cada función del resultado?
+  en: How many bits of the result does each function use?
+explicacion:
+  es: Ver [[pasar-parametros]] y [[ampliar-con-signo]].
+  en: See [[pasar-parametros]] and [[ampliar-con-signo]].

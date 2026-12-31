@@ -1,0 +1,36 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- pasar-parametros
+enunciado:
+  es: 'Escribe `int absoluto(int n)`, que devuelve `n` sin signo: |n|.'
+  en: 'Write `int absoluto(int n)`, which returns `n` without its sign: |n|.'
+inicio:
+  es: "absoluto:\n        ; escribe aquí\n        ret\n"
+  en: "absoluto:\n        ; write here\n        ret\n"
+solucion:
+  es: "absoluto:\n        mov eax, edi\n        test eax, eax\n        jns fin\n        neg eax\nfin:\
+    \    ret\n"
+  en: "absoluto:\n        mov eax, edi\n        test eax, eax\n        jns fin\n        neg eax\nfin:\
+    \    ret\n"
+casos:
+- args:
+  - 5
+  espera:
+    devuelve: 5
+- args:
+  - -5
+  espera:
+    devuelve: 5
+- args:
+  - 0
+  espera:
+    devuelve: 0
+subrutina: absoluto
+devuelve: 4
+pistas:
+- es: Cámbialo solo si es negativo.
+  en: Change it only if it is negative.
+explicacion:
+  es: '`jns` salta si el resultado no es negativo. Ver [[pasar-parametros]].'
+  en: '`jns` jumps if the result is not negative. See [[pasar-parametros]].'

@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- registros-que-se-conservan
+- call-y-ret
+enunciado:
+  es: ¿Qué devuelve `f(3, 7)`?
+  en: What does `f(3, 7)` return?
+figura:
+  codigo:
+    es: "f:      push rbx\n        mov ebx, edi\n        mov edi, esi\n        call g\n        add eax,\
+      \ ebx\n        pop rbx\n        ret\n\ng:      lea eax, [rdi + rdi*4]\n        ret"
+    en: "f:      push rbx\n        mov ebx, edi\n        mov edi, esi\n        call g\n        add eax,\
+      \ ebx\n        pop rbx\n        ret\n\ng:      lea eax, [rdi + rdi*4]\n        ret"
+base: 10
+solucion: '38'
+pistas:
+- es: '`g` recibe el segundo parámetro de `f`.'
+  en: '`g` receives the second parameter of `f`.'
+explicacion:
+  es: 7 · 5 + 3 = 38. Ver [[registros-que-se-conservan]].
+  en: 7 · 5 + 3 = 38. See [[registros-que-se-conservan]].

@@ -1,0 +1,81 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- direccion-en-una-matriz
+enunciado:
+  es: 'Completa el relleno de una zona: cambia por 2 los ceros unidos a una casilla, en un tablero de
+    4 × 4 bytes. `edi` es la fila y `esi`, la columna.'
+  en: 'Complete the filling of an area: change to 2 the zeros joined to a square, on a 4 × 4 board of
+    bytes. `edi` is the row and `esi`, the column.'
+codigo:
+  es: "section .data\ntab:    db 0, 0, 1, 0\n        db 1, 0, 1, 0\n        db 0, 0, 1, 1\n        db\
+    \ 1, 1, 0, 0\nsection .text\nllena:  cmp edi, 3\n        <<ja>> fin                 ; fuera: menor\
+    \ que 0 o mayor que 3\n        cmp esi, 3\n        ja  fin\n        lea eax, [rsi + rdi*<<4>>]\n \
+    \       cmp byte [tab + rax], 0\n        <<jne|jnz>> fin\n        mov byte [tab + rax], 2\n      \
+    \  push rbx\n        push r12\n        mov ebx, edi\n        mov r12d, esi\n        lea edi, [rbx\
+    \ - 1]\n        call llena\n        lea edi, [rbx + 1]\n        mov esi, <<r12d>>\n        call llena\n\
+    \        mov edi, <<ebx>>\n        lea esi, [r12 - 1]\n        call llena\n        mov edi, ebx\n\
+    \        lea esi, [r12 + 1]\n        call <<llena>>\n        pop r12\n        pop rbx\nfin:    ret"
+  en: "section .data\ntab:    db 0, 0, 1, 0\n        db 1, 0, 1, 0\n        db 0, 0, 1, 1\n        db\
+    \ 1, 1, 0, 0\nsection .text\nllena:  cmp edi, 3\n        <<ja>> fin                 ; outside: below\
+    \ 0 or above 3\n        cmp esi, 3\n        ja  fin\n        lea eax, [rsi + rdi*<<4>>]\n        cmp\
+    \ byte [tab + rax], 0\n        <<jne|jnz>> fin\n        mov byte [tab + rax], 2\n        push rbx\n\
+    \        push r12\n        mov ebx, edi\n        mov r12d, esi\n        lea edi, [rbx - 1]\n     \
+    \   call llena\n        lea edi, [rbx + 1]\n        mov esi, <<r12d>>\n        call llena\n      \
+    \  mov edi, <<ebx>>\n        lea esi, [r12 - 1]\n        call llena\n        mov edi, ebx\n      \
+    \  lea esi, [r12 + 1]\n        call <<llena>>\n        pop r12\n        pop rbx\nfin:    ret"
+subrutina: llena
+casos:
+- args:
+  - 0
+  - 0
+  espera:
+    datos:
+      tab:
+      - 2
+      - 2
+      - 1
+      - 0
+      - 1
+      - 2
+      - 1
+      - 0
+      - 2
+      - 2
+      - 1
+      - 1
+      - 1
+      - 1
+      - 0
+      - 0
+- args:
+  - 3
+  - 3
+  espera:
+    datos:
+      tab:
+      - 0
+      - 0
+      - 1
+      - 0
+      - 1
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 1
+      - 1
+      - 1
+      - 1
+      - 2
+      - 2
+pistas:
+- es: Con `ja`, un −1 cuenta como un número enorme.
+  en: With `ja`, a −1 counts as a huge number.
+- es: 'Son cuatro llamadas: arriba, abajo, izquierda y derecha.'
+  en: 'There are four calls: up, down, left and right.'
+explicacion:
+  es: Cada llamada guarda en su marco la casilla en la que estaba. Ver [[recursividad-en-la-pila]].
+  en: Each call keeps in its frame the square it was on. See [[recursividad-en-la-pila]].

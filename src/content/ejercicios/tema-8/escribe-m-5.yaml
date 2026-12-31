@@ -1,0 +1,48 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: Escribe **recursiva** la función `long potencia(long b, long n)`, que devuelve bⁿ, con n ≥ 0.
+  en: Write **recursively** the function `long potencia(long b, long n)`, which returns bⁿ, with n ≥ 0.
+inicio:
+  es: "potencia:\n        ; escribe aquí\n        ret\n"
+  en: "potencia:\n        ; write here\n        ret\n"
+solucion:
+  es: "potencia:\n        mov eax, 1\n        test rsi, rsi\n        jz  fin\n        push rdi\n     \
+    \   dec rsi\n        call potencia\n        pop rdi\n        imul rax, rdi\nfin:    ret\n"
+  en: "potencia:\n        mov eax, 1\n        test rsi, rsi\n        jz  fin\n        push rdi\n     \
+    \   dec rsi\n        call potencia\n        pop rdi\n        imul rax, rdi\nfin:    ret\n"
+casos:
+- args:
+  - 2
+  - 10
+  espera:
+    devuelve: 1024
+- args:
+  - 3
+  - 0
+  espera:
+    devuelve: 1
+- args:
+  - -2
+  - 3
+  espera:
+    devuelve: -8
+- args:
+  - 5
+  - 1
+  espera:
+    devuelve: 5
+subrutina: potencia
+con:
+- call
+pistas:
+- es: b⁰ = 1, y bⁿ = b · bⁿ⁻¹.
+  en: b⁰ = 1, and bⁿ = b · bⁿ⁻¹.
+- es: '`b` hace falta después de la llamada.'
+  en: '`b` is needed after the call.'
+explicacion:
+  es: Aquí `rdi` no cambia en la llamada, pero el convenio no lo asegura y es mejor guardarlo. Ver [[recursividad-en-la-pila]].
+  en: Here `rdi` does not change in the call, but the convention does not guarantee it, so it is better
+    to save it. See [[recursividad-en-la-pila]].

@@ -1,0 +1,40 @@
+tipo: codigo
+dificultad: media
+conceptos:
+- recorrer-un-texto
+- pasar-parametros
+enunciado:
+  es: Escribe `int cuenta(char *t, char c)`, que dice cuántas veces sale `c` en el texto `t`.
+  en: Write `int cuenta(char *t, char c)`, which says how many times `c` appears in the text `t`.
+inicio:
+  es: "cuenta:\n        ; escribe aquí\n        ret\n"
+  en: "cuenta:\n        ; write here\n        ret\n"
+solucion:
+  es: "cuenta: xor eax, eax\notra:   mov cl, [rdi]\n        test cl, cl\n        jz  fin\n        inc\
+    \ rdi\n        cmp cl, sil\n        jne otra\n        inc eax\n        jmp otra\nfin:    ret\n"
+  en: "cuenta: xor eax, eax\notra:   mov cl, [rdi]\n        test cl, cl\n        jz  fin\n        inc\
+    \ rdi\n        cmp cl, sil\n        jne otra\n        inc eax\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - txt: marejada
+  - 97
+  espera:
+    devuelve: 3
+- args:
+  - txt: ''
+  - 97
+  espera:
+    devuelve: 0
+- args:
+  - txt: zzz
+  - 122
+  espera:
+    devuelve: 3
+subrutina: cuenta
+devuelve: 4
+pistas:
+- es: '`c` está en `sil`.'
+  en: '`c` is in `sil`.'
+explicacion:
+  es: La letra se compara con un registro de 1 byte. Ver [[pasar-parametros]].
+  en: The letter is compared with a 1-byte register. See [[pasar-parametros]].

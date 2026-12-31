@@ -1,0 +1,9 @@
+nombre: { es: "Recursividad", en: "Recursion" }
+tipo: metodo
+definicion:
+  es: "Cada llamada tiene su marco. Lo que haga falta después de llamar se guarda antes en la pila."
+  en: "Each call has its frame. What is needed after calling is stored on the stack beforehand."
+relacionados: [marco-de-pila, registros-que-se-conservan]
+errores:
+  - es: "Olvidar el caso que no se llama a sí mismo."
+    en: "Forgetting the case that does not call itself."

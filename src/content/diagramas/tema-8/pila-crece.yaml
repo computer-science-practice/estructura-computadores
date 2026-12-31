@@ -1,0 +1,9 @@
+tipo: pila
+titulo: 'La pila tras guardar 5 y después 9|The stack after storing 5 and then 9'
+arriba: 'direcciones altas|high addresses'
+abajo: 'direcciones bajas|low addresses'
+celdas:
+  - { texto: 'lo que ya había|what was already there', dir: '0x7008' }
+  - { texto: '5', dir: '0x7000', tono: 1 }
+  - { texto: '9', dir: '0x6FF8', tono: 2, marca: 'rsp' }
+  - { texto: '', dir: '0x6FF0', nota: 'libre|free' }

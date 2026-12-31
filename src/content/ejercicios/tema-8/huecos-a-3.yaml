@@ -1,0 +1,44 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- valor-o-direccion
+enunciado:
+  es: 'Completa la suma recursiva de un vector: v[0] más la suma del resto.'
+  en: 'Complete the recursive sum of an array: v[0] plus the sum of the rest.'
+codigo: "suma:   xor eax, eax\n        test esi, esi\n        <<jz|je|jle>> fin\n        push rbx\n  \
+  \      mov ebx, <<[rdi]>>\n        add rdi, <<4>>\n        <<dec esi|sub esi, 1>>\n        call suma\n\
+  \        add eax, <<ebx>>\n        <<pop>> rbx\nfin:    ret"
+c: "int suma(int *v, int n) {\n    if (n == 0) return 0;\n    return v[0] + suma(v + 1, n - 1);\n}"
+subrutina: suma
+devuelve: 4
+casos:
+- args:
+  - dd:
+    - 3
+    - -1
+    - 8
+  - 3
+  espera:
+    devuelve: 10
+- args:
+  - dd:
+    - 3
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - dd:
+    - 5
+    - 5
+    - 5
+    - 5
+  - 4
+  espera:
+    devuelve: 20
+pistas:
+- es: El elemento se lee antes de llamar y se suma después.
+  en: The element is read before calling and added afterwards.
+explicacion:
+  es: '`v + 1` avanza un `int`: 4 bytes. Ver [[recursividad-en-la-pila]].'
+  en: '`v + 1` moves on by one `int`: 4 bytes. See [[recursividad-en-la-pila]].'

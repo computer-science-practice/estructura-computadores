@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- call-y-ret
+enunciado:
+  es: ¿Qué guarda `call` en la pila?
+  en: What does `call` store on the stack?
+opciones:
+- texto:
+    es: La dirección de la instrucción siguiente
+    en: The address of the next instruction
+  correcta: true
+  porque:
+    es: Es adonde volverá `ret`.
+    en: That is where `ret` will go back to.
+- texto:
+    es: La dirección de la subrutina
+    en: The address of the subroutine
+  porque:
+    es: A esa salta, pero no la guarda.
+    en: It jumps to it, but does not store it.
+- texto:
+    es: La dirección del propio `call`
+    en: The address of the `call` itself
+  porque:
+    es: Volver ahí repetiría la llamada sin fin.
+    en: Going back there would repeat the call for ever.
+- texto:
+    es: Los registros de quien llama
+    en: The caller's registers
+  porque:
+    es: Eso lo tiene que hacer el programa.
+    en: The program has to do that.
+pistas:
+- es: ¿Dónde hay que seguir al volver?
+  en: Where must execution go on after returning?
+explicacion:
+  es: Ver [[call-y-ret]].
+  en: See [[call-y-ret]].

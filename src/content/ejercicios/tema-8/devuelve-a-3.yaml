@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- push-y-pop
+- pila-equilibrada
+enunciado:
+  es: ¿Qué devuelve `f(4)`?
+  en: What does `f(4)` return?
+figura:
+  codigo:
+    es: "; long f(long n)\nf:      xor eax, eax\n        mov rcx, rdi\nmete:   push rcx\n        dec rcx\n\
+      \        jnz mete\nsaca:   pop rdx\n        lea rax, [rax + rax*4]\n        add rax, rax\n     \
+      \   add rax, rdx\n        dec rdi\n        jnz saca\n        ret"
+    en: "; long f(long n)\nf:      xor eax, eax\n        mov rcx, rdi\nmete:   push rcx\n        dec rcx\n\
+      \        jnz mete\nsaca:   pop rdx\n        lea rax, [rax + rax*4]\n        add rax, rax\n     \
+      \   add rax, rdx\n        dec rdi\n        jnz saca\n        ret"
+base: 10
+solucion: '1234'
+pistas:
+- es: Cada vuelta del segundo bucle multiplica por 10 y suma lo que sale.
+  en: Each iteration of the second loop multiplies by 10 and adds what comes out.
+explicacion:
+  es: 'Entran 4, 3, 2 y 1, y salen 1, 2, 3 y 4: 1234. Ver [[push-y-pop]].'
+  en: '4, 3, 2 and 1 go in, and 1, 2, 3 and 4 come out: 1234. See [[push-y-pop]].'

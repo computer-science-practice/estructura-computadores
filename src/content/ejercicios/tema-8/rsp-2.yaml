@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- push-y-pop
+- reservar-en-la-pila
+enunciado:
+  es: Al empezar, `rsp` = 0x7000. Completa `rsp` después de cada instrucción, en hexadecimal.
+  en: At the start, `rsp` = 0x7000. Complete `rsp` after each instruction, in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rsp`'
+filas:
+- - '`push rbp`'
+  - ?0x6FF8
+- - '`mov rbp, rsp`'
+  - ?0x6FF8
+- - '`sub rsp, 32`'
+  - ?0x6FD8
+- - '`push rbx`'
+  - ?0x6FD0
+- - '`pop rbx`'
+  - ?0x6FD8
+- - '`leave`'
+  - ?0x7000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`mov rbp, rsp` no cambia `rsp`, y `leave` lo devuelve a su sitio.'
+  en: '`mov rbp, rsp` does not change `rsp`, and `leave` puts it back.'
+explicacion:
+  es: '`leave` pone `rsp` = `rbp` y saca 8 bytes: vuelve a 0x7000. Ver [[marco-de-pila]].'
+  en: '`leave` sets `rsp` = `rbp` and pops 8 bytes: back to 0x7000. See [[marco-de-pila]].'

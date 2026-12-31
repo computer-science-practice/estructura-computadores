@@ -1,0 +1,9 @@
+tipo: pila
+titulo: 'Marco de una subrutina|Frame of a subroutine'
+celdas:
+  - { texto: 'octavo parámetro|eighth parameter', dir: 'rbp + 24' }
+  - { texto: 'séptimo parámetro|seventh parameter', dir: 'rbp + 16' }
+  - { texto: 'dirección de vuelta|return address', dir: 'rbp + 8', tono: 2 }
+  - { texto: 'rbp de quien llama|the caller''s rbp', dir: 'rbp', tono: 3, marca: 'rbp' }
+  - { texto: 'variable local|local variable', dir: 'rbp − 8', tono: 1 }
+  - { texto: 'variable local|local variable', dir: 'rbp − 16', tono: 1, marca: 'rsp' }

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- registros-que-se-conservan
+- pila-equilibrada
+enunciado:
+  es: Una subrutina empieza con `push rbx` · `push r12` y acaba con `pop rbx` · `pop r12` · `ret`. ¿Qué
+    pasa?
+  en: A subroutine starts with `push rbx` · `push r12` and ends with `pop rbx` · `pop r12` · `ret`. What
+    happens?
+opciones:
+- texto:
+    es: '`ret` salta a un sitio equivocado'
+    en: '`ret` jumps to the wrong place'
+  porque:
+    es: 'Hay tantos `pop` como `push`: la cima es la correcta.'
+    en: 'There are as many `pop` as `push`: the top is right.'
+- texto:
+    es: NASM no lo traduce
+    en: NASM does not translate it
+  porque:
+    es: Las instrucciones son correctas.
+    en: The instructions are correct.
+- texto:
+    es: No pasa nada, los dos se conservan
+    en: Nothing happens, both are preserved
+  porque:
+    es: Cada uno recibe el valor del otro.
+    en: Each one receives the value of the other.
+- texto:
+    es: Vuelve bien, con `rbx` y `r12` cambiados
+    en: It returns correctly, with `rbx` and `r12` swapped
+  correcta: true
+  porque:
+    es: El fallo aparece lejos de su causa.
+    en: The bug shows up far from its cause.
+pistas:
+- es: ¿Qué valor sale primero?
+  en: Which value comes out first?
+explicacion:
+  es: Ver [[push-y-pop]] y [[registros-que-se-conservan]].
+  en: See [[push-y-pop]] and [[registros-que-se-conservan]].

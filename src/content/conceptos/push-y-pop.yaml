@@ -1,0 +1,12 @@
+nombre: { es: "push y pop", en: "push and pop" }
+tipo: definicion
+definicion:
+  es: "push resta 8 a rsp y guarda el dato; pop lo copia y suma 8."
+  en: "push subtracts 8 from rsp and stores the value; pop copies it and adds 8."
+ejemplo:
+  es: "push rax y pop rbx copian rax en rbx."
+  en: "push rax and pop rbx copy rax into rbx."
+relacionados: [la-pila, pila-equilibrada]
+errores:
+  - es: "Sacar en el mismo orden en que se guardó."
+    en: "Taking values out in the same order they were stored."

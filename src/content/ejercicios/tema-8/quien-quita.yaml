@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- parametros-en-la-pila
+enunciado:
+  es: Se llama a una función con 8 parámetros. ¿Quién quita de la pila los dos últimos?
+  en: A function with 8 parameters is called. Who removes the last two from the stack?
+opciones:
+- texto:
+    es: La función, antes de `ret`
+    en: The function, before `ret`
+  porque:
+    es: 'Encima tiene la dirección de vuelta: no los puede quitar sin moverla.'
+    en: 'The return address is on top: it cannot remove them without moving it.'
+- texto:
+    es: 'Nadie: no molestan'
+    en: 'Nobody: they do no harm'
+  porque:
+    es: '`rsp` quedaría distinto y los datos de quien llama, fuera de sitio.'
+    en: '`rsp` would be different and the caller''s data, out of place.'
+- texto:
+    es: '`ret`, que saca todo'
+    en: '`ret`, which takes everything out'
+  porque:
+    es: '`ret` saca solo la dirección de vuelta.'
+    en: '`ret` only takes out the return address.'
+- texto:
+    es: Quien llama, después de volver
+    en: The caller, after returning
+  correcta: true
+  porque:
+    es: Con `add rsp, 16`.
+    en: With `add rsp, 16`.
+pistas:
+- es: El que los pone, los quita.
+  en: Whoever puts them there removes them.
+explicacion:
+  es: Ver [[parametros-en-la-pila]].
+  en: See [[parametros-en-la-pila]].

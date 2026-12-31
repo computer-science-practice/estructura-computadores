@@ -1,0 +1,38 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- variables-locales
+- marco-de-pila
+enunciado:
+  es: 'Completa: un vector local de 4 `int`, `v[i] = n · i`, y devuelve `v[k]`, con 0 ≤ k ≤ 3.'
+  en: 'Complete it: a local array of 4 `int`, `v[i] = n · i`, and it returns `v[k]`, with 0 ≤ k ≤ 3.'
+codigo: "f:      push rbp\n        mov rbp, rsp\n        sub rsp, <<16>>\n        xor ecx, ecx\n     \
+  \   xor eax, eax\notra:   mov [rbp - 16 + <<rcx*4>>], eax\n        add eax, <<edi>>\n        inc ecx\n\
+  \        cmp ecx, 4\n        jl  otra\n        movsxd rsi, esi\n        mov eax, [<<rbp>> - 16 + rsi*4]\n\
+  \        <<leave>>\n        ret"
+c: "int f(int n, int k) {\n    int v[4];\n    for (int i = 0; i < 4; i++)\n        v[i] = n * i;\n   \
+  \ return v[k];\n}"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 7
+  - 3
+  espera:
+    devuelve: 21
+- args:
+  - 7
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - -2
+  - 2
+  espera:
+    devuelve: -4
+pistas:
+- es: El vector ocupa de `rbp − 16` a `rbp − 1`.
+  en: The array takes from `rbp − 16` to `rbp − 1`.
+explicacion:
+  es: v[0] está en la dirección más baja, aunque la pila crezca hacia abajo. Ver [[variables-locales]].
+  en: v[0] is at the lowest address, even though the stack grows downwards. See [[variables-locales]].

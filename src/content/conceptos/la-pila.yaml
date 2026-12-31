@@ -1,0 +1,9 @@
+nombre: { es: "La pila", en: "The stack" }
+tipo: definicion
+definicion:
+  es: "Memoria en la que lo último guardado es lo primero que se saca. rsp señala la cima y crece hacia direcciones más bajas."
+  en: "Memory in which the last thing stored is the first taken out. rsp points to the top and it grows towards lower addresses."
+relacionados: [push-y-pop, marco-de-pila]
+errores:
+  - es: "Creer que al guardar rsp aumenta."
+    en: "Thinking that rsp increases when storing."

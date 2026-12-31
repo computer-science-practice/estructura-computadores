@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- desbordar-la-pila
+enunciado:
+  es: ¿Cuál de estos programas desborda la pila?
+  en: Which of these programs overflows the stack?
+opciones:
+- texto:
+    es: Un bucle que llama un millón de veces a la misma función
+    en: A loop that calls the same function a million times
+  porque:
+    es: Cada llamada vuelve antes de la siguiente.
+    en: Each call returns before the next one.
+- texto:
+    es: Una función que se llama a sí misma sin ninguna condición
+    en: A function that calls itself with no condition
+  correcta: true
+  porque:
+    es: Cada llamada guarda al menos su dirección de vuelta.
+    en: Each call stores at least its return address.
+- texto:
+    es: Un `while (1)` que suma 1 a un registro
+    en: A `while (1)` that adds 1 to a register
+  porque:
+    es: No acaba, pero no usa la pila.
+    en: It never ends, but it does not use the stack.
+- texto:
+    es: Un programa con mil variables globales
+    en: A program with a thousand global variables
+  porque:
+    es: Las globales no están en la pila.
+    en: Global variables are not on the stack.
+pistas:
+- es: ¿En cuál se acumulan llamadas sin volver?
+  en: In which do calls pile up without returning?
+explicacion:
+  es: Ver [[desbordar-la-pila]].
+  en: See [[desbordar-la-pila]].

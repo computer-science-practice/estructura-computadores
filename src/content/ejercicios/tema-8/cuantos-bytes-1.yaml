@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- push-y-pop
+- call-y-ret
+enunciado:
+  es: Una subrutina empieza con `push rbx`, `push r12` y `sub rsp, 32`. ¿Cuántos bytes ha bajado `rsp`,
+    contando la dirección de vuelta que dejó `call`?
+  en: A subroutine starts with `push rbx`, `push r12` and `sub rsp, 32`. By how many bytes has `rsp` gone
+    down, counting the return address left by `call`?
+base: 10
+solucion: '56'
+pistas:
+- es: '`call` también guarda 8 bytes.'
+  en: '`call` stores 8 bytes too.'
+explicacion:
+  es: 8 + 8 + 8 + 32 = 56. Ver [[call-y-ret]].
+  en: 8 + 8 + 8 + 32 = 56. See [[call-y-ret]].

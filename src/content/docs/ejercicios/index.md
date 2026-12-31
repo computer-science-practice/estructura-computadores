@@ -22,3 +22,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 5. [Operaciones aritméticas y con bits](tema-5/) · [examen](tema-5/examen/)
 6. [Decisiones y bucles](tema-6/) · [examen](tema-6/examen/)
 7. [Vectores, matrices y estructuras](tema-7/) · [examen](tema-7/examen/)
+8. [La pila y las subrutinas](tema-8/) · [examen](tema-8/examen/)

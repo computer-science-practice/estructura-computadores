@@ -1,0 +1,26 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- marco-de-pila
+enunciado:
+  es: Completa el principio y el final de una subrutina con marco.
+  en: Complete the start and the end of a subroutine with a frame.
+codigo: "f:      push <<rbp>>\n        mov rbp, <<rsp>>\n        sub rsp, 16\n        mov [rbp - 8], rdi\n\
+  \        mov rax, [rbp - 8]\n        add rax, rax\n        <<leave>>\n        ret"
+c: "long f(long a) {\n    long x = a;\n    return x + x;\n}"
+subrutina: f
+casos:
+- args:
+  - 6
+  espera:
+    devuelve: 12
+- args:
+  - -1
+  espera:
+    devuelve: -2
+pistas:
+- es: El final suelta el marco con una sola instrucción.
+  en: The end releases the frame with a single instruction.
+explicacion:
+  es: '`leave` deja `rsp` y `rbp` como al entrar. Ver [[marco-de-pila]].'
+  en: '`leave` leaves `rsp` and `rbp` as on entry. See [[marco-de-pila]].'

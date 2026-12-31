@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: media
+conceptos:
+- parametros-en-la-pila
+enunciado:
+  es: ¿Qué devuelve `f(1, 2, 3, 4, 5, 6, 7, 8)`?
+  en: What does `f(1, 2, 3, 4, 5, 6, 7, 8)` return?
+figura:
+  codigo:
+    es: "f:      push rbp\n        mov rbp, rsp\n        mov rax, [rbp + 24]\n        imul rax, [rbp +\
+      \ 16]\n        sub rax, r9\n        pop rbp\n        ret"
+    en: "f:      push rbp\n        mov rbp, rsp\n        mov rax, [rbp + 24]\n        imul rax, [rbp +\
+      \ 16]\n        sub rax, r9\n        pop rbp\n        ret"
+base: 10
+solucion: '50'
+pistas:
+- es: '`r9` es el sexto.'
+  en: '`r9` is the sixth.'
+explicacion:
+  es: 'Octavo por séptimo menos sexto: 8 · 7 − 6 = 50. Ver [[parametros-en-la-pila]].'
+  en: 'Eighth times seventh minus sixth: 8 · 7 − 6 = 50. See [[parametros-en-la-pila]].'

@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- call-y-ret
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .text\nglobal _start\n_start:\n        mov edi, 3\n        call mas\n        call mas\n\
+      \        mov eax, 60\n        syscall\n\nmas:    add edi, 4\n        ret"
+    en: "section .text\nglobal _start\n_start:\n        mov edi, 3\n        call mas\n        call mas\n\
+      \        mov eax, 60\n        syscall\n\nmas:    add edi, 4\n        ret"
+base: 10
+solucion: '11'
+pistas:
+- es: La subrutina se ejecuta dos veces.
+  en: The subroutine runs twice.
+explicacion:
+  es: 3 + 4 + 4 = 11. Ver [[call-y-ret]].
+  en: 3 + 4 + 4 = 11. See [[call-y-ret]].

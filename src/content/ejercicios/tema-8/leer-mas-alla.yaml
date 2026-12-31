@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- marco-de-pila
+enunciado:
+  es: Una subrutina **sin marco** lee el séptimo parámetro en `[rsp + 8]` nada más entrar. Si antes hace
+    `push rbx` y `push r12`, ¿dónde está?
+  en: A subroutine **without a frame** reads the seventh parameter at `[rsp + 8]` right on entry. If it
+    first does `push rbx` and `push r12`, where is it?
+opciones:
+- texto:
+    es: '`[rsp + 24]`'
+    en: '`[rsp + 24]`'
+  correcta: true
+  porque:
+    es: '`rsp` ha bajado 16.'
+    en: '`rsp` has gone down by 16.'
+- texto:
+    es: '`[rsp + 16]`'
+    en: '`[rsp + 16]`'
+  porque:
+    es: Ahí está ahora la dirección de vuelta.
+    en: The return address is there now.
+- texto:
+    es: '`[rsp − 8]`'
+    en: '`[rsp − 8]`'
+  porque:
+    es: Por debajo de la cima no hay nada útil.
+    en: There is nothing useful below the top.
+- texto:
+    es: '`[rsp + 8]`'
+    en: '`[rsp + 8]`'
+  porque:
+    es: El dato no se mueve, pero `rsp` sí.
+    en: The data does not move, but `rsp` does.
+pistas:
+- es: ¿Cuánto cambia `rsp` con dos `push`?
+  en: How much do two `push` change `rsp`?
+explicacion:
+  es: Por eso es cómodo contar desde `rbp`, que no se mueve. Ver [[marco-de-pila]].
+  en: That is why it is handy to count from `rbp`, which does not move. See [[marco-de-pila]].

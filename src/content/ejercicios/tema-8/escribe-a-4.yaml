@@ -1,0 +1,71 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: Escribe `int cuenta(int *v, int n)`, que dice cuántos elementos cumplen `vale(x)` ≠ 0. Llama a `vale`,
+    que está hecha, con cada elemento.
+  en: Write `int cuenta(int *v, int n)`, which says how many elements meet `vale(x)` ≠ 0. Call `vale`,
+    which is already written, with each element.
+inicio:
+  es: "cuenta:\n        ; escribe aquí\n        ret\n\n; int vale(int x): 1 si es múltiplo de 3\nvale:\
+    \   mov eax, edi\n        cdq\n        mov ecx, 3\n        idiv ecx\n        xor eax, eax\n      \
+    \  test edx, edx\n        sete al\n        xor esi, esi\n        ret\n"
+  en: "cuenta:\n        ; write here\n        ret\n\n; 1 if it is a multiple of 3\nvale:   mov eax, edi\n\
+    \        cdq\n        mov ecx, 3\n        idiv ecx\n        xor eax, eax\n        test edx, edx\n\
+    \        sete al\n        xor esi, esi\n        ret\n"
+solucion:
+  es: "cuenta: push rbx\n        push r12\n        push r13\n        mov rbx, rdi\n        mov r12d, esi\n\
+    \        xor r13d, r13d\notra:   test r12d, r12d\n        jle fin\n        mov edi, [rbx]\n      \
+    \  call vale\n        add r13d, eax\n        add rbx, 4\n        dec r12d\n        jmp otra\nfin:\
+    \    mov eax, r13d\n        pop r13\n        pop r12\n        pop rbx\n        ret\n\n; int vale(int\
+    \ x): 1 si es múltiplo de 3\nvale:   mov eax, edi\n        cdq\n        mov ecx, 3\n        idiv ecx\n\
+    \        xor eax, eax\n        test edx, edx\n        sete al\n        xor esi, esi\n        ret\n"
+  en: "cuenta: push rbx\n        push r12\n        push r13\n        mov rbx, rdi\n        mov r12d, esi\n\
+    \        xor r13d, r13d\notra:   test r12d, r12d\n        jle fin\n        mov edi, [rbx]\n      \
+    \  call vale\n        add r13d, eax\n        add rbx, 4\n        dec r12d\n        jmp otra\nfin:\
+    \    mov eax, r13d\n        pop r13\n        pop r12\n        pop rbx\n        ret\n\n; 1 if it is\
+    \ a multiple of 3\nvale:   mov eax, edi\n        cdq\n        mov ecx, 3\n        idiv ecx\n     \
+    \   xor eax, eax\n        test edx, edx\n        sete al\n        xor esi, esi\n        ret\n"
+casos:
+- args:
+  - dd:
+    - 3
+    - 4
+    - 6
+    - -9
+    - 1
+  - 5
+  espera:
+    devuelve: 3
+- args:
+  - dd:
+    - 1
+    - 2
+  - 2
+  espera:
+    devuelve: 0
+- args:
+  - dd:
+    - 0
+  - 1
+  espera:
+    devuelve: 1
+- args:
+  - dd:
+    - 3
+  - 0
+  espera:
+    devuelve: 0
+subrutina: cuenta
+devuelve: 4
+con:
+- call
+pistas:
+- es: La dirección, el contador y la cuenta tienen que sobrevivir a la llamada.
+  en: The address, the counter and the count have to survive the call.
+- es: Usa `rbx`, `r12` y `r13`, y guárdalos al entrar.
+  en: Use `rbx`, `r12` and `r13`, and save them on entry.
+explicacion:
+  es: '`vale` cambia `esi`, `ecx`, `edx` y `eax`. Ver [[registros-que-se-conservan]].'
+  en: '`vale` changes `esi`, `ecx`, `edx` and `eax`. See [[registros-que-se-conservan]].'

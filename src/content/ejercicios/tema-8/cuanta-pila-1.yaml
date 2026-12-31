@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- recursividad-en-la-pila
+- desbordar-la-pila
+enunciado:
+  es: Cada llamada de una función recursiva usa 64 bytes de pila en total. Con una pila de 8 MiB, ¿cuántas
+    llamadas caben a la vez?
+  en: Each call of a recursive function uses 64 bytes of stack in total. With an 8 MiB stack, how many
+    calls fit at once?
+base: 10
+solucion: '131072'
+pistas:
+- es: 8 MiB = 2²³ bytes.
+  en: 8 MiB = 2²³ bytes.
+explicacion:
+  es: '2²³ / 2⁶ = 2¹⁷ = 131 072. En la práctica, algo menos: la pila ya tiene otras cosas. Ver [[desbordar-la-pila]].'
+  en: '2²³ / 2⁶ = 2¹⁷ = 131,072. In practice, slightly fewer: the stack already has other things in it.
+    See [[desbordar-la-pila]].'

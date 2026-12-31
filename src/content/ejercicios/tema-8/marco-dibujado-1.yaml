@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- marco-de-pila
+- variables-locales
+enunciado:
+  es: Al entrar en `f`, `rsp` = 0x7FF8. Hace `push rbp`, `mov rbp, rsp` y `sub rsp, 32`. Completa las
+    direcciones, en hexadecimal.
+  en: On entering `f`, `rsp` = 0x7FF8. It does `push rbp`, `mov rbp, rsp` and `sub rsp, 32`. Complete
+    the addresses, in hexadecimal.
+columnas:
+- es: Qué
+  en: What
+- es: Dirección
+  en: Address
+filas:
+- - es: Dirección de vuelta
+    en: Return address
+  - ?0x7FF8
+- - es: '`rbp` guardado'
+    en: Saved `rbp`
+  - ?0x7FF0
+- - es: Variable en `[rbp − 8]`
+    en: Variable at `[rbp − 8]`
+  - ?0x7FE8
+- - es: Cima de la pila
+    en: Top of the stack
+  - ?0x7FD0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`rbp` vale 0x7FF0.'
+  en: '`rbp` is 0x7FF0.'
+explicacion:
+  es: 0x7FF0 − 0x20 = 0x7FD0. Ver [[marco-de-pila]].
+  en: 0x7FF0 − 0x20 = 0x7FD0. See [[marco-de-pila]].

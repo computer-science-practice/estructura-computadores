@@ -1,0 +1,9 @@
+nombre: { es: "Parámetros y resultado", en: "Parameters and result" }
+tipo: regla
+definicion:
+  es: "En Linux: rdi, rsi, rdx, rcx, r8 y r9, y el resto en la pila. El resultado, en rax."
+  en: "On Linux: rdi, rsi, rdx, rcx, r8 and r9, and the rest on the stack. The result, in rax."
+relacionados: [registros-que-se-conservan, parametros-en-la-pila]
+errores:
+  - es: "Usar los 64 bits de un parámetro int."
+    en: "Using all 64 bits of an int parameter."

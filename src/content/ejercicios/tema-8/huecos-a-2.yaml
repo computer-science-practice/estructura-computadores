@@ -1,0 +1,90 @@
+tipo: completar-codigo
+dificultad: alta
+conceptos:
+- push-y-pop
+enunciado:
+  es: 'Completa la escritura de un número sin signo en decimal: las cifras salen al revés y la pila les
+    da la vuelta.'
+  en: 'Complete writing an unsigned number in decimal: the digits come out backwards and the stack turns
+    them round.'
+codigo: "numero: mov rax, rdi\n        mov r8d, 10\n        xor ecx, ecx\ncifra:  xor <<edx|rdx>>, <<edx|rdx>>\n\
+  \        div r8\n        add edx, <<'0'|48>>\n        push rdx\n        inc ecx\n        test rax, rax\n\
+  \        <<jnz|jne>> cifra\nsaca:   pop <<rdx>>\n        mov [rsi], dl\n        inc rsi\n        dec\
+  \ ecx\n        jnz saca\n        mov byte [rsi], <<0>>\n        ret"
+subrutina: numero
+casos:
+- args:
+  - 407
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    args:
+      '1':
+        db:
+        - 52
+        - 48
+        - 55
+        - 0
+        - 9
+        - 9
+        - 9
+        - 9
+- args:
+  - 0
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    args:
+      '1':
+        db:
+        - 48
+        - 0
+        - 9
+        - 9
+        - 9
+        - 9
+        - 9
+        - 9
+- args:
+  - 65535
+  - db:
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+    - 9
+  espera:
+    args:
+      '1':
+        db:
+        - 54
+        - 53
+        - 53
+        - 51
+        - 53
+        - 0
+        - 9
+        - 9
+pistas:
+- es: El resto de dividir entre 10 es la última cifra.
+  en: The remainder of dividing by 10 is the last digit.
+explicacion:
+  es: Lo último que entra, la primera cifra, es lo primero que sale. Ver [[push-y-pop]].
+  en: The last thing in, the first digit, is the first one out. See [[push-y-pop]].

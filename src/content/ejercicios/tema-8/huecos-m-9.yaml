@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- recorrer-un-texto
+- pasar-parametros
+enunciado:
+  es: Completa `long largo(char *t)`, la longitud de un texto.
+  en: Complete `long largo(char *t)`, the length of a text.
+codigo: "largo:  xor eax, eax\notra:   cmp <<byte>> [<<rdi>> + rax], <<0>>\n        je  fin\n        inc\
+  \ <<rax>>\n        jmp otra\nfin:    ret"
+c: "long largo(char *t) {\n    long n = 0;\n    while (t[n] != 0) n++;\n    return n;\n}"
+subrutina: largo
+casos:
+- args:
+  - txt: fichas
+  espera:
+    devuelve: 6
+- args:
+  - txt: ''
+  espera:
+    devuelve: 0
+pistas:
+- es: El texto acaba en un byte a 0.
+  en: The text ends in a byte set to 0.
+explicacion:
+  es: El contador, en `rax`, es ya el resultado. Ver [[pasar-parametros]].
+  en: The counter, in `rax`, is already the result. See [[pasar-parametros]].

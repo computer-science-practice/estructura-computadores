@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- marco-de-pila
+- variables-locales
+enunciado:
+  es: Completa la traducción, con las variables locales en el marco.
+  en: Complete the translation, with the local variables in the frame.
+codigo: "f:      push rbp\n        mov rbp, rsp\n        sub rsp, 16\n        mov dword [rbp - 4], <<0>>\
+  \       ; s\n        mov dword [rbp - 8], <<1>>       ; i\notra:   mov eax, [rbp - 8]\n        cmp eax,\
+  \ edi\n        <<jg>> fin\n        add [rbp - 4], <<eax>>\n        inc dword [rbp - <<8>>]\n       \
+  \ jmp otra\nfin:    mov eax, [rbp - <<4>>]\n        leave\n        ret"
+c: "int f(int n) {\n    int s = 0;\n    for (int i = 1; i <= n; i++)\n        s += i;\n    return s;\n\
+  }"
+subrutina: f
+devuelve: 4
+casos:
+- args:
+  - 4
+  espera:
+    devuelve: 10
+- args:
+  - 0
+  espera:
+    devuelve: 0
+- args:
+  - 100
+  espera:
+    devuelve: 5050
+pistas:
+- es: '`s` está en `[rbp − 4]` e `i`, en `[rbp − 8]`.'
+  en: '`s` is at `[rbp − 4]` and `i`, at `[rbp − 8]`.'
+explicacion:
+  es: Es lo que hace un compilador cuando no optimiza. Ver [[variables-locales]].
+  en: It is what a compiler does when it does not optimise. See [[variables-locales]].

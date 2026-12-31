@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- la-pila
+enunciado:
+  es: Al guardar un dato en la pila de x86-64, `rsp`…
+  en: When a value is stored on the x86-64 stack, `rsp`…
+opciones:
+- texto:
+    es: vuelve a 0
+    en: goes back to 0
+  porque:
+    es: Es una dirección; 0 no sería válida.
+    en: It is an address; 0 would not be valid.
+- texto:
+    es: no cambia
+    en: does not change
+  porque:
+    es: Siempre señala lo último guardado.
+    en: It always points to the last thing stored.
+- texto:
+    es: aumenta
+    en: increases
+  porque:
+    es: Eso pasa al sacar un dato.
+    en: That happens when taking a value out.
+- texto:
+    es: disminuye
+    en: decreases
+  correcta: true
+  porque:
+    es: La pila crece hacia direcciones más bajas.
+    en: The stack grows towards lower addresses.
+pistas:
+- es: ¿Hacia dónde crece la pila?
+  en: Which way does the stack grow?
+explicacion:
+  es: Ver [[la-pila]].
+  en: See [[la-pila]].

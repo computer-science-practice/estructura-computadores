@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- call-y-ret
+enunciado:
+  es: ¿Por qué se escriben las subrutinas detrás de la llamada al sistema que acaba el programa?
+  en: Why are subroutines written after the system call that ends the program?
+opciones:
+- texto:
+    es: Porque NASM no las encuentra si van antes
+    en: Because NASM cannot find them if they go first
+  porque:
+    es: Las encuentra en cualquier sitio.
+    en: It finds them anywhere.
+- texto:
+    es: Porque `call` solo salta hacia delante
+    en: Because `call` only jumps forwards
+  porque:
+    es: Salta en los dos sentidos.
+    en: It jumps both ways.
+- texto:
+    es: Porque así ocupan menos
+    en: Because they take less that way
+  porque:
+    es: Ocupan lo mismo.
+    en: They take the same.
+- texto:
+    es: Para que el programa no entre en ellas sin un `call`
+    en: So that the program does not enter them without a `call`
+  correcta: true
+  porque:
+    es: Las instrucciones se ejecutan seguidas mientras no haya un salto.
+    en: Instructions run one after another unless there is a jump.
+pistas:
+- es: ¿Qué se ejecuta detrás de una instrucción que no salta?
+  en: What runs after an instruction that does not jump?
+explicacion:
+  es: Ver [[call-y-ret]].
+  en: See [[call-y-ret]].

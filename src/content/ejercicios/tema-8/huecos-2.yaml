@@ -1,0 +1,35 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- push-y-pop
+enunciado:
+  es: Completa para intercambiar `rax` y `rbx` con la pila.
+  en: Complete it to swap `rax` and `rbx` using the stack.
+codigo: 'push rax
+
+  push rbx
+
+  pop <<rax>>
+
+  pop <<rbx>>'
+casos:
+- registros:
+    rax: 1
+    rbx: 2
+  espera:
+    registros:
+      rax: 2
+      rbx: 1
+- registros:
+    rax: -5
+    rbx: 100
+  espera:
+    registros:
+      rax: 100
+      rbx: -5
+pistas:
+- es: Sale primero lo último que entró, `rbx`.
+  en: The last one in, `rbx`, comes out first.
+explicacion:
+  es: El valor de `rbx` se saca en `rax`, y al revés. Ver [[push-y-pop]].
+  en: The value of `rbx` is popped into `rax`, and the other way round. See [[push-y-pop]].

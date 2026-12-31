@@ -1,0 +1,6 @@
+nombre: { es: "Pasar por valor o por dirección", en: "Passing by value or by address" }
+tipo: definicion
+definicion:
+  es: "Por valor llega una copia; por dirección, dónde está el dato, que se puede cambiar. Los vectores van por dirección."
+  en: "By value a copy arrives; by address, where the data is, so it can be changed. Arrays go by address."
+relacionados: [pasar-parametros, modo-indirecto]

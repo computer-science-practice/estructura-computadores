@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- recorrer-un-texto
+- valor-o-direccion
+enunciado:
+  es: ¿Qué devuelve `f("305")`?
+  en: What does `f("305")` return?
+figura:
+  codigo:
+    es: "; int f(char *t)\nf:      xor eax, eax\notra:   movzx ecx, byte [rdi]\n        test ecx, ecx\n\
+      \        jz  fin\n        lea eax, [rax + rax*4]\n        lea eax, [rcx + rax*2 - 48]\n        inc\
+      \ rdi\n        jmp otra\nfin:    ret"
+    en: "; int f(char *t)\nf:      xor eax, eax\notra:   movzx ecx, byte [rdi]\n        test ecx, ecx\n\
+      \        jz  fin\n        lea eax, [rax + rax*4]\n        lea eax, [rcx + rax*2 - 48]\n        inc\
+      \ rdi\n        jmp otra\nfin:    ret"
+base: 10
+solucion: '305'
+pistas:
+- es: 48 es el código de '0'.
+  en: 48 is the code for '0'.
+explicacion:
+  es: 'Cada vuelta hace n = 10n + cifra: convierte el texto en el número 305. Ver [[valor-o-direccion]].'
+  en: 'Each iteration does n = 10n + digit: it turns the text into the number 305. See [[valor-o-direccion]].'

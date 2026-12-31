@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: ¿Qué devuelve `f(84, 36)`?
+  en: What does `f(84, 36)` return?
+figura:
+  codigo:
+    es: "; int f(int a, int b)\nf:      mov eax, edi\n        test esi, esi\n        jz  fin\n       \
+      \ mov eax, edi\n        cdq\n        idiv esi\n        mov edi, esi\n        mov esi, edx\n    \
+      \    call f\nfin:    ret"
+    en: "; int f(int a, int b)\nf:      mov eax, edi\n        test esi, esi\n        jz  fin\n       \
+      \ mov eax, edi\n        cdq\n        idiv esi\n        mov edi, esi\n        mov esi, edx\n    \
+      \    call f\nfin:    ret"
+base: 10
+solucion: '12'
+pistas:
+- es: Cada llamada es f(b, a mod b).
+  en: Each call is f(b, a mod b).
+explicacion:
+  es: 'f(84, 36) → f(36, 12) → f(12, 0) = 12: es el máximo común divisor. Ver [[recursividad-en-la-pila]].'
+  en: 'f(84, 36) → f(36, 12) → f(12, 0) = 12: it is the greatest common divisor. See [[recursividad-en-la-pila]].'

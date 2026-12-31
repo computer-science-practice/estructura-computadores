@@ -1,0 +1,34 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: Completa la función, que devuelve el mayor de dos `int`.
+  en: Complete the function, which returns the larger of two `int`.
+codigo: "mayor:  mov <<eax>>, edi\n        cmp edi, esi\n        <<jge|jg>> fin\n        mov eax, <<esi>>\n\
+  fin:    ret"
+c: "int mayor(int a, int b) {\n    return a >= b ? a : b;\n}"
+subrutina: mayor
+devuelve: 4
+casos:
+- args:
+  - 3
+  - 9
+  espera:
+    devuelve: 9
+- args:
+  - -3
+  - -9
+  espera:
+    devuelve: -3
+- args:
+  - 4
+  - 4
+  espera:
+    devuelve: 4
+pistas:
+- es: Los `int` llevan signo.
+  en: '`int` values are signed.'
+explicacion:
+  es: Se supone que gana el primero, y se cambia si no es así. Ver [[pasar-parametros]].
+  en: The first is assumed to win, and it is changed otherwise. See [[pasar-parametros]].

@@ -1,0 +1,48 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: 'Escribe **recursiva** `int mcd(int a, int b)`, con a, b ≥ 0: si `b` es 0, el resultado es `a`;
+    si no, `mcd(b, a mod b)`.'
+  en: 'Write **recursively** `int mcd(int a, int b)`, with a, b ≥ 0: if `b` is 0, the result is `a`; otherwise,
+    `mcd(b, a mod b)`.'
+inicio:
+  es: "mcd:\n        ; escribe aquí\n        ret\n"
+  en: "mcd:\n        ; write here\n        ret\n"
+solucion:
+  es: "mcd:    mov eax, edi\n        test esi, esi\n        jz  fin\n        xor edx, edx\n        div\
+    \ esi\n        mov edi, esi\n        mov esi, edx\n        call mcd\nfin:    ret\n"
+  en: "mcd:    mov eax, edi\n        test esi, esi\n        jz  fin\n        xor edx, edx\n        div\
+    \ esi\n        mov edi, esi\n        mov esi, edx\n        call mcd\nfin:    ret\n"
+casos:
+- args:
+  - 48
+  - 18
+  espera:
+    devuelve: 6
+- args:
+  - 7
+  - 0
+  espera:
+    devuelve: 7
+- args:
+  - 5
+  - 12
+  espera:
+    devuelve: 1
+- args:
+  - 100
+  - 25
+  espera:
+    devuelve: 25
+subrutina: mcd
+devuelve: 4
+con:
+- call
+pistas:
+- es: El resto de `div` queda en `edx`, y `edx` tiene que estar a 0 antes.
+  en: The remainder of `div` is left in `edx`, and `edx` must be 0 beforehand.
+explicacion:
+  es: 'No hace falta guardar nada: después de la llamada no queda trabajo. Ver [[recursividad-en-la-pila]].'
+  en: 'Nothing needs saving: there is no work left after the call. See [[recursividad-en-la-pila]].'

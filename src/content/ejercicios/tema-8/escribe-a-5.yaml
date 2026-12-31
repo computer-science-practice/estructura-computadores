@@ -1,0 +1,59 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- recorrer-un-texto
+enunciado:
+  es: 'Escribe `int capicua(char *t, int n)`: 1 si los `n` caracteres de `t` se leen igual en los dos
+    sentidos y 0 si no.'
+  en: 'Write `int capicua(char *t, int n)`: 1 if the `n` characters of `t` read the same both ways and
+    0 otherwise.'
+inicio:
+  es: "capicua:\n        ; escribe aquí\n        ret\n"
+  en: "capicua:\n        ; write here\n        ret\n"
+solucion:
+  es: "capicua:\n        mov eax, 1\n        cmp esi, 1\n        jle fin\n        movsxd rcx, esi\n  \
+    \      mov dl, [rdi]\n        cmp dl, [rdi + rcx - 1]\n        jne no\n        inc rdi\n        sub\
+    \ esi, 2\n        call capicua\n        ret\nno:     xor eax, eax\nfin:    ret\n"
+  en: "capicua:\n        mov eax, 1\n        cmp esi, 1\n        jle fin\n        movsxd rcx, esi\n  \
+    \      mov dl, [rdi]\n        cmp dl, [rdi + rcx - 1]\n        jne no\n        inc rdi\n        sub\
+    \ esi, 2\n        call capicua\n        ret\nno:     xor eax, eax\nfin:    ret\n"
+casos:
+- args:
+  - txt: radar
+  - 5
+  espera:
+    devuelve: 1
+- args:
+  - txt: abba
+  - 4
+  espera:
+    devuelve: 1
+- args:
+  - txt: abca
+  - 4
+  espera:
+    devuelve: 0
+- args:
+  - txt: ab
+  - 2
+  espera:
+    devuelve: 0
+- args:
+  - txt: z
+  - 1
+  espera:
+    devuelve: 1
+- args:
+  - txt: ''
+  - 0
+  espera:
+    devuelve: 1
+subrutina: capicua
+devuelve: 4
+pistas:
+- es: Compara los extremos y repite con el texto de en medio, sin ellos.
+  en: Compare the two ends and repeat with the text in between, without them.
+explicacion:
+  es: También vale con un bucle y dos punteros. Ver [[recursividad-en-la-pila]].
+  en: A loop with two pointers also works. See [[recursividad-en-la-pila]].

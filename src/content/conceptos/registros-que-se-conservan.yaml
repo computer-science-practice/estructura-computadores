@@ -1,0 +1,9 @@
+nombre: { es: "Registros que se conservan", en: "Preserved registers" }
+tipo: regla
+definicion:
+  es: "rbx, rbp y r12 a r15 (y rsp) quedan como estaban. Los demás los puede cambiar cualquier subrutina."
+  en: "rbx, rbp and r12 to r15 (and rsp) are left as they were. Any subroutine may change the others."
+relacionados: [pasar-parametros, call-y-ret]
+errores:
+  - es: "Dejar un contador en rcx y llamar a otra subrutina."
+    en: "Leaving a counter in rcx and calling another subroutine."

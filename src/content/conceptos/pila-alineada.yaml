@@ -1,0 +1,6 @@
+nombre: { es: "Pila alineada antes de call", en: "Stack aligned before call" }
+tipo: regla
+definicion:
+  es: "Justo antes de cada call, rsp es múltiplo de 16. Al entrar en una subrutina le faltan 8."
+  en: "Right before each call, rsp is a multiple of 16. On entering a subroutine it is 8 off."
+relacionados: [call-y-ret, alineacion]

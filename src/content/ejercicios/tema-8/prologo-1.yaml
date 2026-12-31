@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- marco-de-pila
+enunciado:
+  es: Tras `push rbp`, `mov rbp, rsp`, `push rbx` y `sub rsp, 8`, ¿dónde está guardado `rbx`?
+  en: After `push rbp`, `mov rbp, rsp`, `push rbx` and `sub rsp, 8`, where is `rbx` saved?
+opciones:
+- texto:
+    es: '`[rbp]`'
+    en: '`[rbp]`'
+  porque:
+    es: Ahí está el `rbp` de quien llama.
+    en: The caller's `rbp` is there.
+- texto:
+    es: '`[rbp - 8]`'
+    en: '`[rbp - 8]`'
+  correcta: true
+  porque:
+    es: Se guardó justo debajo del `rbp`.
+    en: It was stored right below the saved `rbp`.
+- texto:
+    es: '`[rbp + 8]`'
+    en: '`[rbp + 8]`'
+  porque:
+    es: Ahí está la dirección de vuelta.
+    en: The return address is there.
+- texto:
+    es: '`[rsp]`'
+    en: '`[rsp]`'
+  porque:
+    es: Esos 8 bytes son los reservados al final.
+    en: Those 8 bytes are the ones reserved at the end.
+pistas:
+- es: Dibuja la pila de arriba abajo.
+  en: Draw the stack from top to bottom.
+explicacion:
+  es: También es `[rsp + 8]`. Ver [[marco-de-pila]].
+  en: It is also `[rsp + 8]`. See [[marco-de-pila]].

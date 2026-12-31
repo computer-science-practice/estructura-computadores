@@ -1,0 +1,9 @@
+nombre: { es: "La pila, igual al salir que al entrar", en: "The stack, the same on leaving as on entry" }
+tipo: regla
+definicion:
+  es: "Al llegar a ret, rsp tiene que valer lo mismo que al entrar en la subrutina."
+  en: "On reaching ret, rsp must hold the same as on entering the subroutine."
+relacionados: [call-y-ret, push-y-pop]
+errores:
+  - es: "Salir por un camino que no hace todos los pop."
+    en: "Leaving along a path that does not do all the pops."

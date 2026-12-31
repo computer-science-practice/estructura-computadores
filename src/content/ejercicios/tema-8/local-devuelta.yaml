@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variables-locales
+enunciado:
+  es: '`int *f() { int v[2] = {1, 2}; return v; }`. Quien llama lee `p[0]` y sale 1; después llama a otra
+    función y, al volver a leerlo, sale otra cosa. ¿Por qué?'
+  en: '`int *f() { int v[2] = {1, 2}; return v; }`. The caller reads `p[0]` and gets 1; then it calls
+    another function and, when it reads it again, it gets something else. Why?'
+opciones:
+- texto:
+    es: La segunda función usa el mismo trozo de pila
+    en: The second function uses the same piece of stack
+  correcta: true
+  porque:
+    es: 'El marco de `f` ya estaba suelto: solo faltaba que alguien lo pisara.'
+    en: 'The frame of `f` was already released: it was only a matter of time before someone overwrote
+      it.'
+- texto:
+    es: Un vector no se puede leer dos veces
+    en: An array cannot be read twice
+  porque:
+    es: Leer no cambia la memoria.
+    en: Reading does not change memory.
+- texto:
+    es: '`ret` borra el marco'
+    en: '`ret` erases the frame'
+  porque:
+    es: Si lo borrara, la primera lectura no daría 1.
+    en: If it did, the first read would not give 1.
+- texto:
+    es: La segunda función ha cambiado `p`
+    en: The second function has changed `p`
+  porque:
+    es: '`p` sigue señalando el mismo sitio.'
+    en: '`p` still points to the same place.'
+pistas:
+- es: ¿De quién es esa memoria después de volver?
+  en: Whose memory is it after returning?
+explicacion:
+  es: Que funcione a veces es lo peor de este fallo. Ver [[variables-locales]].
+  en: That it sometimes works is the worst part of this bug. See [[variables-locales]].

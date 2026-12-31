@@ -1,0 +1,6 @@
+nombre: { es: "call y ret", en: "call and ret" }
+tipo: definicion
+definicion:
+  es: "call guarda la dirección de la instrucción siguiente y salta; ret la saca y vuelve a ella."
+  en: "call stores the address of the next instruction and jumps; ret takes it out and goes back to it."
+relacionados: [pila-equilibrada, pasar-parametros, salto-incondicional]

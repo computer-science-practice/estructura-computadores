@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- pila-alineada
+enunciado:
+  es: Al entrar en una subrutina, `rsp` acaba en 8. ¿Queda alineada la pila para un `call` (1) o no (0)
+    después de cada principio?
+  en: On entering a subroutine, `rsp` ends in 8. Is the stack aligned for a `call` (1) or not (0) after
+    each start?
+columnas:
+- es: Principio
+  en: Start
+- es: Alineada
+  en: Aligned
+filas:
+- - '`push rbx`'
+  - ?1
+- - '`push rbx` · `push rbp`'
+  - ?0
+- - '`push rbp` · `sub rsp, 16`'
+  - ?1
+- - '`sub rsp, 24`'
+  - ?1
+- - '`sub rsp, 32`'
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: Con la dirección de vuelta, el total tiene que ser múltiplo de 16.
+  en: With the return address, the total must be a multiple of 16.
+explicacion:
+  es: 'Totales: 16, 24, 32, 32 y 40. Ver [[pila-alineada]].'
+  en: 'Totals: 16, 24, 32, 32 and 40. See [[pila-alineada]].'

@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: ¿Qué devuelve `f(5, 6, 7)`?
+  en: What does `f(5, 6, 7)` return?
+figura:
+  codigo:
+    es: "; int f(int a, int b, int c)\nf:      lea eax, [rdi + rsi*2]\n        sub eax, edx\n        ret"
+    en: "; int f(int a, int b, int c)\nf:      lea eax, [rdi + rsi*2]\n        sub eax, edx\n        ret"
+base: 10
+solucion: '10'
+pistas:
+- es: '`a` está en `edi`, `b` en `esi` y `c` en `edx`.'
+  en: '`a` is in `edi`, `b` in `esi` and `c` in `edx`.'
+explicacion:
+  es: 5 + 2 · 6 − 7 = 10. Ver [[pasar-parametros]].
+  en: 5 + 2 · 6 − 7 = 10. See [[pasar-parametros]].

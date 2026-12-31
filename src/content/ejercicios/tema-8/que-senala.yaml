@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- la-pila
+enunciado:
+  es: ¿Qué dirección hay en `rsp`?
+  en: Which address is in `rsp`?
+opciones:
+- texto:
+    es: La de la instrucción que se ejecuta
+    en: That of the instruction being executed
+  porque:
+    es: Eso está en el contador de programa.
+    en: That is in the program counter.
+- texto:
+    es: La del primer hueco libre
+    en: That of the first free place
+  porque:
+    es: El hueco libre está 8 bytes más abajo.
+    en: The free place is 8 bytes further down.
+- texto:
+    es: La de lo primero que se guardó
+    en: That of the first thing stored
+  porque:
+    es: Ese es el fondo.
+    en: That is the bottom.
+- texto:
+    es: La de lo último que se ha guardado
+    en: That of the last thing stored
+  correcta: true
+  porque:
+    es: Es la cima de la pila.
+    en: It is the top of the stack.
+pistas:
+- es: Es la cima.
+  en: It is the top.
+explicacion:
+  es: Ver [[la-pila]].
+  en: See [[la-pila]].

@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- call-y-ret
+- push-y-pop
+enunciado:
+  es: Al empezar, `rsp` = 0x7000. Completa `rsp` después de cada instrucción, en hexadecimal.
+  en: At the start, `rsp` = 0x7000. Complete `rsp` after each instruction, in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rsp`'
+filas:
+- - '`call f`'
+  - ?0x6FF8
+- - '`push rbx`'
+  - ?0x6FF0
+- - '`sub rsp, 24`'
+  - ?0x6FD8
+- - '`add rsp, 24`'
+  - ?0x6FF0
+- - '`pop rbx`'
+  - ?0x6FF8
+- - '`ret`'
+  - ?0x7000
+- - '`jmp fin`'
+  - ?0x7000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`call` guarda 8 bytes y `ret` los saca.'
+  en: '`call` stores 8 bytes and `ret` takes them out.'
+explicacion:
+  es: Las filas siguen el orden de ejecución, no el del texto. Ver [[call-y-ret]].
+  en: The rows follow the order of execution, not that of the text. See [[call-y-ret]].

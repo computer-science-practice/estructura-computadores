@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: Completa la función, que suma sus dos parámetros.
+  en: Complete the function, which adds its two parameters.
+codigo: "suma:   mov eax, <<edi>>\n        add eax, <<esi>>\n        <<ret>>"
+c: "int suma(int a, int b) {\n    return a + b;\n}"
+subrutina: suma
+devuelve: 4
+casos:
+- args:
+  - 3
+  - 4
+  espera:
+    devuelve: 7
+- args:
+  - -10
+  - 4
+  espera:
+    devuelve: -6
+pistas:
+- es: Primer parámetro en `edi`; segundo, en `esi`.
+  en: First parameter in `edi`; second, in `esi`.
+explicacion:
+  es: El resultado va en `eax`. Ver [[pasar-parametros]].
+  en: The result goes in `eax`. See [[pasar-parametros]].

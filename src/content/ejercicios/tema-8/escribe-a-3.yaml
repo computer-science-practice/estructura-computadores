@@ -1,0 +1,56 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- parametros-en-la-pila
+enunciado:
+  es: Escribe `long suma8(long a, …, long h)`, que suma sus **ocho** parámetros.
+  en: Write `long suma8(long a, …, long h)`, which adds its **eight** parameters.
+inicio:
+  es: "suma8:\n        ; escribe aquí\n        ret\n"
+  en: "suma8:\n        ; write here\n        ret\n"
+solucion:
+  es: "suma8:  lea rax, [rdi + rsi]\n        add rax, rdx\n        add rax, rcx\n        add rax, r8\n\
+    \        add rax, r9\n        add rax, [rsp + 8]\n        add rax, [rsp + 16]\n        ret\n"
+  en: "suma8:  lea rax, [rdi + rsi]\n        add rax, rdx\n        add rax, rcx\n        add rax, r8\n\
+    \        add rax, r9\n        add rax, [rsp + 8]\n        add rax, [rsp + 16]\n        ret\n"
+casos:
+- args:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  espera:
+    devuelve: 36
+- args:
+  - 1
+  - 10
+  - 100
+  - 1000
+  - 10000
+  - 100000
+  - 1000000
+  - 10000000
+  espera:
+    devuelve: 11111111
+- args:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - -1
+  - 5
+  espera:
+    devuelve: 4
+subrutina: suma8
+pistas:
+- es: Seis están en registros. Nada más entrar, el séptimo está en `[rsp + 8]`.
+  en: Six are in registers. Right on entry, the seventh is at `[rsp + 8]`.
+explicacion:
+  es: En `[rsp]` está la dirección de vuelta. Con marco, serían `rbp + 16` y `rbp + 24`. Ver [[parametros-en-la-pila]].
+  en: The return address is at `[rsp]`. With a frame, they would be `rbp + 16` and `rbp + 24`. See [[parametros-en-la-pila]].

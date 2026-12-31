@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- push-y-pop
+- reservar-en-la-pila
+enunciado:
+  es: Al empezar, `rax` = 20, `rbx` = 5, `rcx` = 0. Completa lo que hay después de cada instrucción, en
+    decimal con signo.
+  en: At the start, `rax` = 20, `rbx` = 5, `rcx` = 0. Complete what is there after each instruction, in
+    signed decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rax`'
+- '`rbx`'
+- '`rcx`'
+filas:
+- - 1. `push rax`
+  - ?20
+  - ?5
+  - ?0
+- - 2. `push rbx`
+  - ?20
+  - ?5
+  - ?0
+- - 3. `mov rcx, [rsp + 8]`
+  - ?20
+  - ?5
+  - ?20
+- - 4. `add [rsp], rcx`
+  - ?20
+  - ?5
+  - ?20
+- - 5. `pop rax`
+  - ?25
+  - ?5
+  - ?20
+- - 6. `sub [rsp], rax`
+  - ?25
+  - ?5
+  - ?20
+- - 7. `pop rbx`
+  - ?25
+  - ?-5
+  - ?20
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: '`[rsp]` es la cima y `[rsp + 8]`, el dato de debajo.'
+  en: '`[rsp]` is the top and `[rsp + 8]`, the value below it.'
+explicacion:
+  es: La cima pasa a 5 + 20 = 25; el otro, a 20 − 25 = −5. Ver [[reservar-en-la-pila]].
+  en: The top becomes 5 + 20 = 25; the other one, 20 − 25 = −5. See [[reservar-en-la-pila]].

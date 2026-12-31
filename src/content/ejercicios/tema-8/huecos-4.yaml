@@ -1,0 +1,33 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Completa la función, que suma 10 a la variable cuya dirección recibe.
+  en: Complete the function, which adds 10 to the variable whose address it receives.
+codigo: "premio: add <<dword>> [<<rdi>>], 10\n        ret"
+c: "void premio(int *p) {\n    *p = *p + 10;\n}"
+subrutina: premio
+casos:
+- args:
+  - dd:
+    - 5
+  espera:
+    args:
+      '0':
+        dd:
+        - 15
+- args:
+  - dd:
+    - -10
+  espera:
+    args:
+      '0':
+        dd:
+        - 0
+pistas:
+- es: En `rdi` llega una dirección, y el dato es un `int`.
+  en: An address arrives in `rdi`, and the data is an `int`.
+explicacion:
+  es: '`*p` es `[rdi]`. Ver [[valor-o-direccion]].'
+  en: '`*p` is `[rdi]`. See [[valor-o-direccion]].'

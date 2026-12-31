@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pasar-parametros
+enunciado:
+  es: En Linux, ¿en qué registro llega el **segundo** parámetro entero de una función?
+  en: On Linux, in which register does the **second** integer parameter of a function arrive?
+opciones:
+- texto:
+    es: '`rdx`'
+    en: '`rdx`'
+  porque:
+    es: Es el tercero.
+    en: It is the third one.
+- texto:
+    es: '`rbx`'
+    en: '`rbx`'
+  porque:
+    es: No se usa para parámetros.
+    en: It is not used for parameters.
+- texto:
+    es: '`rsi`'
+    en: '`rsi`'
+  correcta: true
+  porque:
+    es: El orden empieza por `rdi`, `rsi`, `rdx`.
+    en: The order starts with `rdi`, `rsi`, `rdx`.
+- texto:
+    es: '`rdi`'
+    en: '`rdi`'
+  porque:
+    es: Es el primero.
+    en: It is the first one.
+pistas:
+- es: El orden es `rdi`, …
+  en: The order is `rdi`, …
+explicacion:
+  es: Ver [[pasar-parametros]].
+  en: See [[pasar-parametros]].

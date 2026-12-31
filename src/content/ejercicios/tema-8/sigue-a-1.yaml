@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: ¿Qué escribe `escribe(11)`?
+  en: What does `escribe(11)` write?
+figura:
+  codigo:
+    es: "escribe:\n        push rbx\n        mov eax, edi\n        xor edx, edx\n        mov ecx, 2\n\
+      \        div ecx\n        mov ebx, edx\n        test eax, eax\n        jz  uno\n        mov edi,\
+      \ eax\n        call escribe\nuno:    add bl, '0'\n        mov [c], bl\n        mov eax, 1\n    \
+      \    mov edi, 1\n        mov rsi, c\n        mov edx, 1\n        syscall\n        pop rbx\n    \
+      \    ret\nsection .bss\nc:      resb 1"
+    en: "escribe:\n        push rbx\n        mov eax, edi\n        xor edx, edx\n        mov ecx, 2\n\
+      \        div ecx\n        mov ebx, edx\n        test eax, eax\n        jz  uno\n        mov edi,\
+      \ eax\n        call escribe\nuno:    add bl, '0'\n        mov [c], bl\n        mov eax, 1\n    \
+      \    mov edi, 1\n        mov rsi, c\n        mov edx, 1\n        syscall\n        pop rbx\n    \
+      \    ret\nsection .bss\nc:      resb 1"
+respuestas:
+  es:
+  - '1011'
+  en:
+  - '1011'
+pistas:
+- es: Primero escribe la llamada de dentro; después, el resto de la división.
+  en: First the inner call writes; then, the remainder of the division.
+explicacion:
+  es: 'Escribe el número en binario, con la primera cifra delante: 1011. Ver [[recursividad-en-la-pila]].'
+  en: 'It writes the number in binary, with the first digit in front: 1011. See [[recursividad-en-la-pila]].'

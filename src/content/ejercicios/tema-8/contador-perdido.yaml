@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- registros-que-se-conservan
+enunciado:
+  es: Un bucle lleva la cuenta en `ecx` y dentro llama a `dibuja`, escrita por otra persona. A veces no
+    acaba nunca. ¿Por qué?
+  en: A loop counts in `ecx` and inside calls `dibuja`, written by someone else. Sometimes it never ends.
+    Why?
+opciones:
+- texto:
+    es: '`call` pone `ecx` a 0'
+    en: '`call` sets `ecx` to 0'
+  porque:
+    es: '`call` solo cambia `rsp` y la dirección de la siguiente instrucción.'
+    en: '`call` only changes `rsp` and the address of the next instruction.'
+- texto:
+    es: La pila se llena
+    en: The stack fills up
+  porque:
+    es: Cada llamada que vuelve suelta lo suyo.
+    en: Each call that returns releases its part.
+- texto:
+    es: '`ecx` solo se puede usar con `loop`'
+    en: '`ecx` can only be used with `loop`'
+  porque:
+    es: Se puede usar para lo que se quiera.
+    en: It can be used for anything.
+- texto:
+    es: '`dibuja` puede cambiar `ecx`'
+    en: '`dibuja` may change `ecx`'
+  correcta: true
+  porque:
+    es: Es uno de los registros que se pueden perder.
+    en: It is one of the registers that may be lost.
+pistas:
+- es: Mira qué registros se conservan.
+  en: Look at which registers are preserved.
+explicacion:
+  es: Mejor en `ebx`, o guardando `rcx` antes de cada llamada. Ver [[registros-que-se-conservan]].
+  en: Better in `ebx`, or saving `rcx` before each call. See [[registros-que-se-conservan]].

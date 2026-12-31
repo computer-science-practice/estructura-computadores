@@ -1,0 +1,41 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- parametros-en-la-pila
+enunciado:
+  es: Completa la suma del séptimo y el octavo parámetro.
+  en: Complete the sum of the seventh and eighth parameters.
+codigo: "f:      push rbp\n        mov rbp, rsp\n        mov rax, [rbp + <<16>>]\n        add rax, [rbp\
+  \ + <<24>>]\n        pop <<rbp>>\n        ret"
+c: "long f(long a, long b, long c, long d,\n       long e, long g, long h, long i) {\n    return h + i;\n\
+  }"
+subrutina: f
+casos:
+- args:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 70
+  - 800
+  espera:
+    devuelve: 870
+- args:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - -3
+  - 1
+  espera:
+    devuelve: -2
+pistas:
+- es: Encima de `rbp` están el `rbp` guardado y la vuelta.
+  en: Above `rbp` are the saved `rbp` and the return address.
+explicacion:
+  es: El séptimo es el más cercano a la cima. Ver [[parametros-en-la-pila]].
+  en: The seventh is the closest to the top. See [[parametros-en-la-pila]].

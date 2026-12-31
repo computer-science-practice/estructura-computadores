@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- push-y-pop
+enunciado:
+  es: Al empezar, `rsp` = 0x7000. Completa `rsp` después de cada instrucción, en hexadecimal.
+  en: At the start, `rsp` = 0x7000. Complete `rsp` after each instruction, in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rsp`'
+filas:
+- - '`push rax`'
+  - ?0x6FF8
+- - '`push rbx`'
+  - ?0x6FF0
+- - '`pop rcx`'
+  - ?0x6FF8
+- - '`push rdx`'
+  - ?0x6FF0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cada `push` resta 8 y cada `pop` suma 8.
+  en: Each `push` subtracts 8 and each `pop` adds 8.
+explicacion:
+  es: 'Al final hay dos datos más que al principio: 0x7000 − 16 = 0x6FF0. Ver [[push-y-pop]].'
+  en: 'At the end there are two more values than at the start: 0x7000 − 16 = 0x6FF0. See [[push-y-pop]].'

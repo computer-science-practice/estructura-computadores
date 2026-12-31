@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- call-y-ret
+- pila-equilibrada
+enunciado:
+  es: ¿Verdadero o falso? `ret` comprueba que en la cima hay una dirección de vuelta antes de saltar.
+  en: True or false? `ret` checks that there is a return address at the top before jumping.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Cómo sabría distinguir una dirección de un número?
+  en: How could it tell an address from a number?
+explicacion:
+  es: Salta a lo que haya, sea lo que sea. Ver [[pila-equilibrada]].
+  en: It jumps to whatever is there. See [[pila-equilibrada]].

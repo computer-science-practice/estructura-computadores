@@ -1,0 +1,25 @@
+tipo: numero
+dificultad: media
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: ¿Con qué código de salida acaba?
+  en: What exit code does it finish with?
+figura:
+  codigo:
+    es: "section .data\nn: dq 10\nsection .text\nglobal _start\n_start:\n        mov rdi, [n]\n      \
+      \  call porvalor\n        lea rdi, [n]\n        call pordir\n        mov rdi, [n]\n        mov eax,\
+      \ 60\n        syscall\n\nporvalor:\n        add rdi, 100\n        ret\npordir: add qword [rdi],\
+      \ 1\n        ret"
+    en: "section .data\nn: dq 10\nsection .text\nglobal _start\n_start:\n        mov rdi, [n]\n      \
+      \  call porvalor\n        lea rdi, [n]\n        call pordir\n        mov rdi, [n]\n        mov eax,\
+      \ 60\n        syscall\n\nporvalor:\n        add rdi, 100\n        ret\npordir: add qword [rdi],\
+      \ 1\n        ret"
+base: 10
+solucion: '11'
+pistas:
+- es: Solo una de las dos subrutinas cambia `n`.
+  en: Only one of the two subroutines changes `n`.
+explicacion:
+  es: 'La primera cambia su copia; la segunda, `n`: 10 + 1 = 11. Ver [[valor-o-direccion]].'
+  en: 'The first changes its copy; the second, `n`: 10 + 1 = 11. See [[valor-o-direccion]].'

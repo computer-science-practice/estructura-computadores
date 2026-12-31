@@ -1,0 +1,287 @@
+---
+title: 'Topic 8. The stack and subroutines'
+description: 'The stack and subroutines in x86-64: push and pop, call and ret, the Linux calling convention, the stack frame, local variables and recursion.'
+sidebar:
+  label: '8. The stack and subroutines'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+A C function is, underneath, a piece of code that is jumped to and returned from. To know **where to return**, and to store what does not fit in the registers, the processor uses an area of memory: the stack.
+
+## The stack
+
+<Explica concepto="la-pila">
+
+
+The **stack** is memory in which the last thing stored is the first one taken out. The `rsp` register holds the address of the **top**, which is the last thing stored.
+
+In x86-64 the stack **grows towards lower addresses**: storing subtracts from `rsp` and taking out adds to it.
+
+<Diagrama nombre="tema-8/pila-crece" />
+
+
+</Explica>
+
+<Explica concepto="push-y-pop">
+
+
+| Instruction | What it does |
+|---|---|
+| `push x` | subtracts 8 from `rsp` and stores `x` in `[rsp]` |
+| `pop x` | copies `[rsp]` into `x` and adds 8 to `rsp` |
+
+With registers, the **64-bit** ones are always used: `push eax` does not exist in this mode. `push` also accepts a constant or data from memory, such as `push qword [n]`.
+
+```asm
+mov rax, 5
+mov rbx, 9
+push rax
+push rbx
+pop rax          ; 9, the last one stored
+pop rbx          ; 5
+```
+
+Values are taken out **in the reverse order** of storing. Here it has been done the other way round on purpose, and the registers have ended up swapped.
+
+
+</Explica>
+
+<Explica concepto="reservar-en-la-pila">
+
+
+To reserve room without storing anything, subtract from `rsp`; to release it, add the same amount:
+
+```asm
+sub rsp, 24              ; room for three 8-byte values
+mov qword [rsp], 1
+mov qword [rsp + 8], 2
+mov qword [rsp + 16], 3
+mov rax, [rsp + 8]       ; read without popping anything
+add rsp, 24
+```
+
+What is released is not erased: it stays in memory until something else overwrites it, and it must not be relied on.
+
+
+</Explica>
+
+## Calling and returning
+
+<Explica concepto="call-y-ret">
+
+
+- `call sub` stores on the stack the address of the **next** instruction, the **return address**, and jumps to `sub`.
+- `ret` takes that address off the stack and jumps to it.
+
+```asm
+section .text
+global _start
+_start:
+        mov edi, 7
+        call doble               ; on return, it goes on right below
+        mov edi, eax             ; 14
+        mov eax, 60
+        syscall
+
+doble:  lea eax, [rdi + rdi]
+        ret
+```
+
+Subroutines go **after** the end of the program. If they were in the middle, the program would enter them without having called them.
+
+
+</Explica>
+
+<Explica concepto="pila-equilibrada">
+
+
+`ret` checks nothing: it jumps to whatever is at the top. That is why, on reaching `ret`, `rsp` must hold **the same as on entry**: as many `pop` as `push`, and everything that was subtracted added back.
+
+If there is one `push` too many, `ret` takes that value for an address and the program jumps anywhere.
+
+
+</Explica>
+
+## The calling convention
+
+The caller and the callee may be written by different people, or in different languages. To understand each other they follow an agreement, which on Linux is called the **System V AMD64 ABI**.
+
+<Explica concepto="pasar-parametros">
+
+
+Integer parameters and pointers go in these registers, in order:
+
+| 1st | 2nd | 3rd | 4th | 5th | 6th | from the 7th on |
+|---|---|---|---|---|---|---|
+| `rdi` | `rsi` | `rdx` | `rcx` | `r8` | `r9` | on the stack |
+
+The result is left in `rax`. If the value is an `int`, only the 32-bit part is valid: `edi`, `esi`, `eax`…, and whatever is in the other half cannot be relied on.
+
+```asm
+; int resta(int a, int b)
+resta:  mov eax, edi
+        sub eax, esi
+        ret
+```
+
+Windows uses another convention, with other registers.
+
+
+</Explica>
+
+<Explica concepto="registros-que-se-conservan">
+
+
+A subroutine needs registers, and its caller has data in them too. They are shared out like this:
+
+| | Registers | Rule |
+|---|---|---|
+| **Preserved** | `rbx` `rbp` `r12` to `r15`, and `rsp` | if the subroutine uses them, it leaves them as they were |
+| **May be lost** | all the others | the caller saves them beforehand, if it needs them later |
+
+```asm
+sub1:   push rbx                 ; it is going to use it
+        mov rbx, rdi
+        call otra                ; rbx sigue igual; rbx is still the same; rdi, maybe not
+        add rax, rbx
+        pop rbx                  ; gives it back
+        ret
+```
+
+A counter that has to survive a call goes in a preserved register, or on the stack.
+
+
+</Explica>
+
+<Explica concepto="valor-o-direccion">
+
+
+- **By value**: a copy of the data is passed. Changing it does not affect the original.
+- **By address**: where it is gets passed. The subroutine can read and change the original.
+
+In C, `f(n)` passes the value and `f(&n)`, the address. An array is always passed by address: `rdi` receives where it starts, not its data.
+
+```asm
+; void suma_uno(int *p)
+suma_uno:
+        inc dword [rdi]
+        ret
+```
+
+
+</Explica>
+
+<Explica concepto="pila-alineada">
+
+
+Right **before each `call`**, `rsp` must be a multiple of **16**. As `call` stores 8 bytes, on entering a subroutine it is not: it is 8 more than a multiple of 16.
+
+A subroutine that calls another one fixes this by saving an **odd** number of registers, or by subtracting 8:
+
+```asm
+f:      sub rsp, 8
+        call g
+        add rsp, 8
+        ret
+```
+
+The processor does not demand it, but some C functions fail if it is not met.
+
+
+</Explica>
+
+## The stack frame
+
+<Explica concepto="marco-de-pila">
+
+
+The **stack frame** is the piece of stack that a call uses: the registers it saves, its local variables and its return address. It is usually marked with `rbp`, which does not move while the subroutine lasts, even though `rsp` does:
+
+```asm
+f:      push rbp                 ; saves the caller's frame
+        mov rbp, rsp
+        sub rsp, 16              ; 16 bytes for variables
+        ; …
+        mov rsp, rbp
+        pop rbp
+        ret
+```
+
+`leave` does `mov rsp, rbp` and `pop rbp` in a single instruction.
+
+<Diagrama nombre="tema-8/marco" />
+
+Compilers usually do without `rbp` and count everything from `rsp`. By hand, mistakes are easier that way.
+
+
+</Explica>
+
+<Explica concepto="variables-locales">
+
+
+A local variable lives in a register or in the frame, below `rbp`. On returning, the frame is released and the variable **no longer exists**: that is why a C function cannot return the address of a local variable.
+
+It is not set to zero either: it starts with whatever was in that place of the stack.
+
+
+</Explica>
+
+<Explica concepto="parametros-en-la-pila">
+
+
+From the seventh on, parameters are left on the stack by the caller, the **last one first**, with 8 bytes each. After `push rbp` and `mov rbp, rsp`, the seventh is at `[rbp + 16]` and the eighth at `[rbp + 24]`: in between are the saved `rbp` and the return address.
+
+On returning, the caller removes them: `add rsp, 16` if there were two.
+
+
+</Explica>
+
+## Subroutines that call themselves
+
+<Explica concepto="recursividad-en-la-pila">
+
+
+A **recursive** subroutine works because each call has **its own frame**. Whatever is needed after the call is stored on the stack:
+
+```asm
+section .text
+global _start
+_start: mov edi, 5
+        call fact
+        mov edi, eax
+        mov eax, 60
+        syscall
+
+; int fact(int n)
+fact:   mov eax, 1
+        cmp edi, 1
+        jle fin                  ; the simple case
+        push rdi                 ; n will be needed later
+        dec edi
+        call fact                ; eax = fact(n − 1)
+        pop rdi
+        imul eax, edi
+fin:    ret
+```
+
+With `n` = 5 there are five calls on the stack at once: the one for `n` = 1 is the first to return.
+
+
+</Explica>
+
+<Explica concepto="desbordar-la-pila">
+
+
+The stack has a maximum size; on Linux, normally, 8 MiB. A recursion that never ends, or a huge local variable, goes beyond it: that is a **stack overflow**, and the program is cut off.
+
+A different bug is writing **outside a local array**. Above it is the return address: if it is overwritten, `ret` jumps somewhere else. Many attacks have been based on that.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 8 exercises](../../ejercicios/tema-8/) you follow the stack step by step and write subroutines that are tested with several sets of data.

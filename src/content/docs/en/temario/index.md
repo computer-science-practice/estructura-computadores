@@ -20,7 +20,7 @@ A full explanation of each topic in the subject.
 5. [Arithmetic and bitwise operations](tema-5/)
 6. [Decisions and loops](tema-6/)
 7. [Arrays, matrices and structures](tema-7/)
-8. The stack and subroutines
+8. [The stack and subroutines](tema-8/)
 9. Joining C and assembly, and calling the system
 
 ## Inside the processor

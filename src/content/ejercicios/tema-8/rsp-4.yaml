@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- call-y-ret
+- marco-de-pila
+enunciado:
+  es: Al empezar, `rsp` = 0x7000. Completa `rsp` después de cada instrucción, en hexadecimal.
+  en: At the start, `rsp` = 0x7000. Complete `rsp` after each instruction, in hexadecimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`rsp`'
+filas:
+- - '`push 7`'
+  - ?0x6FF8
+- - '`call f`'
+  - ?0x6FF0
+- - '`push rbp`'
+  - ?0x6FE8
+- - '`mov rbp, rsp`'
+  - ?0x6FE8
+- - '`sub rsp, 16`'
+  - ?0x6FD8
+- - '`push rbx`'
+  - ?0x6FD0
+- - '`mov rbx, [rbp + 16]`'
+  - ?0x6FD0
+- - '`pop rbx`'
+  - ?0x6FD8
+- - '`leave`'
+  - ?0x6FF0
+- - '`ret`'
+  - ?0x6FF8
+- - '`add rsp, 8`'
+  - ?0x7000
+- - '`jmp fin`'
+  - ?0x7000
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las filas siguen el orden de ejecución.
+  en: The rows follow the order of execution.
+explicacion:
+  es: '`leave` da igual cuánto se haya reservado: parte de `rbp`. Ver [[marco-de-pila]].'
+  en: '`leave` does not care how much was reserved: it starts from `rbp`. See [[marco-de-pila]].'

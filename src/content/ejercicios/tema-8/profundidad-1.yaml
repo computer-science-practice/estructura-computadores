@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- marco-de-pila
+enunciado:
+  es: Una función recursiva hace `push rbp`, `mov rbp, rsp`, `push rbx`, `sub rsp, 24` y se llama con
+    n − 1 hasta llegar a n = 0, que también crea su marco. ¿Cuántos bytes de pila se usan con n = 9, contando
+    la dirección de vuelta de cada llamada?
+  en: A recursive function does `push rbp`, `mov rbp, rsp`, `push rbx`, `sub rsp, 24` and calls itself
+    with n − 1 until n = 0, which also creates its frame. How many bytes of stack are used with n = 9,
+    counting the return address of each call?
+base: 10
+solucion: '480'
+pistas:
+- es: De 9 a 0 hay diez llamadas.
+  en: From 9 to 0 there are ten calls.
+explicacion:
+  es: 8 + 8 + 8 + 24 = 48 bytes por llamada, y 10 · 48 = 480. Ver [[marco-de-pila]].
+  en: 8 + 8 + 8 + 24 = 48 bytes per call, and 10 · 48 = 480. See [[marco-de-pila]].

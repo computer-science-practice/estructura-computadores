@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: baja
+conceptos:
+- reservar-en-la-pila
+enunciado:
+  es: 'Completa: guarda dos números en la pila, los suma y suelta el sitio.'
+  en: 'Complete it: store two numbers on the stack, add them and release the room.'
+codigo: "f:      sub rsp, <<16>>\n        mov [rsp], rdi\n        mov [rsp + <<8>>], rsi\n        mov\
+  \ rax, [rsp]\n        add rax, [rsp + 8]\n        <<add>> rsp, 16\n        ret"
+subrutina: f
+casos:
+- args:
+  - 2
+  - 3
+  espera:
+    devuelve: 5
+- args:
+  - -7
+  - 7
+  espera:
+    devuelve: 0
+pistas:
+- es: Dos datos de 8 bytes.
+  en: Two 8-byte values.
+explicacion:
+  es: Lo que se resta al principio se suma al final. Ver [[reservar-en-la-pila]].
+  en: What is subtracted at the start is added at the end. See [[reservar-en-la-pila]].

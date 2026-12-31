@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- desbordar-la-pila
+- variables-locales
+enunciado:
+  es: Una función reserva 16 bytes para un texto en `[rbp − 16]` y copia en él lo que escribe el usuario,
+    sin mirar cuánto mide. ¿Cuántos bytes hay que copiar, como mínimo, para empezar a pisar la **dirección
+    de vuelta**?
+  en: A function reserves 16 bytes for a text at `[rbp − 16]` and copies into it what the user types,
+    without checking its length. At least how many bytes must be copied to start overwriting the **return
+    address**?
+opciones:
+- texto:
+    es: '17'
+    en: '17'
+  porque:
+    es: El byte 17 pisa el `rbp` guardado.
+    en: Byte 17 overwrites the saved `rbp`.
+- texto:
+    es: 'Nunca: la pila crece hacia abajo'
+    en: 'Never: the stack grows downwards'
+  porque:
+    es: La pila sí, pero el texto se copia hacia direcciones más altas.
+    en: The stack does, but the text is copied towards higher addresses.
+- texto:
+    es: '24'
+    en: '24'
+  porque:
+    es: Con 24 se llena justo hasta el final del `rbp` guardado.
+    en: 24 fill exactly up to the end of the saved `rbp`.
+- texto:
+    es: '25'
+    en: '25'
+  correcta: true
+  porque:
+    es: 16 del texto, 8 del `rbp` guardado y uno más.
+    en: 16 for the text, 8 for the saved `rbp` and one more.
+pistas:
+- es: La dirección de vuelta está en `[rbp + 8]`.
+  en: The return address is at `[rbp + 8]`.
+explicacion:
+  es: De −16 a +8 hay 24 bytes. Por eso se comprueba siempre el tamaño. Ver [[desbordar-la-pila]].
+  en: From −16 to +8 there are 24 bytes. That is why the size is always checked. See [[desbordar-la-pila]].

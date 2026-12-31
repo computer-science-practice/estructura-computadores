@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- variables-locales
+enunciado:
+  es: Una función declara `int n;` y la lee sin darle valor. A veces es 0 y a veces no. ¿Por qué?
+  en: A function declares `int n;` and reads it without giving it a value. Sometimes it is 0 and sometimes
+    not. Why?
+opciones:
+- texto:
+    es: Las variables locales están en `section .data`
+    en: Local variables are in `section .data`
+  porque:
+    es: Están en la pila o en registros.
+    en: They are on the stack or in registers.
+- texto:
+    es: Queda lo que dejó en ese sitio una llamada anterior
+    en: It holds what an earlier call left in that place
+  correcta: true
+  porque:
+    es: Soltar el marco no borra la memoria.
+    en: Releasing the frame does not erase the memory.
+- texto:
+    es: '`sub rsp` llena el sitio de basura'
+    en: '`sub rsp` fills the place with rubbish'
+  porque:
+    es: Solo cambia `rsp`.
+    en: It only changes `rsp`.
+- texto:
+    es: El procesador pone un número al azar
+    en: The processor puts in a random number
+  porque:
+    es: No pone nada.
+    en: It puts in nothing.
+pistas:
+- es: ¿Quién ha usado antes esa parte de la pila?
+  en: Who has used that part of the stack before?
+explicacion:
+  es: Ver [[variables-locales]].
+  en: See [[variables-locales]].

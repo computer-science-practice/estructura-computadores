@@ -1,0 +1,6 @@
+nombre: { es: "Reservar sitio en la pila", en: "Reserving room on the stack" }
+tipo: metodo
+definicion:
+  es: "Se resta a rsp lo que haga falta y se suma lo mismo al acabar. No se pone a cero."
+  en: "Subtract what is needed from rsp and add the same at the end. It is not set to zero."
+relacionados: [la-pila, variables-locales]

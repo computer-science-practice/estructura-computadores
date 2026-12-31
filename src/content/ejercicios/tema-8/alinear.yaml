@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- pila-alineada
+enunciado:
+  es: Una subrutina guarda `rbx` y `r12` con `push` y después llama a una función de C. ¿Qué falta?
+  en: A subroutine saves `rbx` and `r12` with `push` and then calls a C function. What is missing?
+opciones:
+- texto:
+    es: Un `pop` de los dos registros
+    en: A `pop` of the two registers
+  porque:
+    es: Entonces no estarían guardados durante la llamada.
+    en: Then they would not be saved during the call.
+- texto:
+    es: '`sub rsp, 16` antes de la llamada'
+    en: '`sub rsp, 16` before the call'
+  porque:
+    es: Serían 40, que no es múltiplo de 16.
+    en: That would be 40, not a multiple of 16.
+- texto:
+    es: '`sub rsp, 8` antes de la llamada'
+    en: '`sub rsp, 8` before the call'
+  correcta: true
+  porque:
+    es: Con la vuelta van 24 bytes; con 8 más, 32, múltiplo de 16.
+    en: With the return address that is 24 bytes; with 8 more, 32, a multiple of 16.
+- texto:
+    es: 'Nada: ya está alineada'
+    en: 'Nothing: it is already aligned'
+  porque:
+    es: 8 de la vuelta y 16 de los registros son 24.
+    en: 8 for the return address and 16 for the registers make 24.
+pistas:
+- es: Cuenta también la dirección de vuelta.
+  en: Count the return address too.
+explicacion:
+  es: Ver [[pila-alineada]].
+  en: See [[pila-alineada]].

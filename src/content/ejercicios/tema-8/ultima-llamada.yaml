@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+enunciado:
+  es: Una función acaba con `call g` y, justo detrás, `ret`. Si se cambian las dos por `jmp g`…
+  en: A function ends with `call g` and, right after it, `ret`. If both are replaced by `jmp g`…
+opciones:
+- texto:
+    es: el programa se corta
+    en: the program is cut off
+  porque:
+    es: La pila está equilibrada.
+    en: The stack is balanced.
+- texto:
+    es: '`g` no sabe adónde volver'
+    en: '`g` does not know where to return'
+  porque:
+    es: En la cima sigue la dirección de vuelta de la primera función.
+    en: The return address of the first function is still at the top.
+- texto:
+    es: hace lo mismo y usa menos pila
+    en: it does the same and uses less stack
+  correcta: true
+  porque:
+    es: El `ret` de `g` vuelve directamente a quien llamó a la primera.
+    en: The `ret` in `g` goes straight back to whoever called the first one.
+- texto:
+    es: '`g` se ejecuta dos veces'
+    en: '`g` runs twice'
+  porque:
+    es: Se salta a ella una sola vez.
+    en: It is jumped to only once.
+pistas:
+- es: ¿Qué hay en la cima al llegar a `jmp g`?
+  en: What is at the top on reaching `jmp g`?
+explicacion:
+  es: Los compiladores lo hacen, y así una recursividad con la llamada al final no llena la pila. Ver
+    [[recursividad-en-la-pila]].
+  en: Compilers do it, so a recursion with the call at the end does not fill the stack. See [[recursividad-en-la-pila]].

@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- recursividad-en-la-pila
+- call-y-ret
+enunciado:
+  es: En `fact` del temario (recursivo), ¿cuántas instrucciones se ejecutan desde la primera de `fact(3)`
+    hasta su `ret`, incluido?
+  en: In the lesson's recursive `fact`, how many instructions are executed from the first one of `fact(3)`
+    up to its `ret`, included?
+figura:
+  codigo:
+    es: "fact:   mov eax, 1\n        cmp edi, 1\n        jle fin\n        push rdi\n        dec edi\n\
+      \        call fact\n        pop rdi\n        imul eax, edi\nfin:    ret"
+    en: "fact:   mov eax, 1\n        cmp edi, 1\n        jle fin\n        push rdi\n        dec edi\n\
+      \        call fact\n        pop rdi\n        imul eax, edi\nfin:    ret"
+base: 10
+solucion: '22'
+pistas:
+- es: La de n = 1 ejecuta 4; las otras, 9 cada una.
+  en: The one for n = 1 executes 4; the others, 9 each.
+explicacion:
+  es: '9 + 9 + 4 = 22. Con un bucle serían menos: llamar cuesta. Ver [[recursividad-en-la-pila]].'
+  en: '9 + 9 + 4 = 22. With a loop there would be fewer: calling has a cost. See [[recursividad-en-la-pila]].'

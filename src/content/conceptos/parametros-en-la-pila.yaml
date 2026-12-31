@@ -1,0 +1,6 @@
+nombre: { es: "Parámetros en la pila", en: "Parameters on the stack" }
+tipo: regla
+definicion:
+  es: "Del séptimo en adelante: con el marco hecho, en rbp + 16, rbp + 24… Los pone y los quita quien llama."
+  en: "From the seventh on: with the frame set up, at rbp + 16, rbp + 24… The caller puts them there and removes them."
+relacionados: [pasar-parametros, marco-de-pila]

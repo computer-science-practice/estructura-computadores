@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- parametros-en-la-pila
+- marco-de-pila
+enunciado:
+  es: Antes de guardar parámetros, `rsp` = 0x7000. Se llama a `f` con 8 parámetros, y `f` hace `push rbp`,
+    `mov rbp, rsp` y `sub rsp, 16`. Completa las direcciones, en hexadecimal.
+  en: Before storing parameters, `rsp` = 0x7000. `f` is called with 8 parameters, and `f` does `push rbp`,
+    `mov rbp, rsp` and `sub rsp, 16`. Complete the addresses, in hexadecimal.
+columnas:
+- es: Qué
+  en: What
+- es: Dirección
+  en: Address
+filas:
+- - es: Octavo parámetro
+    en: Eighth parameter
+  - ?0x6FF8
+- - es: Séptimo parámetro
+    en: Seventh parameter
+  - ?0x6FF0
+- - es: Dirección de vuelta
+    en: Return address
+  - ?0x6FE8
+- - es: '`rbp` guardado'
+    en: Saved `rbp`
+  - ?0x6FE0
+- - es: Cima de la pila
+    en: Top of the stack
+  - ?0x6FD0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Se guarda primero el octavo.
+  en: The eighth is stored first.
+explicacion:
+  es: Con `rbp` = 0x6FE0, el séptimo está en `rbp + 16`. Ver [[parametros-en-la-pila]].
+  en: With `rbp` = 0x6FE0, the seventh is at `rbp + 16`. See [[parametros-en-la-pila]].

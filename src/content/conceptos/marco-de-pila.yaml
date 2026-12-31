@@ -1,0 +1,6 @@
+nombre: { es: "Marco de pila", en: "Stack frame" }
+tipo: definicion
+definicion:
+  es: "Trozo de pila de una llamada. Empieza con push rbp y mov rbp, rsp, y se suelta con leave."
+  en: "Piece of stack of one call. It starts with push rbp and mov rbp, rsp, and is released with leave."
+relacionados: [variables-locales, parametros-en-la-pila, la-pila]

@@ -1,0 +1,28 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- call-y-ret
+- parametros-en-la-pila
+enunciado:
+  es: Completa la llamada a `f(1, 2, 3, 4, 5, 6, 7, 8)`.
+  en: Complete the call to `f(1, 2, 3, 4, 5, 6, 7, 8)`.
+codigo:
+  es: "section .text\nglobal _start\n_start:\n        mov edi, 1\n        mov esi, 2\n        mov edx,\
+    \ 3\n        mov <<ecx|rcx>>, 4\n        mov r8d, 5\n        mov <<r9d|r9>>, 6\n        push <<8>>\n\
+    \        push <<7>>\n        call f\n        add rsp, <<16>>\n        mov edi, eax\n        mov eax,\
+    \ 60\n        syscall\n\nf:      mov eax, [rsp + 8]\n        imul eax, r9d            ; 7.º × 6.º\n\
+    \        add eax, [rsp + 16]\n        sub eax, ecx\n        ret"
+  en: "section .text\nglobal _start\n_start:\n        mov edi, 1\n        mov esi, 2\n        mov edx,\
+    \ 3\n        mov <<ecx|rcx>>, 4\n        mov r8d, 5\n        mov <<r9d|r9>>, 6\n        push <<8>>\n\
+    \        push <<7>>\n        call f\n        add rsp, <<16>>\n        mov edi, eax\n        mov eax,\
+    \ 60\n        syscall\n\nf:      mov eax, [rsp + 8]\n        imul eax, r9d            ; 7th × 6th\n\
+    \        add eax, [rsp + 16]\n        sub eax, ecx\n        ret"
+casos:
+- espera:
+    codigo: 46
+pistas:
+- es: El último, primero.
+  en: The last one, first.
+explicacion:
+  es: 7 · 6 + 8 − 4 = 46. Ver [[parametros-en-la-pila]].
+  en: 7 · 6 + 8 − 4 = 46. See [[parametros-en-la-pila]].

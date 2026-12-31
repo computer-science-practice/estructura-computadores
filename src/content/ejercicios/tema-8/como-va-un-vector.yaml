@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-o-direccion
+enunciado:
+  es: Una función de C recibe `int v[]`. ¿Qué llega en `rdi`?
+  en: A C function receives `int v[]`. What arrives in `rdi`?
+opciones:
+- texto:
+    es: Cuántos elementos hay
+    en: How many elements there are
+  porque:
+    es: Eso hay que pasarlo aparte.
+    en: That has to be passed separately.
+- texto:
+    es: La dirección donde empieza
+    en: The address where it starts
+  correcta: true
+  porque:
+    es: Los vectores se pasan por dirección.
+    en: Arrays are passed by address.
+- texto:
+    es: El primer elemento
+    en: The first element
+  porque:
+    es: 'Para leerlo hay que ir a la memoria: `[rdi]`.'
+    en: 'To read it, go to memory: `[rdi]`.'
+- texto:
+    es: Una copia de todo el vector
+    en: A copy of the whole array
+  porque:
+    es: No caben en un registro.
+    en: They do not fit in a register.
+pistas:
+- es: ¿Cabría el vector en 8 bytes?
+  en: Would the array fit in 8 bytes?
+explicacion:
+  es: Ver [[valor-o-direccion]].
+  en: See [[valor-o-direccion]].

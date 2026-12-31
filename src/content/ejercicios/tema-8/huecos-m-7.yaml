@@ -1,0 +1,27 @@
+tipo: completar-codigo
+dificultad: media
+conceptos:
+- reservar-en-la-pila
+- variables-locales
+enunciado:
+  es: 'Completa: escribe un dígito (0 a 9, en `edi`) usando un byte de la pila como memoria.'
+  en: 'Complete it: write a digit (0 to 9, in `edi`) using a byte of the stack as memory.'
+codigo: "digito: sub rsp, 8\n        add edi, <<'0'|48>>\n        mov [rsp], <<dil>>\n        mov eax,\
+  \ 1\n        mov edi, 1\n        mov rsi, <<rsp>>\n        mov edx, <<1>>\n        syscall\n       \
+  \ add rsp, <<8>>\n        ret"
+subrutina: digito
+casos:
+- args:
+  - 7
+  espera:
+    salida: '7'
+- args:
+  - 0
+  espera:
+    salida: '0'
+pistas:
+- es: 'Escribir necesita una dirección: la de la cima.'
+  en: 'Writing needs an address: that of the top.'
+explicacion:
+  es: Así no hace falta una variable global. Ver [[reservar-en-la-pila]].
+  en: This way no global variable is needed. See [[reservar-en-la-pila]].

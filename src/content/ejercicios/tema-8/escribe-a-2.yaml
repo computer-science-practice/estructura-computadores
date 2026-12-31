@@ -1,0 +1,74 @@
+tipo: codigo
+dificultad: alta
+conceptos:
+- push-y-pop
+- valor-o-direccion
+enunciado:
+  es: Escribe `void invierte(char *t, int n)`, que da la vuelta a los `n` bytes de `t` en el mismo sitio.
+  en: Write `void invierte(char *t, int n)`, which reverses the `n` bytes of `t` in place.
+inicio:
+  es: "invierte:\n        ; escribe aquí\n        ret\n"
+  en: "invierte:\n        ; write here\n        ret\n"
+solucion:
+  es: "invierte:\n        movsxd rsi, esi\n        lea rsi, [rdi + rsi - 1]   ; el último\notra:   cmp\
+    \ rdi, rsi\n        jae fin\n        mov al, [rdi]\n        mov cl, [rsi]\n        mov [rdi], cl\n\
+    \        mov [rsi], al\n        inc rdi\n        dec rsi\n        jmp otra\nfin:    ret\n"
+  en: "invierte:\n        movsxd rsi, esi\n        lea rsi, [rdi + rsi - 1]   ; the last one\notra:  \
+    \ cmp rdi, rsi\n        jae fin\n        mov al, [rdi]\n        mov cl, [rsi]\n        mov [rdi],\
+    \ cl\n        mov [rsi], al\n        inc rdi\n        dec rsi\n        jmp otra\nfin:    ret\n"
+casos:
+- args:
+  - db:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  - 5
+  espera:
+    args:
+      '0':
+        db:
+        - 5
+        - 4
+        - 3
+        - 2
+        - 1
+- args:
+  - db:
+    - 7
+    - 8
+  - 2
+  espera:
+    args:
+      '0':
+        db:
+        - 8
+        - 7
+- args:
+  - db:
+    - 9
+  - 1
+  espera:
+    args:
+      '0':
+        db:
+        - 9
+- args:
+  - db:
+    - 1
+    - 2
+  - 0
+  espera:
+    args:
+      '0':
+        db:
+        - 1
+        - 2
+subrutina: invierte
+pistas:
+- es: 'Dos punteros que se acercan, o la pila: meter todos y sacar todos.'
+  en: 'Two pointers moving closer, or the stack: push all and pop all.'
+explicacion:
+  es: Con n = 0, el segundo puntero queda por debajo del primero y no se hace nada. Ver [[valor-o-direccion]].
+  en: With n = 0, the second pointer is below the first one and nothing is done. See [[valor-o-direccion]].
