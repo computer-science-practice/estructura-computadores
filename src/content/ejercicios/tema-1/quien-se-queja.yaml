@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- error-de-enlazado
+- del-c-al-ejecutable
+enunciado:
+  es: En `juego.c` se declara `int puntos(void);` y se la llama. La función está en `puntos.c`, pero se
+    construye con `gcc juego.c -o juego`. ¿Qué pasa?
+  en: '`juego.c` declares `int puntos(void);` and calls it. The function is in `puntos.c`, but the program
+    is built with `gcc juego.c -o juego`. What happens?'
+opciones:
+- texto:
+    es: Se construye bien y falla al llegar a la llamada
+    en: It builds fine and fails when it reaches the call
+  porque:
+    es: No llega a haber ejecutable.
+    en: There never is an executable.
+- texto:
+    es: 'Funciona: `gcc` busca solo el archivo `puntos.c`'
+    en: 'It works: `gcc` looks for the file `puntos.c` by itself'
+  porque:
+    es: Solo usa los archivos que se le dan.
+    en: It only uses the files it is given.
+- texto:
+    es: El compilador acepta `juego.c` y falla el enlazador
+    en: The compiler accepts `juego.c` and the linker fails
+  correcta: true
+  porque:
+    es: La declaración basta para compilar, pero nadie aporta la función.
+    en: The declaration is enough to compile, but nobody provides the function.
+- texto:
+    es: Falla el compilador, porque no ve el cuerpo de la función
+    en: The compiler fails, because it does not see the body of the function
+  porque:
+    es: Con la declaración ya sabe cómo llamarla.
+    en: The declaration already tells it how to call it.
+pistas:
+- es: Una declaración promete que la función existe. ¿Quién comprueba la promesa?
+  en: A declaration promises that the function exists. Who checks the promise?
+explicacion:
+  es: Falta `puntos.c` en la orden. Ver [[error-de-enlazado]].
+  en: '`puntos.c` is missing from the command. See [[error-de-enlazado]].'

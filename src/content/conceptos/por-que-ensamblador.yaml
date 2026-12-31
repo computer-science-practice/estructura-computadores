@@ -1,0 +1,6 @@
+nombre: { es: "Para qué sirve saber ensamblador", en: "What knowing assembly is good for" }
+tipo: definicion
+definicion:
+  es: "Para entender el coste de un programa, depurarlo, escribir lo que C no puede expresar y entender muchos ataques. A cambio, no es portable."
+  en: "To understand the cost of a program, debug it, write what C cannot express and understand many attacks. In exchange, it is not portable."
+relacionados: [juego-de-instrucciones]

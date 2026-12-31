@@ -1,0 +1,7 @@
+nombre: { es: "Partes del procesador", en: "Parts of the processor" }
+tipo: definicion
+definicion:
+  es: "Los registros, la unidad aritmética y lógica (ALU), que calcula, y la unidad de control, que lee la instrucción y da las órdenes."
+  en: "The registers, the arithmetic logic unit (ALU), which computes, and the control unit, which reads the instruction and gives the orders."
+alias: { es: ["CPU", "ALU", "unidad de control"], en: ["CPU", "ALU", "control unit"] }
+relacionados: [ciclo-de-ejecucion, modelo-de-von-neumann, { id: fundamentos-computadores/contador-de-programa, nombre: { es: "Contador de programa", en: "Program counter" } }]

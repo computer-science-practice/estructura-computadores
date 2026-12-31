@@ -1,0 +1,7 @@
+nombre: { es: "Bus del sistema", en: "System bus" }
+tipo: definicion
+definicion:
+  es: "Hilos compartidos que unen el procesador, la memoria y la entrada y salida. Tiene tres partes: datos, direcciones y control. Solo puede hablar uno a la vez."
+  en: "Shared wires joining the processor, the memory and the input and output. It has three parts: data, address and control. Only one can talk at a time."
+alias: { es: ["bus de datos", "bus de direcciones", "bus de control"], en: ["data bus", "address bus", "control bus"] }
+relacionados: [lectura-y-escritura-en-memoria, espacio-de-direcciones]

@@ -1,0 +1,7 @@
+nombre: { es: "De C al ejecutable", en: "From C to the executable" }
+tipo: metodo
+definicion:
+  es: "El compilador traduce C a ensamblador; el ensamblador, a código objeto; el enlazador junta los objetos y las bibliotecas en el ejecutable, y el cargador lo pone en memoria."
+  en: "The compiler translates C into assembly; the assembler, into object code; the linker joins the objects and libraries into the executable, and the loader puts it in memory."
+alias: { es: ["compilador", "enlazador", "cargador", "código objeto"], en: ["compiler", "linker", "loader", "object code"] }
+relacionados: [error-de-enlazado, juego-de-instrucciones]

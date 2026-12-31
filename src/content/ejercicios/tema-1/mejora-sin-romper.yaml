@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- arquitectura-y-organizacion
+- juego-de-instrucciones
+enunciado:
+  es: Una empresa quiere un procesador nuevo que ejecute los programas de siempre **y** ofrezca una instrucción
+    nueva para mezclar sonido. ¿Qué consecuencia tiene?
+  en: A company wants a new processor that runs the usual programs **and** offers a new instruction for
+    mixing sound. What is the consequence?
+opciones:
+- texto:
+    es: Hay que volver a compilar todos los programas antiguos
+    en: All the old programs have to be recompiled
+  porque:
+    es: Sus instrucciones siguen existiendo.
+    en: Their instructions still exist.
+- texto:
+    es: Lo antiguo vale en el nuevo, pero no todo lo nuevo en los de antes
+    en: Old programs work on the new one, but not every new one on the old
+  correcta: true
+  porque:
+    es: 'El juego ha crecido: contiene al anterior, y no al revés.'
+    en: 'The set has grown: it contains the previous one, not the other way round.'
+- texto:
+    es: Todo funciona en todos, porque la arquitectura no ha cambiado
+    en: Everything works on all of them, because the architecture has not changed
+  porque:
+    es: Añadir una instrucción sí cambia la arquitectura.
+    en: Adding an instruction does change the architecture.
+- texto:
+    es: Nada de lo antiguo funciona, porque el juego es distinto
+    en: Nothing old works, because the set is different
+  porque:
+    es: Solo se ha añadido algo.
+    en: Something has only been added.
+pistas:
+- es: Piensa en dos listas de instrucciones, una dentro de la otra.
+  en: Think of two lists of instructions, one inside the other.
+explicacion:
+  es: Así ha crecido x86 durante décadas. Ver [[juego-de-instrucciones]].
+  en: That is how x86 has grown for decades. See [[juego-de-instrucciones]].

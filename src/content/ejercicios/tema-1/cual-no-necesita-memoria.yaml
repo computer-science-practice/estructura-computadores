@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- ciclo-de-ejecucion
+- accesos-a-memoria-de-una-instruccion
+enunciado:
+  es: Una instrucción suma dos registros y deja el resultado en un tercero. ¿En qué pasos de su ciclo
+    se usa el bus del sistema? No hay cachés.
+  en: An instruction adds two registers and leaves the result in a third. In which steps of its cycle
+    is the system bus used? There are no caches.
+opciones:
+- texto:
+    es: En todos
+    en: In all of them
+  porque:
+    es: Descodificar y sumar se hace dentro del procesador.
+    en: Decoding and adding are done inside the processor.
+- texto:
+    es: Solo al leer la instrucción
+    en: Only when fetching the instruction
+  correcta: true
+  porque:
+    es: Los operandos y el resultado están dentro del procesador.
+    en: The operands and the result are inside the processor.
+- texto:
+    es: 'En ninguno: todo son registros'
+    en: 'In none: it is all registers'
+  porque:
+    es: La instrucción sí hay que traerla.
+    en: The instruction does have to be fetched.
+- texto:
+    es: Al leer la instrucción, al leer los operandos y al guardar el resultado
+    en: When fetching the instruction, reading the operands and storing the result
+  porque:
+    es: Los registros no están en la memoria.
+    en: Registers are not in memory.
+pistas:
+- es: Separa lo que está dentro del procesador de lo que está fuera.
+  en: Separate what is inside the processor from what is outside.
+explicacion:
+  es: 'Es 1 acceso: por eso conviene tener los datos en registros. Ver [[accesos-a-memoria-de-una-instruccion]].'
+  en: 'It is 1 access: that is why it pays to have data in registers. See [[accesos-a-memoria-de-una-instruccion]].'

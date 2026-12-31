@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ciclo-de-ejecucion
+enunciado:
+  es: ¿Cuál es el primer paso del ciclo de ejecución de cualquier instrucción?
+  en: What is the first step in the instruction cycle of any instruction?
+opciones:
+- texto:
+    es: Leer los operandos
+    en: Reading the operands
+  porque:
+    es: Hay que saber cuáles son, y eso lo dice la instrucción.
+    en: You have to know which they are, and the instruction says so.
+- texto:
+    es: Mirar si hay una interrupción
+    en: Checking for an interrupt
+  porque:
+    es: Se hace al acabar la instrucción.
+    en: It is done when the instruction finishes.
+- texto:
+    es: Leer la instrucción de la memoria
+    en: Fetching the instruction from memory
+  correcta: true
+  porque:
+    es: Sin tenerla no se sabe qué hay que hacer.
+    en: Without it there is no way of knowing what to do.
+- texto:
+    es: Descodificar la instrucción
+    en: Decoding the instruction
+  porque:
+    es: Primero hay que tenerla.
+    en: You need to have it first.
+pistas:
+- es: ¿Qué necesita saber el procesador antes que nada?
+  en: What does the processor need to know before anything else?
+explicacion:
+  es: Leer, descodificar, operandos, ejecutar, guardar y mirar interrupciones. Ver [[ciclo-de-ejecucion]].
+  en: Fetch, decode, operands, execute, store and check interrupts. See [[ciclo-de-ejecucion]].

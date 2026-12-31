@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-c-al-ejecutable
+enunciado:
+  es: ¿Qué deja en el disco la orden `gcc -c sonido.c`?
+  en: What does the command `gcc -c sonido.c` leave on disk?
+opciones:
+- texto:
+    es: 'Nada: solo comprueba si hay errores'
+    en: 'Nothing: it only checks for errors'
+  porque:
+    es: Sí escribe el resultado.
+    en: It does write the result.
+- texto:
+    es: Un ejecutable que ya se puede abrir
+    en: An executable that can already be opened
+  porque:
+    es: Falta enlazarlo.
+    en: It has yet to be linked.
+- texto:
+    es: Un archivo de ensamblador, `sonido.s`
+    en: An assembly file, `sonido.s`
+  porque:
+    es: Eso lo hace `-S`.
+    en: That is what `-S` does.
+- texto:
+    es: Un archivo objeto, `sonido.o`, sin enlazar
+    en: An object file, `sonido.o`, not yet linked
+  correcta: true
+  porque:
+    es: Se para antes de enlazar.
+    en: It stops before linking.
+pistas:
+- es: La `c` es de *compile*, sin enlazar.
+  en: The `c` stands for *compile*, without linking.
+explicacion:
+  es: '`-S` para en el ensamblador; `-c`, en el objeto; sin nada, llega al ejecutable. Ver [[del-c-al-ejecutable]].'
+  en: '`-S` stops at assembly; `-c`, at the object; with neither, it reaches the executable. See [[del-c-al-ejecutable]].'

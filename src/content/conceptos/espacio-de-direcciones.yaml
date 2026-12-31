@@ -1,0 +1,12 @@
+nombre: { es: "Espacio de direcciones", en: "Address space" }
+tipo: regla
+definicion:
+  es: "Las direcciones que se pueden nombrar: con n bits de dirección, 2ⁿ posiciones, haya o no memoria en todas."
+  en: "The addresses that can be named: with n address bits, 2ⁿ locations, whether or not there is memory in all of them."
+ejemplo:
+  es: "32 bits y un byte por posición: 4 GiB."
+  en: "32 bits and one byte per location: 4 GiB."
+relacionados: [bus-del-sistema, ancho-de-palabra]
+errores:
+  - es: "Confundir el ancho del bus de direcciones con el de datos."
+    en: "Mixing up the width of the address bus with that of the data bus."

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- ancho-de-palabra
+- espacio-de-direcciones
+enunciado:
+  es: Completa la tabla de tres diseños, con un byte por posición.
+  en: Complete the table of three designs, with one byte per location.
+columnas:
+- es: Hilos de direcciones
+  en: Address wires
+- es: Hilos de datos
+  en: Data wires
+- es: Memoria máxima, en GiB
+  en: Maximum memory, in GiB
+- es: Transferencias para 64 bytes
+  en: Transfers for 64 bytes
+filas:
+- - '32'
+  - '32'
+  - ?4
+  - ?16
+- - '34'
+  - '64'
+  - ?16
+  - ?8
+- - '36'
+  - '128'
+  - ?64
+  - ?4
+casillas: dec
+pistas:
+- es: Cada hilo de direcciones duplica la memoria; cada duplicación de los de datos divide los viajes
+    entre dos.
+  en: Each address wire doubles the memory; each doubling of the data wires halves the trips.
+explicacion:
+  es: 2³² bytes son 4 GiB; con 2 hilos más, por 4. 64 bytes son 512 bits. Ver [[espacio-de-direcciones]].
+  en: 2³² bytes are 4 GiB; with 2 more wires, times 4. 64 bytes are 512 bits. See [[espacio-de-direcciones]].

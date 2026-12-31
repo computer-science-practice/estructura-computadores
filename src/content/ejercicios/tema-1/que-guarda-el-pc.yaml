@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-del-procesador
+enunciado:
+  es: ¿Qué guarda el contador de programa (PC)?
+  en: What does the program counter (PC) hold?
+opciones:
+- texto:
+    es: La instrucción que se está ejecutando
+    en: The instruction being executed
+  porque:
+    es: Eso está en el registro de instrucción.
+    en: That is in the instruction register.
+- texto:
+    es: La dirección de la siguiente instrucción
+    en: The address of the next instruction
+  correcta: true
+  porque:
+    es: Con ella se lee de la memoria.
+    en: It is used to read it from memory.
+- texto:
+    es: Cuántas instrucciones lleva el programa
+    en: How many instructions the program has executed
+  porque:
+    es: 'A pesar del nombre, no cuenta: señala.'
+    en: 'Despite its name, it does not count: it points.'
+- texto:
+    es: El resultado de la última operación
+    en: The result of the last operation
+  porque:
+    es: Eso va a un registro de datos o a la memoria.
+    en: That goes to a data register or to memory.
+pistas:
+- es: 'El nombre engaña un poco: no cuenta programas.'
+  en: 'The name is a little misleading: it does not count programs.'
+explicacion:
+  es: El PC dice dónde está la próxima instrucción; un salto lo cambia. Ver [[partes-del-procesador]].
+  en: The PC says where the next instruction is; a jump changes it. See [[partes-del-procesador]].

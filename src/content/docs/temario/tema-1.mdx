@@ -1,0 +1,213 @@
+---
+title: 'Tema 1. Cómo se organiza un computador'
+description: 'Las piezas de un computador, cómo hablan entre ellas por los buses, los pasos de una instrucción y el camino de un programa desde C hasta el procesador.'
+sidebar:
+  label: '1. Cómo se organiza un computador'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+En Fundamentos de Computadores se construía un procesador pequeño. Aquí se da un paso atrás para ver el computador entero: qué piezas tiene, cómo se comunican y qué hace falta para que ejecute un programa escrito en C.
+
+El ejemplo que acompaña a la asignatura es una **consola de videojuegos portátil** inventada: una máquina pequeña con procesador, memoria, pantalla y botones, que ejecuta un juego de fichas sobre un tablero.
+
+## Dos formas de mirarlo
+
+<Explica concepto="arquitectura-y-organizacion">
+
+
+Un computador se describe a dos niveles:
+
+- **Arquitectura**: lo que ve quien programa en ensamblador. Qué instrucciones hay, qué registros, de cuántos bits son los datos y cómo se accede a la memoria.
+- **Estructura** u organización: cómo está hecho por dentro para cumplir eso. Cuántas cachés tiene, si empieza una instrucción antes de acabar la anterior, qué circuito multiplica.
+
+**Ejemplo.** Que exista una instrucción para multiplicar es arquitectura. Que tarde 3 ciclos o 30 es estructura.
+
+
+</Explica>
+
+<Explica concepto="juego-de-instrucciones">
+
+
+El **juego de instrucciones** (*instruction set architecture*, ISA) es la parte central de la arquitectura: la lista de instrucciones que entiende el procesador, con lo que hace cada una y cómo se escribe en binario. x86-64, ARM y RISC-V son tres juegos de instrucciones distintos.
+
+Dos procesadores con el mismo juego ejecutan los mismos programas, aunque por dentro no se parezcan y uno sea mucho más rápido. Un programa compilado para un juego no funciona en otro.
+
+**Ejemplo.** Si la consola sale con un procesador ARM y dos años después cambia a otro ARM más rápido, los juegos ya vendidos siguen funcionando. Si cambia a x86-64, hay que volver a compilarlos.
+
+
+</Explica>
+
+## Las piezas
+
+<Explica concepto="modelo-de-von-neumann">
+
+
+Casi todos los computadores siguen el **modelo de Von Neumann**: 
+
+- un **procesador**, que ejecuta las instrucciones;
+- una **memoria principal**, que guarda **el programa y los datos** juntos;
+- un sistema de **entrada y salida**, que conecta con el exterior;
+- unos **buses**, que los unen.
+
+<Diagrama nombre="tema-1/von-neumann" />
+
+El programa se carga en la memoria como un dato más: por eso el mismo aparato sirve para un juego, un editor o una calculadora.
+
+
+</Explica>
+
+<Explica concepto="arquitectura-harvard">
+
+
+En una **arquitectura Harvard** el programa y los datos están en memorias separadas, cada una con su bus. Se puede leer una instrucción y un dato **a la vez**. Es habitual en microcontroladores.
+
+La mayoría de los procesadores actuales son una mezcla: la memoria principal es única, como en Von Neumann, pero junto al procesador hay una caché para instrucciones y otra para datos.
+
+
+</Explica>
+
+<Explica concepto="partes-del-procesador">
+
+
+Dentro del procesador hay tres cosas:
+
+- Los **registros**: unas pocas memorias muy rápidas. Unos los usa el programa; otros, el propio procesador, como el **contador de programa** (PC), que guarda la dirección de la siguiente instrucción, y el **registro de instrucción** (IR), que guarda la que se está ejecutando.
+- La **unidad aritmética y lógica** (ALU), que suma, resta, compara y opera con bits.
+- La **unidad de control**, que lee la instrucción y da las órdenes a todo lo demás.
+
+
+</Explica>
+
+## Los buses
+
+<Explica concepto="bus-del-sistema">
+
+
+Un **bus** es un conjunto de hilos compartidos. El bus del sistema tiene tres partes:
+
+| Parte | Qué lleva | Quién la pone |
+|---|---|---|
+| Datos | Lo que se lee o se escribe | Quien envía: el procesador al escribir y la memoria al leer |
+| Direcciones | Dónde | El procesador |
+| Control | Qué hay que hacer: leer, escribir, "ya está" | Los dos |
+
+En un bus compartido **solo puede hablar uno a la vez**.
+
+
+</Explica>
+
+<Explica concepto="lectura-y-escritura-en-memoria">
+
+
+Para **leer**, el procesador pone la dirección en el bus de direcciones y activa la señal de lectura; la memoria contesta con el dato en el bus de datos. Para **escribir**, el procesador pone la dirección **y el dato**, y activa la señal de escritura.
+
+Leer no borra lo que había. Escribir, sí.
+
+
+</Explica>
+
+<Explica concepto="espacio-de-direcciones">
+
+
+Con un bus de direcciones de n hilos se pueden nombrar **2ⁿ posiciones**: el **espacio de direcciones**. Si cada posición es un byte, 32 hilos dan 2³² bytes, que son 4 GiB.
+
+Es lo que se *puede* nombrar, no la memoria que hay. Para saber cuántos hilos hacen falta se da la vuelta: el menor n con 2ⁿ mayor o igual que el número de posiciones.
+
+**Ejemplo.** La consola tiene 512 MiB de memoria. 512 MiB = 2⁹ · 2²⁰ = 2²⁹ bytes, así que bastan 29 hilos.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-palabra">
+
+
+El **ancho de palabra** es el número de bits con el que trabaja el procesador de una vez: el de sus registros y su ALU. Un "procesador de 64 bits" tiene registros de 64.
+
+El ancho del **bus de datos** es otra cosa: cuántos bits viajan en cada transferencia. Con un bus más estrecho que el dato hacen falta varios viajes.
+
+**Ejemplo.** Traer 64 bytes por un bus de datos de 64 bits: cada viaje lleva 8 bytes, así que son 64 ÷ 8 = 8 viajes.
+
+
+</Explica>
+
+## Ejecutar una instrucción
+
+<Explica concepto="ciclo-de-ejecucion">
+
+
+El procesador repite siempre los mismos pasos, el **ciclo de ejecución**:
+
+1. **Leer la instrucción** de la memoria, en la dirección que dice el PC, y dejar el PC preparado para la siguiente.
+2. **Descodificarla**: averiguar qué operación es y dónde están sus operandos.
+3. **Leer los operandos**, de los registros o de la memoria.
+4. **Ejecutar** la operación.
+5. **Guardar el resultado**, en un registro o en la memoria.
+6. **Mirar si hay una interrupción** pendiente: si algún dispositivo ha avisado, atenderlo antes de seguir.
+
+No todas las instrucciones usan todos los pasos: un salto no guarda ningún dato, pero cambia el PC.
+
+
+</Explica>
+
+<Explica concepto="accesos-a-memoria-de-una-instruccion">
+
+
+Leer la instrucción ya es un acceso a memoria. A ese hay que sumar uno por cada operando que se lea o se escriba en ella.
+
+**Ejemplo.** "Suma al registro R lo que hay en la posición 200" hace **2** accesos: la instrucción y el dato. "Suma 1 a la posición 200" hace **3**: la instrucción, leer el dato y escribirlo. Se supone que la instrucción cabe en una sola lectura.
+
+
+</Explica>
+
+## Del programa en C al procesador
+
+<Explica concepto="del-c-al-ejecutable">
+
+
+El procesador no entiende C. Un programa pasa por varias herramientas:
+
+1. El **compilador** traduce cada archivo de C a **ensamblador**.
+2. El **ensamblador** (el programa, *assembler*) traduce el ensamblador a **código objeto**: instrucciones en binario, con huecos donde se usan cosas de otros archivos.
+3. El **enlazador** (*linker*) junta los archivos objeto y las bibliotecas, rellena esos huecos con las direcciones y crea el **ejecutable**.
+4. El **cargador**, que es parte del sistema operativo, copia el ejecutable en la memoria y pone el PC en su primera instrucción.
+
+Con `gcc` se puede parar en cada paso:
+
+```c
+gcc -S juego.c            // juego.s: ensamblador
+gcc -c juego.c            // juego.o: código objeto
+gcc juego.o tablero.o -o juego   // enlaza: el ejecutable
+```
+
+
+</Explica>
+
+<Explica concepto="error-de-enlazado">
+
+
+Cada herramienta da sus errores. Si falta un punto y coma, se queja el compilador. Si se llama a `pinta_tablero` y ningún archivo la define, el compilador no protesta: es el **enlazador** quien no encuentra con qué rellenar el hueco y dice *undefined reference*.
+
+
+</Explica>
+
+<Explica concepto="por-que-ensamblador">
+
+
+Casi nadie escribe programas enteros en ensamblador: los compiladores lo hacen bien. Aun así, saberlo sirve para:
+
+- entender qué cuesta cada línea de C y por qué un programa va lento;
+- leer lo que enseña un depurador cuando el programa falla;
+- escribir las partes que C no puede expresar, como el arranque de un sistema o ciertas instrucciones especiales;
+- entender la seguridad: muchos ataques juegan con la pila y las direcciones.
+
+A cambio, un programa en ensamblador **solo sirve para un juego de instrucciones** y es más largo de escribir y de corregir.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 1](../../ejercicios/tema-1/) hay que decidir de qué pieza se habla, contar accesos a memoria y calcular direcciones y buses.

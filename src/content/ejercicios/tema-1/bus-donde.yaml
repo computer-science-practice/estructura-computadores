@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bus-del-sistema
+enunciado:
+  es: El procesador quiere leer la posición 5000 de la memoria. ¿Por qué parte del bus viaja el número
+    5000?
+  en: The processor wants to read location 5000 of memory. Which part of the bus does the number 5000
+    travel on?
+opciones:
+- texto:
+    es: Por la de control
+    en: The control part
+  porque:
+    es: Por ahí va la orden de leer.
+    en: The read order goes there.
+- texto:
+    es: Por la de direcciones
+    en: The address part
+  correcta: true
+  porque:
+    es: Es el "dónde".
+    en: It is the "where".
+- texto:
+    es: Por la de datos
+    en: The data part
+  porque:
+    es: Por ahí llegará lo que haya en esa posición.
+    en: What is in that location will arrive there.
+- texto:
+    es: Por las tres a la vez
+    en: All three at once
+  porque:
+    es: Cada una lleva una cosa distinta.
+    en: Each one carries something different.
+pistas:
+- es: 5000 no es el dato que se busca, sino el sitio.
+  en: 5000 is not the data being looked for, but the place.
+explicacion:
+  es: Las direcciones dicen dónde; los datos, qué; el control, qué hacer. Ver [[bus-del-sistema]].
+  en: Addresses say where; data, what; control, what to do. See [[bus-del-sistema]].

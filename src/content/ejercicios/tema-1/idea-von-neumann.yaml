@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-de-von-neumann
+enunciado:
+  es: ¿Qué es lo propio del modelo de Von Neumann?
+  en: What is characteristic of the Von Neumann model?
+opciones:
+- texto:
+    es: No hace falta un sistema de entrada y salida
+    en: No input and output system is needed
+  porque:
+    es: Es una de sus partes.
+    en: It is one of its parts.
+- texto:
+    es: El procesador no tiene registros
+    en: The processor has no registers
+  porque:
+    es: Sí los tiene; sin ellos no podría ni saber por dónde va.
+    en: It does; without them it could not even know where it is.
+- texto:
+    es: El programa y los datos están en la misma memoria
+    en: The program and the data are in the same memory
+  correcta: true
+  porque:
+    es: Así, cambiar de programa es cambiar lo que hay en la memoria.
+    en: That way, changing programs means changing what is in memory.
+- texto:
+    es: El programa está en una memoria y los datos en otra
+    en: The program is in one memory and the data in another
+  porque:
+    es: Eso es la arquitectura Harvard.
+    en: That is the Harvard architecture.
+pistas:
+- es: Piensa en dónde se carga un programa antes de ejecutarlo.
+  en: Think about where a program is loaded before running it.
+explicacion:
+  es: Programa y datos comparten la memoria principal. Ver [[modelo-de-von-neumann]].
+  en: Program and data share main memory. See [[modelo-de-von-neumann]].

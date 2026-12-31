@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: media
+conceptos:
+- accesos-a-memoria-de-una-instruccion
+enunciado:
+  es: ¿Cuántos accesos a memoria hace, en total, la instrucción "Suma lo que hay en la posición 40 y lo
+    que hay en la 44, y deja el resultado en la 48"? Cabe en una sola lectura.
+  en: How many memory accesses, in total, does the instruction "Add what is in location 40 and what is
+    in 44, and leave the result in 48" make? It fits in a single read.
+base: 10
+solucion: '4'
+unidad:
+  es: accesos
+  en: accesses
+pistas:
+- es: La propia instrucción también está en la memoria.
+  en: The instruction itself is in memory too.
+explicacion:
+  es: 'Son 4: la instrucción, dos lecturas y una escritura. Ver [[accesos-a-memoria-de-una-instruccion]].'
+  en: '4: the instruction, two reads and one write. See [[accesos-a-memoria-de-una-instruccion]].'

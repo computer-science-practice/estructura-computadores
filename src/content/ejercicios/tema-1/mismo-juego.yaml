@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- juego-de-instrucciones
+enunciado:
+  es: Una empresa cambia el procesador de su consola por otro más rápido **con el mismo juego de instrucciones**.
+    ¿Qué pasa con los juegos ya vendidos?
+  en: A company changes the processor of its console for a faster one **with the same instruction set**.
+    What happens to the games already sold?
+opciones:
+- texto:
+    es: Funcionan si están escritos en ensamblador, pero no si están en C
+    en: They work if written in assembly, but not if written in C
+  porque:
+    es: Una vez compilados, los dos son instrucciones del mismo procesador.
+    en: Once compiled, both are instructions for the same processor.
+- texto:
+    es: Hay que volver a enlazarlos
+    en: They have to be linked again
+  porque:
+    es: El ejecutable ya está enlazado y sigue valiendo.
+    en: The executable is already linked and still works.
+- texto:
+    es: Hay que volver a compilarlos
+    en: They have to be compiled again
+  porque:
+    es: Eso haría falta con otro juego de instrucciones.
+    en: That would be needed with a different instruction set.
+- texto:
+    es: Funcionan sin cambiar nada
+    en: They work without any change
+  correcta: true
+  porque:
+    es: El ejecutable lleva instrucciones que el nuevo también entiende.
+    en: The executable contains instructions that the new one also understands.
+pistas:
+- es: ¿En qué idioma está escrito un ejecutable?
+  en: What language is an executable written in?
+explicacion:
+  es: El ejecutable son instrucciones en binario, y el nuevo procesador las entiende. Ver [[juego-de-instrucciones]].
+  en: The executable is binary instructions, and the new processor understands them. See [[juego-de-instrucciones]].

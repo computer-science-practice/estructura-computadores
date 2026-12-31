@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- espacio-de-direcciones
+enunciado:
+  es: Una consola tiene 36 hilos de direcciones y 8 GiB de memoria, con un byte por posición. Un programa
+    pide leer la dirección 2³⁴. ¿Qué ocurre en el bus?
+  en: A console has 36 address wires and 8 GiB of memory, with one byte per location. A program asks to
+    read address 2³⁴. What happens on the bus?
+opciones:
+- texto:
+    es: La dirección no cabe en los 36 hilos
+    en: The address does not fit in the 36 wires
+  porque:
+    es: Con 36 hilos se llega hasta 2³⁶ − 1.
+    en: 36 wires reach up to 2³⁶ − 1.
+- texto:
+    es: Contesta la última posición de la memoria
+    en: The last memory location answers
+  porque:
+    es: Cada dirección es de una posición; esa no existe.
+    en: Each address belongs to one location; that one does not exist.
+- texto:
+    es: La dirección cabe, pero nadie contesta
+    en: The address fits, but nobody answers
+  correcta: true
+  porque:
+    es: 8 GiB acaban en 2³³ − 1, y 2³⁴ cabe en 36 bits.
+    en: 8 GiB end at 2³³ − 1, and 2³⁴ fits in 36 bits.
+- texto:
+    es: 'Todo va bien: 2³⁴ está dentro de los 8 GiB'
+    en: 'Everything is fine: 2³⁴ is within the 8 GiB'
+  porque:
+    es: 8 GiB = 2³³ bytes, menos que 2³⁴.
+    en: 8 GiB = 2³³ bytes, less than 2³⁴.
+pistas:
+- es: 'Compara tres números: 2³³, 2³⁴ y 2³⁶.'
+  en: 'Compare three numbers: 2³³, 2³⁴ and 2³⁶.'
+explicacion:
+  es: Una cosa es lo que se puede nombrar y otra la memoria instalada. Ver [[espacio-de-direcciones]].
+  en: What can be named is one thing and the memory installed is another. See [[espacio-de-direcciones]].

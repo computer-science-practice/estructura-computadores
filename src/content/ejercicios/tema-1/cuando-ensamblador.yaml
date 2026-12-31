@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- por-que-ensamblador
+enunciado:
+  es: ¿En cuál de estos casos tiene más sentido escribir la parte en ensamblador?
+  en: In which of these cases does it make most sense to write the part in assembly?
+opciones:
+- texto:
+    es: El arranque, antes de que se pueda ejecutar C
+    en: The start-up code, before C can run
+  correcta: true
+  porque:
+    es: C da por hecho cosas que ese código tiene que preparar.
+    en: C takes for granted things that this code has to set up.
+- texto:
+    es: El menú del juego, para que sea más fácil de cambiar
+    en: The game's menu, so that it is easier to change
+  porque:
+    es: En ensamblador cuesta más cambiarlo.
+    en: It is harder to change in assembly.
+- texto:
+    es: Todo el juego, para que funcione en más consolas
+    en: The whole game, so that it works on more consoles
+  porque:
+    es: 'Es al revés: solo funcionaría en ese procesador.'
+    en: 'It is the opposite: it would only work on that processor.'
+- texto:
+    es: Las reglas del juego, para tener menos errores
+    en: The rules of the game, to have fewer mistakes
+  porque:
+    es: El ensamblador ayuda menos a encontrarlos.
+    en: Assembly gives less help in finding them.
+pistas:
+- es: Busca algo que C no pueda expresar.
+  en: Look for something that C cannot express.
+explicacion:
+  es: El arranque, ciertas instrucciones especiales y poco más. Ver [[por-que-ensamblador]].
+  en: Start-up code, certain special instructions and little else. See [[por-que-ensamblador]].

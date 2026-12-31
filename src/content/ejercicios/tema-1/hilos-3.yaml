@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- espacio-de-direcciones
+enunciado:
+  es: Un aparato lleva 1 GiB de memoria, con un byte por posición. ¿Cuántos hilos necesita, como mínimo,
+    el bus de direcciones?
+  en: A device has 1 GiB of memory, with one byte per location. How many wires does the address bus need,
+    at least?
+base: 10
+solucion: '30'
+unidad:
+  es: hilos
+  en: wires
+pistas:
+- es: Busca la potencia de 2 que llega.
+  en: Look for the power of 2 that is enough.
+- es: 'Pasa el tamaño a bytes: KiB es 2¹⁰, MiB es 2²⁰ y GiB es 2³⁰.'
+  en: 'Turn the size into bytes: KiB is 2¹⁰, MiB is 2²⁰ and GiB is 2³⁰.'
+explicacion:
+  es: 1 GiB caben en 2³⁰ posiciones, pero no en 2²⁹. Hacen falta 30 hilos. Ver [[espacio-de-direcciones]].
+  en: 1 GiB fit in 2³⁰ locations, but not in 2²⁹. 30 wires are needed. See [[espacio-de-direcciones]].

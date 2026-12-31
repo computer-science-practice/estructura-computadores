@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- error-de-enlazado
+enunciado:
+  es: Al construir un juego aparece `undefined reference to 'suma_puntos'`. ¿Qué ha pasado?
+  en: When building a game, `undefined reference to 'suma_puntos'` appears. What has happened?
+opciones:
+- texto:
+    es: El programa ha fallado mientras se ejecutaba
+    en: The program failed while running
+  porque:
+    es: Todavía no hay ejecutable.
+    en: There is no executable yet.
+- texto:
+    es: Falta un punto y coma en `suma_puntos`
+    en: A semicolon is missing in `suma_puntos`
+  porque:
+    es: Eso lo detecta el compilador, y con otro mensaje.
+    en: The compiler detects that, with a different message.
+- texto:
+    es: Ningún archivo de los que se enlazan la define
+    en: None of the files being linked defines it
+  correcta: true
+  porque:
+    es: El enlazador no tiene ninguna dirección que poner.
+    en: The linker has no address to fill in.
+- texto:
+    es: La función existe, pero devuelve un tipo equivocado
+    en: The function exists, but returns the wrong type
+  porque:
+    es: El enlazador solo busca el nombre.
+    en: The linker only looks for the name.
+pistas:
+- es: ¿Qué herramienta une una llamada con la función que está en otro archivo?
+  en: Which tool connects a call with the function in another file?
+explicacion:
+  es: 'Es un error del enlazador: falta la definición. Ver [[error-de-enlazado]].'
+  en: 'It is a linker error: the definition is missing. See [[error-de-enlazado]].'

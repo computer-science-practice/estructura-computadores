@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- juego-de-instrucciones
+- del-c-al-ejecutable
+enunciado:
+  es: Un juego escrito en C funciona en una consola con procesador ARM. Se quiere llevar a otra con x86-64
+    y el mismo sistema operativo. ¿Qué hace falta como mínimo?
+  en: A game written in C works on a console with an ARM processor. It has to be taken to another one
+    with x86-64 and the same operating system. What is needed at least?
+opciones:
+- texto:
+    es: Volver a compilarlo para x86-64
+    en: Compiling it again for x86-64
+  correcta: true
+  porque:
+    es: El código en C vale; lo que no vale son sus instrucciones de ARM.
+    en: The C code still works; what does not is its ARM instructions.
+- texto:
+    es: 'Nada: el ejecutable está en binario y el binario es igual en todas'
+    en: 'Nothing: the executable is in binary, and binary is the same everywhere'
+  porque:
+    es: El binario codifica instrucciones de un procesador concreto.
+    en: The binary encodes instructions of a particular processor.
+- texto:
+    es: Escribirlo otra vez en ensamblador de x86-64
+    en: Writing it again in x86-64 assembly
+  porque:
+    es: 'Funcionaría, pero no hace falta: para eso está el compilador.'
+    en: 'It would work, but it is not needed: that is what the compiler is for.'
+- texto:
+    es: Volver a enlazar los archivos `.o` que ya hay
+    en: Linking the existing `.o` files again
+  porque:
+    es: Los `.o` ya llevan instrucciones de ARM.
+    en: The `.o` files already contain ARM instructions.
+pistas:
+- es: ¿Qué parte de la cadena depende del procesador?
+  en: Which part of the chain depends on the processor?
+explicacion:
+  es: El compilador genera las instrucciones de la máquina de destino. Ver [[juego-de-instrucciones]].
+  en: The compiler generates the instructions of the target machine. See [[juego-de-instrucciones]].

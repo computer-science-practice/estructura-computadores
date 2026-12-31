@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: La pantalla de una consola tiene 256 × 192 puntos de 1 byte cada uno. ¿Cuántas transferencias cuesta
+    copiarla entera de la memoria por un bus de datos de 64 bits?
+  en: The screen of a console has 256 × 192 dots of 1 byte each. How many transfers does it take to copy
+    it all from memory over a 64-bit data bus?
+base: 10
+solucion: '6144'
+unidad:
+  es: transferencias
+  en: transfers
+pistas:
+- es: Calcula primero los bytes de la pantalla.
+  en: Work out the bytes of the screen first.
+explicacion:
+  es: 'La pantalla ocupa 256 × 192 × 1 = 49 152 bytes. Cada transferencia lleva 8: 49 152 ÷ 8 = 6144.
+    Ver [[ancho-de-palabra]].'
+  en: 'The screen takes 256 × 192 × 1 = 49,152 bytes. Each transfer carries 8: 49,152 ÷ 8 = 6144. See
+    [[ancho-de-palabra]].'

@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: media
+conceptos:
+- accesos-a-memoria-de-una-instruccion
+enunciado:
+  es: ¿Cuántos accesos a memoria hace, en total, la instrucción "Multiplica por 2 lo que hay en la posición
+    96 y déjalo ahí mismo"? Cabe en una sola lectura.
+  en: How many memory accesses, in total, does the instruction "Multiply by 2 what is in location 96 and
+    leave it there" make? It fits in a single read.
+base: 10
+solucion: '3'
+unidad:
+  es: accesos
+  en: accesses
+pistas:
+- es: La propia instrucción también está en la memoria.
+  en: The instruction itself is in memory too.
+explicacion:
+  es: 'Son 3: la instrucción, una lectura y una escritura. Ver [[accesos-a-memoria-de-una-instruccion]].'
+  en: '3: the instruction, one read and one write. See [[accesos-a-memoria-de-una-instruccion]].'

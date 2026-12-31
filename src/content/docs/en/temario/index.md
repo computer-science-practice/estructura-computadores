@@ -1,0 +1,47 @@
+---
+title: Lessons
+description: Computer Organisation lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject.
+
+## The computer
+
+1. [How a computer is organised](tema-1/)
+2. Measuring performance
+
+## Programming in assembly
+
+3. Registers, memory and the first program
+4. Moving data: addressing modes
+5. Arithmetic and bitwise operations
+6. Decisions and loops
+7. Arrays, matrices and structures
+8. The stack and subroutines
+9. Joining C and assembly, and calling the system
+
+## Inside the processor
+
+10. Instruction sets: x86-64, ARM and RISC-V
+11. Encoding instructions
+12. The datapath
+13. The control unit, hardwired and microprogrammed
+14. Multiplying, dividing and computing with fractions
+15. Pipelining
+16. Pipeline hazards
+
+## Memory
+
+17. Types of memory and the hierarchy
+18. The cache: where each block is stored
+19. The cache: replacement, writing and performance
+20. Virtual memory
+
+## Input and output
+
+21. Buses, devices and programmed input/output
+22. Interrupts and exceptions
+23. Direct memory access (DMA)

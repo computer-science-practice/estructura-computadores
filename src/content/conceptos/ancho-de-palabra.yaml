@@ -1,0 +1,6 @@
+nombre: { es: "Ancho de palabra", en: "Word size" }
+tipo: definicion
+definicion:
+  es: "El número de bits con el que trabaja el procesador de una vez, el de sus registros. No tiene por qué ser el del bus de datos."
+  en: "The number of bits the processor works with at once, that of its registers. It need not be that of the data bus."
+relacionados: [espacio-de-direcciones, bus-del-sistema]

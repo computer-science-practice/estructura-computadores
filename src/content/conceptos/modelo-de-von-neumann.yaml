@@ -1,0 +1,6 @@
+nombre: { es: "Modelo de Von Neumann", en: "Von Neumann model" }
+tipo: definicion
+definicion:
+  es: "Organización con un procesador, una memoria principal única para el programa y los datos, un sistema de entrada y salida, y buses que los unen."
+  en: "Organisation with a processor, a single main memory for the program and the data, an input and output system, and buses joining them."
+relacionados: [arquitectura-harvard, bus-del-sistema, partes-del-procesador]

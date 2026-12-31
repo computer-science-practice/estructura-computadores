@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lectura-y-escritura-en-memoria
+enunciado:
+  es: ¿Verdadero o falso? Después de leer una posición de la memoria principal, su contenido sigue siendo
+    el mismo.
+  en: True or false? After reading a location of main memory, its contents are still the same.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en leer dos veces la misma variable.
+  en: Think of reading the same variable twice.
+explicacion:
+  es: Leer no cambia el contenido; escribir, sí. Ver [[lectura-y-escritura-en-memoria]].
+  en: Reading does not change the contents; writing does. See [[lectura-y-escritura-en-memoria]].

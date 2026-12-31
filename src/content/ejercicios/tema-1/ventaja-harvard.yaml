@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-harvard
+enunciado:
+  es: ¿Qué permite tener una memoria para el programa y otra para los datos, cada una con su bus?
+  en: What does having one memory for the program and another for the data, each with its own bus, allow?
+opciones:
+- texto:
+    es: Leer una instrucción y un dato a la vez
+    en: Reading an instruction and a piece of data at once
+  correcta: true
+  porque:
+    es: Cada lectura va por su bus y no se estorban.
+    en: Each read goes over its own bus and they do not get in each other's way.
+- texto:
+    es: Guardar el doble de datos con los mismos hilos
+    en: Storing twice the data with the same wires
+  porque:
+    es: Hay más hilos, no los mismos, y lo que se gana es tiempo.
+    en: There are more wires, not the same ones, and what is gained is time.
+- texto:
+    es: Que los programas se puedan modificar mientras se ejecutan
+    en: Programs modifying themselves while they run
+  porque:
+    es: Con el programa aparte, eso es justo lo más difícil.
+    en: With the program apart, that is precisely what becomes harder.
+- texto:
+    es: Prescindir de la unidad de control
+    en: Doing without the control unit
+  porque:
+    es: Hace falta igual.
+    en: It is needed all the same.
+pistas:
+- es: En un bus solo puede hablar uno a la vez. ¿Y si hay dos?
+  en: On a bus only one can talk at a time. What if there are two?
+explicacion:
+  es: Es la arquitectura Harvard. Ver [[arquitectura-harvard]].
+  en: It is the Harvard architecture. See [[arquitectura-harvard]].

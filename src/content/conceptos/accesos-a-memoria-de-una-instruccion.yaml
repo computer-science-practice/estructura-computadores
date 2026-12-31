@@ -1,0 +1,12 @@
+nombre: { es: "Accesos a memoria de una instrucción", en: "Memory accesses of an instruction" }
+tipo: metodo
+definicion:
+  es: "Uno para leer la instrucción, más uno por cada operando que se lee de memoria o se escribe en ella."
+  en: "One to fetch the instruction, plus one for each operand read from or written to memory."
+ejemplo:
+  es: "\"Suma 1 a la posición 200\": 3 accesos."
+  en: "\"Add 1 to location 200\": 3 accesses."
+relacionados: [ciclo-de-ejecucion]
+errores:
+  - es: "Olvidar el acceso que trae la propia instrucción."
+    en: "Forgetting the access that fetches the instruction itself."

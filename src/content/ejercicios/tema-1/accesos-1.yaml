@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: media
+conceptos:
+- accesos-a-memoria-de-una-instruccion
+enunciado:
+  es: ¿Cuántos accesos a memoria hace, en total, la instrucción "Copia en un registro lo que hay en la
+    posición 800 de memoria"? Cabe en una sola lectura.
+  en: How many memory accesses, in total, does the instruction "Copy into a register what is in memory
+    location 800" make? It fits in a single read.
+base: 10
+solucion: '2'
+unidad:
+  es: accesos
+  en: accesses
+pistas:
+- es: La propia instrucción también está en la memoria.
+  en: The instruction itself is in memory too.
+explicacion:
+  es: 'Son 2: la instrucción y una lectura. Ver [[accesos-a-memoria-de-una-instruccion]].'
+  en: '2: the instruction and one read. See [[accesos-a-memoria-de-una-instruccion]].'

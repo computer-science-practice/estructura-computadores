@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- del-c-al-ejecutable
+enunciado:
+  es: Has cambiado una línea de `sonido.c` en un proyecto de 40 archivos ya compilados. ¿Qué es lo mínimo
+    para tener el ejecutable nuevo?
+  en: You have changed one line of `sonido.c` in a project of 40 files already compiled. What is the minimum
+    needed to get the new executable?
+opciones:
+- texto:
+    es: Rehacer `sonido.o` y enlazar
+    en: Rebuilding `sonido.o` and linking
+  correcta: true
+  porque:
+    es: Los otros 39 `.o` siguen valiendo; el enlace siempre junta todos.
+    en: The other 39 `.o` files are still valid; linking always joins them all.
+- texto:
+    es: Solo compilar `sonido.c`
+    en: Just compiling `sonido.c`
+  porque:
+    es: El ejecutable seguiría llevando la versión de antes.
+    en: The executable would still contain the earlier version.
+- texto:
+    es: Solo volver a enlazar
+    en: Just linking again
+  porque:
+    es: El `sonido.o` que hay es el antiguo.
+    en: The existing `sonido.o` is the old one.
+- texto:
+    es: Compilar los 40 archivos y enlazar
+    en: Compiling all 40 files and linking
+  porque:
+    es: Funciona, pero 39 se repiten para nada.
+    en: It works, but 39 are repeated for nothing.
+pistas:
+- es: ¿Qué archivos intermedios han dejado de valer?
+  en: Which intermediate files are no longer valid?
+explicacion:
+  es: Es la ventaja de tener código objeto por archivo. Ver [[del-c-al-ejecutable]].
+  en: It is the advantage of having one object file per source file. See [[del-c-al-ejecutable]].

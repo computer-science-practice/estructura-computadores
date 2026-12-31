@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- espacio-de-direcciones
+- ancho-de-palabra
+enunciado:
+  es: Un procesador de 64 bits se conecta a la memoria con 40 hilos de direcciones y 128 de datos. ¿Qué
+    es cierto?
+  en: A 64-bit processor is connected to memory with 40 address wires and 128 data wires. What is true?
+opciones:
+- texto:
+    es: Sus registros tienen 128 bits
+    en: Its registers have 128 bits
+  porque:
+    es: 'Es de 64 bits: sus registros tienen 64.'
+    en: 'It is a 64-bit one: its registers have 64.'
+- texto:
+    es: Puede nombrar 2⁶⁴ posiciones por ese bus
+    en: It can name 2⁶⁴ locations over that bus
+  porque:
+    es: Con 40 hilos son 2⁴⁰.
+    en: With 40 wires it is 2⁴⁰.
+- texto:
+    es: Trae dos palabras en cada transferencia
+    en: It fetches two words in each transfer
+  correcta: true
+  porque:
+    es: 128 ÷ 64 = 2.
+    en: 128 ÷ 64 = 2.
+- texto:
+    es: Puede nombrar 2¹²⁸ posiciones
+    en: It can name 2¹²⁸ locations
+  porque:
+    es: Los hilos de datos no nombran posiciones.
+    en: Data wires do not name locations.
+pistas:
+- es: 'Son tres anchos distintos: el de los registros, el de las direcciones y el de los datos.'
+  en: 'They are three different widths: that of the registers, of the addresses and of the data.'
+explicacion:
+  es: Cada ancho dice una cosa y no tienen por qué coincidir. Ver [[ancho-de-palabra]].
+  en: Each width says one thing and they need not match. See [[ancho-de-palabra]].

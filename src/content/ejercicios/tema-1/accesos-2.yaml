@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: media
+conceptos:
+- accesos-a-memoria-de-una-instruccion
+enunciado:
+  es: ¿Cuántos accesos a memoria hace, en total, la instrucción "Suma dos registros y deja el resultado
+    en otro registro"? Cabe en una sola lectura.
+  en: How many memory accesses, in total, does the instruction "Add two registers and leave the result
+    in another register" make? It fits in a single read.
+base: 10
+solucion: '1'
+unidad:
+  es: accesos
+  en: accesses
+pistas:
+- es: La propia instrucción también está en la memoria.
+  en: The instruction itself is in memory too.
+explicacion:
+  es: 'Es 1: solo la instrucción. Ver [[accesos-a-memoria-de-una-instruccion]].'
+  en: '1: only the instruction. See [[accesos-a-memoria-de-una-instruccion]].'

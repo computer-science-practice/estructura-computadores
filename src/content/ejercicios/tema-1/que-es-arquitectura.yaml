@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-y-organizacion
+enunciado:
+  es: ¿Cuál de estas frases habla de la **arquitectura** de un procesador, y no de su estructura?
+  en: Which of these sentences is about the **architecture** of a processor, and not its organisation?
+opciones:
+- texto:
+    es: Tiene dos niveles de caché
+    en: It has two levels of cache
+  porque:
+    es: 'El programa funciona igual con cachés o sin ellas: es cómo está hecho.'
+    en: 'The program works the same with or without caches: it is how it is built.'
+- texto:
+    es: Empieza una instrucción antes de acabar la anterior
+    en: It starts an instruction before finishing the previous one
+  porque:
+    es: El resultado es el mismo; solo cambia la rapidez.
+    en: The result is the same; only the speed changes.
+- texto:
+    es: Tiene 16 registros de 64 bits para el programa
+    en: It has 16 registers of 64 bits for the program
+  correcta: true
+  porque:
+    es: 'Lo ve quien programa: forma parte de lo que puede usar.'
+    en: 'The programmer sees it: it is part of what they can use.'
+- texto:
+    es: Su multiplicador tarda 3 ciclos
+    en: Its multiplier takes 3 cycles
+  porque:
+    es: Que se pueda multiplicar es arquitectura; cuánto tarda, no.
+    en: Being able to multiply is architecture; how long it takes is not.
+pistas:
+- es: Pregúntate si quien escribe el programa tiene que saberlo para que funcione.
+  en: Ask yourself whether the person writing the program has to know it for it to work.
+explicacion:
+  es: Los registros que se pueden usar son parte del juego de instrucciones. Ver [[arquitectura-y-organizacion]].
+  en: The registers that can be used are part of the instruction set. See [[arquitectura-y-organizacion]].

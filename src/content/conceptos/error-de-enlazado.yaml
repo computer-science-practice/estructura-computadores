@@ -1,0 +1,6 @@
+nombre: { es: "Error de enlazado", en: "Linker error" }
+tipo: definicion
+definicion:
+  es: "El que da el enlazador cuando se usa algo que ningún archivo define: undefined reference."
+  en: "The one the linker gives when something is used that no file defines: undefined reference."
+relacionados: [del-c-al-ejecutable]

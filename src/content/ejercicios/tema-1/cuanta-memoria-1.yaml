@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- espacio-de-direcciones
+enunciado:
+  es: El bus de direcciones de un microcontrolador tiene 16 hilos y cada posición de memoria es de un
+    byte. ¿Cuánta memoria puede nombrar, en KiB?
+  en: The address bus of a microcontroller has 16 wires and each memory location is one byte. How much
+    memory can it name, in KiB?
+base: 10
+solucion: '64'
+unidad:
+  es: KiB
+  en: KiB
+pistas:
+- es: Con n hilos hay 2ⁿ combinaciones. KiB son 2¹⁰ bytes.
+  en: With n wires there are 2ⁿ combinations. One KiB is 2¹⁰ bytes.
+explicacion:
+  es: 2¹⁶ bytes = 2⁶ · 2¹⁰ = 64 KiB. Ver [[espacio-de-direcciones]].
+  en: 2¹⁶ bytes = 2⁶ · 2¹⁰ = 64 KiB. See [[espacio-de-direcciones]].

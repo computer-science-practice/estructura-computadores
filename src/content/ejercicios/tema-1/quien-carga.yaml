@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- del-c-al-ejecutable
+enunciado:
+  es: Abres un juego ya instalado. ¿Quién copia sus instrucciones del disco a la memoria y pone en marcha
+    la primera?
+  en: You open an installed game. Who copies its instructions from disk to memory and starts the first
+    one?
+opciones:
+- texto:
+    es: El enlazador
+    en: The linker
+  porque:
+    es: Trabajó una vez, al construir el juego.
+    en: It worked once, when the game was built.
+- texto:
+    es: El cargador
+    en: The loader
+  correcta: true
+  porque:
+    es: Es lo que pasa cada vez que se abre un programa.
+    en: That is what happens every time a program is opened.
+- texto:
+    es: La unidad de control
+    en: The control unit
+  porque:
+    es: Ejecuta instrucciones que ya están en la memoria.
+    en: It executes instructions that are already in memory.
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: También trabajó antes de repartir el juego.
+    en: It also worked before the game was distributed.
+pistas:
+- es: No es una de las herramientas de quien escribe el juego.
+  en: It is not one of the tools of whoever writes the game.
+explicacion:
+  es: El cargador es parte del sistema operativo. Ver [[del-c-al-ejecutable]].
+  en: The loader is part of the operating system. See [[del-c-al-ejecutable]].

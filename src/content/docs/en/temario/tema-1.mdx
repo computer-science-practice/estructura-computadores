@@ -1,0 +1,213 @@
+---
+title: 'Topic 1. How a computer is organised'
+description: 'The pieces of a computer, how they talk through the buses, the steps of an instruction and the path of a program from C to the processor.'
+sidebar:
+  label: '1. How a computer is organised'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+Computer Fundamentals built a small processor. Here we take a step back to see the whole computer: what pieces it has, how they communicate and what it takes for it to run a program written in C.
+
+The example that accompanies the subject is an invented **handheld video game console**: a small machine with a processor, memory, a screen and buttons, running a tile game on a board.
+
+## Two ways of looking at it
+
+<Explica concepto="arquitectura-y-organizacion">
+
+
+A computer is described at two levels:
+
+- **Architecture**: what someone programming in assembly sees. Which instructions there are, which registers, how many bits the data have and how memory is accessed.
+- **Organisation**: how it is built inside to deliver that. How many caches it has, whether it starts one instruction before finishing the previous one, which circuit multiplies.
+
+**Example.** That an instruction to multiply exists is architecture. That it takes 3 cycles or 30 is organisation.
+
+
+</Explica>
+
+<Explica concepto="juego-de-instrucciones">
+
+
+The **instruction set architecture** (ISA) is the core of the architecture: the list of instructions the processor understands, with what each one does and how it is written in binary. x86-64, ARM and RISC-V are three different instruction sets.
+
+Two processors with the same set run the same programs, even if they look nothing alike inside and one is much faster. A program compiled for one set does not work on another.
+
+**Example.** If the console is released with an ARM processor and two years later changes to a faster ARM one, the games already sold keep working. If it changes to x86-64, they have to be compiled again.
+
+
+</Explica>
+
+## The pieces
+
+<Explica concepto="modelo-de-von-neumann">
+
+
+Almost all computers follow the **Von Neumann model**:
+
+- a **processor**, which runs the instructions;
+- a **main memory**, which stores **the program and the data** together;
+- an **input and output** system, which connects to the outside;
+- some **buses**, which join them.
+
+<Diagrama nombre="tema-1/von-neumann" />
+
+The program is loaded into memory like any other data: that is why the same device can be a game, an editor or a calculator.
+
+
+</Explica>
+
+<Explica concepto="arquitectura-harvard">
+
+
+In a **Harvard architecture** the program and the data are in separate memories, each with its own bus. An instruction and a piece of data can be read **at the same time**. It is common in microcontrollers.
+
+Most current processors are a mixture: main memory is single, as in Von Neumann, but next to the processor there is one cache for instructions and another for data.
+
+
+</Explica>
+
+<Explica concepto="partes-del-procesador">
+
+
+Inside the processor there are three things:
+
+- The **registers**: a few very fast memories. Some are used by the program; others by the processor itself, such as the **program counter** (PC), which holds the address of the next instruction, and the **instruction register** (IR), which holds the one being executed.
+- The **arithmetic logic unit** (ALU), which adds, subtracts, compares and operates on bits.
+- The **control unit**, which reads the instruction and gives orders to everything else.
+
+
+</Explica>
+
+## The buses
+
+<Explica concepto="bus-del-sistema">
+
+
+A **bus** is a set of shared wires. The system bus has three parts:
+
+| Part | What it carries | Who drives it |
+|---|---|---|
+| Data | What is read or written | The sender: the processor when writing and the memory when reading |
+| Address | Where | The processor |
+| Control | What has to be done: read, write, "done" | Both |
+
+On a shared bus **only one can talk at a time**.
+
+
+</Explica>
+
+<Explica concepto="lectura-y-escritura-en-memoria">
+
+
+To **read**, the processor puts the address on the address bus and activates the read signal; the memory answers with the data on the data bus. To **write**, the processor puts the address **and the data**, and activates the write signal.
+
+Reading does not erase what was there. Writing does.
+
+
+</Explica>
+
+<Explica concepto="espacio-de-direcciones">
+
+
+With an address bus of n wires, **2ⁿ locations** can be named: the **address space**. If each location is one byte, 32 wires give 2³² bytes, which is 4 GiB.
+
+It is what *can* be named, not the memory that is there. To find out how many wires are needed, turn it around: the smallest n with 2ⁿ greater than or equal to the number of locations.
+
+**Example.** The console has 512 MiB of memory. 512 MiB = 2⁹ · 2²⁰ = 2²⁹ bytes, so 29 wires are enough.
+
+
+</Explica>
+
+<Explica concepto="ancho-de-palabra">
+
+
+The **word size** is the number of bits the processor works with at once: that of its registers and its ALU. A "64-bit processor" has 64-bit registers.
+
+The width of the **data bus** is something else: how many bits travel in each transfer. With a bus narrower than the data, several trips are needed.
+
+**Example.** Fetching 64 bytes over a 64-bit data bus: each trip carries 8 bytes, so it takes 64 ÷ 8 = 8 trips.
+
+
+</Explica>
+
+## Running an instruction
+
+<Explica concepto="ciclo-de-ejecucion">
+
+
+The processor always repeats the same steps, the **instruction cycle**:
+
+1. **Fetch the instruction** from memory, at the address in the PC, and leave the PC ready for the next one.
+2. **Decode it**: find out which operation it is and where its operands are.
+3. **Read the operands**, from registers or from memory.
+4. **Execute** the operation.
+5. **Store the result**, in a register or in memory.
+6. **Check for a pending interrupt**: if a device has raised its hand, attend to it before going on.
+
+Not every instruction uses every step: a jump does not store any data, but it changes the PC.
+
+
+</Explica>
+
+<Explica concepto="accesos-a-memoria-de-una-instruccion">
+
+
+Fetching the instruction is already a memory access. Add one for each operand read from or written to memory.
+
+**Example.** "Add to register R what is in location 200" makes **2** accesses: the instruction and the data. "Add 1 to location 200" makes **3**: the instruction, reading the data and writing it. We assume the instruction fits in a single read.
+
+
+</Explica>
+
+## From the C program to the processor
+
+<Explica concepto="del-c-al-ejecutable">
+
+
+The processor does not understand C. A program goes through several tools:
+
+1. The **compiler** translates each C file into **assembly**.
+2. The **assembler** translates the assembly into **object code**: instructions in binary, with gaps where things from other files are used.
+3. The **linker** joins the object files and the libraries, fills those gaps with the addresses and creates the **executable**.
+4. The **loader**, which is part of the operating system, copies the executable into memory and sets the PC to its first instruction.
+
+With `gcc` you can stop at each step:
+
+```c
+gcc -S juego.c            // juego.s: assembly
+gcc -c juego.c            // juego.o: object code
+gcc juego.o tablero.o -o juego   // links: the executable
+```
+
+
+</Explica>
+
+<Explica concepto="error-de-enlazado">
+
+
+Each tool gives its own errors. If a semicolon is missing, the compiler complains. If `pinta_tablero` is called and no file defines it, the compiler does not object: it is the **linker** that finds nothing to fill the gap with and says *undefined reference*.
+
+
+</Explica>
+
+<Explica concepto="por-que-ensamblador">
+
+
+Hardly anyone writes whole programs in assembly: compilers do it well. Even so, knowing it helps to:
+
+- understand what each line of C costs and why a program is slow;
+- read what a debugger shows when the program fails;
+- write the parts that C cannot express, such as a system's start-up code or certain special instructions;
+- understand security: many attacks play with the stack and with addresses.
+
+In exchange, an assembly program **only works for one instruction set** and takes longer to write and to fix.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 1 exercises](../../ejercicios/tema-1/) you decide which piece is being described, count memory accesses and work out addresses and buses.

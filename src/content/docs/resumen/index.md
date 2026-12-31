@@ -1,0 +1,47 @@
+---
+title: Resumen
+description: Resúmenes de Estructura de Computadores para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## El computador
+
+1. [Cómo se organiza un computador](tema-1/)
+2. Medir el rendimiento
+
+## Programar en ensamblador
+
+3. Registros, memoria y el primer programa
+4. Mover datos: los modos de direccionamiento
+5. Operaciones aritméticas y con bits
+6. Decisiones y bucles
+7. Vectores, matrices y estructuras
+8. La pila y las subrutinas
+9. Unir C y ensamblador, y llamar al sistema
+
+## El procesador por dentro
+
+10. Juegos de instrucciones: x86-64, ARM y RISC-V
+11. Codificar instrucciones
+12. El camino de datos
+13. La unidad de control, cableada y microprogramada
+14. Multiplicar, dividir y calcular con decimales
+15. Segmentación
+16. Los riesgos de la segmentación
+
+## La memoria
+
+17. Tipos de memoria y jerarquía
+18. La caché: dónde se guarda cada bloque
+19. La caché: reemplazo, escritura y rendimiento
+20. Memoria virtual
+
+## Entrada y salida
+
+21. Buses, dispositivos y entrada/salida programada
+22. Interrupciones y excepciones
+23. Acceso directo a memoria (DMA)

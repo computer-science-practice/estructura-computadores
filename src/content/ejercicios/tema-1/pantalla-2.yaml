@@ -1,0 +1,23 @@
+tipo: numero
+dificultad: media
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: La pantalla de una consola tiene 320 × 240 puntos de 2 bytes cada uno. ¿Cuántas transferencias cuesta
+    copiarla entera de la memoria por un bus de datos de 32 bits?
+  en: The screen of a console has 320 × 240 dots of 2 bytes each. How many transfers does it take to copy
+    it all from memory over a 32-bit data bus?
+base: 10
+solucion: '38400'
+unidad:
+  es: transferencias
+  en: transfers
+pistas:
+- es: Calcula primero los bytes de la pantalla.
+  en: Work out the bytes of the screen first.
+explicacion:
+  es: 'La pantalla ocupa 320 × 240 × 2 = 153 600 bytes. Cada transferencia lleva 4: 153 600 ÷ 4 = 38 400.
+    Ver [[ancho-de-palabra]].'
+  en: 'The screen takes 320 × 240 × 2 = 153,600 bytes. Each transfer carries 4: 153,600 ÷ 4 = 38,400.
+    See [[ancho-de-palabra]].'

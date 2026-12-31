@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- arquitectura-y-organizacion
+- juego-de-instrucciones
+enunciado:
+  es: Dos procesadores ejecutan los mismos programas y dan siempre el mismo resultado, pero uno tarda
+    la mitad. ¿Qué tienen distinto?
+  en: Two processors run the same programs and always give the same result, but one takes half the time.
+    What is different about them?
+opciones:
+- texto:
+    es: Las dos cosas
+    en: Both
+  porque:
+    es: Si cambiara la arquitectura, no ejecutarían los mismos programas.
+    en: If the architecture changed, they would not run the same programs.
+- texto:
+    es: 'Ninguna: solo puede ser que uno tenga más memoria'
+    en: 'Neither: it can only be that one has more memory'
+  porque:
+    es: La rapidez depende también de cómo esté hecho el procesador.
+    en: Speed also depends on how the processor is built.
+- texto:
+    es: La arquitectura, pero no la estructura
+    en: The architecture, but not the organisation
+  porque:
+    es: Con otra arquitectura, los programas no servirían.
+    en: With another architecture, the programs would not work.
+- texto:
+    es: La estructura, pero no la arquitectura
+    en: The organisation, but not the architecture
+  correcta: true
+  porque:
+    es: 'Los programas valen para los dos: el juego de instrucciones es el mismo.'
+    en: 'The programs work on both: the instruction set is the same.'
+pistas:
+- es: ¿Qué se queda igual cuando los programas siguen funcionando?
+  en: What stays the same when the programs keep working?
+explicacion:
+  es: Misma arquitectura, distinta estructura. Ver [[arquitectura-y-organizacion]].
+  en: Same architecture, different organisation. See [[arquitectura-y-organizacion]].

@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- lectura-y-escritura-en-memoria
+- bus-del-sistema
+enunciado:
+  es: Un programa lee la posición 0x20, donde hay 0x07, y después escribe 0x09 en la posición 0x24. Completa
+    qué lleva cada parte del bus en las dos operaciones, en hexadecimal y con dos cifras.
+  en: A program reads location 0x20, which holds 0x07, and then writes 0x09 to location 0x24. Complete
+    what each part of the bus carries in the two operations, in hexadecimal with two digits.
+columnas:
+- es: Operación
+  en: Operation
+- es: Direcciones
+  en: Address
+- es: Datos
+  en: Data
+filas:
+- - es: Lectura
+    en: Read
+  - ?20
+  - ?07
+- - es: Escritura
+    en: Write
+  - ?24
+  - ?09
+casillas: hex
+titulos: true
+pistas:
+- es: El dato viaja en las dos, aunque en sentidos contrarios.
+  en: The data travels in both, although in opposite directions.
+explicacion:
+  es: En la lectura, el 0x07 lo pone la memoria; en la escritura, el 0x09 lo pone el procesador. Ver [[lectura-y-escritura-en-memoria]].
+  en: In the read, the memory puts 0x07; in the write, the processor puts 0x09. See [[lectura-y-escritura-en-memoria]].

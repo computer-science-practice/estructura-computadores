@@ -1,0 +1,15 @@
+---
+title: Exercises
+description: Interactive exercises for Computer Organisation.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Besides multiple choice, in many you write the answer yourself: a
+number, the cells of a table, the gaps in a program or the whole program, which runs on the page with several sets of data. They are checked
+instantly and tell you what is wrong. Hexadecimal numbers can be written with or without `0x` in front, unless the cell also accepts decimals.
+
+## The computer
+
+1. [How a computer is organised](tema-1/) · [exam](tema-1/examen/)

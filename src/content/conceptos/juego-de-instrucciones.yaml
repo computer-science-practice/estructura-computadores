@@ -1,0 +1,13 @@
+nombre: { es: "Juego de instrucciones (ISA)", en: "Instruction set architecture (ISA)" }
+tipo: definicion
+definicion:
+  es: "La lista de instrucciones que entiende un procesador, con lo que hace cada una y su forma en binario. Los procesadores con el mismo juego ejecutan los mismos programas."
+  en: "The list of instructions a processor understands, with what each one does and its binary form. Processors with the same set run the same programs."
+ejemplo:
+  es: "x86-64, ARM y RISC-V."
+  en: "x86-64, ARM and RISC-V."
+alias: { es: ["ISA", "repertorio de instrucciones"], en: ["ISA", "instruction set"] }
+relacionados: [arquitectura-y-organizacion, del-c-al-ejecutable]
+errores:
+  - es: "Creer que dos procesadores con el mismo juego van igual de rápido: depende de cómo estén hechos."
+    en: "Thinking that two processors with the same set are equally fast: it depends on how they are built."

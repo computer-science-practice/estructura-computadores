@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- del-c-al-ejecutable
+enunciado:
+  es: Un juego está repartido en `tablero.o`, `sonido.o` y `menu.o`. ¿Quién los convierte en un solo ejecutable?
+  en: A game is split into `tablero.o`, `sonido.o` and `menu.o`. Who turns them into a single executable?
+opciones:
+- texto:
+    es: El compilador
+    en: The compiler
+  porque:
+    es: Ya ha hecho su parte con cada archivo por separado.
+    en: It has already done its part with each file separately.
+- texto:
+    es: El ensamblador
+    en: The assembler
+  porque:
+    es: Es quien ha creado cada `.o`.
+    en: It is the one that created each `.o`.
+- texto:
+    es: El enlazador
+    en: The linker
+  correcta: true
+  porque:
+    es: Los junta y pone las direcciones que faltan.
+    en: It joins them and fills in the missing addresses.
+- texto:
+    es: El procesador, al ejecutarlos
+    en: The processor, when running them
+  porque:
+    es: El procesador solo ejecuta instrucciones.
+    en: The processor only executes instructions.
+pistas:
+- es: Los `.o` ya son instrucciones en binario, pero tienen huecos.
+  en: The `.o` files are already binary instructions, but they have gaps.
+explicacion:
+  es: El enlazador (*linker*) junta objetos y bibliotecas. Ver [[del-c-al-ejecutable]].
+  en: The linker joins objects and libraries. See [[del-c-al-ejecutable]].

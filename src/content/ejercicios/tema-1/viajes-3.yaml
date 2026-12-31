@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: Hay que traer 16 bytes de la memoria por un bus de datos de 128 bits. ¿Cuántas transferencias hacen
+    falta?
+  en: 16 bytes have to be fetched from memory over a 128-bit data bus. How many transfers are needed?
+base: 10
+solucion: '1'
+unidad:
+  es: transferencias
+  en: transfers
+pistas:
+- es: Pon las dos cantidades en la misma unidad.
+  en: Put both quantities in the same unit.
+explicacion:
+  es: 'Cada una lleva 128 ÷ 8 = 16 bytes: 16 ÷ 16 = 1. Ver [[ancho-de-palabra]].'
+  en: 'Each one carries 128 ÷ 8 = 16 bytes: 16 ÷ 16 = 1. See [[ancho-de-palabra]].'

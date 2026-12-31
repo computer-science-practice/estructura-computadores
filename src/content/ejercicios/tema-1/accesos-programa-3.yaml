@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- accesos-a-memoria-de-una-instruccion
+- ciclo-de-ejecucion
+enunciado:
+  es: Un bucle ejecuta 2000 instrucciones. Cada una ocupa una lectura, lee 3 datos de memoria y escribe
+    2. ¿Cuántos accesos a memoria se hacen en total?
+  en: A loop executes 2000 instructions. Each one takes one read to fetch, reads 3 pieces of data from
+    memory and writes 2. How many memory accesses are made in total?
+base: 10
+solucion: '12000'
+unidad:
+  es: accesos
+  en: accesses
+pistas:
+- es: Cuenta primero los de una sola instrucción.
+  en: Count those of a single instruction first.
+explicacion:
+  es: Cada una hace 1 + 3 + 2 = 6, y 2000 × 6 = 12 000. Ver [[accesos-a-memoria-de-una-instruccion]].
+  en: Each one makes 1 + 3 + 2 = 6, and 2000 × 6 = 12,000. See [[accesos-a-memoria-de-una-instruccion]].

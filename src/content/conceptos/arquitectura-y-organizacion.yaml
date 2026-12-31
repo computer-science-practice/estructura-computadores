@@ -1,0 +1,10 @@
+nombre: { es: "Arquitectura y organización", en: "Architecture and organisation" }
+tipo: definicion
+definicion:
+  es: "La arquitectura es lo que ve quien programa en ensamblador (instrucciones, registros, datos); la estructura u organización, cómo está hecho el computador para cumplirla."
+  en: "Architecture is what someone programming in assembly sees (instructions, registers, data); organisation is how the computer is built to deliver it."
+ejemplo:
+  es: "Que haya una instrucción de multiplicar es arquitectura; lo que tarda, estructura."
+  en: "Having a multiply instruction is architecture; how long it takes is organisation."
+alias: { es: ["estructura", "organización"], en: ["organization"] }
+relacionados: [juego-de-instrucciones]

@@ -1,0 +1,15 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Estructura de Computadores.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Además de los de tipo test, en muchos escribes tú la respuesta: un
+número, las casillas de una tabla, los huecos de un programa o el programa entero, que se ejecuta en la página con varios datos. Se corrigen al
+momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0x` delante o sin él, salvo que la casilla admita también decimales.
+
+## El computador
+
+1. [Cómo se organiza un computador](tema-1/) · [examen](tema-1/examen/)

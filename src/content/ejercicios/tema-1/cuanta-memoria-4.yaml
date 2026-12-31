@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- espacio-de-direcciones
+enunciado:
+  es: El bus de direcciones de una consola tiene 32 hilos y cada posición de memoria es de un byte. ¿Cuánta
+    memoria puede nombrar, en GiB?
+  en: The address bus of a console has 32 wires and each memory location is one byte. How much memory
+    can it name, in GiB?
+base: 10
+solucion: '4'
+unidad:
+  es: GiB
+  en: GiB
+pistas:
+- es: Con n hilos hay 2ⁿ combinaciones. GiB son 2³⁰ bytes.
+  en: With n wires there are 2ⁿ combinations. One GiB is 2³⁰ bytes.
+explicacion:
+  es: 2³² bytes = 2² · 2³⁰ = 4 GiB. Ver [[espacio-de-direcciones]].
+  en: 2³² bytes = 2² · 2³⁰ = 4 GiB. See [[espacio-de-direcciones]].

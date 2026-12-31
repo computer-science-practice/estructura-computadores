@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- espacio-de-direcciones
+enunciado:
+  es: El bus de direcciones de un ordenador antiguo tiene 20 hilos y cada posición de memoria es de un
+    byte. ¿Cuánta memoria puede nombrar, en MiB?
+  en: The address bus of an old computer has 20 wires and each memory location is one byte. How much memory
+    can it name, in MiB?
+base: 10
+solucion: '1'
+unidad:
+  es: MiB
+  en: MiB
+pistas:
+- es: Con n hilos hay 2ⁿ combinaciones. MiB son 2²⁰ bytes.
+  en: With n wires there are 2ⁿ combinations. One MiB is 2²⁰ bytes.
+explicacion:
+  es: 2²⁰ bytes = 2⁰ · 2²⁰ = 1 MiB. Ver [[espacio-de-direcciones]].
+  en: 2²⁰ bytes = 2⁰ · 2²⁰ = 1 MiB. See [[espacio-de-direcciones]].

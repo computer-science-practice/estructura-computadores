@@ -1,0 +1,6 @@
+nombre: { es: "Arquitectura Harvard", en: "Harvard architecture" }
+tipo: definicion
+definicion:
+  es: "Organización con una memoria para el programa y otra para los datos, cada una con su bus: se pueden leer una instrucción y un dato a la vez."
+  en: "Organisation with one memory for the program and another for the data, each with its own bus: an instruction and a piece of data can be read at once."
+relacionados: [modelo-de-von-neumann]

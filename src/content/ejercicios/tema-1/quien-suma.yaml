@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-del-procesador
+enunciado:
+  es: ¿Qué parte del procesador hace una suma?
+  en: Which part of the processor performs an addition?
+opciones:
+- texto:
+    es: La ALU
+    en: The ALU
+  correcta: true
+  porque:
+    es: Es la que calcula.
+    en: It is the one that computes.
+- texto:
+    es: El registro de instrucción
+    en: The instruction register
+  porque:
+    es: Guarda la instrucción que se está ejecutando.
+    en: It holds the instruction being executed.
+- texto:
+    es: La unidad de control
+    en: The control unit
+  porque:
+    es: Da la orden de sumar, pero no suma.
+    en: It gives the order to add, but does not add.
+- texto:
+    es: El contador de programa
+    en: The program counter
+  porque:
+    es: Guarda la dirección de la siguiente instrucción.
+    en: It holds the address of the next instruction.
+pistas:
+- es: Una de sus iniciales es "aritmética".
+  en: One of its initials stands for "arithmetic".
+explicacion:
+  es: La unidad aritmética y lógica suma, resta, compara y opera con bits. Ver [[partes-del-procesador]].
+  en: The arithmetic logic unit adds, subtracts, compares and operates on bits. See [[partes-del-procesador]].

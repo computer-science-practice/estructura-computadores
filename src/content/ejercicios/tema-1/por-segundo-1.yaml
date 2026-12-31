@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: 'Una consola lee 60 veces por segundo toda su pantalla de la memoria: 320 × 240 puntos de 2 bytes.
+    ¿Cuántas transferencias por segundo hace por un bus de datos de 64 bits?'
+  en: 'A console reads its whole screen from memory 60 times per second: 320 × 240 dots of 2 bytes. How
+    many transfers per second does it make over a 64-bit data bus?'
+base: 10
+solucion: '1152000'
+pistas:
+- es: Empieza por los bytes de una pantalla.
+  en: Start with the bytes of one screen.
+- es: Después, las transferencias de una pantalla, y al final multiplica por las veces.
+  en: Then the transfers for one screen, and finally multiply by the number of times.
+explicacion:
+  es: 'Una pantalla son 153 600 bytes, que son 19 200 transferencias. Por 60: 1 152 000. Ver [[ancho-de-palabra]].'
+  en: 'One screen is 153,600 bytes, which is 19,200 transfers. Times 60: 1,152,000. See [[ancho-de-palabra]].'

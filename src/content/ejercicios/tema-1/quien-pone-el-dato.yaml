@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lectura-y-escritura-en-memoria
+enunciado:
+  es: En una **lectura**, ¿quién pone el dato en el bus de datos?
+  en: In a **read**, who puts the data on the data bus?
+opciones:
+- texto:
+    es: Los dos a la vez
+    en: Both at once
+  porque:
+    es: En un bus solo puede hablar uno.
+    en: Only one can talk on a bus.
+- texto:
+    es: El procesador
+    en: The processor
+  porque:
+    es: Eso es al escribir.
+    en: That is when writing.
+- texto:
+    es: 'Nadie: el dato va por el bus de direcciones'
+    en: 'Nobody: the data goes on the address bus'
+  porque:
+    es: Por ahí solo van direcciones.
+    en: Only addresses go there.
+- texto:
+    es: La memoria
+    en: The memory
+  correcta: true
+  porque:
+    es: Es quien lo tiene.
+    en: It is the one that has it.
+pistas:
+- es: ¿Quién sabe la respuesta y quién hace la pregunta?
+  en: Who knows the answer and who is asking the question?
+explicacion:
+  es: Al leer, contesta la memoria; al escribir, envía el procesador. Ver [[lectura-y-escritura-en-memoria]].
+  en: When reading, the memory answers; when writing, the processor sends. See [[lectura-y-escritura-en-memoria]].

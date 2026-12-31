@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- espacio-de-direcciones
+- ancho-de-palabra
+enunciado:
+  es: 'Una memoria de 1 GiB no numera los bytes, sino las palabras: cada posición guarda 64 bits. ¿Cuántos
+    hilos de direcciones necesita?'
+  en: 'A 1 GiB memory does not number bytes but words: each location stores 64 bits. How many address
+    wires does it need?'
+base: 10
+solucion: '27'
+unidad:
+  es: hilos
+  en: wires
+pistas:
+- es: Lo que se nombra son posiciones, no bytes.
+  en: What is named are locations, not bytes.
+explicacion:
+  es: 'Cada posición tiene 8 bytes: 1 GiB ÷ 8 = 2²⁷ posiciones, y 27 hilos. Ver [[espacio-de-direcciones]].'
+  en: 'Each location has 8 bytes: 1 GiB ÷ 8 = 2²⁷ locations, and 27 wires. See [[espacio-de-direcciones]].'

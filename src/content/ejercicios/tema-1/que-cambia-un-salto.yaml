@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-ejecucion
+- partes-del-procesador
+enunciado:
+  es: Una instrucción de salto se ejecuta y salta. ¿Qué registro cambia por eso?
+  en: A jump instruction executes and jumps. Which register changes because of that?
+opciones:
+- texto:
+    es: Un registro de datos, con la dirección de destino
+    en: A data register, with the target address
+  porque:
+    es: Un salto normal no guarda datos.
+    en: A plain jump does not store data.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Entonces se seguiría por la instrucción de debajo.
+    en: Then execution would go on with the instruction below.
+- texto:
+    es: El contador de programa
+    en: The program counter
+  correcta: true
+  porque:
+    es: Pasa a señalar el destino del salto.
+    en: It now points to the target of the jump.
+- texto:
+    es: El registro de instrucción, que se borra
+    en: The instruction register, which is cleared
+  porque:
+    es: 'No se borra: recibirá la instrucción siguiente cuando se lea.'
+    en: 'It is not cleared: it will receive the next instruction when it is fetched.'
+pistas:
+- es: ¿Quién decide de dónde se lee la siguiente instrucción?
+  en: What decides where the next instruction is fetched from?
+explicacion:
+  es: Saltar es cambiar el PC. Ver [[ciclo-de-ejecucion]].
+  en: Jumping means changing the PC. See [[ciclo-de-ejecucion]].

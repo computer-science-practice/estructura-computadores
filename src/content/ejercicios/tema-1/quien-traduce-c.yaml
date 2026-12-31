@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- del-c-al-ejecutable
+enunciado:
+  es: ¿Qué herramienta traduce un archivo de C a ensamblador?
+  en: Which tool translates a C file into assembly?
+opciones:
+- texto:
+    es: El ensamblador
+    en: The assembler
+  porque:
+    es: Traduce de ensamblador a código objeto.
+    en: It translates from assembly to object code.
+- texto:
+    es: El compilador
+    en: The compiler
+  correcta: true
+  porque:
+    es: Es el primero de la cadena.
+    en: It is the first in the chain.
+- texto:
+    es: El enlazador
+    en: The linker
+  porque:
+    es: Junta archivos ya traducidos.
+    en: It joins files already translated.
+- texto:
+    es: El cargador
+    en: The loader
+  porque:
+    es: Copia el ejecutable en la memoria.
+    en: It copies the executable into memory.
+pistas:
+- es: Cada herramienta toma lo que deja la anterior; C es el principio.
+  en: Each tool takes what the previous one leaves; C is the beginning.
+explicacion:
+  es: Compilador, ensamblador, enlazador y cargador, por ese orden. Ver [[del-c-al-ejecutable]].
+  en: Compiler, assembler, linker and loader, in that order. See [[del-c-al-ejecutable]].

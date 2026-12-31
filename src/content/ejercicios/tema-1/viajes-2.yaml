@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: Hay que traer 64 bytes de la memoria por un bus de datos de 32 bits. ¿Cuántas transferencias hacen
+    falta?
+  en: 64 bytes have to be fetched from memory over a 32-bit data bus. How many transfers are needed?
+base: 10
+solucion: '16'
+unidad:
+  es: transferencias
+  en: transfers
+pistas:
+- es: Pon las dos cantidades en la misma unidad.
+  en: Put both quantities in the same unit.
+explicacion:
+  es: 'Cada una lleva 32 ÷ 8 = 4 bytes: 64 ÷ 4 = 16. Ver [[ancho-de-palabra]].'
+  en: 'Each one carries 32 ÷ 8 = 4 bytes: 64 ÷ 4 = 16. See [[ancho-de-palabra]].'

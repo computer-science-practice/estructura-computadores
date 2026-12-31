@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-de-von-neumann
+- arquitectura-harvard
+enunciado:
+  es: Un programa escribe por error en las posiciones donde está él mismo, y desde entonces hace cosas
+    raras. ¿En qué modelo puede pasar esto?
+  en: A program writes by mistake to the locations where it is stored itself, and from then on it behaves
+    strangely. In which model can this happen?
+opciones:
+- texto:
+    es: En el de Von Neumann, porque el programa es un dato más de la memoria
+    en: In the Von Neumann one, because the program is just more data in memory
+  correcta: true
+  porque:
+    es: Una escritura de datos puede caer sobre instrucciones.
+    en: A data write can land on instructions.
+- texto:
+    es: En los dos por igual
+    en: In both equally
+  porque:
+    es: En el Harvard, los datos van por otro bus a otra memoria.
+    en: In Harvard, data go over another bus to another memory.
+- texto:
+    es: 'En ninguno: la memoria no deja escribir donde hay instrucciones'
+    en: 'In neither: memory does not allow writing where there are instructions'
+  porque:
+    es: La memoria no distingue; si algo lo impide, es otra pieza que se verá más adelante.
+    en: Memory cannot tell the difference; if something prevents it, it is another piece that will come
+      later.
+- texto:
+    es: En el Harvard, porque hay dos memorias y es fácil confundirse
+    en: In the Harvard one, because there are two memories and it is easy to mix them up
+  porque:
+    es: 'Las escrituras de datos van a la memoria de datos: no tocan el programa.'
+    en: 'Data writes go to the data memory: they do not touch the program.'
+pistas:
+- es: ¿En cuál de los dos comparten sitio las instrucciones y los datos?
+  en: In which of the two do instructions and data share the space?
+explicacion:
+  es: 'Es el reverso de una ventaja: cargar un programa es escribir datos. Ver [[modelo-de-von-neumann]].'
+  en: 'It is the other side of an advantage: loading a program is writing data. See [[modelo-de-von-neumann]].'

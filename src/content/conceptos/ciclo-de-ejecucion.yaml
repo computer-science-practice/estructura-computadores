@@ -1,0 +1,7 @@
+nombre: { es: "Ciclo de ejecución", en: "Instruction cycle" }
+tipo: metodo
+definicion:
+  es: "Los pasos que repite el procesador: leer la instrucción, descodificarla, leer los operandos, ejecutar, guardar el resultado y mirar si hay una interrupción."
+  en: "The steps the processor repeats: fetch the instruction, decode it, read the operands, execute, store the result and check for an interrupt."
+alias: { es: ["ciclo de instrucción"], en: ["fetch-execute cycle"] }
+relacionados: [accesos-a-memoria-de-una-instruccion, partes-del-procesador]

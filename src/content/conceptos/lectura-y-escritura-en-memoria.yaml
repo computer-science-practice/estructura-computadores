@@ -1,0 +1,9 @@
+nombre: { es: "Leer y escribir en memoria", en: "Reading and writing memory" }
+tipo: metodo
+definicion:
+  es: "Para leer, el procesador da la dirección y la orden, y la memoria pone el dato. Para escribir, el procesador da la dirección, el dato y la orden."
+  en: "To read, the processor gives the address and the order, and the memory puts the data. To write, the processor gives the address, the data and the order."
+relacionados: [bus-del-sistema]
+errores:
+  - es: "Creer que leer borra lo que había en la memoria."
+    en: "Thinking that reading erases what was in memory."

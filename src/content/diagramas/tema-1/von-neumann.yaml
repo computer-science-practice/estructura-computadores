@@ -1,0 +1,10 @@
+tipo: circuito
+descripcion: 'El procesador, la memoria principal y la entrada y salida, conectados los tres al bus del sistema.|The processor, the main memory and the input and output, all three connected to the system bus.'
+piezas:
+  cpu: { tipo: bloque, nombre: "Procesador|Processor", abajo: ['b:'], en: [0, 0], ancho: 130, alto: 56 }
+  mem: { tipo: bloque, nombre: "Memoria\nprincipal|Main\nmemory", abajo: ['b:'], en: [1, 0], ancho: 130, alto: 56 }
+  es: { tipo: bloque, nombre: "Entrada\ny salida|Input\nand output", abajo: ['b:'], en: [2, 0], ancho: 130, alto: 56 }
+  b0: { tipo: bloque, nombre: '', arriba: ['a:'], en: [0, 4], ancho: 130, alto: 34, derecha: ['d:'] }
+  b1: { tipo: bloque, nombre: "Bus del sistema|System bus", arriba: ['a:'], en: [1, 4], ancho: 130, alto: 34, izquierda: ['i:'], derecha: ['d:'] }
+  b2: { tipo: bloque, nombre: '', arriba: ['a:'], en: [2, 4], ancho: 130, alto: 34, izquierda: ['i:'] }
+cables: [cpu.b > b0.a, mem.b > b1.a, es.b > b2.a, { de: b0.d, a: b1.i }, { de: b1.d, a: b2.i }]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- ciclo-de-ejecucion
+enunciado:
+  es: Alguien pulsa un botón de la consola mientras el procesador está sumando. ¿Cuándo se atiende?
+  en: Someone presses a button on the console while the processor is adding. When is it attended to?
+opciones:
+- texto:
+    es: Nunca, si el programa no pregunta
+    en: Never, if the program does not ask
+  porque:
+    es: 'Para eso están las interrupciones: avisan ellas.'
+    en: 'That is what interrupts are for: they do the telling.'
+- texto:
+    es: En ese mismo instante, a mitad de la suma
+    en: At that very moment, in the middle of the addition
+  porque:
+    es: La suma quedaría a medias.
+    en: The addition would be left half done.
+- texto:
+    es: Cuando acaba la instrucción que está en marcha
+    en: When the instruction in progress finishes
+  correcta: true
+  porque:
+    es: El último paso del ciclo es mirar si hay avisos.
+    en: The last step of the cycle is to check for signals.
+- texto:
+    es: Cuando acabe el programa entero
+    en: When the whole program finishes
+  porque:
+    es: El botón no serviría de nada durante el juego.
+    en: The button would be useless during the game.
+pistas:
+- es: Repasa el último paso del ciclo de ejecución.
+  en: Review the last step of the instruction cycle.
+explicacion:
+  es: Se atiende entre una instrucción y la siguiente. Ver [[ciclo-de-ejecucion]].
+  en: It is attended to between one instruction and the next. See [[ciclo-de-ejecucion]].

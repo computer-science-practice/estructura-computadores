@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- espacio-de-direcciones
+- ancho-de-palabra
+enunciado:
+  es: 'Una memoria de 2 MiB no numera los bytes, sino las palabras: cada posición guarda 16 bits. ¿Cuántos
+    hilos de direcciones necesita?'
+  en: 'A 2 MiB memory does not number bytes but words: each location stores 16 bits. How many address
+    wires does it need?'
+base: 10
+solucion: '20'
+unidad:
+  es: hilos
+  en: wires
+pistas:
+- es: Lo que se nombra son posiciones, no bytes.
+  en: What is named are locations, not bytes.
+explicacion:
+  es: 'Cada posición tiene 2 bytes: 2 MiB ÷ 2 = 2²⁰ posiciones, y 20 hilos. Ver [[espacio-de-direcciones]].'
+  en: 'Each location has 2 bytes: 2 MiB ÷ 2 = 2²⁰ locations, and 20 wires. See [[espacio-de-direcciones]].'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- espacio-de-direcciones
+- ancho-de-palabra
+enunciado:
+  es: A un diseño se le añade **un hilo de direcciones** y se le **duplican los de datos**. ¿Qué cambia?
+  en: A design gets **one more address wire** and **twice as many data wires**. What changes?
+opciones:
+- texto:
+    es: Puede nombrar el doble de posiciones y mover el doble de bits en cada transferencia
+    en: It can name twice as many locations and move twice as many bits in each transfer
+  correcta: true
+  porque:
+    es: Un bit más duplica las combinaciones; los datos crecen en proporción a los hilos.
+    en: One more bit doubles the combinations; data grow in proportion to the wires.
+- texto:
+    es: Puede nombrar el cuádruple de posiciones y mover el doble de bits
+    en: It can name four times as many locations and move twice as many bits
+  porque:
+    es: Para el cuádruple harían falta dos hilos más.
+    en: Four times as many would take two more wires.
+- texto:
+    es: Puede nombrar una posición más y mover el doble de bits
+    en: It can name one more location and move twice as many bits
+  porque:
+    es: 'Un hilo más no suma una posición: duplica las que hay.'
+    en: 'One more wire does not add one location: it doubles them.'
+- texto:
+    es: Puede nombrar el doble de posiciones y mover el cuádruple de bits
+    en: It can name twice as many locations and move four times as many bits
+  porque:
+    es: 'Los bits por transferencia son los hilos de datos: el doble.'
+    en: 'The bits per transfer are the data wires: twice as many.'
+pistas:
+- es: Uno de los dos crece como una potencia; el otro, en proporción.
+  en: One of the two grows as a power; the other, in proportion.
+explicacion:
+  es: 2ⁿ⁺¹ = 2 · 2ⁿ. Ver [[espacio-de-direcciones]].
+  en: 2ⁿ⁺¹ = 2 · 2ⁿ. See [[espacio-de-direcciones]].

@@ -1,0 +1,20 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- ancho-de-palabra
+- bus-del-sistema
+enunciado:
+  es: 'Una consola lee 30 veces por segundo toda su pantalla de la memoria: 640 × 480 puntos de 4 bytes.
+    ¿Cuántas transferencias por segundo hace por un bus de datos de 128 bits?'
+  en: 'A console reads its whole screen from memory 30 times per second: 640 × 480 dots of 4 bytes. How
+    many transfers per second does it make over a 128-bit data bus?'
+base: 10
+solucion: '2304000'
+pistas:
+- es: Empieza por los bytes de una pantalla.
+  en: Start with the bytes of one screen.
+- es: Después, las transferencias de una pantalla, y al final multiplica por las veces.
+  en: Then the transfers for one screen, and finally multiply by the number of times.
+explicacion:
+  es: 'Una pantalla son 1 228 800 bytes, que son 76 800 transferencias. Por 30: 2 304 000. Ver [[ancho-de-palabra]].'
+  en: 'One screen is 1,228,800 bytes, which is 76,800 transfers. Times 30: 2,304,000. See [[ancho-de-palabra]].'
