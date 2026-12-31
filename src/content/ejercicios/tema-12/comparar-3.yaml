@@ -24,7 +24,8 @@ filas:
   - ?120
 - - es: CPI medio con varios ciclos
     en: Average CPI with several cycles
-  - ?4,05
+  - es: ?4,05
+    en: ?4.05
 - - es: Tiempo medio por instrucción con varios ciclos, ps
     en: Average time per instruction with several cycles, ps
   - ?486

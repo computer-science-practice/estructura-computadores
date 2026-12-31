@@ -14,10 +14,12 @@ columnas:
 filas:
 - - es: De este tema
     en: From this topic
-  - ?4,1
+  - es: ?4,1
+    en: ?4.1
 - - es: Nuevo
     en: New
-  - ?3,45
+  - es: ?3,45
+    en: ?3.45
 casillas:
 - texto
 - num
