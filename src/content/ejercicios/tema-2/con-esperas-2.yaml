@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-real-y-de-procesador
+- comparar-tiempos
+enunciado:
+  es: 'Cargar un nivel tarda 4 s: 1 de procesador y 3 de esperar al almacenamiento. Con un procesador
+    4 veces más rápido, ¿cuántos segundos tardará?'
+  en: 'Loading a level takes 4 s: 1 of processor and 3 of waiting for storage. With a processor 4 times
+    faster, how many seconds will it take?'
+casillas:
+- respuesta: 3.25
+pistas:
+- es: ¿Qué parte cambia y cuál no?
+  en: Which part changes and which does not?
+explicacion:
+  es: 3 + 1 ÷ 4 = 3,25 s. Las esperas se quedan igual. Ver [[tiempo-real-y-de-procesador]].
+  en: 3 + 1 ÷ 4 = 3.25 s. The waits stay the same. See [[tiempo-real-y-de-procesador]].

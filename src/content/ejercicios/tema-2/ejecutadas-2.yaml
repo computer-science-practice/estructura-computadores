@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- cpi
+enunciado:
+  es: Un programa ejecuta 5 instrucciones, después un bucle de 12 instrucciones que da 400 vueltas y,
+    al final, otras 5. ¿Cuántas instrucciones ejecuta en total?
+  en: A program executes 5 instructions, then a loop of 12 instructions that goes round 400 times and,
+    at the end, another 5. How many instructions does it execute in total?
+base: 10
+solucion: '4810'
+pistas:
+- es: Las del bucle se repiten.
+  en: Those in the loop are repeated.
+explicacion:
+  es: 12 · 400 + 2 · 5 = 4810. Ver [[cpi]].
+  en: 12 · 400 + 2 · 5 = 4810. See [[cpi]].

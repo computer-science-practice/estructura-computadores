@@ -11,7 +11,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## El computador
 
 1. [Cómo se organiza un computador](tema-1/)
-2. Medir el rendimiento
+2. [Medir el rendimiento](tema-2/)
 
 ## Programar en ensamblador
 

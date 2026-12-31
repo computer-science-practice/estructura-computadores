@@ -13,3 +13,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 ## El computador
 
 1. [Cómo se organiza un computador](tema-1/) · [examen](tema-1/examen/)
+2. [Medir el rendimiento](tema-2/) · [examen](tema-2/examen/)

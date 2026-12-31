@@ -1,0 +1,33 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- potencia-dinamica
+- energia-de-una-tarea
+enunciado:
+  es: Se baja la tensión un 10 % y la frecuencia, un 25 %. Un programa que solo usa el procesador tarda
+    más, porque necesita los mismos ciclos. Contando solo la potencia dinámica, calcula qué fracción queda
+    de la potencia, cuántas veces más tarda y qué fracción queda de la energía.
+  en: The voltage is lowered by 10% and the frequency by 25%. A program that only uses the processor takes
+    longer, because it needs the same cycles. Counting only dynamic power, work out the fraction of the
+    power that remains, how many times longer it takes and the fraction of the energy that remains.
+casillas:
+- nombre:
+    es: Potencia
+    en: Power
+  respuesta: 0.6075
+- nombre:
+    es: Tiempo
+    en: Time
+  respuesta: 1.33333333
+- nombre:
+    es: Energía
+    en: Energy
+  respuesta: 0.81
+pistas:
+- es: La energía es la potencia por el tiempo.
+  en: Energy is power times time.
+explicacion:
+  es: 'Potencia: 0,9² · 0,75 = 0,608. Tiempo: 1 ÷ 0,75 = 1,33. Energía: 0,81, que es 0,9²: la frecuencia
+    se simplifica. Ver [[energia-de-una-tarea]].'
+  en: 'Power: 0.9² · 0.75 = 0.608. Time: 1 ÷ 0.75 = 1.33. Energy: 0.81, which is 0.9²: the frequency cancels
+    out. See [[energia-de-una-tarea]].'

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ciclos-y-frecuencia
+enunciado:
+  es: Un programa necesita 1200 millones de ciclos y el reloj va a 2,4 GHz. ¿Cuántos segundos tarda?
+  en: A program needs 1200 million cycles and the clock runs at 2.4 GHz. How many seconds does it take?
+casillas:
+- respuesta: 0.5
+pistas:
+- es: 1 GHz son mil millones de ciclos por segundo.
+  en: 1 GHz is a thousand million cycles per second.
+explicacion:
+  es: 1200 · 10⁶ ÷ (2,4 · 10⁹) = 0,5 s. Ver [[ciclos-y-frecuencia]].
+  en: 1200 · 10⁶ ÷ (2.4 · 10⁹) = 0.5 s. See [[ciclos-y-frecuencia]].

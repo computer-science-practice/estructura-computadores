@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: Una parte ocupa el 60 % del tiempo de un programa. ¿A qué aceleración total no se puede llegar nunca,
+    por mucho que se mejore esa parte?
+  en: One part takes 60% of a program's time. What overall speedup can never be reached, however much
+    that part is improved?
+casillas:
+- respuesta: 2.5
+pistas:
+- es: Imagina que esa parte tarda cero.
+  en: Imagine that part takes zero.
+explicacion:
+  es: 1 ÷ 0,4 = 2,5. Queda lo que no se mejora. Ver [[amdahl-al-mejorar-una-parte]].
+  en: 1 ÷ 0.4 = 2.5. What is not improved remains. See [[amdahl-al-mejorar-una-parte]].

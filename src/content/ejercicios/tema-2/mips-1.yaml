@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mips-y-flops
+enunciado:
+  es: Un procesador a 2400 MHz ejecuta un programa con un CPI de 1,2. ¿Cuántos MIPS son?
+  en: A processor at 2400 MHz runs a program with a CPI of 1.2. How many MIPS is that?
+casillas:
+- respuesta: 2000
+pistas:
+- es: ¿Cuántas instrucciones acaba en un segundo?
+  en: How many instructions does it finish in a second?
+explicacion:
+  es: 2400 ÷ 1,2 = 2000. Ver [[mips-y-flops]].
+  en: 2400 ÷ 1.2 = 2000. See [[mips-y-flops]].

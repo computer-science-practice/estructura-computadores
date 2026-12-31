@@ -1,0 +1,9 @@
+nombre: { es: "Media geométrica", en: "Geometric mean" }
+tipo: definicion
+definicion:
+  es: "La raíz n-ésima del producto de n números. Resume cocientes de tiempos sin que importe la máquina de referencia."
+  en: "The nth root of the product of n numbers. It summarises time ratios regardless of the reference machine."
+ejemplo:
+  es: "De 2 y 8: 4."
+  en: "Of 2 and 8: 4."
+relacionados: [programas-de-prueba]

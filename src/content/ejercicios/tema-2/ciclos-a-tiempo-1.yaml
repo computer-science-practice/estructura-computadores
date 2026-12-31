@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ciclos-y-frecuencia
+enunciado:
+  es: Un programa necesita 6000 millones de ciclos y el reloj va a 3 GHz. ¿Cuántos segundos tarda?
+  en: A program needs 6000 million cycles and the clock runs at 3 GHz. How many seconds does it take?
+casillas:
+- respuesta: 2
+pistas:
+- es: 1 GHz son mil millones de ciclos por segundo.
+  en: 1 GHz is a thousand million cycles per second.
+explicacion:
+  es: 6000 · 10⁶ ÷ (3 · 10⁹) = 2 s. Ver [[ciclos-y-frecuencia]].
+  en: 6000 · 10⁶ ÷ (3 · 10⁹) = 2 s. See [[ciclos-y-frecuencia]].

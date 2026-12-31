@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: En cada imagen, leer el tablero ocupa el 50 % del tiempo. Se consigue que esa parte vaya 20 veces
+    más rápida. ¿Cuál es la aceleración del total?
+  en: In each frame, reading the board takes 50% of the time. That part is made 20 times faster. What
+    is the overall speedup?
+casillas:
+- respuesta: 1.9047619
+pistas:
+- es: Supón que antes todo tardaba 1. ¿Cuánto tarda ahora cada parte?
+  en: Suppose it all took 1 before. How long does each part take now?
+explicacion:
+  es: 1 ÷ (0,5 + 0,5 ÷ 20) = 1,9. Ver [[amdahl-al-mejorar-una-parte]].
+  en: 1 ÷ (0.5 + 0.5 ÷ 20) = 1.9. See [[amdahl-al-mejorar-una-parte]].

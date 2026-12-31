@@ -1,0 +1,16 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cpi
+- ciclos-y-frecuencia
+enunciado:
+  es: Un programa ejecuta 2000 millones de instrucciones y tarda 2,5 s a 2 GHz. ¿Cuál es su CPI medio?
+  en: A program executes 2000 million instructions and takes 2.5 s at 2 GHz. What is its average CPI?
+casillas:
+- respuesta: 2.5
+pistas:
+- es: ¿Cuántos ciclos han pasado en ese tiempo?
+  en: How many cycles have gone by in that time?
+explicacion:
+  es: 'Ciclos: 2,5 × 2 · 10⁹ = 5 · 10⁹. Entre 2 · 10⁹ instrucciones: 2,5. Ver [[cpi]].'
+  en: 'Cycles: 2.5 × 2 · 10⁹ = 5 · 10⁹. Divided by 2 · 10⁹ instructions: 2.5. See [[cpi]].'

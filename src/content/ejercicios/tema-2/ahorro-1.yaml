@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- energia-de-una-tarea
+enunciado:
+  es: La misma escena se puede dibujar en modo normal, 10 ms a 6 W, o en modo ahorro, 16 ms a 3 W. Calcula
+    la energía de cada modo, en milijulios.
+  en: The same scene can be drawn in normal mode, 10 ms at 6 W, or in saving mode, 16 ms at 3 W. Work
+    out the energy of each mode, in millijoules.
+casillas:
+- nombre:
+    es: Normal
+    en: Normal
+  respuesta: 60
+- nombre:
+    es: Ahorro
+    en: Saving
+  respuesta: 48
+pistas:
+- es: Vatios por milisegundos dan milijulios.
+  en: Watts times milliseconds give millijoules.
+explicacion:
+  es: '60 y 48: el modo ahorro gasta menos. Ver [[energia-de-una-tarea]].'
+  en: '60 and 48: saving mode spends less. See [[energia-de-una-tarea]].'

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cpi
+- ciclos-y-frecuencia
+enunciado:
+  es: Un bucle de 9 instrucciones da 2000 vueltas con un CPI medio de 1,5, a 3 GHz. ¿Cuántos **microsegundos**
+    tarda?
+  en: A loop of 9 instructions goes round 2000 times with an average CPI of 1.5, at 3 GHz. How many **microseconds**
+    does it take?
+casillas:
+- respuesta: 9
+pistas:
+- es: A 1 GHz caben 1000 ciclos en un microsegundo.
+  en: At 1 GHz, 1000 cycles fit in a microsecond.
+explicacion:
+  es: '9 · 2000 · 1,5 = 27 000 ciclos. Entre 3000 por microsegundo: 9. Ver [[cpi]].'
+  en: '9 · 2000 · 1.5 = 27,000 cycles. At 3000 per microsecond: 9. See [[cpi]].'

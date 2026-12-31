@@ -1,0 +1,37 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- cpi-medio
+enunciado:
+  es: 'Calcula el CPI medio de un programa con esta mezcla de instrucciones.
+
+
+    | Clase | Proporción | Ciclos |
+
+    | --- | --- | --- |
+
+    | Aritméticas | 70 % | 1 |
+
+    | Memoria | 20 % | 3 |
+
+    | Saltos | 10 % | 4 |'
+  en: 'Work out the average CPI of a program with this mix of instructions.
+
+
+    | Class | Proportion | Cycles |
+
+    | --- | --- | --- |
+
+    | Arithmetic | 70% | 1 |
+
+    | Memory | 20% | 3 |
+
+    | Branches | 10% | 4 |'
+casillas:
+- respuesta: 1.7
+pistas:
+- es: No todas pesan lo mismo.
+  en: They do not all weigh the same.
+explicacion:
+  es: 0,7 · 1 + 0,2 · 3 + 0,1 · 4 = 1,7. Ver [[cpi-medio]].
+  en: 0.7 · 1 + 0.2 · 3 + 0.1 · 4 = 1.7. See [[cpi-medio]].

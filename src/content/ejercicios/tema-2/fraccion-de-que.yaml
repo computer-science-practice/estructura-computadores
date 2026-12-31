@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- amdahl-al-mejorar-una-parte
+- cpi-medio
+enunciado:
+  es: El 20 % de las instrucciones de un programa son multiplicaciones de 6 ciclos; las demás cuestan
+    1. Se consigue multiplicar en 1 ciclo. ¿Cuál es la aceleración?
+  en: 20% of a program's instructions are 6-cycle multiplications; the rest cost 1. Multiplying is brought
+    down to 1 cycle. What is the speedup?
+opciones:
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Solo mejora una parte.
+    en: Only one part improves.
+- texto:
+    es: 1,25
+    en: '1.25'
+  porque:
+    es: Es el límite de Amdahl con f = 0,2, y otra vez es la fracción equivocada.
+    en: It is Amdahl's limit with f = 0.2, again the wrong fraction.
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: El CPI pasa de 0,2 · 6 + 0,8 = 2 a 1.
+    en: The CPI goes from 0.2 · 6 + 0.8 = 2 to 1.
+- texto:
+    es: 1,2
+    en: '1.2'
+  porque:
+    es: Sale de usar f = 0,2 en la ley de Amdahl, pero 0,2 es la fracción de instrucciones, no la de tiempo.
+    en: It comes from using f = 0.2 in Amdahl's law, but 0.2 is the fraction of instructions, not of time.
+pistas:
+- es: ¿Qué parte del **tiempo** se iba en multiplicar?
+  en: What part of the **time** went into multiplying?
+explicacion:
+  es: 'Multiplicar ocupaba 1,2 de cada 2 ciclos: f = 0,6. Ver [[amdahl-al-mejorar-una-parte]].'
+  en: 'Multiplying took 1.2 of every 2 cycles: f = 0.6. See [[amdahl-al-mejorar-una-parte]].'

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi
+enunciado:
+  es: Un programa tiene un CPI de 0,4. ¿Cuántas instrucciones acaba por ciclo, de media?
+  en: A program has a CPI of 0.4. How many instructions does it finish per cycle, on average?
+casillas:
+- respuesta: 2.5
+pistas:
+- es: El IPC es el inverso del CPI.
+  en: IPC is the inverse of CPI.
+explicacion:
+  es: 1 ÷ 0,4 = 2,5. Un procesador puede acabar más de una instrucción por ciclo. Ver [[cpi]].
+  en: 1 ÷ 0.4 = 2.5. A processor can finish more than one instruction per cycle. See [[cpi]].

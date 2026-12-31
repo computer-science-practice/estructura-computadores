@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- latencia-y-productividad
+enunciado:
+  es: Un servidor de partidas en línea cambia su único procesador por **dos iguales** al de antes. Cada
+    partida usa uno. ¿Qué mejora?
+  en: An online game server changes its single processor for **two identical** to the previous one. Each
+    game uses one. What improves?
+opciones:
+- texto:
+    es: Las dos cosas
+    en: Both
+  porque:
+    es: Para bajar la latencia haría falta un procesador más rápido.
+    en: To lower the latency a faster processor would be needed.
+- texto:
+    es: Ninguna
+    en: Neither
+  porque:
+    es: Se acaban el doble de partidas por minuto.
+    en: Twice as many games finish per minute.
+- texto:
+    es: Lo que tarda cada partida, pero no la productividad
+    en: How long each game takes, but not the throughput
+  porque:
+    es: Cada una sigue en un procesador igual que el de antes.
+    en: Each one still runs on a processor like the previous one.
+- texto:
+    es: La productividad, pero no lo que tarda cada partida
+    en: The throughput, but not how long each game takes
+  correcta: true
+  porque:
+    es: Se atienden el doble a la vez, cada una a la velocidad de antes.
+    en: Twice as many are served at once, each at the earlier speed.
+pistas:
+- es: Imagina una segunda caja en un supermercado.
+  en: Picture a second till in a supermarket.
+explicacion:
+  es: Más procesadores dan productividad; más rápidos, las dos. Ver [[latencia-y-productividad]].
+  en: More processors give throughput; faster ones, both. See [[latencia-y-productividad]].

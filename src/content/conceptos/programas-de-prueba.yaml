@@ -1,0 +1,7 @@
+nombre: { es: "Programas de prueba", en: "Benchmarks" }
+tipo: definicion
+definicion:
+  es: "Colecciones de programas, mejor si son reales, que se ejecutan igual en todas las máquinas para compararlas."
+  en: "Collections of programs, preferably real ones, run in the same way on every machine to compare them."
+alias: { es: ["benchmark", "SPEC"], en: ["SPEC"] }
+relacionados: [media-geometrica, mips-y-flops]

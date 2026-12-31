@@ -1,0 +1,22 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- presupuesto-de-ciclos
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: Un juego gasta 45 millones de ciclos por imagen a 1,8 GHz, y el 60 % es dibujar. ¿Cuántas veces
+    más rápido hay que dibujar para llegar a 60 imágenes por segundo?
+  en: A game spends 45 million cycles per frame at 1.8 GHz, and 60% of that is drawing. How many times
+    faster must drawing be to reach 60 frames per second?
+casillas:
+- respuesta: 2.25
+pistas:
+- es: Calcula los ciclos que hay para una imagen.
+  en: Work out the cycles available for one frame.
+- es: De ellos, los que no son dibujar no se pueden bajar.
+  en: Of those, the ones that are not drawing cannot be lowered.
+explicacion:
+  es: 'Hay 30 millones por imagen. Lo que no es dibujar gasta 18, y quedan 12 para lo que ahora cuesta
+    27: 2,25 veces. Ver [[presupuesto-de-ciclos]].'
+  en: 'There are 30 million per frame. What is not drawing spends 18, leaving 12 for what now costs 27:
+    2.25 times. See [[presupuesto-de-ciclos]].'

@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-real-y-de-procesador
+- comparar-tiempos
+enunciado:
+  es: 'Cargar un nivel tarda 2 s: 0,8 de procesador y 1,2 de esperar al almacenamiento. Con un procesador
+    2 veces más rápido, ¿cuántos segundos tardará?'
+  en: 'Loading a level takes 2 s: 0.8 of processor and 1.2 of waiting for storage. With a processor 2
+    times faster, how many seconds will it take?'
+casillas:
+- respuesta: 1.6
+pistas:
+- es: ¿Qué parte cambia y cuál no?
+  en: Which part changes and which does not?
+explicacion:
+  es: 1,2 + 0,8 ÷ 2 = 1,6 s. Las esperas se quedan igual. Ver [[tiempo-real-y-de-procesador]].
+  en: 1.2 + 0.8 ÷ 2 = 1.6 s. The waits stay the same. See [[tiempo-real-y-de-procesador]].

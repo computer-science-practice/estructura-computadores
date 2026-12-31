@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-que-depende-el-tiempo
+enunciado:
+  es: ¿Verdadero o falso? Un procesador con más frecuencia siempre ejecuta un programa en menos tiempo.
+  en: True or false? A processor with a higher frequency always runs a program in less time.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Faltan otros dos factores en la ecuación.
+  en: There are two other factors in the equation.
+explicacion:
+  es: También cuentan las instrucciones y el CPI. Ver [[de-que-depende-el-tiempo]].
+  en: Instructions and CPI also count. See [[de-que-depende-el-tiempo]].

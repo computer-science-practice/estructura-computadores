@@ -1,0 +1,10 @@
+nombre: { es: "Latencia y productividad", en: "Latency and throughput" }
+tipo: definicion
+definicion:
+  es: "La latencia es lo que tarda una tarea de principio a fin; la productividad, cuántas se acaban por unidad de tiempo."
+  en: "Latency is how long one task takes from start to finish; throughput, how many are completed per unit of time."
+ejemplo:
+  es: "Otro procesador igual sube la productividad, no baja la latencia."
+  en: "Another identical processor raises throughput but does not lower latency."
+alias: { es: ["tiempo de respuesta"], en: ["response time"] }
+relacionados: [tiempo-real-y-de-procesador]

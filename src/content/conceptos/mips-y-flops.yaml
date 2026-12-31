@@ -1,0 +1,9 @@
+nombre: { es: "MIPS y FLOPS", en: "MIPS and FLOPS" }
+tipo: definicion
+definicion:
+  es: "MIPS: millones de instrucciones por segundo, MHz ÷ CPI; solo comparan con el mismo juego de instrucciones y programa. FLOPS: operaciones con decimales por segundo."
+  en: "MIPS: millions of instructions per second, MHz ÷ CPI; they only compare with the same instruction set and program. FLOPS: floating-point operations per second."
+ejemplo:
+  es: "1000 MHz con CPI 2: 500 MIPS."
+  en: "1000 MHz with CPI 2: 500 MIPS."
+relacionados: [cpi, programas-de-prueba]

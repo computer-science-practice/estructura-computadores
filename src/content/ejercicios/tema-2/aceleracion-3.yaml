@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- comparar-tiempos
+enunciado:
+  es: Una escena tardaba 90 ms en dibujarse y ahora tarda 60. ¿Cuál es la aceleración?
+  en: A scene took 90 ms to draw and now takes 60. What is the speedup?
+casillas:
+- respuesta: 1.5
+pistas:
+- es: Antes entre después.
+  en: Before divided by after.
+explicacion:
+  es: 90 ÷ 60 = 1,5. Ver [[comparar-tiempos]].
+  en: 90 ÷ 60 = 1.5. See [[comparar-tiempos]].

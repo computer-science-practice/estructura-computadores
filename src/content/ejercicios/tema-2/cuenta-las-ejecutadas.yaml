@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cpi
+enunciado:
+  es: Un programa tiene 40 instrucciones escritas. 10 están dentro de un bucle de 500 vueltas y las demás
+    se ejecutan una vez. ¿Qué número va en la ecuación del tiempo?
+  en: A program has 40 written instructions. 10 are inside a loop with 500 iterations and the rest are
+    executed once. Which number goes into the time equation?
+opciones:
+- texto:
+    es: '40'
+    en: '40'
+  porque:
+    es: Son las escritas, no las ejecutadas.
+    en: Those are the written ones, not the executed ones.
+- texto:
+    es: '20000'
+    en: '20000'
+  porque:
+    es: Solo se repiten las del bucle.
+    en: Only those in the loop are repeated.
+- texto:
+    es: '5030'
+    en: '5030'
+  correcta: true
+  porque:
+    es: 10 · 500 + 30.
+    en: 10 · 500 + 30.
+- texto:
+    es: '5040'
+    en: '5040'
+  porque:
+    es: Las 10 del bucle ya están en las 5000.
+    en: The 10 in the loop are already in the 5000.
+pistas:
+- es: ¿Cuántas veces pasa el procesador por cada una?
+  en: How many times does the processor go through each one?
+explicacion:
+  es: Cuentan las ejecutadas. Ver [[cpi]].
+  en: The executed ones count. See [[cpi]].

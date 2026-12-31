@@ -1,0 +1,9 @@
+nombre: { es: "Ciclos disponibles", en: "Available cycles" }
+tipo: metodo
+definicion:
+  es: "Los ciclos que caben en un tiempo: tiempo × frecuencia."
+  en: "The cycles that fit in a time: time × frequency."
+ejemplo:
+  es: "A 1,2 GHz y 60 imágenes por segundo: 20 millones por imagen."
+  en: "At 1.2 GHz and 60 frames per second: 20 million per frame."
+relacionados: [ciclos-y-frecuencia]

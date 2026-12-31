@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ciclos-y-frecuencia
+enunciado:
+  es: ¿Cuántos nanosegundos dura un ciclo a 4 GHz?
+  en: How many nanoseconds does a cycle last at 4 GHz?
+casillas:
+- respuesta: 0.25
+pistas:
+- es: A 1 GHz dura 1 ns.
+  en: At 1 GHz it lasts 1 ns.
+explicacion:
+  es: 1 ÷ 4 = 0,25 ns. Ver [[ciclos-y-frecuencia]].
+  en: 1 ÷ 4 = 0.25 ns. See [[ciclos-y-frecuencia]].

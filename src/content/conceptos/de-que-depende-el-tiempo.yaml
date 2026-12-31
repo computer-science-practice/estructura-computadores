@@ -1,0 +1,9 @@
+nombre: { es: "De qué depende el tiempo", en: "What time depends on" }
+tipo: regla
+definicion:
+  es: "De tres factores a la vez: instrucciones ejecutadas, CPI y frecuencia. Mejorar uno puede empeorar otro."
+  en: "On three factors at once: instructions executed, CPI and frequency. Improving one can worsen another."
+relacionados: [cpi, mips-y-flops]
+errores:
+  - es: "Decidir qué procesador es más rápido mirando solo la frecuencia."
+    en: "Deciding which processor is faster by looking only at the frequency."

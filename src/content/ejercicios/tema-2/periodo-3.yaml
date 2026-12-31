@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- ciclos-y-frecuencia
+enunciado:
+  es: ¿Cuántos nanosegundos dura un ciclo a 0,5 GHz?
+  en: How many nanoseconds does a cycle last at 0.5 GHz?
+casillas:
+- respuesta: 2
+pistas:
+- es: A 1 GHz dura 1 ns.
+  en: At 1 GHz it lasts 1 ns.
+explicacion:
+  es: 1 ÷ 0,5 = 2 ns. Ver [[ciclos-y-frecuencia]].
+  en: 1 ÷ 0.5 = 2 ns. See [[ciclos-y-frecuencia]].

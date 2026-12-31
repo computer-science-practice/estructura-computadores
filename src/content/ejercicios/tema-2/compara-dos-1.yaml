@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- de-que-depende-el-tiempo
+- cpi
+- comparar-tiempos
+enunciado:
+  es: 'Dos procesadores con el mismo juego de instrucciones ejecutan el mismo programa: A, a 2 GHz con
+    CPI 1, y B, a 3 GHz con CPI 1,8. ¿Cuántas veces más rápido es el mejor?'
+  en: 'Two processors with the same instruction set run the same program: A, at 2 GHz with CPI 1, and
+    B, at 3 GHz with CPI 1.8. How many times faster is the better one?'
+casillas:
+- respuesta: 1.2
+pistas:
+- es: Calcula lo que tarda una instrucción, de media, en cada uno.
+  en: Work out how long one instruction takes, on average, on each.
+explicacion:
+  es: Por instrucción, A tarda 0,5 ns y B, 0,6. Gana A, 1,2 veces más rápido. Ver [[de-que-depende-el-tiempo]].
+  en: Per instruction, A takes 0.5 ns and B, 0.6. A wins, 1.2 times faster. See [[de-que-depende-el-tiempo]].

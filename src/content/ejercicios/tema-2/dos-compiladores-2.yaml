@@ -1,0 +1,32 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- de-que-depende-el-tiempo
+- cpi
+- mips-y-flops
+enunciado:
+  es: Dos compiladores traducen el mismo programa para un procesador de 3 GHz. Con el primero se ejecutan
+    8000 millones de instrucciones con CPI 1,5; con el segundo, 6000 millones con CPI 2,25. Calcula los
+    segundos de cada uno y los MIPS del primero.
+  en: Two compilers translate the same program for a 3 GHz processor. With the first, 8000 million instructions
+    are executed with CPI 1.5; with the second, 6000 million with CPI 2.25. Work out the seconds of each
+    and the MIPS of the first.
+casillas:
+- nombre:
+    es: Primero (s)
+    en: First (s)
+  respuesta: 4
+- nombre:
+    es: Segundo (s)
+    en: Second (s)
+  respuesta: 4.5
+- nombre:
+    es: MIPS del primero
+    en: MIPS of the first
+  respuesta: 2000
+pistas:
+- es: Los MIPS no dependen de cuántas instrucciones haya.
+  en: MIPS do not depend on how many instructions there are.
+explicacion:
+  es: '4 s y 4,5 s. El primero da 2000 MIPS y el segundo, 1333,33: gana en tiempo el primero. Ver [[de-que-depende-el-tiempo]].'
+  en: '4 s and 4.5 s. The first gives 2000 MIPS and the second, 1333.33: the first wins on time. See [[de-que-depende-el-tiempo]].'

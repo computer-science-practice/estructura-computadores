@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: En cada imagen, mover las fichas ocupa el 40 % del tiempo. Se consigue que esa parte vaya 4 veces
+    más rápida. ¿Cuál es la aceleración del total?
+  en: In each frame, moving the tiles takes 40% of the time. That part is made 4 times faster. What is
+    the overall speedup?
+casillas:
+- respuesta: 1.42857143
+pistas:
+- es: Supón que antes todo tardaba 1. ¿Cuánto tarda ahora cada parte?
+  en: Suppose it all took 1 before. How long does each part take now?
+explicacion:
+  es: 1 ÷ (0,6 + 0,4 ÷ 4) = 1,43. Ver [[amdahl-al-mejorar-una-parte]].
+  en: 1 ÷ (0.6 + 0.4 ÷ 4) = 1.43. See [[amdahl-al-mejorar-una-parte]].

@@ -1,0 +1,9 @@
+nombre: { es: "Aceleración", en: "Speedup" }
+tipo: definicion
+definicion:
+  es: "El tiempo de antes dividido por el de después. \"A es n veces más rápido que B\": el tiempo de B entre el de A es n."
+  en: "The time before divided by the time after. \"A is n times faster than B\": the time of B divided by that of A is n."
+ejemplo:
+  es: "De 12 ms a 8 ms: 1,5."
+  en: "From 12 ms to 8 ms: 1.5."
+relacionados: [amdahl-al-mejorar-una-parte]

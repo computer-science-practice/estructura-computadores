@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- programas-de-prueba
+enunciado:
+  es: Un procesador gana de largo en una prueba de 2 KiB que suma siempre la misma lista, y pierde con
+    los programas reales. ¿Cuál es la explicación más probable?
+  en: A processor wins by far in a 2 KiB test that always adds the same list, and loses with real programs.
+    What is the most likely explanation?
+opciones:
+- texto:
+    es: Los programas reales tienen errores
+    en: The real programs have bugs
+  porque:
+    es: Eso no los haría lentos solo en este procesador.
+    en: That would not make them slow only on this processor.
+- texto:
+    es: La prueba usa menos frecuencia
+    en: The test uses a lower frequency
+  porque:
+    es: La frecuencia es del procesador, no de la prueba.
+    en: The frequency belongs to the processor, not the test.
+- texto:
+    es: Sumar listas no usa el procesador
+    en: Adding lists does not use the processor
+  porque:
+    es: Sí lo usa.
+    en: It does.
+- texto:
+    es: La prueba cabe entera en una memoria rápida
+    en: The test fits entirely in a fast memory
+  correcta: true
+  porque:
+    es: Los programas reales usan mucha más memoria.
+    en: Real programs use much more memory.
+pistas:
+- es: ¿Qué parte del computador no se está probando?
+  en: Which part of the computer is not being tested?
+explicacion:
+  es: Una prueba pequeña solo dice cómo va con cosas pequeñas. Ver [[programas-de-prueba]].
+  en: A small test only says how it does with small things. See [[programas-de-prueba]].

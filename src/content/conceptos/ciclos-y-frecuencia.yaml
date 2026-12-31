@@ -1,0 +1,9 @@
+nombre: { es: "Tiempo, ciclos y frecuencia", en: "Time, cycles and frequency" }
+tipo: regla
+definicion:
+  es: "El tiempo es el número de ciclos dividido por la frecuencia, o multiplicado por el periodo."
+  en: "Time is the number of cycles divided by the frequency, or multiplied by the period."
+ejemplo:
+  es: "6 · 10⁹ ciclos a 2 GHz: 3 s."
+  en: "6 · 10⁹ cycles at 2 GHz: 3 s."
+relacionados: [presupuesto-de-ciclos, cpi]

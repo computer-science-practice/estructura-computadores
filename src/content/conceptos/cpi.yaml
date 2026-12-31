@@ -1,0 +1,10 @@
+nombre: { es: "CPI", en: "CPI" }
+tipo: definicion
+definicion:
+  es: "Ciclos que cuesta cada instrucción, de media. Tiempo = instrucciones ejecutadas × CPI ÷ frecuencia. Su inverso es el IPC."
+  en: "Cycles each instruction costs, on average. Time = instructions executed × CPI ÷ frequency. Its inverse is the IPC."
+alias: { es: ["ciclos por instrucción", "IPC"], en: ["cycles per instruction", "IPC"] }
+relacionados: [cpi-medio, de-que-depende-el-tiempo]
+errores:
+  - es: "Contar las instrucciones escritas en vez de las ejecutadas."
+    en: "Counting the instructions written instead of those executed."

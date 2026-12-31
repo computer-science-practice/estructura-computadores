@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- presupuesto-de-ciclos
+enunciado:
+  es: A 3 GHz y 120 imágenes por segundo, ¿cuántos **millones** de ciclos hay para cada imagen?
+  en: At 3 GHz and 120 frames per second, how many **million** cycles are there for each frame?
+casillas:
+- respuesta: 25
+pistas:
+- es: ¿Cuántos ciclos hay en un segundo? Repártelos.
+  en: How many cycles are there in a second? Share them out.
+explicacion:
+  es: 3000 millones ÷ 120 = 25 millones. Ver [[presupuesto-de-ciclos]].
+  en: 3000 million ÷ 120 = 25 million. See [[presupuesto-de-ciclos]].

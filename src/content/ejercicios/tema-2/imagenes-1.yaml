@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- presupuesto-de-ciclos
+enunciado:
+  es: Un juego gasta 40 millones de ciclos en cada imagen y el procesador va a 1,6 GHz. ¿Cuántas imágenes
+    por segundo puede dibujar?
+  en: A game spends 40 million cycles on each frame and the processor runs at 1.6 GHz. How many frames
+    per second can it draw?
+casillas:
+- respuesta: 40
+pistas:
+- es: Reparte los ciclos de un segundo.
+  en: Share out the cycles of one second.
+explicacion:
+  es: 1600 ÷ 40 = 40. No llega a 60. Ver [[presupuesto-de-ciclos]].
+  en: 1600 ÷ 40 = 40. It does not reach 60. See [[presupuesto-de-ciclos]].

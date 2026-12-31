@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- mips-y-flops
+enunciado:
+  es: ¿Qué cuentan los FLOPS?
+  en: What do FLOPS count?
+opciones:
+- texto:
+    es: Ciclos por segundo
+    en: Cycles per second
+  porque:
+    es: Eso es la frecuencia, en hercios.
+    en: That is the frequency, in hertz.
+- texto:
+    es: Instrucciones por segundo
+    en: Instructions per second
+  porque:
+    es: Eso son los MIPS, en millones.
+    en: Those are MIPS, in millions.
+- texto:
+    es: Fallos de la memoria por segundo
+    en: Memory misses per second
+  porque:
+    es: No tienen que ver con la memoria.
+    en: They have nothing to do with memory.
+- texto:
+    es: Operaciones con decimales por segundo
+    en: Floating-point operations per second
+  correcta: true
+  porque:
+    es: '*Floating-point operations per second*.'
+    en: Floating-point operations per second.
+pistas:
+- es: La F es de *floating*.
+  en: The F stands for *floating*.
+explicacion:
+  es: Miden trabajo con decimales, no instrucciones. Ver [[mips-y-flops]].
+  en: They measure floating-point work, not instructions. See [[mips-y-flops]].

@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi
+enunciado:
+  es: Se ejecutan 5000 millones de instrucciones con un CPI de 2 a 4 GHz. ¿Cuántos segundos tarda?
+  en: 5000 million instructions are executed with a CPI of 2 at 4 GHz. How many seconds does it take?
+casillas:
+- respuesta: 2.5
+pistas:
+- es: Primero los ciclos; después, el tiempo.
+  en: First the cycles; then the time.
+explicacion:
+  es: 5 · 2 ÷ 4 = 2,5 s. Ver [[cpi]].
+  en: 5 · 2 ÷ 4 = 2.5 s. See [[cpi]].

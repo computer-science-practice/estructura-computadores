@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tiempo-real-y-de-procesador
+enunciado:
+  es: Un programa tarda 10 s, y 7 de ellos los pasa esperando a la red. ¿Cuánto tiempo de procesador usa?
+    No hay otras esperas.
+  en: A program takes 10 s, 7 of which it spends waiting for the network. How much CPU time does it use?
+    There are no other waits.
+opciones:
+- texto:
+    es: 10 s
+    en: 10 s
+  porque:
+    es: Ese es el tiempo real.
+    en: That is the elapsed time.
+- texto:
+    es: 3 s
+    en: 3 s
+  correcta: true
+  porque:
+    es: 10 − 7.
+    en: 10 − 7.
+- texto:
+    es: 17 s
+    en: 17 s
+  porque:
+    es: La espera ya está dentro de los 10.
+    en: The wait is already within the 10.
+- texto:
+    es: 7 s
+    en: 7 s
+  porque:
+    es: Eso es lo que espera.
+    en: That is what it waits.
+pistas:
+- es: El tiempo de procesador no cuenta las esperas.
+  en: CPU time does not count the waits.
+explicacion:
+  es: Tiempo real = procesador + esperas. Ver [[tiempo-real-y-de-procesador]].
+  en: Elapsed time = processor + waits. See [[tiempo-real-y-de-procesador]].

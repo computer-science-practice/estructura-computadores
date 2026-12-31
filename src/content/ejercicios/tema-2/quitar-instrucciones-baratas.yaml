@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cpi-medio
+- de-que-depende-el-tiempo
+enunciado:
+  es: Un compilador quita la mitad de las instrucciones aritméticas, que cuestan 1 ciclo, y no toca las
+    de memoria, que cuestan 5. ¿Qué pasa con el CPI y con el tiempo?
+  en: A compiler removes half of the arithmetic instructions, which cost 1 cycle, and leaves the memory
+    ones, which cost 5. What happens to the CPI and the time?
+opciones:
+- texto:
+    es: El CPI sube y el tiempo baja
+    en: The CPI goes up and the time goes down
+  correcta: true
+  porque:
+    es: Quedan más instrucciones caras en proporción, pero menos ciclos en total.
+    en: There are more expensive instructions in proportion, but fewer cycles in total.
+- texto:
+    es: El CPI baja y el tiempo baja
+    en: The CPI goes down and the time goes down
+  porque:
+    es: Al quitar las baratas, la media sube.
+    en: When the cheap ones go, the average rises.
+- texto:
+    es: El CPI sube y el tiempo sube
+    en: The CPI goes up and the time goes up
+  porque:
+    es: 'El total de ciclos baja: hay menos trabajo.'
+    en: 'Total cycles go down: there is less work.'
+- texto:
+    es: El CPI no cambia y el tiempo baja
+    en: The CPI does not change and the time goes down
+  porque:
+    es: La mezcla ha cambiado.
+    en: The mix has changed.
+pistas:
+- es: Prueba con 100 aritméticas y 100 de memoria.
+  en: Try with 100 arithmetic and 100 memory instructions.
+explicacion:
+  es: 600 ciclos entre 200 son 3; 550 entre 150, 3,67. El CPI solo no dice nada. Ver [[de-que-depende-el-tiempo]].
+  en: 600 cycles over 200 is 3; 550 over 150, 3.67. The CPI alone says nothing. See [[de-que-depende-el-tiempo]].

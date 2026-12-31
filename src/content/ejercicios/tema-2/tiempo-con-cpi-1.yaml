@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi
+enunciado:
+  es: Se ejecutan 2000 millones de instrucciones con un CPI de 1,5 a 3 GHz. ¿Cuántos segundos tarda?
+  en: 2000 million instructions are executed with a CPI of 1.5 at 3 GHz. How many seconds does it take?
+casillas:
+- respuesta: 1
+pistas:
+- es: Primero los ciclos; después, el tiempo.
+  en: First the cycles; then the time.
+explicacion:
+  es: 2 · 1,5 ÷ 3 = 1 s. Ver [[cpi]].
+  en: 2 · 1.5 ÷ 3 = 1 s. See [[cpi]].

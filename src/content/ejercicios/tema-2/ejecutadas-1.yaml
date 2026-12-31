@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- cpi
+enunciado:
+  es: Un programa ejecuta 3 instrucciones, después un bucle de 8 instrucciones que da 1000 vueltas y,
+    al final, otras 3. ¿Cuántas instrucciones ejecuta en total?
+  en: A program executes 3 instructions, then a loop of 8 instructions that goes round 1000 times and,
+    at the end, another 3. How many instructions does it execute in total?
+base: 10
+solucion: '8006'
+pistas:
+- es: Las del bucle se repiten.
+  en: Those in the loop are repeated.
+explicacion:
+  es: 8 · 1000 + 2 · 3 = 8006. Ver [[cpi]].
+  en: 8 · 1000 + 2 · 3 = 8006. See [[cpi]].

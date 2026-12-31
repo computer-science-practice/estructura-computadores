@@ -1,0 +1,18 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- tiempo-real-y-de-procesador
+- comparar-tiempos
+enunciado:
+  es: 'Cargar un nivel tarda 1,2 s: 0,3 de procesador y 0,9 de esperar al almacenamiento. Con un procesador
+    3 veces más rápido, ¿cuántos segundos tardará?'
+  en: 'Loading a level takes 1.2 s: 0.3 of processor and 0.9 of waiting for storage. With a processor
+    3 times faster, how many seconds will it take?'
+casillas:
+- respuesta: 1
+pistas:
+- es: ¿Qué parte cambia y cuál no?
+  en: Which part changes and which does not?
+explicacion:
+  es: 0,9 + 0,3 ÷ 3 = 1 s. Las esperas se quedan igual. Ver [[tiempo-real-y-de-procesador]].
+  en: 0.9 + 0.3 ÷ 3 = 1 s. The waits stay the same. See [[tiempo-real-y-de-procesador]].

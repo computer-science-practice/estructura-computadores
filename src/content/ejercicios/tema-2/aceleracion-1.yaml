@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- comparar-tiempos
+enunciado:
+  es: Una escena tardaba 20 ms en dibujarse y ahora tarda 8. ¿Cuál es la aceleración?
+  en: A scene took 20 ms to draw and now takes 8. What is the speedup?
+casillas:
+- respuesta: 2.5
+pistas:
+- es: Antes entre después.
+  en: Before divided by after.
+explicacion:
+  es: 20 ÷ 8 = 2,5. Ver [[comparar-tiempos]].
+  en: 20 ÷ 8 = 2.5. See [[comparar-tiempos]].

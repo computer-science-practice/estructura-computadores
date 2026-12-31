@@ -1,0 +1,215 @@
+---
+title: 'Tema 2. Medir el rendimiento'
+description: 'Qué significa que un computador sea más rápido: tiempo de procesador, ciclos por instrucción, aceleración, ley de Amdahl, MIPS, programas de prueba y consumo.'
+sidebar:
+  label: '2. Medir el rendimiento'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La consola tiene que dibujar 60 imágenes por segundo. ¿Le da tiempo? ¿Y con un procesador de más frecuencia? Para contestar hace falta medir, y medir lo que importa: el **tiempo**.
+
+## Qué se mide
+
+<Explica concepto="latencia-y-productividad">
+
+
+- El **tiempo de respuesta** o **latencia** es lo que tarda una tarea de principio a fin.
+- La **productividad** (*throughput*) son las tareas que se acaban por unidad de tiempo.
+
+No son lo mismo. Con dos procesadores iguales en vez de uno se atienden el doble de partidas por minuto, pero cada una tarda lo de siempre. Si el procesador es el doble de rápido, mejoran las dos.
+
+
+</Explica>
+
+<Explica concepto="tiempo-real-y-de-procesador">
+
+
+El **tiempo real** es el del reloj de pared: incluye esperar al disco, a la red y a otros programas. El **tiempo de procesador** (*CPU time*) solo cuenta lo que el procesador dedica a este programa.
+
+**Ejemplo.** Cargar un nivel tarda 2 s: 0,3 s de procesador y 1,7 s de esperar al almacenamiento. Un procesador el doble de rápido lo dejaría en 1,85 s: apenas se nota.
+
+
+</Explica>
+
+## La ecuación del tiempo
+
+<Explica concepto="ciclos-y-frecuencia">
+
+
+El procesador avanza al ritmo de su reloj. El **periodo** es lo que dura un ciclo y la **frecuencia**, los ciclos por segundo: una es la inversa de la otra. A 2 GHz, un ciclo dura 0,5 ns.
+
+**Tiempo = ciclos ÷ frecuencia**
+
+**Ejemplo.** Un programa necesita 6 000 millones de ciclos. A 2 GHz tarda 6 · 10⁹ ÷ (2 · 10⁹) = 3 s.
+
+
+</Explica>
+
+<Explica concepto="presupuesto-de-ciclos">
+
+
+La cuenta al revés da los **ciclos disponibles**: tiempo × frecuencia.
+
+**Ejemplo.** A 60 imágenes por segundo, cada una tiene 1 ÷ 60 s, unos 16,7 ms. A 1,2 GHz son 1,2 · 10⁹ ÷ 60 = 20 millones de ciclos por imagen. Si el juego gasta 25 millones, no llega: se queda en 48 imágenes por segundo.
+
+
+</Explica>
+
+<Explica concepto="cpi">
+
+
+El **CPI** (*cycles per instruction*) son los ciclos que cuesta cada instrucción, de media. Con él, la ecuación queda entera:
+
+**Tiempo = instrucciones × CPI ÷ frecuencia**
+
+Las instrucciones son las que se **ejecutan**: una dentro de un bucle de 1000 vueltas cuenta 1000 veces. A veces se da al revés, como **IPC** (instrucciones por ciclo), que es 1 ÷ CPI.
+
+**Ejemplo.** 4 000 millones de instrucciones con CPI 1,5 a 3 GHz: 4 · 1,5 ÷ 3 = 2 s.
+
+
+</Explica>
+
+<Explica concepto="cpi-medio">
+
+
+Cada clase de instrucción cuesta distinto. El CPI medio se calcula **ponderando** por la proporción de cada una:
+
+| Clase | Proporción | Ciclos |
+|---|---|---|
+| Aritméticas | 50 % | 1 |
+| Memoria | 30 % | 3 |
+| Saltos | 20 % | 2 |
+
+CPI = 0,5 · 1 + 0,3 · 3 + 0,2 · 2 = 1,8.
+
+No vale hacer la media de los ciclos: (1 + 3 + 2) ÷ 3 = 2 supone que hay tantas de unas como de otras.
+
+
+</Explica>
+
+<Explica concepto="de-que-depende-el-tiempo">
+
+
+Los tres factores no dependen de lo mismo:
+
+| | Instrucciones | CPI | Frecuencia |
+|---|---|---|---|
+| El algoritmo | Sí | Un poco | No |
+| El compilador | Sí | Sí | No |
+| El juego de instrucciones | Sí | Sí | Sí |
+| Cómo está hecho el procesador | No | Sí | Sí |
+
+**Mirar solo uno engaña.** Un procesador con más frecuencia puede ser más lento si su CPI es mayor, y un programa con menos instrucciones puede tardar más si son de las caras.
+
+**Ejemplo.** El mismo programa en A (2 GHz, CPI 1) y en B (3 GHz, CPI 2): por cada instrucción, A tarda 0,5 ns y B, 0,67. A es más rápido con menos frecuencia.
+
+
+</Explica>
+
+## Comparar
+
+<Explica concepto="comparar-tiempos">
+
+
+La **aceleración** (*speedup*) es el tiempo de antes entre el de después:
+
+**Aceleración = tiempo antes ÷ tiempo después**
+
+"A es n veces más rápido que B" quiere decir que el tiempo de B dividido por el de A es n.
+
+**Ejemplo.** Una escena pasa de 12 ms a 8: 12 ÷ 8 = 1,5 veces más rápida. El tiempo ha bajado un 33 %, no un 50 %: son dos maneras distintas de contarlo.
+
+
+</Explica>
+
+<Explica concepto="amdahl-al-mejorar-una-parte">
+
+
+Mejorar una parte solo ayuda en lo que esa parte pesa. Si una fracción **f** del tiempo se hace **m** veces más rápida:
+
+**Aceleración = 1 ÷ ((1 − f) + f ÷ m)**
+
+Es la **ley de Amdahl**. Aunque la mejora fuera infinita, no se pasa de **1 ÷ (1 − f)**.
+
+**Ejemplo.** Dibujar es el 60 % del tiempo de cada imagen. Un circuito gráfico lo hace 10 veces más rápido: 1 ÷ (0,4 + 0,06) = 2,17. Con uno infinitamente rápido, 1 ÷ 0,4 = 2,5. No vale la pena pagar mucho más por él.
+
+
+</Explica>
+
+<Explica concepto="hacer-rapido-lo-frecuente">
+
+
+De la ley sale el consejo más útil al optimizar: **mejora lo que ocupa más tiempo**. Antes de tocar nada, se mide en qué se va. Doblar la velocidad de algo que ocupa el 5 % del tiempo gana menos de un 3 %.
+
+
+</Explica>
+
+## Cifras que engañan
+
+<Explica concepto="mips-y-flops">
+
+
+Los **MIPS** son los millones de instrucciones por segundo:
+
+**MIPS = instrucciones ÷ (tiempo × 10⁶) = frecuencia en MHz ÷ CPI**
+
+Parecen una medida de velocidad, pero tienen un problema: no todas las instrucciones hacen el mismo trabajo. Un procesador que necesita el doble de instrucciones para lo mismo puede tener más MIPS y tardar más. Solo sirven para comparar con el **mismo juego de instrucciones y el mismo programa**.
+
+Los **FLOPS** cuentan operaciones con decimales por segundo. Dicen algo más, porque miden trabajo y no instrucciones, pero solo de los programas que hacen esas cuentas.
+
+**Ejemplo.** A 1000 MHz con CPI 2: 500 MIPS.
+
+
+</Explica>
+
+<Explica concepto="programas-de-prueba">
+
+
+Lo mejor es medir con los programas que se van a usar. Cuando no se puede, se usan **programas de prueba** (*benchmarks*): colecciones de programas reales, como las de SPEC, que se ejecutan igual en todas las máquinas.
+
+Un programa de prueba pequeño y artificial es fácil de engañar: puede caber entero en la caché o que el compilador lo reconozca. Y la **velocidad máxima** que anuncia el fabricante solo es la que nunca se va a superar.
+
+
+</Explica>
+
+<Explica concepto="media-geometrica">
+
+
+Para resumir varias pruebas en un número, SPEC divide el tiempo de una máquina de referencia por el de la medida en cada programa y hace la **media geométrica** de esos cocientes: la raíz n-ésima de su producto. Así, el resultado de comparar dos máquinas no depende de cuál se tome como referencia.
+
+**Ejemplo.** Una máquina es 2 veces más rápida en una prueba y 8 en otra: √(2 · 8) = 4. La media normal daría 5.
+
+
+</Explica>
+
+## Velocidad y energía
+
+<Explica concepto="potencia-dinamica">
+
+
+¿Por qué no subir la frecuencia sin parar? Por el calor. Cada vez que un transistor cambia gasta energía, y la **potencia** crece así:
+
+**P ∝ C · V² · f**
+
+C depende de los circuitos que cambian, V es la tensión y f, la frecuencia. La tensión va **al cuadrado**, y para subir la frecuencia suele hacer falta subirla. Por eso hacia 2005 las frecuencias dejaron de crecer y se empezaron a poner varios núcleos.
+
+**Ejemplo.** Bajar a la vez la tensión y la frecuencia un 20 % deja la potencia en 0,8² · 0,8 = 0,51: la mitad.
+
+
+</Explica>
+
+<Explica concepto="energia-de-una-tarea">
+
+
+La batería de la consola no guarda potencia, sino **energía**: potencia × tiempo. Un modo que gasta menos vatios pero tarda mucho más puede vaciarla antes.
+
+**Ejemplo.** Una escena tarda 10 ms a 4 W: 40 mJ. En modo ahorro tarda 15 ms a 2 W: 30 mJ. Aquí sí compensa.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 2](../../ejercicios/tema-2/) calculas tiempos, CPI, aceleraciones y consumos, y decides qué mejora vale la pena. Los resultados con decimales se dan con dos cifras, y vale un 1 % de margen.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- programas-de-prueba
+enunciado:
+  es: Vas a elegir un procesador para la consola. ¿Qué prueba dice más?
+  en: You are going to choose a processor for the console. Which test tells you more?
+opciones:
+- texto:
+    es: Comparar la velocidad máxima que anuncian
+    en: Comparing the announced peak speeds
+  porque:
+    es: Es la que no se va a superar, no la que se va a conseguir.
+    en: It is the one that will not be exceeded, not the one that will be achieved.
+- texto:
+    es: Un bucle vacío de mil millones de vueltas
+    en: An empty loop with a billion iterations
+  porque:
+    es: No se parece a un juego, y el compilador puede quitarlo.
+    en: It is nothing like a game, and the compiler may remove it.
+- texto:
+    es: Ejecutar los juegos que va a llevar
+    en: Running the games it will have
+  correcta: true
+  porque:
+    es: Es justo el trabajo que hará.
+    en: It is exactly the work it will do.
+- texto:
+    es: Comparar las frecuencias
+    en: Comparing the frequencies
+  porque:
+    es: Falta saber cuántas instrucciones y cuántos ciclos necesita cada uno.
+    en: You still need to know how many instructions and cycles each one needs.
+pistas:
+- es: ¿Qué te importa que vaya rápido?
+  en: What do you want to be fast?
+explicacion:
+  es: Lo mejor es medir con lo que se va a usar. Ver [[programas-de-prueba]].
+  en: The best thing is to measure with what will be used. See [[programas-de-prueba]].

@@ -1,0 +1,215 @@
+---
+title: 'Topic 2. Measuring performance'
+description: 'What it means for a computer to be faster: processor time, cycles per instruction, speedup, Amdahl''s law, MIPS, benchmarks and power.'
+sidebar:
+  label: '2. Measuring performance'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The console has to draw 60 frames per second. Does it have time? And with a processor of higher frequency? To answer, we need to measure, and to measure what matters: **time**.
+
+## What is measured
+
+<Explica concepto="latencia-y-productividad">
+
+
+- **Response time** or **latency** is how long one task takes from start to finish.
+- **Throughput** is the number of tasks completed per unit of time.
+
+They are not the same. With two identical processors instead of one, twice as many games are served per minute, but each one takes as long as before. If the processor is twice as fast, both improve.
+
+
+</Explica>
+
+<Explica concepto="tiempo-real-y-de-procesador">
+
+
+**Elapsed time** is the one on the wall clock: it includes waiting for the disk, the network and other programs. **CPU time** only counts what the processor spends on this program.
+
+**Example.** Loading a level takes 2 s: 0.3 s of processor and 1.7 s of waiting for storage. A processor twice as fast would leave it at 1.85 s: hardly noticeable.
+
+
+</Explica>
+
+## The time equation
+
+<Explica concepto="ciclos-y-frecuencia">
+
+
+The processor advances at the pace of its clock. The **period** is how long a cycle lasts and the **frequency**, the cycles per second: one is the inverse of the other. At 2 GHz, a cycle lasts 0.5 ns.
+
+**Time = cycles ÷ frequency**
+
+**Example.** A program needs 6,000 million cycles. At 2 GHz it takes 6 · 10⁹ ÷ (2 · 10⁹) = 3 s.
+
+
+</Explica>
+
+<Explica concepto="presupuesto-de-ciclos">
+
+
+The same sum backwards gives the **available cycles**: time × frequency.
+
+**Example.** At 60 frames per second, each one has 1 ÷ 60 s, about 16.7 ms. At 1.2 GHz that is 1.2 · 10⁹ ÷ 60 = 20 million cycles per frame. If the game spends 25 million, it does not make it: it stays at 48 frames per second.
+
+
+</Explica>
+
+<Explica concepto="cpi">
+
+
+**CPI** (cycles per instruction) is how many cycles each instruction costs, on average. With it, the equation is complete:
+
+**Time = instructions × CPI ÷ frequency**
+
+The instructions are those that are **executed**: one inside a loop of 1000 iterations counts 1000 times. Sometimes the inverse is given, **IPC** (instructions per cycle), which is 1 ÷ CPI.
+
+**Example.** 4,000 million instructions with CPI 1.5 at 3 GHz: 4 · 1.5 ÷ 3 = 2 s.
+
+
+</Explica>
+
+<Explica concepto="cpi-medio">
+
+
+Each class of instruction has a different cost. The average CPI is worked out by **weighting** with the proportion of each one:
+
+| Class | Proportion | Cycles |
+|---|---|---|
+| Arithmetic | 50% | 1 |
+| Memory | 30% | 3 |
+| Branches | 20% | 2 |
+
+CPI = 0.5 · 1 + 0.3 · 3 + 0.2 · 2 = 1.8.
+
+Averaging the cycles is not valid: (1 + 3 + 2) ÷ 3 = 2 assumes there are as many of each class.
+
+
+</Explica>
+
+<Explica concepto="de-que-depende-el-tiempo">
+
+
+The three factors do not depend on the same things:
+
+| | Instructions | CPI | Frequency |
+|---|---|---|---|
+| The algorithm | Yes | A little | No |
+| The compiler | Yes | Yes | No |
+| The instruction set | Yes | Yes | Yes |
+| How the processor is built | No | Yes | Yes |
+
+**Looking at only one is misleading.** A processor with a higher frequency can be slower if its CPI is larger, and a program with fewer instructions can take longer if they are expensive ones.
+
+**Example.** The same program on A (2 GHz, CPI 1) and on B (3 GHz, CPI 2): per instruction, A takes 0.5 ns and B, 0.67. A is faster with a lower frequency.
+
+
+</Explica>
+
+## Comparing
+
+<Explica concepto="comparar-tiempos">
+
+
+**Speedup** is the time before divided by the time after:
+
+**Speedup = time before ÷ time after**
+
+"A is n times faster than B" means that the time of B divided by that of A is n.
+
+**Example.** A scene goes from 12 ms to 8: 12 ÷ 8 = 1.5 times faster. The time has gone down by 33%, not 50%: they are two different ways of putting it.
+
+
+</Explica>
+
+<Explica concepto="amdahl-al-mejorar-una-parte">
+
+
+Improving one part only helps as much as that part weighs. If a fraction **f** of the time is made **m** times faster:
+
+**Speedup = 1 ÷ ((1 − f) + f ÷ m)**
+
+This is **Amdahl's law**. Even if the improvement were infinite, it never goes beyond **1 ÷ (1 − f)**.
+
+**Example.** Drawing is 60% of the time of each frame. A graphics circuit does it 10 times faster: 1 ÷ (0.4 + 0.06) = 2.17. With an infinitely fast one, 1 ÷ 0.4 = 2.5. It is not worth paying much more for it.
+
+
+</Explica>
+
+<Explica concepto="hacer-rapido-lo-frecuente">
+
+
+The law gives the most useful advice when optimising: **improve what takes the most time**. Before touching anything, measure where it goes. Doubling the speed of something that takes 5% of the time gains less than 3%.
+
+
+</Explica>
+
+## Misleading figures
+
+<Explica concepto="mips-y-flops">
+
+
+**MIPS** are millions of instructions per second:
+
+**MIPS = instructions ÷ (time × 10⁶) = frequency in MHz ÷ CPI**
+
+They look like a measure of speed, but they have a problem: not all instructions do the same work. A processor that needs twice as many instructions for the same thing can have more MIPS and take longer. They are only useful for comparing with the **same instruction set and the same program**.
+
+**FLOPS** count floating-point operations per second. They say a little more, because they measure work and not instructions, but only about programs that do those sums.
+
+**Example.** At 1000 MHz with CPI 2: 500 MIPS.
+
+
+</Explica>
+
+<Explica concepto="programas-de-prueba">
+
+
+The best thing is to measure with the programs that will be used. When that is not possible, **benchmarks** are used: collections of real programs, such as those from SPEC, which are run in the same way on every machine.
+
+A small, artificial benchmark is easy to fool: it may fit entirely in the cache, or the compiler may recognise it. And the **peak speed** announced by the manufacturer is only the one that will never be exceeded.
+
+
+</Explica>
+
+<Explica concepto="media-geometrica">
+
+
+To summarise several tests in one number, SPEC divides the time of a reference machine by that of the measured one in each program and takes the **geometric mean** of those ratios: the nth root of their product. That way, the result of comparing two machines does not depend on which one is taken as reference.
+
+**Example.** A machine is 2 times faster in one test and 8 in another: √(2 · 8) = 4. The ordinary mean would give 5.
+
+
+</Explica>
+
+## Speed and energy
+
+<Explica concepto="potencia-dinamica">
+
+
+Why not raise the frequency forever? Because of heat. Every time a transistor switches it spends energy, and **power** grows like this:
+
+**P ∝ C · V² · f**
+
+C depends on the circuits that switch, V is the voltage and f, the frequency. The voltage is **squared**, and raising the frequency usually requires raising it. That is why around 2005 frequencies stopped growing and several cores began to be used.
+
+**Example.** Lowering both the voltage and the frequency by 20% leaves the power at 0.8² · 0.8 = 0.51: half.
+
+
+</Explica>
+
+<Explica concepto="energia-de-una-tarea">
+
+
+The console's battery does not store power but **energy**: power × time. A mode that uses fewer watts but takes much longer can drain it sooner.
+
+**Example.** A scene takes 10 ms at 4 W: 40 mJ. In saving mode it takes 15 ms at 2 W: 30 mJ. Here it does pay off.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 2 exercises](../../ejercicios/tema-2/) you work out times, CPI, speedups and power, and decide which improvement is worth it. Results with decimals are given to two decimal places, and a 1% margin is accepted.

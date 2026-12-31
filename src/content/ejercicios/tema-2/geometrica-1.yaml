@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- media-geometrica
+enunciado:
+  es: ¿Cuál es la media geométrica de 4 y 9?
+  en: What is the geometric mean of 4 and 9?
+casillas:
+- respuesta: 6
+pistas:
+- es: Con dos números, es la raíz cuadrada de su producto.
+  en: With two numbers, it is the square root of their product.
+explicacion:
+  es: √(4 · 9) = √36 = 6. Ver [[media-geometrica]].
+  en: √(4 · 9) = √36 = 6. See [[media-geometrica]].

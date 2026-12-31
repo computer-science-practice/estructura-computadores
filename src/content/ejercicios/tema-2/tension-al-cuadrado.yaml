@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- potencia-dinamica
+enunciado:
+  es: Se quiere bajar la potencia de un procesador. ¿Qué cambio la baja más, con lo demás igual?
+  en: The power of a processor has to be lowered. Which change lowers it most, everything else being equal?
+opciones:
+- texto:
+    es: Reducir a la mitad los circuitos que cambian
+    en: Halving the circuits that switch
+  porque:
+    es: También la deja en la mitad.
+    en: It also leaves half.
+- texto:
+    es: Reducir la tensión a la mitad
+    en: Halving the voltage
+  correcta: true
+  porque:
+    es: 'Cuenta al cuadrado: queda en la cuarta parte.'
+    en: 'It counts squared: a quarter is left.'
+- texto:
+    es: Todos igual
+    en: All the same
+  porque:
+    es: La fórmula tiene un cuadrado.
+    en: The formula has a square.
+- texto:
+    es: Reducir la frecuencia a la mitad
+    en: Halving the frequency
+  porque:
+    es: La deja en la mitad.
+    en: It leaves half.
+pistas:
+- es: Mira qué letra lleva exponente en C · V² · f.
+  en: Look at which letter has an exponent in C · V² · f.
+explicacion:
+  es: P es proporcional a V². Ver [[potencia-dinamica]].
+  en: P is proportional to V². See [[potencia-dinamica]].

@@ -1,0 +1,6 @@
+nombre: { es: "Tiempo real y tiempo de procesador", en: "Elapsed time and CPU time" }
+tipo: definicion
+definicion:
+  es: "El tiempo real incluye las esperas al disco, a la red y a otros programas; el de procesador, solo lo que este dedica al programa."
+  en: "Elapsed time includes waiting for the disk, the network and other programs; CPU time, only what the processor spends on the program."
+relacionados: [cpi, latencia-y-productividad]

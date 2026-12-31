@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- de-que-depende-el-tiempo
+enunciado:
+  es: Se compila el mismo programa en C con otro compilador, para el mismo procesador. ¿Qué puede cambiar?
+  en: The same C program is compiled with another compiler, for the same processor. What can change?
+opciones:
+- texto:
+    es: Solo la frecuencia
+    en: Only the frequency
+  porque:
+    es: No depende del programa.
+    en: It does not depend on the program.
+- texto:
+    es: Las instrucciones, el CPI y la frecuencia
+    en: The instructions, the CPI and the frequency
+  porque:
+    es: El reloj no lo toca el compilador.
+    en: The compiler does not touch the clock.
+- texto:
+    es: Las instrucciones y el CPI, pero no la frecuencia
+    en: The instructions and the CPI, but not the frequency
+  correcta: true
+  porque:
+    es: Elige qué instrucciones usar; el reloj es del procesador.
+    en: It chooses which instructions to use; the clock belongs to the processor.
+- texto:
+    es: 'Nada: el programa en C es el mismo'
+    en: 'Nothing: the C program is the same'
+  porque:
+    es: De un mismo C salen instrucciones distintas.
+    en: Different instructions can come from the same C.
+pistas:
+- es: ¿Cuáles de los tres factores salen de la lista de instrucciones?
+  en: Which of the three factors come from the list of instructions?
+explicacion:
+  es: El compilador decide cuántas y cuáles. Ver [[de-que-depende-el-tiempo]].
+  en: The compiler decides how many and which. See [[de-que-depende-el-tiempo]].

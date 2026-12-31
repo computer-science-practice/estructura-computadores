@@ -1,0 +1,60 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cpi-medio
+- comparar-tiempos
+- cpi
+enunciado:
+  es: 'Un programa ejecuta 6000 millones de instrucciones a 3 GHz con esta mezcla.
+
+
+    | Clase | Proporción | Ciclos |
+
+    | --- | --- | --- |
+
+    | Aritméticas | 55 % | 1 |
+
+    | Memoria | 25 % | 6 |
+
+    | Saltos | 20 % | 2 |
+
+
+    Un cambio en el procesador baja a 3 los ciclos de "Memoria". Calcula el tiempo de antes y el de después,
+    en segundos, y la aceleración.'
+  en: 'A program executes 6000 million instructions at 3 GHz with this mix.
+
+
+    | Class | Proportion | Cycles |
+
+    | --- | --- | --- |
+
+    | Arithmetic | 55% | 1 |
+
+    | Memory | 25% | 6 |
+
+    | Branches | 20% | 2 |
+
+
+    A change in the processor lowers the cycles of "Memory" to 3. Work out the time before and after,
+    in seconds, and the speedup.'
+casillas:
+- nombre:
+    es: Antes (s)
+    en: Before (s)
+  respuesta: 4.9
+- nombre:
+    es: Después (s)
+    en: After (s)
+  respuesta: 3.4
+- nombre:
+    es: Aceleración
+    en: Speedup
+  respuesta: 1.44117647
+pistas:
+- es: Calcula el CPI medio dos veces.
+  en: Work out the average CPI twice.
+- es: La frecuencia y las instrucciones no cambian.
+  en: The frequency and the instructions do not change.
+explicacion:
+  es: 'CPI 2,45 y 1,7: 4,9 s y 3,4 s. Aceleración, 1,44. Ver [[cpi-medio]].'
+  en: 'CPI 2.45 and 1.7: 4.9 s and 3.4 s. Speedup, 1.44. See [[cpi-medio]].'

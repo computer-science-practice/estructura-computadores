@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mips-y-flops
+enunciado:
+  es: Un procesador a 800 MHz ejecuta un programa con un CPI de 1,6. ¿Cuántos MIPS son?
+  en: A processor at 800 MHz runs a program with a CPI of 1.6. How many MIPS is that?
+casillas:
+- respuesta: 500
+pistas:
+- es: ¿Cuántas instrucciones acaba en un segundo?
+  en: How many instructions does it finish in a second?
+explicacion:
+  es: 800 ÷ 1,6 = 500. Ver [[mips-y-flops]].
+  en: 800 ÷ 1.6 = 500. See [[mips-y-flops]].

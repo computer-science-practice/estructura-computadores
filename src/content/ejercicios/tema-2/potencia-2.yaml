@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: media
+conceptos:
+- potencia-dinamica
+enunciado:
+  es: En modo ahorro, la tensión baja un 15 % y la frecuencia, un 25 %. ¿Qué fracción de la potencia dinámica
+    queda? Escríbela entre 0 y 1.
+  en: In saving mode, the voltage drops by 15% and the frequency by 25%. What fraction of the dynamic
+    power remains? Write it between 0 and 1.
+casillas:
+- respuesta: 0.541875
+pistas:
+- es: La tensión cuenta dos veces.
+  en: The voltage counts twice.
+explicacion:
+  es: 0,85² · 0,75 = 0,542. Ver [[potencia-dinamica]].
+  en: 0.85² · 0.75 = 0.542. See [[potencia-dinamica]].

@@ -11,7 +11,7 @@ A condensed version of each topic, for revision.
 ## The computer
 
 1. [How a computer is organised](tema-1/)
-2. Measuring performance
+2. [Measuring performance](tema-2/)
 
 ## Programming in assembly
 

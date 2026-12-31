@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- potencia-dinamica
+enunciado:
+  es: ¿Por qué los procesadores dejaron de subir tanto la frecuencia hacia 2005?
+  en: Why did processors stop raising the frequency so much around 2005?
+opciones:
+- texto:
+    es: Porque el CPI dejó de importar
+    en: Because the CPI stopped mattering
+  porque:
+    es: Sigue en la ecuación.
+    en: It is still in the equation.
+- texto:
+    es: Porque los programas ya eran bastante rápidos
+    en: Because programs were already fast enough
+  porque:
+    es: Se siguió buscando velocidad, con más núcleos.
+    en: Speed was still sought, with more cores.
+- texto:
+    es: Porque el calor se hacía imposible de quitar
+    en: Because the heat became impossible to remove
+  correcta: true
+  porque:
+    es: Más frecuencia pide más tensión, y esta cuenta al cuadrado.
+    en: More frequency requires more voltage, which counts squared.
+- texto:
+    es: Porque ya no cabían más transistores
+    en: Because no more transistors would fit
+  porque:
+    es: Siguieron creciendo; por eso se pudo poner más núcleos.
+    en: They kept growing; that is why more cores could be added.
+pistas:
+- es: Mira la fórmula de la potencia.
+  en: Look at the power formula.
+explicacion:
+  es: Los transistores de más se usaron para poner varios núcleos. Ver [[potencia-dinamica]].
+  en: The extra transistors were used for several cores. See [[potencia-dinamica]].

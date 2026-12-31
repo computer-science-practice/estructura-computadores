@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- mips-y-flops
+- cpi-medio
+enunciado:
+  es: Un cambio en un programa añade muchas instrucciones de 1 ciclo que no hacen falta. El CPI era 3.
+    ¿Qué les pasa a los MIPS y al tiempo?
+  en: A change in a program adds many 1-cycle instructions that are not needed. The CPI was 3. What happens
+    to the MIPS and the time?
+opciones:
+- texto:
+    es: Los dos suben
+    en: Both go up
+  correcta: true
+  porque:
+    es: El CPI medio baja y los MIPS suben, pero hay más trabajo.
+    en: The average CPI goes down and MIPS go up, but there is more work.
+- texto:
+    es: Los MIPS bajan y el tiempo sube
+    en: MIPS go down and time goes up
+  porque:
+    es: Con un CPI menor, los MIPS suben.
+    en: With a smaller CPI, MIPS go up.
+- texto:
+    es: Los MIPS suben y el tiempo baja
+    en: MIPS go up and time goes down
+  porque:
+    es: Hay más ciclos que antes.
+    en: There are more cycles than before.
+- texto:
+    es: No cambia nada
+    en: Nothing changes
+  porque:
+    es: Las instrucciones de más también gastan ciclos.
+    en: The extra instructions also spend cycles.
+pistas:
+- es: Los MIPS solo miran la frecuencia y el CPI.
+  en: MIPS only look at the frequency and the CPI.
+explicacion:
+  es: 'Un programa peor con mejores MIPS: por eso engañan. Ver [[mips-y-flops]].'
+  en: 'A worse program with better MIPS: that is why they mislead. See [[mips-y-flops]].'

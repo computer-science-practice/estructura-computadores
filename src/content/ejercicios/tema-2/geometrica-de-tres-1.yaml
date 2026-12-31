@@ -1,0 +1,24 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- media-geometrica
+enunciado:
+  es: En tres programas de prueba, la máquina X es 2, 8 y 4 veces más rápida que la de referencia, y la
+    Y, 4, 4 y 5. Calcula la media geométrica de cada una.
+  en: In three benchmarks, machine X is 2, 8 and 4 times faster than the reference one, and Y, 4, 4 and
+    5. Work out the geometric mean of each.
+casillas:
+- nombre:
+    es: X
+    en: X
+  respuesta: 4
+- nombre:
+    es: Y
+    en: Y
+  respuesta: 4.30886938
+pistas:
+- es: Con tres números, es la raíz cúbica del producto.
+  en: With three numbers, it is the cube root of the product.
+explicacion:
+  es: ∛64 = 4 y ∛80 = 4,31. Mejor Y. Ver [[media-geometrica]].
+  en: ∛64 = 4 and ∛80 = 4.31. Y is better. See [[media-geometrica]].

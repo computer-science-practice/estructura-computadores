@@ -1,0 +1,19 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- presupuesto-de-ciclos
+enunciado:
+  es: Dibujar cada punto de una pantalla de 256 × 144 cuesta 60 ciclos. A 1,5 GHz y 30 imágenes por segundo,
+    ¿qué **tanto por ciento** del tiempo se va en dibujar?
+  en: Drawing each dot of a 256 × 144 screen costs 60 cycles. At 1.5 GHz and 30 frames per second, what
+    **percentage** of the time goes into drawing?
+casillas:
+- respuesta: 4.42368
+pistas:
+- es: Calcula los ciclos de un segundo dibujando.
+  en: Work out the cycles of one second of drawing.
+- es: Compáralos con los que hay en un segundo.
+  en: Compare them with those available in one second.
+explicacion:
+  es: '2 211 840 ciclos por imagen y 66 355 200 por segundo, de 1,5 · 10⁹: 4,42 %. Ver [[presupuesto-de-ciclos]].'
+  en: '2,211,840 cycles per frame and 66,355,200 per second, out of 1.5 · 10⁹: 4.42%. See [[presupuesto-de-ciclos]].'

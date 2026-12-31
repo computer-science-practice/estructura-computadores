@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- amdahl-al-mejorar-una-parte
+- tiempo-real-y-de-procesador
+enunciado:
+  es: 'Exportar un vídeo tarda 100 s: 30 de procesador, 60 de disco y 10 de red. Por el mismo precio se
+    puede poner un procesador 10 veces más rápido o un disco 3 veces más rápido. ¿Qué conviene?'
+  en: 'Exporting a video takes 100 s: 30 of processor, 60 of disk and 10 of network. For the same price
+    you can get a processor 10 times faster or a disk 3 times faster. Which is better?'
+opciones:
+- texto:
+    es: 'El disco: 60 s frente a 73'
+    en: 'The disk: 60 s against 73'
+  correcta: true
+  porque:
+    es: 100 − 60 + 20 = 60.
+    en: 100 − 60 + 20 = 60.
+- texto:
+    es: 'Ninguno: hay que mejorar la red primero'
+    en: 'Neither: the network must be improved first'
+  porque:
+    es: Solo son 10 s de 100.
+    en: It is only 10 s out of 100.
+- texto:
+    es: 'Da igual: los dos dejan 60 s'
+    en: 'It makes no difference: both leave 60 s'
+  porque:
+    es: El procesador deja 73.
+    en: The processor leaves 73.
+- texto:
+    es: El procesador, porque mejora más veces
+    en: The processor, because it improves more times
+  porque:
+    es: Quedaría en 3 + 60 + 10 = 73 s.
+    en: It would be left at 3 + 60 + 10 = 73 s.
+pistas:
+- es: Calcula lo que quedaría en cada caso.
+  en: Work out what would be left in each case.
+explicacion:
+  es: Pesa más la parte que más ocupa. Ver [[amdahl-al-mejorar-una-parte]].
+  en: The part that takes the most weighs the most. See [[amdahl-al-mejorar-una-parte]].

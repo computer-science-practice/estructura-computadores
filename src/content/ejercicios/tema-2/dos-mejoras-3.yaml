@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: En cada imagen, dibujar ocupa el 60 % del tiempo y mover las fichas, el 20 %. Se hace 6 veces más
+    rápido lo primero y 4 lo segundo. ¿Cuál es la aceleración total?
+  en: In each frame, drawing takes 60% of the time and moving the tiles, 20%. The first is made 6 times
+    faster and the second, 4. What is the overall speedup?
+casillas:
+- respuesta: 2.85714286
+pistas:
+- es: 'Reparte el tiempo en tres trozos: dos cambian y uno no.'
+  en: 'Split the time into three pieces: two change and one does not.'
+explicacion:
+  es: 1 ÷ (0,2 + 0,6 ÷ 6 + 0,2 ÷ 4) = 2,86. Ver [[amdahl-al-mejorar-una-parte]].
+  en: 1 ÷ (0.2 + 0.6 ÷ 6 + 0.2 ÷ 4) = 2.86. See [[amdahl-al-mejorar-una-parte]].

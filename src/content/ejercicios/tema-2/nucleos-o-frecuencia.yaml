@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- latencia-y-productividad
+- potencia-dinamica
+enunciado:
+  es: Una consola usa un solo hilo para el juego. ¿Qué le conviene más, con el mismo gasto?
+  en: A console uses a single thread for the game. What suits it better, with the same power?
+opciones:
+- texto:
+    es: Un núcleo más rápido
+    en: One faster core
+  correcta: true
+  porque:
+    es: 'El juego no reparte su trabajo: otro núcleo estaría parado.'
+    en: 'The game does not share its work: another core would be idle.'
+- texto:
+    es: Cuatro núcleos más lentos
+    en: Four slower cores
+  porque:
+    es: El único que se usa iría peor.
+    en: The only one used would do worse.
+- texto:
+    es: Dos núcleos como el de ahora
+    en: Two cores like the current one
+  porque:
+    es: Solo ayudaría si el juego repartiera el trabajo.
+    en: It would only help if the game shared the work.
+- texto:
+    es: 'Cualquiera: los ciclos por segundo suman igual'
+    en: 'Any: the cycles per second add up the same'
+  porque:
+    es: Los ciclos de un núcleo parado no sirven.
+    en: The cycles of an idle core are useless.
+pistas:
+- es: ¿Le hace falta productividad o latencia?
+  en: Does it need throughput or latency?
+explicacion:
+  es: Sin repartir el trabajo, más núcleos no bajan la latencia. Ver [[latencia-y-productividad]].
+  en: Without sharing the work, more cores do not lower latency. See [[latencia-y-productividad]].

@@ -1,0 +1,6 @@
+nombre: { es: "Potencia dinámica", en: "Dynamic power" }
+tipo: ley
+definicion:
+  es: "La potencia que gastan los transistores al cambiar: proporcional a C · V² · f. La tensión cuenta al cuadrado."
+  en: "The power transistors spend when switching: proportional to C · V² · f. Voltage counts squared."
+relacionados: [energia-de-una-tarea]

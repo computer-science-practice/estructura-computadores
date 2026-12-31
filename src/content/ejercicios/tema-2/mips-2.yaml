@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- mips-y-flops
+enunciado:
+  es: Un procesador a 3000 MHz ejecuta un programa con un CPI de 4. ¿Cuántos MIPS son?
+  en: A processor at 3000 MHz runs a program with a CPI of 4. How many MIPS is that?
+casillas:
+- respuesta: 750
+pistas:
+- es: ¿Cuántas instrucciones acaba en un segundo?
+  en: How many instructions does it finish in a second?
+explicacion:
+  es: 3000 ÷ 4 = 750. Ver [[mips-y-flops]].
+  en: 3000 ÷ 4 = 750. See [[mips-y-flops]].

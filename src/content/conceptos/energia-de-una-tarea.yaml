@@ -1,0 +1,12 @@
+nombre: { es: "Energía de una tarea", en: "Energy of a task" }
+tipo: regla
+definicion:
+  es: "Potencia × tiempo. Es lo que gasta la batería."
+  en: "Power × time. It is what drains the battery."
+ejemplo:
+  es: "4 W durante 10 ms: 40 mJ."
+  en: "4 W for 10 ms: 40 mJ."
+relacionados: [potencia-dinamica]
+errores:
+  - es: "Creer que gastar menos vatios siempre ahorra batería, aunque se tarde más."
+    en: "Thinking that using fewer watts always saves battery, even if it takes longer."

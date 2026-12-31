@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- mips-y-flops
+enunciado:
+  es: Un mismo programa necesita 8 000 millones de instrucciones en X y 3 000 millones en Y, que tienen
+    juegos distintos. X da 4 000 MIPS e Y, 2 000. ¿Cuál tarda menos?
+  en: The same program needs 8,000 million instructions on X and 3,000 million on Y, which have different
+    sets. X gives 4,000 MIPS and Y, 2,000. Which takes less time?
+opciones:
+- texto:
+    es: X, porque tiene el doble de MIPS
+    en: X, because it has twice the MIPS
+  porque:
+    es: Necesita más del doble de instrucciones.
+    en: It needs more than twice the instructions.
+- texto:
+    es: No se puede saber sin la frecuencia
+    en: It cannot be known without the frequency
+  porque:
+    es: Con instrucciones y MIPS ya sale el tiempo.
+    en: Instructions and MIPS already give the time.
+- texto:
+    es: Y, 1,5 s frente a 2 s
+    en: Y, 1.5 s against 2 s
+  correcta: true
+  porque:
+    es: Menos MIPS, pero muchas menos instrucciones.
+    en: Fewer MIPS, but far fewer instructions.
+- texto:
+    es: Tardan lo mismo
+    en: They take the same
+  porque:
+    es: 8 000 ÷ 4 000 = 2 y 3 000 ÷ 2 000 = 1,5.
+    en: 8,000 ÷ 4,000 = 2 and 3,000 ÷ 2,000 = 1.5.
+pistas:
+- es: Calcula el tiempo de cada uno con sus MIPS.
+  en: Work out the time of each one from its MIPS.
+explicacion:
+  es: Los MIPS no comparan juegos de instrucciones distintos. Ver [[mips-y-flops]].
+  en: MIPS do not compare different instruction sets. See [[mips-y-flops]].

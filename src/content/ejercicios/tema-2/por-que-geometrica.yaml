@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- media-geometrica
+enunciado:
+  es: ¿Por qué SPEC resume los cocientes con la media geométrica y no con la normal?
+  en: Why does SPEC summarise the ratios with the geometric mean and not the ordinary one?
+opciones:
+- texto:
+    es: Porque da siempre un número mayor
+    en: Because it always gives a larger number
+  porque:
+    es: 'Es al revés: nunca pasa de la media normal.'
+    en: 'It is the opposite: it never exceeds the ordinary mean.'
+- texto:
+    es: Porque es más fácil de calcular
+    en: Because it is easier to compute
+  porque:
+    es: Hay que hacer una raíz n-ésima.
+    en: It needs an nth root.
+- texto:
+    es: Porque la comparación no depende de la máquina de referencia
+    en: Because the comparison does not depend on the reference machine
+  correcta: true
+  porque:
+    es: Al cambiarla, todos los cocientes se multiplican por factores que se simplifican.
+    en: When it changes, all the ratios are multiplied by factors that cancel out.
+- texto:
+    es: Porque da el tiempo total de todos los programas
+    en: Because it gives the total time of all the programs
+  porque:
+    es: Resume cocientes, no tiempos.
+    en: It summarises ratios, not times.
+pistas:
+- es: ¿Qué pasaría si se eligiera otra máquina para comparar?
+  en: What would happen if another machine were chosen to compare with?
+explicacion:
+  es: Con la media normal, el ganador puede cambiar según la referencia. Ver [[media-geometrica]].
+  en: With the ordinary mean, the winner can change with the reference. See [[media-geometrica]].

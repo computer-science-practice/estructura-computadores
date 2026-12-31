@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- presupuesto-de-ciclos
+enunciado:
+  es: A 2,4 GHz y 60 imágenes por segundo, ¿cuántos **millones** de ciclos hay para cada imagen?
+  en: At 2.4 GHz and 60 frames per second, how many **million** cycles are there for each frame?
+casillas:
+- respuesta: 40
+pistas:
+- es: ¿Cuántos ciclos hay en un segundo? Repártelos.
+  en: How many cycles are there in a second? Share them out.
+explicacion:
+  es: 2400 millones ÷ 60 = 40 millones. Ver [[presupuesto-de-ciclos]].
+  en: 2400 million ÷ 60 = 40 million. See [[presupuesto-de-ciclos]].

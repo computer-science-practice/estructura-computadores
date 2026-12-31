@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- energia-de-una-tarea
+enunciado:
+  es: Dibujar una escena tarda 8 ms con un consumo de 5 W. ¿Cuántos milijulios gasta?
+  en: Drawing a scene takes 8 ms and uses 5 W. How many millijoules does it spend?
+casillas:
+- respuesta: 40
+pistas:
+- es: Energía es potencia por tiempo.
+  en: Energy is power times time.
+explicacion:
+  es: 5 × 8 = 40 mJ. Ver [[energia-de-una-tarea]].
+  en: 5 × 8 = 40 mJ. See [[energia-de-una-tarea]].

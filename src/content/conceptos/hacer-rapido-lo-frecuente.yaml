@@ -1,0 +1,6 @@
+nombre: { es: "Mejorar lo que más tiempo ocupa", en: "Improving what takes the most time" }
+tipo: regla
+definicion:
+  es: "Una mejora vale lo que pesa la parte mejorada: antes de optimizar, se mide en qué se va el tiempo."
+  en: "An improvement is worth as much as the improved part weighs: before optimising, measure where the time goes."
+relacionados: [amdahl-al-mejorar-una-parte]

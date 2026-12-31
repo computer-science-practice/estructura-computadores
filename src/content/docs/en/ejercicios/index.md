@@ -13,3 +13,4 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 ## The computer
 
 1. [How a computer is organised](tema-1/) · [exam](tema-1/examen/)
+2. [Measuring performance](tema-2/) · [exam](tema-2/examen/)

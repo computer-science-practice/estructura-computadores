@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- cpi
+enunciado:
+  es: Se ejecutan 3000 millones de instrucciones con un CPI de 0,8 a 2,4 GHz. ¿Cuántos segundos tarda?
+  en: 3000 million instructions are executed with a CPI of 0.8 at 2.4 GHz. How many seconds does it take?
+casillas:
+- respuesta: 1
+pistas:
+- es: Primero los ciclos; después, el tiempo.
+  en: First the cycles; then the time.
+explicacion:
+  es: 3 · 0,8 ÷ 2,4 = 1 s. Ver [[cpi]].
+  en: 3 · 0.8 ÷ 2.4 = 1 s. See [[cpi]].

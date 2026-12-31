@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- hacer-rapido-lo-frecuente
+enunciado:
+  es: En cada imagen, el juego pasa un 70 % del tiempo dibujando, un 25 % moviendo fichas y un 5 % con
+    el sonido. ¿Por dónde conviene empezar a optimizar?
+  en: In each frame, the game spends 70% of the time drawing, 25% moving tiles and 5% on sound. Where
+    should optimisation start?
+opciones:
+- texto:
+    es: Da igual
+    en: It does not matter
+  porque:
+    es: La ley de Amdahl dice que no.
+    en: Amdahl's law says otherwise.
+- texto:
+    es: Por el sonido, que es lo más pequeño
+    en: The sound, which is the smallest
+  porque:
+    es: Como mucho se ganaría un 5 %.
+    en: At most 5% would be gained.
+- texto:
+    es: Por mover fichas
+    en: Moving tiles
+  porque:
+    es: Aunque tardara cero, quedaría el 75 %.
+    en: Even if it took zero, 75% would be left.
+- texto:
+    es: Por el dibujo
+    en: The drawing
+  correcta: true
+  porque:
+    es: Es donde más se puede ganar.
+    en: It is where most can be gained.
+pistas:
+- es: ¿Qué parte pesa más?
+  en: Which part weighs most?
+explicacion:
+  es: Se mejora lo que más tiempo ocupa. Ver [[hacer-rapido-lo-frecuente]].
+  en: Improve what takes the most time. See [[hacer-rapido-lo-frecuente]].

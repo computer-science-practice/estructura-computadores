@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- comparar-tiempos
+enunciado:
+  es: Una escena tardaba 15 ms en dibujarse y ahora tarda 12. ¿Cuál es la aceleración?
+  en: A scene took 15 ms to draw and now takes 12. What is the speedup?
+casillas:
+- respuesta: 1.25
+pistas:
+- es: Antes entre después.
+  en: Before divided by after.
+explicacion:
+  es: 15 ÷ 12 = 1,25. Ver [[comparar-tiempos]].
+  en: 15 ÷ 12 = 1.25. See [[comparar-tiempos]].

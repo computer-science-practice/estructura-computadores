@@ -1,0 +1,12 @@
+nombre: { es: "CPI medio", en: "Average CPI" }
+tipo: metodo
+definicion:
+  es: "La suma de la proporción de cada clase de instrucción por los ciclos que cuesta."
+  en: "The sum of the proportion of each instruction class times the cycles it costs."
+ejemplo:
+  es: "50 % de 1 ciclo, 30 % de 3 y 20 % de 2: 1,8."
+  en: "50% of 1 cycle, 30% of 3 and 20% of 2: 1.8."
+relacionados: [cpi]
+errores:
+  - es: "Hacer la media de los ciclos sin mirar las proporciones."
+    en: "Averaging the cycles without looking at the proportions."

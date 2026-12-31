@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- comparar-tiempos
+enunciado:
+  es: Un programa tarda ahora un 20 % menos de tiempo. ¿Cuántas veces más rápido es?
+  en: A program now takes 20% less time. How many times faster is it?
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Eso sería si tardara la quinta parte.
+    en: That would be if it took a fifth.
+- texto:
+    es: 1,25
+    en: '1.25'
+  correcta: true
+  porque:
+    es: 1 ÷ 0,8.
+    en: 1 ÷ 0.8.
+- texto:
+    es: 1,2
+    en: '1.2'
+  porque:
+    es: Un 20 % menos de tiempo no es un 20 % más de velocidad.
+    en: 20% less time is not 20% more speed.
+- texto:
+    es: 0,8
+    en: '0.8'
+  porque:
+    es: Eso es después entre antes.
+    en: That is after divided by before.
+pistas:
+- es: Supón que antes tardaba 100.
+  en: Suppose it took 100 before.
+explicacion:
+  es: 100 ÷ 80 = 1,25. Ver [[comparar-tiempos]].
+  en: 100 ÷ 80 = 1.25. See [[comparar-tiempos]].

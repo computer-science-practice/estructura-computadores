@@ -1,0 +1,12 @@
+nombre: { es: "Ley de Amdahl", en: "Amdahl's law" }
+tipo: ley
+definicion:
+  es: "Si una fracción f del tiempo se hace m veces más rápida, la aceleración es 1 ÷ ((1 − f) + f ÷ m), y nunca pasa de 1 ÷ (1 − f)."
+  en: "If a fraction f of the time is made m times faster, the speedup is 1 ÷ ((1 − f) + f ÷ m), and it never exceeds 1 ÷ (1 − f)."
+ejemplo:
+  es: "f = 0,6 y m = 10: 2,17."
+  en: "f = 0.6 and m = 10: 2.17."
+relacionados: [comparar-tiempos, hacer-rapido-lo-frecuente]
+errores:
+  - es: "Usar la fracción de instrucciones en vez de la de tiempo."
+    en: "Using the fraction of instructions instead of that of time."

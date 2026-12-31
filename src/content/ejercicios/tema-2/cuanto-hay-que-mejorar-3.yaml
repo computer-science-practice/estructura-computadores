@@ -1,0 +1,20 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- amdahl-al-mejorar-una-parte
+enunciado:
+  es: Dibujar ocupa el 90 % del tiempo de cada imagen. ¿Cuántas veces más rápido hay que hacerlo para
+    que el total vaya 5 veces más rápido?
+  en: Drawing takes 90% of the time of each frame. How many times faster must it be made for the total
+    to be 5 times faster?
+casillas:
+- respuesta: 9
+pistas:
+- es: Supón que antes tardaba 1. ¿Cuánto puede tardar ahora en total?
+  en: Suppose it took 1 before. How long can it take now in total?
+- es: Resta la parte que no cambia.
+  en: Subtract the part that does not change.
+explicacion:
+  es: El total tiene que quedar en 1 ÷ 5. Quitando 0,1, para dibujar quedan 0,1, y 0,9 ÷ 0,1 = 9. Ver
+    [[amdahl-al-mejorar-una-parte]].
+  en: The total has to be 1 ÷ 5. Taking away 0.1, drawing is left with 0.1, and 0.9 ÷ 0.1 = 9. See [[amdahl-al-mejorar-una-parte]].

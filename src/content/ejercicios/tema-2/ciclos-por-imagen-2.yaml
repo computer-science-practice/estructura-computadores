@@ -1,0 +1,15 @@
+tipo: calculo
+dificultad: baja
+conceptos:
+- presupuesto-de-ciclos
+enunciado:
+  es: A 1,5 GHz y 30 imágenes por segundo, ¿cuántos **millones** de ciclos hay para cada imagen?
+  en: At 1.5 GHz and 30 frames per second, how many **million** cycles are there for each frame?
+casillas:
+- respuesta: 50
+pistas:
+- es: ¿Cuántos ciclos hay en un segundo? Repártelos.
+  en: How many cycles are there in a second? Share them out.
+explicacion:
+  es: 1500 millones ÷ 30 = 50 millones. Ver [[presupuesto-de-ciclos]].
+  en: 1500 million ÷ 30 = 50 million. See [[presupuesto-de-ciclos]].
