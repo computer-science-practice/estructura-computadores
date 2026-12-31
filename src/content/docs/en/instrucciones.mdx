@@ -1,0 +1,114 @@
+---
+title: Instructions
+description: The x86-64 instructions used in the subject, with an example and the flags they change, and the role of each register.
+---
+
+The x86-64 instructions that appear in the subject, to look up while you program. `d` is the destination, `o` the source and `n` a constant. You can try them in the [simulator](../simulador/).
+
+## Moving data
+
+| Instruction | What it does | Example | Flags | More |
+|---|---|---|---|---|
+| `mov d, o` | Copies `o` to `d` | `mov eax, ecx`<br/>`ecx` = 25 → `eax` = 25 | none | [[instruccion-mov\|card]] |
+| `movzx d, o` | Copies something smaller and fills with zeros | `movzx eax, cl`<br/>`cl` = 200 → `eax` = 200 | none | [[ampliar-sin-signo\|card]] |
+| `movsx d, o` | The same, filling with the sign | `movsx eax, cl`<br/>`cl` = 200 → `eax` = −56 | none | [[ampliar-con-signo\|card]] |
+| `movsxd d, o` | From 32 to 64 bits, with the sign | `movsxd rax, ecx`<br/>`ecx` = −5 → `rax` = −5 | none | [[indice-de-64-bits\|card]] |
+| `lea d, [m]` | Calculates the address, without reading | `lea eax, [rcx + rcx*4 + 2]`<br/>`ecx` = 10 → `eax` = 52 | none | [[instruccion-lea\|card]] |
+| `xchg a, b` | Swaps the two | `xchg eax, ecx`<br/>`eax` = 3, `ecx` = 9 → `eax` = 9 | none | [[intercambiar-con-xchg\|card]] |
+
+## Arithmetic
+
+| Instruction | What it does | Example | Flags | More |
+|---|---|---|---|---|
+| `add d, o` | `d = d + o` | `add eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 14 | ZF SF CF OF | [[sumar-y-restar-en-registros\|card]] |
+| `sub d, o` | `d = d - o` | `sub eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 6 | ZF SF CF OF | [[sumar-y-restar-en-registros\|card]] |
+| `adc d, o` | `d = d + o + CF` | `adc eax, ecx`<br/>`eax` = 10, `ecx` = 4, CF = 1 → `eax` = 15 | ZF SF CF OF | [[sumar-con-acarreo\|card]] |
+| `sbb d, o` | `d = d - o - CF` | `sbb eax, ecx`<br/>`eax` = 10, `ecx` = 4, CF = 1 → `eax` = 5 | ZF SF CF OF | [[sumar-con-acarreo\|card]] |
+| `inc d` | `d = d + 1` | `inc eax`<br/>`eax` = 10 → `eax` = 11 | ZF SF OF; not CF | [[inc-y-dec-no-cambian-cf\|card]] |
+| `dec d` | `d = d - 1` | `dec eax`<br/>`eax` = 10 → `eax` = 9 | ZF SF OF; not CF | [[inc-y-dec-no-cambian-cf\|card]] |
+| `neg d` | `d = -d` | `neg eax`<br/>`eax` = 10 → `eax` = −10 | ZF SF CF OF | [[cambiar-de-signo\|card]] |
+| `imul d, o` | `d = d * o` | `imul eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 40 | CF and OF; ZF and SF, no fixed value | [[multiplicar-con-imul\|card]] |
+| `imul d, o, n` | `d = o * n` | `imul eax, ecx, 6`<br/>`ecx` = 4 → `eax` = 24 | CF and OF; ZF and SF, no fixed value | [[multiplicar-con-imul\|card]] |
+| `mul o` | `edx:eax = eax * o`, unsigned | `mul ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 40 | CF and OF; ZF and SF, no fixed value | [[producto-completo\|card]] |
+| `idiv o` | Divides `edx:eax` by `o`, signed: quotient in `eax`, remainder in `edx` | `cdq`<br/>`idiv ecx`<br/>`eax` = 30, `ecx` = 4 → `eax` = 7 | no fixed value | [[dividir\|card]] |
+| `div o` | The same, unsigned; `edx` to 0 first | `xor edx, edx`<br/>`div ecx`<br/>`eax` = 30, `ecx` = 4 → `edx` = 2 | no fixed value | [[dividir\|card]] |
+| `cdq` | Extends the sign of `eax` into `edx`; `cqo`, that of `rax` into `rdx` | `cdq`<br/>`eax` = −30 → `edx` = −1 | none | [[dividir\|card]] |
+
+## Bits
+
+| Instruction | What it does | Example | Flags | More |
+|---|---|---|---|---|
+| `and d, o` | Bitwise AND | `and eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 8 | ZF SF; CF and OF to 0 | [[mascaras\|card]] |
+| `or d, o` | Bitwise OR | `or eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 14 | ZF SF; CF and OF to 0 | [[mascaras\|card]] |
+| `xor d, o` | Bitwise exclusive OR | `xor eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 6 | ZF SF; CF and OF to 0 | [[mascaras\|card]] |
+| `not d` | Flips every bit | `not eax`<br/>`eax` = 12 → `eax` = −13 | none | [[mascaras\|card]] |
+| `shl d, n` | Shifts left: `d * 2ⁿ` | `shl eax, 3`<br/>`eax` = 5 → `eax` = 40 | ZF SF CF; OF, only when shifting by 1 | [[desplazamientos\|card]] |
+| `shr d, n` | To the right, unsigned | `shr eax, 2`<br/>`eax` = 20 → `eax` = 5 | ZF SF CF; OF, only when shifting by 1 | [[desplazamientos\|card]] |
+| `sar d, n` | To the right, keeping the sign | `sar eax, 2`<br/>`eax` = −20 → `eax` = −5 | ZF SF CF; OF, only when shifting by 1 | [[desplazamientos\|card]] |
+| `rol d, n` | Rotates left; `ror`, right | `rol al, 1`<br/>`eax` = 129 → `al` = 3 | CF; OF, only when rotating by 1 | [[rotaciones\|card]] |
+
+## Comparing and jumping
+
+| Instruction | What it does | Example | Flags | More |
+|---|---|---|---|---|
+| `cmp a, b` | Subtracts `a - b` and only keeps the flags | `cmp eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 10 | ZF SF CF OF | [[comparar-con-cmp\|card]] |
+| `test a, b` | Does `a & b` and only keeps the flags | `test eax, eax`<br/>`eax` = 10 → `eax` = 10 | ZF SF; CF and OF to 0 | [[comparar-con-cmp\|card]] |
+| `jmp e` | Always jumps to label `e` | `jmp fin`<br/>`mov eax, 1`<br/>`fin:`<br/>`eax` = 10 → `eax` = 10 | none | [[salto-incondicional\|card]] |
+| `jcc e` | Jumps if condition `cc` holds | `cmp eax, ecx`<br/>`jl fin`<br/>`mov eax, 1`<br/>`fin:`<br/>`eax` = 3, `ecx` = 4 → `eax` = 3 | none | [[saltos-condicionales\|card]] |
+| `setcc d` | Puts 1 or 0 in a byte according to `cc` | `cmp eax, ecx`<br/>`setl al`<br/>`eax` = 3, `ecx` = 4 → `al` = 1 | none | [[guardar-una-condicion\|card]] |
+| `cmovcc d, o` | Copies only if `cc` holds | `cmp eax, ecx`<br/>`cmovl eax, ecx`<br/>`eax` = 3, `ecx` = 4 → `eax` = 4 | none | [[copiar-con-condicion\|card]] |
+| `loop e` | Subtracts 1 from `rcx` and jumps if it is not 0 | `otra: add eax, 2`<br/>`loop otra`<br/>`eax` = 0, `ecx` = 4 → `eax` = 8 | none | [[instruccion-loop\|card]] |
+
+## Stack and subroutines
+
+| Instruction | What it does | Example | Flags | More |
+|---|---|---|---|---|
+| `push o` | Subtracts 8 from `rsp` and stores `o` at the top | `push rcx`<br/>`pop rax`<br/>`ecx` = 25 → `rax` = 25 | none | [[push-y-pop\|card]] |
+| `pop d` | Reads the top into `d` and adds 8 to `rsp` | `push 6`<br/>`push 9`<br/>`pop rax`<br/>`rax` = 9 | none | [[push-y-pop\|card]] |
+| `call e` | Stores the return address on the stack and jumps | `call suma` | none | [[call-y-ret\|card]] |
+| `ret` | Takes the return address off and jumps to it | `ret` | none | [[call-y-ret\|card]] |
+| `leave` | `mov rsp, rbp` and `pop rbp` | `leave` | none | [[marco-de-pila\|card]] |
+| `syscall` | Calls the operating system; changes `rcx` and `r11` | `syscall` | none | [[llamada-al-sistema\|card]] |
+
+## The conditions
+
+They work the same after `j`, `set` and `cmov`: `jl`, `setl`, `cmovl`. They read like `cmp a, b`: "a is less than b".
+
+| Jump | It jumps if… | It checks |
+|---|---|---|
+| `je` / `jz` | equal, or zero | ZF = 1 |
+| `jne` / `jnz` | not equal, or not zero | ZF = 0 |
+| `jl` | less, signed | SF ≠ OF |
+| `jle` | less or equal, signed | ZF = 1 or SF ≠ OF |
+| `jg` | greater, signed | ZF = 0 and SF = OF |
+| `jge` | greater or equal, signed | SF = OF |
+| `jb` / `jc` | below, unsigned; carry | CF = 1 |
+| `jbe` | below or equal, unsigned | CF = 1 or ZF = 1 |
+| `ja` | above, unsigned | CF = 0 and ZF = 0 |
+| `jae` / `jnc` | above or equal, unsigned | CF = 0 |
+| `js` | negative | SF = 1 |
+| `jo` | overflow | OF = 1 |
+
+## The registers
+
+The role of each one when calling a subroutine ([[registros-que-se-conservan|cards]]).
+
+| Register | What for | Preserved? |
+|---|---|---|
+| `rax` | Result of the subroutine; `syscall` number | no |
+| `rdi` `rsi` `rdx` `rcx` `r8` `r9` | The first six parameters, in this order | no |
+| `r10` `r11` | Free; `r10`, fourth `syscall` parameter | no |
+| `rbx` `r12` `r13` `r14` `r15` | Free, if left as they were | yes |
+| `rbp` | Base of the frame, or just another one | yes |
+| `rsp` | Top of the stack | yes |
+
+### The parts of each register
+
+| 64 bits | 32 | 16 | 8 |
+|---|---|---|---|
+| `rax` | `eax` | `ax` | `al` |
+| `rbx` `rcx` `rdx` | `ebx` `ecx` `edx` | `bx` `cx` `dx` | `bl` `cl` `dl` |
+| `rsi` `rdi` `rbp` `rsp` | `esi` `edi` `ebp` `esp` | `si` `di` `bp` `sp` | `sil` `dil` `bpl` `spl` |
+| `r8` … `r15` | `r8d` … `r15d` | `r8w` … `r15w` | `r8b` … `r15b` |
+
+Writing to the 32-bit part sets the upper half to 0; in the 16 and 8-bit ones, it does not.

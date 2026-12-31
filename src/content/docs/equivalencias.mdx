@@ -1,0 +1,92 @@
+---
+title: Equivalencias
+description: Lo mismo escrito en x86-64, ARM y RISC-V, en columnas.
+---
+
+Lo mismo, en los tres procesadores de la asignatura. Sirve para leer uno cuando ya conoces otro.
+
+Los datos son enteros de 32 bits, y están siempre en los mismos sitios:
+
+| | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `a` `b` `c` | `eax` `ecx` `edx` | `w0` `w1` `w2` | `a0` `a1` `a2` |
+| `p`, un puntero a `int` | `rdi` | `x3` | `a3` |
+
+## Datos y memoria
+
+| C | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `a = 5` | `mov eax, 5` | `mov w0, #5` | `li a0, 5` |
+| `a = b` | `mov eax, ecx` | `mov w0, w1` | `mv a0, a1` |
+| `a = *p` | `mov eax, [rdi]` | `ldr w0, [x3]` | `lw a0, 0(a3)` |
+| `*p = a` | `mov [rdi], eax` | `str w0, [x3]` | `sw a0, 0(a3)` |
+| `a = p[2]` | `mov eax, [rdi + 8]` | `ldr w0, [x3, #8]` | `lw a0, 8(a3)` |
+| `a = p[b]` | `mov eax, [rdi + rcx*4]` | `ldr w0, [x3, x1, lsl #2]` | `slli t0, a1, 2`<br/>`add t0, a3, t0`<br/>`lw a0, 0(t0)` |
+| `a = *p++` | `mov eax, [rdi]`<br/>`add rdi, 4` | `ldr w0, [x3], #4` | `lw a0, 0(a3)`<br/>`addi a3, a3, 4` |
+| `*p = *p + 1` | `add dword [rdi], 1` | `ldr w4, [x3]`<br/>`add w4, w4, #1`<br/>`str w4, [x3]` | `lw t0, 0(a3)`<br/>`addi t0, t0, 1`<br/>`sw t0, 0(a3)` |
+| un byte, sin signo | `movzx eax, byte [rdi + 4]` | `ldrb w0, [x3, #4]` | `lbu a0, 4(a3)` |
+| un byte, con signo | `movsx eax, byte [rdi + 4]` | `ldrsb w0, [x3, #4]` | `lb a0, 4(a3)` |
+
+## Cuentas
+
+| C | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `a = a + 7` | `add eax, 7` | `add w0, w0, #7` | `addi a0, a0, 7` |
+| `a = b + c` | `mov eax, ecx`<br/>`add eax, edx` | `add w0, w1, w2` | `add a0, a1, a2` |
+| `a = b - c` | `mov eax, ecx`<br/>`sub eax, edx` | `sub w0, w1, w2` | `sub a0, a1, a2` |
+| `a = -a` | `neg eax` | `neg w0, w0` | `neg a0, a0` |
+| `a = b * c` | `mov eax, ecx`<br/>`imul eax, edx` | `mul w0, w1, w2` | `mul a0, a1, a2` |
+| `a = a / b` | `cdq`<br/>`idiv ecx` | `sdiv w0, w0, w1` | `div a0, a0, a1` |
+| `a = a % b` | `cdq`<br/>`idiv ecx`<br/>`mov eax, edx` | `sdiv w4, w0, w1`<br/>`msub w0, w4, w1, w0` | `rem a0, a0, a1` |
+
+## Bits
+
+| C | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `a = a & b` | `and eax, ecx` | `and w0, w0, w1` | `and a0, a0, a1` |
+| `a = a \| b` | `or eax, ecx` | `orr w0, w0, w1` | `or a0, a0, a1` |
+| `a = a ^ b` | `xor eax, ecx` | `eor w0, w0, w1` | `xor a0, a0, a1` |
+| `a = ~a` | `not eax` | `mvn w0, w0` | `not a0, a0` |
+| `a = a << 3` | `shl eax, 3` | `lsl w0, w0, #3` | `slli a0, a0, 3` |
+| `a >> 3`, con signo | `sar eax, 3` | `asr w0, w0, #3` | `srai a0, a0, 3` |
+| `a >> 3`, sin signo | `shr eax, 3` | `lsr w0, w0, #3` | `srli a0, a0, 3` |
+
+## Saltos
+
+| C | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `goto e` | `jmp e` | `b e` | `j e` |
+| `if (a == b) goto e` | `cmp eax, ecx`<br/>`je e` | `cmp w0, w1`<br/>`b.eq e` | `beq a0, a1, e` |
+| `if (a != 0) goto e` | `test eax, eax`<br/>`jnz e` | `cbnz w0, e` | `bnez a0, e` |
+| `if (a < b) goto e` | `cmp eax, ecx`<br/>`jl e` | `cmp w0, w1`<br/>`b.lt e` | `blt a0, a1, e` |
+| `if (a >= b) goto e` | `cmp eax, ecx`<br/>`jge e` | `cmp w0, w1`<br/>`b.ge e` | `bge a0, a1, e` |
+| `a < b`, sin signo | `cmp eax, ecx`<br/>`jb e` | `cmp w0, w1`<br/>`b.lo e` | `bltu a0, a1, e` |
+
+## Subrutinas
+
+| C | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| `a = f()` | `call f` | `bl f` | `call f` |
+| `return` | `ret` | `ret` | `ret` |
+| guardar en la pila | `push rbx` | `str x19, [sp, #-16]!` | `addi sp, sp, -16`<br/>`sw s1, 0(sp)` |
+| recuperar | `pop rbx` | `ldr x19, [sp], #16` | `lw s1, 0(sp)`<br/>`addi sp, sp, 16` |
+| llamar al sistema | `syscall` | `svc #0` | `ecall` |
+
+## Convenios
+
+| | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| Registros de uso general | 16 | 31 | 31 |
+| Un registro que vale siempre 0 | — | `xzr` | `x0` |
+| Parámetros | `rdi` `rsi` `rdx` `rcx` `r8` `r9` | `x0` a `x7` | `a0` a `a7` |
+| Resultado | `rax` | `x0` | `a0` |
+| Dirección de vuelta | en la pila | `x30` | `ra` |
+| Cima de la pila | `rsp` | `sp` | `sp` |
+| Se conservan | `rbx` `rbp` `r12` a `r15` | `x19` a `x29` | `s0` a `s11` |
+| Número de la llamada al sistema | `rax` | `x8` | `a7` |
+| "Escribir" en Linux | 1 | 64 | 64 |
+| Bytes por instrucción | 1 a 15 | 4 | 4, o 2 comprimida |
+
+RISC-V necesita la extensión M para multiplicar y dividir. En estas tablas, los registros `t0` y `w4` son auxiliares.
+
+Más, en el [tema 10](../temario/tema-10/).

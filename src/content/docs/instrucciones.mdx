@@ -1,0 +1,114 @@
+---
+title: Instrucciones
+description: Las instrucciones de x86-64 que usa la asignatura, con un ejemplo y los indicadores que cambian, y el papel de cada registro.
+---
+
+Las instrucciones de x86-64 que salen en la asignatura, para consultar mientras programas. `d` es el destino, `o` el origen y `n` una constante. Puedes probarlas en el [simulador](../simulador/).
+
+## Mover datos
+
+| Instrucción | Qué hace | Ejemplo | Indicadores | Más |
+|---|---|---|---|---|
+| `mov d, o` | Copia `o` en `d` | `mov eax, ecx`<br/>`ecx` = 25 → `eax` = 25 | ninguno | [[instruccion-mov\|ficha]] |
+| `movzx d, o` | Copia algo más pequeño y rellena con ceros | `movzx eax, cl`<br/>`cl` = 200 → `eax` = 200 | ninguno | [[ampliar-sin-signo\|ficha]] |
+| `movsx d, o` | Lo mismo, y rellena con el signo | `movsx eax, cl`<br/>`cl` = 200 → `eax` = −56 | ninguno | [[ampliar-con-signo\|ficha]] |
+| `movsxd d, o` | De 32 a 64 bits, con el signo | `movsxd rax, ecx`<br/>`ecx` = −5 → `rax` = −5 | ninguno | [[indice-de-64-bits\|ficha]] |
+| `lea d, [m]` | Calcula la dirección, sin leer | `lea eax, [rcx + rcx*4 + 2]`<br/>`ecx` = 10 → `eax` = 52 | ninguno | [[instruccion-lea\|ficha]] |
+| `xchg a, b` | Intercambia los dos | `xchg eax, ecx`<br/>`eax` = 3, `ecx` = 9 → `eax` = 9 | ninguno | [[intercambiar-con-xchg\|ficha]] |
+
+## Cuentas
+
+| Instrucción | Qué hace | Ejemplo | Indicadores | Más |
+|---|---|---|---|---|
+| `add d, o` | `d = d + o` | `add eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 14 | ZF SF CF OF | [[sumar-y-restar-en-registros\|ficha]] |
+| `sub d, o` | `d = d - o` | `sub eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 6 | ZF SF CF OF | [[sumar-y-restar-en-registros\|ficha]] |
+| `adc d, o` | `d = d + o + CF` | `adc eax, ecx`<br/>`eax` = 10, `ecx` = 4, CF = 1 → `eax` = 15 | ZF SF CF OF | [[sumar-con-acarreo\|ficha]] |
+| `sbb d, o` | `d = d - o - CF` | `sbb eax, ecx`<br/>`eax` = 10, `ecx` = 4, CF = 1 → `eax` = 5 | ZF SF CF OF | [[sumar-con-acarreo\|ficha]] |
+| `inc d` | `d = d + 1` | `inc eax`<br/>`eax` = 10 → `eax` = 11 | ZF SF OF; CF, no | [[inc-y-dec-no-cambian-cf\|ficha]] |
+| `dec d` | `d = d - 1` | `dec eax`<br/>`eax` = 10 → `eax` = 9 | ZF SF OF; CF, no | [[inc-y-dec-no-cambian-cf\|ficha]] |
+| `neg d` | `d = -d` | `neg eax`<br/>`eax` = 10 → `eax` = −10 | ZF SF CF OF | [[cambiar-de-signo\|ficha]] |
+| `imul d, o` | `d = d * o` | `imul eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 40 | CF y OF; ZF y SF, sin valor fijo | [[multiplicar-con-imul\|ficha]] |
+| `imul d, o, n` | `d = o * n` | `imul eax, ecx, 6`<br/>`ecx` = 4 → `eax` = 24 | CF y OF; ZF y SF, sin valor fijo | [[multiplicar-con-imul\|ficha]] |
+| `mul o` | `edx:eax = eax * o`, sin signo | `mul ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 40 | CF y OF; ZF y SF, sin valor fijo | [[producto-completo\|ficha]] |
+| `idiv o` | Divide `edx:eax` entre `o`, con signo: cociente en `eax`, resto en `edx` | `cdq`<br/>`idiv ecx`<br/>`eax` = 30, `ecx` = 4 → `eax` = 7 | sin valor fijo | [[dividir\|ficha]] |
+| `div o` | Igual, sin signo; antes, `edx` a 0 | `xor edx, edx`<br/>`div ecx`<br/>`eax` = 30, `ecx` = 4 → `edx` = 2 | sin valor fijo | [[dividir\|ficha]] |
+| `cdq` | Extiende el signo de `eax` a `edx`; `cqo`, el de `rax` a `rdx` | `cdq`<br/>`eax` = −30 → `edx` = −1 | ninguno | [[dividir\|ficha]] |
+
+## Bits
+
+| Instrucción | Qué hace | Ejemplo | Indicadores | Más |
+|---|---|---|---|---|
+| `and d, o` | Y bit a bit | `and eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 8 | ZF SF; CF y OF a 0 | [[mascaras\|ficha]] |
+| `or d, o` | O bit a bit | `or eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 14 | ZF SF; CF y OF a 0 | [[mascaras\|ficha]] |
+| `xor d, o` | O exclusiva bit a bit | `xor eax, ecx`<br/>`eax` = 12, `ecx` = 10 → `eax` = 6 | ZF SF; CF y OF a 0 | [[mascaras\|ficha]] |
+| `not d` | Cambia todos los bits | `not eax`<br/>`eax` = 12 → `eax` = −13 | ninguno | [[mascaras\|ficha]] |
+| `shl d, n` | Desplaza a la izquierda: `d * 2ⁿ` | `shl eax, 3`<br/>`eax` = 5 → `eax` = 40 | ZF SF CF; OF, solo al desplazar 1 | [[desplazamientos\|ficha]] |
+| `shr d, n` | A la derecha, sin signo | `shr eax, 2`<br/>`eax` = 20 → `eax` = 5 | ZF SF CF; OF, solo al desplazar 1 | [[desplazamientos\|ficha]] |
+| `sar d, n` | A la derecha, conservando el signo | `sar eax, 2`<br/>`eax` = −20 → `eax` = −5 | ZF SF CF; OF, solo al desplazar 1 | [[desplazamientos\|ficha]] |
+| `rol d, n` | Rota a la izquierda; `ror`, a la derecha | `rol al, 1`<br/>`eax` = 129 → `al` = 3 | CF; OF, solo al rotar 1 | [[rotaciones\|ficha]] |
+
+## Comparar y saltar
+
+| Instrucción | Qué hace | Ejemplo | Indicadores | Más |
+|---|---|---|---|---|
+| `cmp a, b` | Resta `a - b` y solo guarda los indicadores | `cmp eax, ecx`<br/>`eax` = 10, `ecx` = 4 → `eax` = 10 | ZF SF CF OF | [[comparar-con-cmp\|ficha]] |
+| `test a, b` | Hace `a & b` y solo guarda los indicadores | `test eax, eax`<br/>`eax` = 10 → `eax` = 10 | ZF SF; CF y OF a 0 | [[comparar-con-cmp\|ficha]] |
+| `jmp e` | Salta siempre a la etiqueta `e` | `jmp fin`<br/>`mov eax, 1`<br/>`fin:`<br/>`eax` = 10 → `eax` = 10 | ninguno | [[salto-incondicional\|ficha]] |
+| `jcc e` | Salta si se cumple la condición `cc` | `cmp eax, ecx`<br/>`jl fin`<br/>`mov eax, 1`<br/>`fin:`<br/>`eax` = 3, `ecx` = 4 → `eax` = 3 | ninguno | [[saltos-condicionales\|ficha]] |
+| `setcc d` | Pone 1 o 0 en un byte según `cc` | `cmp eax, ecx`<br/>`setl al`<br/>`eax` = 3, `ecx` = 4 → `al` = 1 | ninguno | [[guardar-una-condicion\|ficha]] |
+| `cmovcc d, o` | Copia solo si se cumple `cc` | `cmp eax, ecx`<br/>`cmovl eax, ecx`<br/>`eax` = 3, `ecx` = 4 → `eax` = 4 | ninguno | [[copiar-con-condicion\|ficha]] |
+| `loop e` | Resta 1 a `rcx` y salta si no es 0 | `otra: add eax, 2`<br/>`loop otra`<br/>`eax` = 0, `ecx` = 4 → `eax` = 8 | ninguno | [[instruccion-loop\|ficha]] |
+
+## Pila y subrutinas
+
+| Instrucción | Qué hace | Ejemplo | Indicadores | Más |
+|---|---|---|---|---|
+| `push o` | Resta 8 a `rsp` y guarda `o` en la cima | `push rcx`<br/>`pop rax`<br/>`ecx` = 25 → `rax` = 25 | ninguno | [[push-y-pop\|ficha]] |
+| `pop d` | Lee la cima en `d` y suma 8 a `rsp` | `push 6`<br/>`push 9`<br/>`pop rax`<br/>`rax` = 9 | ninguno | [[push-y-pop\|ficha]] |
+| `call e` | Guarda la dirección de vuelta en la pila y salta | `call suma` | ninguno | [[call-y-ret\|ficha]] |
+| `ret` | Saca la dirección de vuelta y salta a ella | `ret` | ninguno | [[call-y-ret\|ficha]] |
+| `leave` | `mov rsp, rbp` y `pop rbp` | `leave` | ninguno | [[marco-de-pila\|ficha]] |
+| `syscall` | Llama al sistema operativo; cambia `rcx` y `r11` | `syscall` | ninguno | [[llamada-al-sistema\|ficha]] |
+
+## Las condiciones
+
+Valen igual detrás de `j`, `set` y `cmov`: `jl`, `setl`, `cmovl`. Se leen como `cmp a, b`: "a es menor que b".
+
+| Salto | Salta si es… | Mira |
+|---|---|---|
+| `je` / `jz` | igual, o cero | ZF = 1 |
+| `jne` / `jnz` | distinto, o no cero | ZF = 0 |
+| `jl` | menor, con signo | SF ≠ OF |
+| `jle` | menor o igual, con signo | ZF = 1 o SF ≠ OF |
+| `jg` | mayor, con signo | ZF = 0 y SF = OF |
+| `jge` | mayor o igual, con signo | SF = OF |
+| `jb` / `jc` | menor, sin signo; acarreo | CF = 1 |
+| `jbe` | menor o igual, sin signo | CF = 1 o ZF = 1 |
+| `ja` | mayor, sin signo | CF = 0 y ZF = 0 |
+| `jae` / `jnc` | mayor o igual, sin signo | CF = 0 |
+| `js` | negativo | SF = 1 |
+| `jo` | desbordamiento | OF = 1 |
+
+## Los registros
+
+El papel de cada uno al llamar a una subrutina ([[registros-que-se-conservan|fichas]]).
+
+| Registro | Para qué | ¿Se conserva? |
+|---|---|---|
+| `rax` | Resultado de la subrutina; número de `syscall` | no |
+| `rdi` `rsi` `rdx` `rcx` `r8` `r9` | Los seis primeros parámetros, en este orden | no |
+| `r10` `r11` | Libres; `r10`, cuarto parámetro de `syscall` | no |
+| `rbx` `r12` `r13` `r14` `r15` | Libres, si se dejan como estaban | sí |
+| `rbp` | Base del marco, o uno más | sí |
+| `rsp` | Cima de la pila | sí |
+
+### Las partes de cada registro
+
+| 64 bits | 32 | 16 | 8 |
+|---|---|---|---|
+| `rax` | `eax` | `ax` | `al` |
+| `rbx` `rcx` `rdx` | `ebx` `ecx` `edx` | `bx` `cx` `dx` | `bl` `cl` `dl` |
+| `rsi` `rdi` `rbp` `rsp` | `esi` `edi` `ebp` `esp` | `si` `di` `bp` `sp` | `sil` `dil` `bpl` `spl` |
+| `r8` … `r15` | `r8d` … `r15d` | `r8w` … `r15w` | `r8b` … `r15b` |
+
+Escribir en la parte de 32 bits pone a 0 la mitad de arriba; en las de 16 y 8, no.
