@@ -1,0 +1,6 @@
+nombre: { es: "Byte ModRM", en: "ModRM byte" }
+tipo: definicion
+definicion:
+  es: "mod (2 bits), reg (3) y r/m (3). Con mod = 11, r/m es un registro; con 00, 01 o 10, una dirección con desplazamiento de 0, 1 o 4 bytes."
+  en: "mod (2 bits), reg (3) and r/m (3). With mod = 11, r/m is a register; with 00, 01 or 10, an address with a displacement of 0, 1 or 4 bytes."
+relacionados: [byte-sib, prefijo-rex, partes-de-una-instruccion-x86]

@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- byte-modrm
+- partes-de-una-instruccion-x86
+enunciado:
+  es: 'Escribe los tres bytes de `mov [rsi + 8], ecx`, en hexadecimal y separados por espacios. El código
+    es 89 y reg = `ecx`.
+
+
+    Los registros se numeran ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+  en: 'Write the three bytes of `mov [rsi + 8], ecx`, in hexadecimal and separated by spaces. The opcode
+    is 89 and reg = `ecx`.
+
+
+    Registers are numbered ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+respuestas:
+  es:
+  - 89 4E 08
+  en:
+  - 89 4E 08
+pistas:
+- es: 'mod = 01: el desplazamiento cabe en un byte.'
+  en: 'mod = 01: the displacement fits in one byte.'
+explicacion:
+  es: ModRM = 01 001 110 = 4E, y el desplazamiento, 08. Ver [[byte-modrm]].
+  en: ModRM = 01 001 110 = 4E, and the displacement, 08. See [[byte-modrm]].

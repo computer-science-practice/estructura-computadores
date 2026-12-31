@@ -1,0 +1,11 @@
+tipo: campos
+descripcion: 'Formato R, de izquierda a derecha: funct7, 7 bits; rs2, 5; rs1, 5; funct3, 3; rd, 5; código, 7.|R format, from left to right: funct7, 7 bits; rs2, 5; rs1, 5; funct3, 3; rd, 5; opcode, 7.'
+escala: 16
+filas:
+  - campos:
+      - { texto: funct7, ancho: 7, tono: 1, debajo: 7 bits }
+      - { texto: rs2, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: rs1, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: funct3, ancho: 4, tono: 1, debajo: '3' }
+      - { texto: rd, ancho: 5, tono: 3, debajo: '5' }
+      - { texto: 'código|opcode', ancho: 7, tono: 1, debajo: 7 bits }

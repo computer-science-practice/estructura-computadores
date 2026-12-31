@@ -1,0 +1,9 @@
+nombre: { es: "Codificar una instrucción", en: "Encoding an instruction" }
+tipo: metodo
+definicion:
+  es: "Se escribe cada campo con todos sus bits, en el orden del formato, y se agrupan de 4 en 4."
+  en: "Write each field with all its bits, in the order of the format, and group them in fours."
+ejemplo:
+  es: "add x7, x5, x6 es 0x006283B3."
+  en: "add x7, x5, x6 is 0x006283B3."
+relacionados: [formato-r, codigos-de-riscv, descodificar-una-instruccion]

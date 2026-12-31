@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- byte-modrm
+enunciado:
+  es: '`mov ecx, edx` es `89 D1`. Separa en binario los campos del byte ModRM, D1.'
+  en: '`mov ecx, edx` is `89 D1`. Split the ModRM byte, D1, into its fields in binary.'
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - mod
+  - ?11
+- - reg
+  - ?010
+- - r/m
+  - ?001
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: 2, 3 y 3 bits.
+  en: 2, 3 and 3 bits.
+explicacion:
+  es: reg = 2 (`edx`, el que se lee) y r/m = 1 (`ecx`, el que cambia). Ver [[byte-modrm]].
+  en: reg = 2 (`edx`, the one read) and r/m = 1 (`ecx`, the one changed). See [[byte-modrm]].

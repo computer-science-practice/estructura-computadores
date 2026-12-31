@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- byte-modrm
+enunciado:
+  es: En un byte ModRM, mod = 11 significa que…
+  en: In a ModRM byte, mod = 11 means that…
+opciones:
+- texto:
+    es: detrás viene SIB
+    en: SIB comes next
+  porque:
+    es: Eso depende de r/m.
+    en: That depends on r/m.
+- texto:
+    es: los operandos son de 64 bits
+    en: the operands are 64-bit
+  porque:
+    es: Eso lo dice REX.
+    en: REX says that.
+- texto:
+    es: hay un desplazamiento de 4 bytes
+    en: there is a 4-byte displacement
+  porque:
+    es: Eso es 10.
+    en: That is 10.
+- texto:
+    es: r/m es un registro
+    en: r/m is a register
+  correcta: true
+  porque:
+    es: Los otros tres valores son direcciones.
+    en: The other three values are addresses.
+pistas:
+- es: 00, 01 y 10 son direcciones.
+  en: 00, 01 and 10 are addresses.
+explicacion:
+  es: Ver [[byte-modrm]].
+  en: See [[byte-modrm]].

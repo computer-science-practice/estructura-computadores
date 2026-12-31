@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formato-s
+enunciado:
+  es: ¿Por qué `sw` no tiene campo `rd`?
+  en: Why does `sw` have no `rd` field?
+opciones:
+- texto:
+    es: Porque el destino está siempre en `x0`
+    en: Because the destination is always `x0`
+  porque:
+    es: No hay destino.
+    en: There is no destination.
+- texto:
+    es: Porque no escribe en ningún registro
+    en: Because it writes to no register
+  correcta: true
+  porque:
+    es: Escribe en la memoria.
+    en: It writes to memory.
+- texto:
+    es: Porque lo elige el sistema
+    en: Because the system chooses it
+  porque:
+    es: El sistema no interviene.
+    en: The system does not take part.
+- texto:
+    es: Porque no cabe
+    en: Because it does not fit
+  porque:
+    es: Su sitio lo ocupa parte de la constante.
+    en: Its place is taken by part of the constant.
+pistas:
+- es: ¿Adónde va el resultado?
+  en: Where does the result go?
+explicacion:
+  es: Ver [[formato-s]].
+  en: See [[formato-s]].

@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- salto-relativo
+- formato-b
+enunciado:
+  es: Un `bne` de RISC-V está en 0x320 y lleva la distancia −24. ¿A qué dirección salta? En hexadecimal.
+  en: A RISC-V `bne` is at 0x320 and carries the distance −24. Which address does it jump to? In hexadecimal.
+base: 16
+solucion: '308'
+pistas:
+- es: 24 = 0x18.
+  en: 24 = 0x18.
+explicacion:
+  es: 0x320 − 0x18 = 0x308. Ver [[salto-relativo]].
+  en: 0x320 − 0x18 = 0x308. See [[salto-relativo]].

@@ -1,0 +1,28 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- byte-modrm
+enunciado:
+  es: '`add esi, eax` es `01 C6`. Separa en binario los campos del byte ModRM, C6.'
+  en: '`add esi, eax` is `01 C6`. Split the ModRM byte, C6, into its fields in binary.'
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - mod
+  - ?11
+- - reg
+  - ?000
+- - r/m
+  - ?110
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: 2, 3 y 3 bits.
+  en: 2, 3 and 3 bits.
+explicacion:
+  es: reg = 0 (`eax`, el que se lee) y r/m = 6 (`esi`, el que cambia). Ver [[byte-modrm]].
+  en: reg = 0 (`eax`, the one read) and r/m = 6 (`esi`, the one changed). See [[byte-modrm]].

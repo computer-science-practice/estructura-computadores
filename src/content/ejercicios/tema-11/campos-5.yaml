@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formato-r
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `or x31, x1, x16` (formato R, código 0110011, funct3 110, funct7
+    0000000), con todos sus bits.
+  en: Write in binary each field of `or x31, x1, x16` (R format, opcode 0110011, funct3 110, funct7 0000000),
+    with all its bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - funct7
+  - '0000000'
+- - rs2
+  - ?10000
+- - rs1
+  - ?00001
+- - funct3
+  - '110'
+- - rd
+  - ?11111
+- - es: código
+    en: opcode
+  - '0110011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Los registros, por su número y con 5 bits.
+  en: Registers, by their number and with 5 bits.
+explicacion:
+  es: 'Juntos: 0000000 10000 00001 110 11111 0110011 = 0x0100EFB3. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 0000000 10000 00001 110 11111 0110011 = 0x0100EFB3. See [[codificar-una-instruccion]].'

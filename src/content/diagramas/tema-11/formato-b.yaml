@@ -1,0 +1,13 @@
+tipo: campos
+descripcion: 'Formato B, de izquierda a derecha: bit 12 de la distancia; bits 10 a 5; rs2; rs1; funct3; bits 4 a 1; bit 11; código.|B format, from left to right: bit 12 of the distance; bits 10 to 5; rs2; rs1; funct3; bits 4 to 1; bit 11; opcode.'
+escala: 16
+filas:
+  - campos:
+      - { texto: 'd[12]', ancho: 3, tono: 0, debajo: 1 bit }
+      - { texto: 'd[10:5]', ancho: 6, tono: 0, debajo: '6' }
+      - { texto: rs2, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: rs1, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: funct3, ancho: 4, tono: 1, debajo: '3' }
+      - { texto: 'd[4:1]', ancho: 4, tono: 0, debajo: '4' }
+      - { texto: 'd[11]', ancho: 3, tono: 0, debajo: '1' }
+      - { texto: 'código|opcode', ancho: 7, tono: 1, debajo: 7 bits }

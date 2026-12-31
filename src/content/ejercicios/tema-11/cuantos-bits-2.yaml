@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- cuantos-bits-por-campo
+enunciado:
+  es: ¿Cuántos bits necesita un campo para elegir uno de 64 registros?
+  en: How many bits does a field need to choose one of 64 registers?
+base: 10
+solucion: '6'
+pistas:
+- es: La primera potencia de 2 que llega.
+  en: The first power of 2 that is enough.
+explicacion:
+  es: 2⁵ = 32 no llega y 2⁶ = 64, sí. Ver [[cuantos-bits-por-campo]].
+  en: 2⁵ = 32 is not enough and 2⁶ = 64 is. See [[cuantos-bits-por-campo]].

@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- partes-de-una-instruccion-x86
+enunciado:
+  es: '`add ecx, [rbx + 1000]` es `03 8B E8 03 00 00`. Reparte sus bytes, separados por espacios.'
+  en: '`add ecx, [rbx + 1000]` is `03 8B E8 03 00 00`. Share out its bytes, separated by spaces.'
+columnas:
+- es: Parte
+  en: Part
+- Bytes
+filas:
+- - es: Código
+    en: Opcode
+  - ?03
+- - ModRM
+  - ?8B
+- - es: Desplazamiento
+    en: Displacement
+  - ?E8 03 00 00
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'El orden es siempre: prefijo, código, ModRM, SIB, desplazamiento, constante.'
+  en: 'The order is always: prefix, opcode, ModRM, SIB, displacement, constant.'
+explicacion:
+  es: 1000 = 0x3E8, con el byte bajo primero. Ver [[partes-de-una-instruccion-x86]].
+  en: 1000 = 0x3E8, with the low byte first. See [[partes-de-una-instruccion-x86]].

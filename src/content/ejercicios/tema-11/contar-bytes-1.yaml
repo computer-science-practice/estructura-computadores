@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- prefijo-rex
+- partes-de-una-instruccion-x86
+enunciado:
+  es: ¿Cuántos bytes ocupa cada instrucción? Todas llevan un byte de código, y las cuatro, ModRM.
+  en: How many bytes does each instruction take? They all have one opcode byte, and all four, ModRM.
+columnas:
+- es: Instrucción
+  en: Instruction
+- Bytes
+filas:
+- - '`mov eax, ebx`'
+  - ?2
+- - '`mov rax, rbx`'
+  - ?3
+- - '`mov eax, [rbx + 4]`'
+  - ?3
+- - '`mov rax, [rbx + 1000]`'
+  - ?7
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: REX si son 64 bits; desplazamiento de 1 o de 4 bytes.
+  en: REX if they are 64-bit; displacement of 1 or 4 bytes.
+explicacion:
+  es: '1000 no cabe en un byte con signo: van 4. Ver [[prefijo-rex]].'
+  en: '1000 does not fit in a signed byte: 4 are used. See [[prefijo-rex]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Campos de una instrucción", en: "Fields of an instruction" }
+tipo: definicion
+definicion:
+  es: "Grupos de bits con un significado: el código de operación, los registros y la constante."
+  en: "Groups of bits with a meaning: the opcode, the registers and the constant."
+relacionados: [cuantos-bits-por-campo, formato-r]

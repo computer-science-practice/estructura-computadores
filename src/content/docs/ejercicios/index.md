@@ -28,3 +28,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 ## El procesador por dentro
 
 10. [Juegos de instrucciones: x86-64, ARM y RISC-V](tema-10/) · [examen](tema-10/examen/)
+11. [Codificar instrucciones](tema-11/) · [examen](tema-11/examen/)

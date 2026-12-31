@@ -1,0 +1,46 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- formato-b
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `bne x6, x7, −8` (formato B, código 1100011, funct3 001), con todos
+    sus bits.
+  en: Write in binary each field of `bne x6, x7, −8` (B format, opcode 1100011, funct3 001), with all
+    its bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: distancia, bit 12
+    en: distance, bit 12
+  - ?1
+- - es: distancia, bits 10 a 5
+    en: distance, bits 10 to 5
+  - ?111111
+- - rs2
+  - ?00111
+- - rs1
+  - ?00110
+- - funct3
+  - '001'
+- - es: distancia, bits 4 a 1
+    en: distance, bits 4 to 1
+  - ?1100
+- - es: distancia, bit 11
+    en: distance, bit 11
+  - ?1
+- - es: código
+    en: opcode
+  - '1100011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Escribe la distancia con 13 bits, del 12 al 0.
+  en: Write the distance with 13 bits, from 12 to 0.
+explicacion:
+  es: 'Juntos: 1 111111 00111 00110 001 1100 1 1100011 = 0xFE731CE3. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 1 111111 00111 00110 001 1100 1 1100011 = 0xFE731CE3. See [[codificar-una-instruccion]].'

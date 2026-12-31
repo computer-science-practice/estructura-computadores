@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- codificar-una-instruccion
+- formato-r
+enunciado:
+  es: Codifica `slt x8, x9, x10` (formato R, código 0110011, funct3 010, funct7 0000000), en hexadecimal
+    con 8 cifras.
+  en: Encode `slt x8, x9, x10` (R format, opcode 0110011, funct3 010, funct7 0000000), in hexadecimal
+    with 8 digits.
+base: 16
+solucion: 00A4A433
+cifras: 8
+pistas:
+- es: Escribe los campos en orden y agrúpalos de 4 en 4.
+  en: Write the fields in order and group them in fours.
+explicacion:
+  es: 0000000 01010 01001 010 01000 0110011. Ver [[codificar-una-instruccion]].
+  en: 0000000 01010 01001 010 01000 0110011. See [[codificar-una-instruccion]].

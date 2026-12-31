@@ -1,0 +1,11 @@
+tipo: campos
+descripcion: 'Formato S, de izquierda a derecha: bits 11 a 5 de la constante; rs2; rs1; funct3; bits 4 a 0 de la constante; código.|S format, from left to right: bits 11 to 5 of the constant; rs2; rs1; funct3; bits 4 to 0 of the constant; opcode.'
+escala: 16
+filas:
+  - campos:
+      - { texto: 'c[11:5]', ancho: 7, tono: 0, debajo: 7 bits }
+      - { texto: rs2, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: rs1, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: funct3, ancho: 4, tono: 1, debajo: '3' }
+      - { texto: 'c[4:0]', ancho: 5, tono: 0, debajo: '5' }
+      - { texto: 'código|opcode', ancho: 7, tono: 1, debajo: 7 bits }

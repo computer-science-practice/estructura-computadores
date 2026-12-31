@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- descodificar-una-instruccion
+- codigos-de-riscv
+enunciado:
+  es: 'Tres instrucciones seguidas: 0x00600293, 0xFFE28313, 0x006283B3. Con los códigos 0010011 (`addi`)
+    y 0110011 (`add`), ¿qué queda en cada registro?'
+  en: 'Three consecutive instructions: 0x00600293, 0xFFE28313, 0x006283B3. With opcodes 0010011 (`addi`)
+    and 0110011 (`add`), what is left in each register?'
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`x5`'
+  - ?6
+- - '`x6`'
+  - ?4
+- - '`x7`'
+  - ?10
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Descodifica las tres y ejecútalas.
+  en: Decode all three and execute them.
+explicacion:
+  es: Son `addi x5, x0, 6` · `addi x6, x5, −2` · `add x7, x5, x6`. Ver [[descodificar-una-instruccion]].
+  en: They are `addi x5, x0, 6` · `addi x6, x5, −2` · `add x7, x5, x6`. See [[descodificar-una-instruccion]].

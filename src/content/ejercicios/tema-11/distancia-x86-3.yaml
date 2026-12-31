@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: media
+conceptos:
+- salto-relativo
+enunciado:
+  es: Un `call` de x86-64 de 5 bytes está en 0x401100 y va a 0x401000. ¿Qué distancia lleva, en decimal?
+  en: An x86-64 `call` of 5 bytes is at 0x401100 and goes to 0x401000. What distance does it carry, in
+    decimal?
+base: 10
+solucion: '-261'
+pistas:
+- es: Se cuenta desde la instrucción siguiente.
+  en: It is counted from the next instruction.
+explicacion:
+  es: 0x401000 − (0x401100 + 5) = −261. Ver [[salto-relativo]].
+  en: 0x401000 − (0x401100 + 5) = −261. See [[salto-relativo]].

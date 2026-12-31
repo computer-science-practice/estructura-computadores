@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formato-b
+enunciado:
+  es: Un `beq` de RISC-V llega hasta +4094 bytes. ¿A cuántas instrucciones de distancia puede saltar hacia
+    delante, como mucho, si todas miden 4 bytes?
+  en: A RISC-V `beq` reaches up to +4094 bytes. How many instructions ahead can it jump, at most, if they
+    all take 4 bytes?
+base: 10
+solucion: '1023'
+pistas:
+- es: La distancia tiene que ser múltiplo de 4.
+  en: The distance must be a multiple of 4.
+explicacion:
+  es: '4094 / 4 = 1023,5: 1023 instrucciones, 4092 bytes. Ver [[formato-b]].'
+  en: '4094 / 4 = 1023.5: 1023 instructions, 4092 bytes. See [[formato-b]].'

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- formato-i
+- constante-con-signo
+enunciado:
+  es: Codifica `lw x31, −2048(x30)` (formato I, código 0000011, funct3 010), en hexadecimal con 8 cifras.
+  en: Encode `lw x31, −2048(x30)` (I format, opcode 0000011, funct3 010), in hexadecimal with 8 digits.
+base: 16
+solucion: 800F2F83
+cifras: 8
+pistas:
+- es: Primero la constante en binario, con todos sus bits.
+  en: First the constant in binary, with all its bits.
+explicacion:
+  es: 100000000000 11110 010 11111 0000011. Ver [[codificar-una-instruccion]].
+  en: 100000000000 11110 010 11111 0000011. See [[codificar-una-instruccion]].

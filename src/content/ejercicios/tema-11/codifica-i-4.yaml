@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formato-i
+- constante-con-signo
+enunciado:
+  es: Codifica `lw x8, −8(x9)` (formato I, código 0000011, funct3 010), en hexadecimal con 8 cifras.
+  en: Encode `lw x8, −8(x9)` (I format, opcode 0000011, funct3 010), in hexadecimal with 8 digits.
+base: 16
+solucion: FF84A403
+cifras: 8
+pistas:
+- es: La constante, con 12 bits y en complemento a dos.
+  en: The constant, with 12 bits and in two's complement.
+explicacion:
+  es: 111111111000 01001 010 01000 0000011. Ver [[codificar-una-instruccion]].
+  en: 111111111000 01001 010 01000 0000011. See [[codificar-una-instruccion]].

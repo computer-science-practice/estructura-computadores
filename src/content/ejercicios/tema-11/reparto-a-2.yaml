@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- cuantos-bits-por-campo
+- formato-b
+enunciado:
+  es: Si RISC-V pasara a 64 registros sin cambiar los 32 bits ni los demás campos, ¿qué alcance tendría
+    un `beq` hacia atrás, en bytes, con los bits que le quedan a la distancia?
+  en: If RISC-V moved to 64 registers without changing the 32 bits or the other fields, how far back would
+    a `beq` reach, in bytes, with the bits left for the distance?
+base: 10
+solucion: '-1024'
+pistas:
+- es: 'Dos registros con un bit más cada uno: la distancia pasa de 12 a 10 bits guardados.'
+  en: 'Two registers with one more bit each: the distance goes from 12 to 10 stored bits.'
+explicacion:
+  es: '10 bits guardados y el 0 del final son 11: de −2¹⁰ = −1024 a 1022. Ver [[formato-b]].'
+  en: '10 stored bits and the final 0 make 11: from −2¹⁰ = −1024 to 1022. See [[formato-b]].'

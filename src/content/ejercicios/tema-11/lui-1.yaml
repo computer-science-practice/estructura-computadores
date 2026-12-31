@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- constantes-grandes
+enunciado:
+  es: ¿Qué deja `lui x5, 0x0ABCD` en `x5`? En hexadecimal, con 8 cifras.
+  en: What does `lui x5, 0x0ABCD` leave in `x5`? In hexadecimal, with 8 digits.
+base: 16
+solucion: 0ABCD000
+cifras: 8
+pistas:
+- es: Los 20 bits van arriba.
+  en: The 20 bits go at the top.
+explicacion:
+  es: Los 12 bits de abajo, tres cifras, quedan a 0. Ver [[constantes-grandes]].
+  en: The 12 bits below, three digits, are left at 0. See [[constantes-grandes]].

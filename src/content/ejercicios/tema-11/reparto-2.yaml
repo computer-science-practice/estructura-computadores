@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cuantos-bits-por-campo
+- constante-con-signo
+enunciado:
+  es: La constante de unas instrucciones mide 10 bits y lleva signo. Completa.
+  en: The constant in some instructions takes 10 bits and is signed. Complete it.
+columnas:
+- es: Límite
+  en: Limit
+- es: Valor
+  en: Value
+filas:
+- - es: Menor
+    en: Lowest
+  - ?-512
+- - es: Mayor
+    en: Highest
+  - ?511
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: De −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1.
+  en: From −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.
+explicacion:
+  es: 2⁹ = 512. Ver [[constante-con-signo]].
+  en: 2⁹ = 512. See [[constante-con-signo]].

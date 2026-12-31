@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- codificar-una-instruccion
+- formato-r
+enunciado:
+  es: Codifica `sub x20, x21, x22` (formato R, código 0110011, funct3 000, funct7 0100000), en hexadecimal
+    con 8 cifras.
+  en: Encode `sub x20, x21, x22` (R format, opcode 0110011, funct3 000, funct7 0100000), in hexadecimal
+    with 8 digits.
+base: 16
+solucion: 416A8A33
+cifras: 8
+pistas:
+- es: Escribe los campos en orden y agrúpalos de 4 en 4.
+  en: Write the fields in order and group them in fours.
+explicacion:
+  es: 0100000 10110 10101 000 10100 0110011. Ver [[codificar-una-instruccion]].
+  en: 0100000 10110 10101 000 10100 0110011. See [[codificar-una-instruccion]].

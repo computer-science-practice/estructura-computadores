@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- formato-r
+- codificar-una-instruccion
+enunciado:
+  es: Codifica `and x28, x29, x30` (formato R, código 0110011, funct3 111, funct7 0000000), en hexadecimal
+    con 8 cifras.
+  en: Encode `and x28, x29, x30` (R format, opcode 0110011, funct3 111, funct7 0000000), in hexadecimal
+    with 8 digits.
+base: 16
+solucion: 01EEFE33
+cifras: 8
+pistas:
+- es: Primero la constante en binario, con todos sus bits.
+  en: First the constant in binary, with all its bits.
+explicacion:
+  es: 0000000 11110 11101 111 11100 0110011. Ver [[codificar-una-instruccion]].
+  en: 0000000 11110 11101 111 11100 0110011. See [[codificar-una-instruccion]].

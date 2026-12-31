@@ -1,0 +1,6 @@
+nombre: { es: "Códigos de RISC-V", en: "RISC-V codes" }
+tipo: regla
+definicion:
+  es: "add y sub: código 0110011 y funct3 000; funct7 0000000 en add y 0100000 en sub. addi: 0010011. lw: 0000011. sw: 0100011. beq: 1100011."
+  en: "add and sub: opcode 0110011 and funct3 000; funct7 0000000 in add and 0100000 in sub. addi: 0010011. lw: 0000011. sw: 0100011. beq: 1100011."
+relacionados: [formato-r, descodificar-una-instruccion]

@@ -1,0 +1,280 @@
+---
+title: 'Tema 11. Codificar instrucciones'
+description: 'Cómo se convierte una instrucción en bytes: los formatos de RISC-V campo a campo, las constantes con signo, los saltos relativos y los bytes de x86-64.'
+sidebar:
+  label: '11. Codificar instrucciones'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+El ensamblador convierte cada línea en un número, y ese número es lo único que lee el procesador. Aquí se hace ese trabajo a mano, primero con RISC-V, donde todo mide 32 bits, y después con x86-64.
+
+## Una instrucción es un número
+
+<Explica concepto="campos-de-una-instruccion">
+
+
+El número de una instrucción se reparte en **campos**, grupos de bits con un significado:
+
+- el **código de operación** (*opcode*), que dice qué hacer;
+- los **registros** que usa, por su número;
+- una **constante**, si la lleva.
+
+El procesador mira primero el código de operación, y con él sabe qué significan los demás bits.
+
+
+</Explica>
+
+<Explica concepto="cuantos-bits-por-campo">
+
+
+Con *n* bits se distinguen 2ⁿ cosas. RISC-V tiene 32 registros, así que cada uno necesita **5 bits**: 2⁵ = 32.
+
+Lo que se gasta en un campo falta en otro. En una instrucción de 32 bits con tres registros se van 15, y quedan 17 para decir la operación. Con dos registros y una constante quedan más bits para la constante, pero nunca los 32.
+
+**Ejemplo.** Un procesador inventado tiene instrucciones de 16 bits, 8 registros y tres operandos. Los registros ocupan 3 · 3 = 9 bits, y quedan 7 para la operación: 128 operaciones como mucho.
+
+
+</Explica>
+
+## Los formatos de RISC-V
+
+<Explica concepto="formato-r">
+
+
+El **formato R** es el de las cuentas entre registros, `add rd, rs1, rs2`:
+
+<Diagrama nombre="tema-11/formato-r" />
+
+`rd` es el registro de destino, y `rs1` y `rs2`, los de entrada. La operación se reparte en tres campos: el código dice "cuenta entre registros", y `funct3` y `funct7`, cuál.
+
+
+</Explica>
+
+<Explica concepto="codigos-de-riscv">
+
+
+| Instrucción | Formato | Código | funct3 | funct7 |
+|---|---|---|---|---|
+| `add` | R | 0110011 | 000 | 0000000 |
+| `sub` | R | 0110011 | 000 | 0100000 |
+| `slt` | R | 0110011 | 010 | 0000000 |
+| `or` | R | 0110011 | 110 | 0000000 |
+| `and` | R | 0110011 | 111 | 0000000 |
+| `addi` | I | 0010011 | 000 | |
+| `lw` | I | 0000011 | 010 | |
+| `sw` | S | 0100011 | 010 | |
+| `beq` | B | 1100011 | 000 | |
+| `bne` | B | 1100011 | 001 | |
+| `jal` | J | 1101111 | | |
+
+No hay que aprenderla: en los ejercicios se da lo que hace falta.
+
+
+</Explica>
+
+<Explica concepto="codificar-una-instruccion">
+
+
+Para pasar una instrucción a su número:
+
+1. Busca su formato y sus códigos.
+2. Escribe cada campo en binario, con **todos** sus bits.
+3. Júntalos en el orden del formato y agrúpalos de 4 en 4 para pasarlos a hexadecimal.
+
+**Ejemplo.** `add x7, x5, x6`: rd = 7, rs1 = 5, rs2 = 6.
+
+| funct7 | rs2 | rs1 | funct3 | rd | código |
+|---|---|---|---|---|---|
+| 0000000 | 00110 | 00101 | 000 | 00111 | 0110011 |
+
+De 4 en 4: 0000 0000 0110 0010 1000 0011 1011 0011 = **0x006283B3**.
+
+El destino se escribe primero en ensamblador, pero en el número va casi al final.
+
+
+</Explica>
+
+<Explica concepto="formato-i">
+
+
+El **formato I** cambia `funct7` y `rs2` por una constante de **12 bits**. Es el de `addi rd, rs1, constante` y `lw rd, constante(rs1)`:
+
+<Diagrama nombre="tema-11/formato-i" />
+
+**Ejemplo.** `lw x7, 8(x5)`: 000000001000 · 00101 · 010 · 00111 · 0000011 = 0x0082A383.
+
+
+</Explica>
+
+<Explica concepto="constante-con-signo">
+
+
+La constante de 12 bits lleva **signo**, en complemento a dos: va de −2048 a 2047. Al usarla, el procesador la **amplía** a 32 bits repitiendo el primer bit.
+
+**Ejemplo.** En `addi x7, x5, −3`, la constante es 111111111101 (0xFFD), y la instrucción, 0xFFD28393. El procesador la amplía a 0xFFFFFFFD, que es −3.
+
+
+</Explica>
+
+<Explica concepto="formato-s">
+
+
+`sw rs2, constante(rs1)` usa dos registros de entrada y ninguno de destino. En el **formato S** el sitio de `rd` queda libre, y la constante se parte en dos: los 7 bits altos delante y los 5 bajos donde estaría `rd`.
+
+<Diagrama nombre="tema-11/formato-s" />
+
+**Ejemplo.** `sw x7, 8(x5)`: la constante es 0000000 01000, y sale 0000000 · 00111 · 00101 · 010 · 01000 · 0100011 = 0x0072A423.
+
+Así `rs1` y `rs2` están **siempre en el mismo sitio**, y el procesador puede leer los registros antes de saber qué instrucción es.
+
+
+</Explica>
+
+<Explica concepto="formato-b">
+
+
+Los saltos con condición llevan una distancia en bytes desde la **propia instrucción** de salto. Como es siempre par, su último bit es 0 y no se guarda: con 12 bits se llega de −4096 a +4094 bytes.
+
+El **formato B** es como el S, pero con los bits de la distancia en otro orden:
+
+<Diagrama nombre="tema-11/formato-b" />
+
+**Ejemplo.** `beq x5, x6` a tres instrucciones más adelante: 12 = 0 0 000000 0110 0. Queda 0 · 000000 · 00110 · 00101 · 000 · 0110 · 0 · 1100011 = 0x00628663.
+
+
+</Explica>
+
+<Explica concepto="constantes-grandes">
+
+
+Dos formatos llevan una constante de 20 bits:
+
+- **U**: `lui rd, c` pone los 20 bits en la parte **alta** de `rd` y ceros en los 12 de abajo.
+- **J**: `jal rd, distancia` llega a ±1 MiB.
+
+Un número de 32 bits se carga con dos instrucciones. Para 0x12345678:
+
+```asm
+lui  x5, 0x12345        # x5 = 0x12345000
+addi x5, x5, 0x678      # x5 = 0x12345678
+```
+
+`addi` amplía su constante **con signo**. Si los 12 bits de abajo empiezan por 1, resta: hay que sumar 1 a la de `lui` para compensar.
+
+
+</Explica>
+
+<Explica concepto="descodificar-una-instruccion">
+
+
+Al revés, de número a instrucción:
+
+1. Pasa el número a 32 bits.
+2. Mira los **7 últimos**: dicen el formato.
+3. Corta los demás campos, busca `funct3` y `funct7`, y escribe los registros.
+
+**Ejemplo.** 0x40628333 = 0100000 00110 00101 000 00110 0110011. El código 0110011 es una cuenta entre registros; con funct3 = 000 y funct7 = 0100000, `sub`. Es `sub x6, x5, x6`.
+
+
+</Explica>
+
+## Saltos relativos
+
+<Explica concepto="salto-relativo">
+
+
+Los saltos no guardan la dirección de destino, sino **cuánto hay que moverse**. Ventajas: ocupa menos bits, y el programa funciona igual si se carga en otra dirección.
+
+- En **RISC-V** se cuenta desde la propia instrucción de salto: destino = PC + distancia.
+- En **x86-64**, desde la instrucción **siguiente**: destino = dirección del salto + su longitud + distancia.
+
+**Ejemplo.** Un salto de RISC-V en 0x100 a una etiqueta en 0xF0 lleva −16. En x86-64, si ese salto mide 2 bytes, lleva 0xF0 − 0x102 = −18.
+
+
+</Explica>
+
+## Los bytes de x86-64
+
+<Explica concepto="partes-de-una-instruccion-x86">
+
+
+Una instrucción de x86-64 tiene hasta seis partes, siempre en este orden. Solo el código de operación es obligatorio:
+
+| Parte | Bytes | Para qué |
+|---|---|---|
+| prefijos | 0 o más | cambiar algo, como el tamaño |
+| código de operación | 1 a 3 | qué hacer |
+| ModRM | 0 o 1 | qué registros o qué dirección |
+| SIB | 0 o 1 | escala e índice |
+| desplazamiento | 0, 1, 2 o 4 | el número de la dirección |
+| constante | 0, 1, 2, 4 u 8 | el operando inmediato |
+
+Los números de varios bytes van **al revés**, con el byte bajo primero.
+
+**Ejemplo.** `add ecx, 1000` es `81 C1 E8 03 00 00`: código, ModRM y la constante 0x000003E8.
+
+
+</Explica>
+
+<Explica concepto="byte-modrm">
+
+
+El byte **ModRM** tiene tres campos:
+
+| mod (2 bits) | reg (3 bits) | r/m (3 bits) |
+|---|---|---|
+| cómo se lee r/m | un registro | otro registro o una dirección |
+
+| mod | r/m es… |
+|---|---|
+| 11 | un registro |
+| 00 | la dirección `[registro]` |
+| 01 | `[registro + d]`, con d de 1 byte |
+| 10 | `[registro + d]`, con d de 4 bytes |
+
+Con mod = 00 hay una excepción: r/m = 101 no es `[rbp]`, sino una dirección relativa al contador de programa.
+
+Los registros se numeran así, y no por orden alfabético:
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `ax` | `cx` | `dx` | `bx` | `sp` | `bp` | `si` | `di` |
+
+**Ejemplo.** `mov eax, ebx` se escribe con el código 89, "copia el registro reg en r/m": mod = 11, reg = 3 (`ebx`), r/m = 0 (`eax`). ModRM = 11 011 000 = D8, y la instrucción es `89 D8`.
+
+
+</Explica>
+
+<Explica concepto="byte-sib">
+
+
+Si r/m vale 100 y mod no es 11, detrás viene un byte **SIB**, para las direcciones con índice: 2 bits de escala (1, 2, 4 u 8, como 00, 01, 10 y 11), 3 de índice y 3 de base.
+
+**Ejemplo.** `mov eax, [rbx + rcx*4]` es `8B 04 8B`. ModRM 04 = 00 000 100: destino `eax` y SIB detrás. SIB 8B = 10 001 011: escala 4, índice `rcx`, base `rbx`.
+
+
+</Explica>
+
+<Explica concepto="prefijo-rex">
+
+
+Con 3 bits solo se distinguen 8 registros. Para los otros ocho y para los 64 bits se añade delante un **prefijo REX**, el byte 0100WRXB:
+
+| Bit | Si es 1 |
+|---|---|
+| W | operandos de 64 bits |
+| R | el registro del campo reg es de `r8` a `r15` |
+| X | lo mismo para el índice de SIB |
+| B | lo mismo para r/m o la base |
+
+**Ejemplo.** `mov rax, rbx` es `48 89 D8`: lo mismo que `mov eax, ebx` con el prefijo 0100 1000 delante. Por eso trabajar con 32 bits ocupa un poco menos.
+
+
+</Explica>
+
+## Para practicar
+
+En los [ejercicios del tema 11](../../ejercicios/tema-11/) codificas y descodificas instrucciones de RISC-V y separas las partes de las de x86-64.

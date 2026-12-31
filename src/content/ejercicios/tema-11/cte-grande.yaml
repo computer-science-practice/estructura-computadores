@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- constante-con-signo
+enunciado:
+  es: ¿Cuál de estas instrucciones **no** existe en RISC-V de 32 bits?
+  en: Which of these instructions does **not** exist in 32-bit RISC-V?
+opciones:
+- texto:
+    es: '`addi x5, x5, 3000`'
+    en: '`addi x5, x5, 3000`'
+  correcta: true
+  porque:
+    es: La constante llega a 2047.
+    en: The constant goes up to 2047.
+- texto:
+    es: '`addi x5, x5, −2048`'
+    en: '`addi x5, x5, −2048`'
+  porque:
+    es: Es el mínimo.
+    en: It is the minimum.
+- texto:
+    es: '`lw x5, −4(x6)`'
+    en: '`lw x5, −4(x6)`'
+  porque:
+    es: Las distancias negativas caben.
+    en: Negative distances fit.
+- texto:
+    es: '`addi x5, x0, 2047`'
+    en: '`addi x5, x0, 2047`'
+  porque:
+    es: Es el máximo.
+    en: It is the maximum.
+pistas:
+- es: 12 bits con signo.
+  en: 12 bits, signed.
+explicacion:
+  es: Ver [[constante-con-signo]].
+  en: See [[constante-con-signo]].

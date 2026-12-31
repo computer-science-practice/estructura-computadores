@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- formato-b
+enunciado:
+  es: ¿Por qué no se guarda el último bit de la distancia de un salto en RISC-V?
+  en: Why is the last bit of a jump distance not stored in RISC-V?
+opciones:
+- texto:
+    es: Porque es el del signo
+    en: Because it is the sign bit
+  porque:
+    es: El del signo es el primero, y sí se guarda.
+    en: The sign is the first one, and it is stored.
+- texto:
+    es: Porque lo añade el enlazador
+    en: Because the linker adds it
+  porque:
+    es: Lo añade el procesador al leerla.
+    en: The processor adds it when reading it.
+- texto:
+    es: Porque siempre es 0
+    en: Because it is always 0
+  correcta: true
+  porque:
+    es: Las instrucciones empiezan en direcciones pares.
+    en: Instructions start at even addresses.
+- texto:
+    es: Porque los saltos son siempre hacia delante
+    en: Because jumps are always forwards
+  porque:
+    es: También van hacia atrás.
+    en: They also go backwards.
+pistas:
+- es: Una instrucción mide 4 bytes, o 2 si está comprimida.
+  en: An instruction takes 4 bytes, or 2 if compressed.
+explicacion:
+  es: Ver [[formato-b]].
+  en: See [[formato-b]].

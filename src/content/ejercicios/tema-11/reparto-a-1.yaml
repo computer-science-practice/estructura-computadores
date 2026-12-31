@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- cuantos-bits-por-campo
+enunciado:
+  es: Un procesador tiene instrucciones de 16 bits y 16 registros. Las de tres registros usan los códigos
+    de 0000 a 1110, y el 1111 avisa de que los 4 bits siguientes también son código y solo quedan dos
+    registros. ¿Cuántas operaciones puede haber de cada tipo?
+  en: A processor has 16-bit instructions and 16 registers. The three-register ones use codes 0000 to
+    1110, and 1111 warns that the next 4 bits are also opcode and only two registers are left. How many
+    operations can there be of each kind?
+columnas:
+- es: Tipo
+  en: Kind
+- es: Operaciones
+  en: Operations
+filas:
+- - es: Tres registros
+    en: Three registers
+  - ?15
+- - es: Dos registros
+    en: Two registers
+  - ?16
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El código 1111 se gasta en ampliar.
+  en: Code 1111 is spent on extending.
+explicacion:
+  es: 'Con 4 bits hay 16 códigos: 15 útiles y uno de paso. Los 4 siguientes dan otros 16. Ver [[cuantos-bits-por-campo]].'
+  en: 'With 4 bits there are 16 codes: 15 useful and one as a gateway. The next 4 give another 16. See
+    [[cuantos-bits-por-campo]].'

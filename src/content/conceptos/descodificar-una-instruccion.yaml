@@ -1,0 +1,6 @@
+nombre: { es: "Descodificar una instrucción", en: "Decoding an instruction" }
+tipo: metodo
+definicion:
+  es: "Se pasa a binario, se miran los 7 últimos bits para saber el formato y se cortan los demás campos."
+  en: "Turn it into binary, look at the last 7 bits to know the format and cut out the other fields."
+relacionados: [codificar-una-instruccion, codigos-de-riscv]

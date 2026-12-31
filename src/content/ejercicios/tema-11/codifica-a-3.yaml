@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- formato-b
+- salto-relativo
+enunciado:
+  es: Codifica `beq x10, x11, −16` (formato B, código 1100011, funct3 000), en hexadecimal con 8 cifras.
+  en: Encode `beq x10, x11, −16` (B format, opcode 1100011, funct3 000), in hexadecimal with 8 digits.
+base: 16
+solucion: FEB508E3
+cifras: 8
+pistas:
+- es: Primero la constante en binario, con todos sus bits.
+  en: First the constant in binary, with all its bits.
+explicacion:
+  es: 1 111111 01011 01010 000 1000 1 1100011. Ver [[codificar-una-instruccion]].
+  en: 1 111111 01011 01010 000 1000 1 1100011. See [[codificar-una-instruccion]].

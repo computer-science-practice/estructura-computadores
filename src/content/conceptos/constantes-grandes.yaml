@@ -1,0 +1,6 @@
+nombre: { es: "Constantes grandes en RISC-V", en: "Large constants in RISC-V" }
+tipo: metodo
+definicion:
+  es: "lui pone los 20 bits altos y addi suma los 12 bajos, con signo. Si estos empiezan por 1, se suma 1 a los de lui."
+  en: "lui sets the 20 high bits and addi adds the 12 low ones, signed. If these start with 1, add 1 to those in lui."
+relacionados: [constante-con-signo, pseudoinstrucciones]

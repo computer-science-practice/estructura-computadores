@@ -1,0 +1,40 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- formato-s
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `sw x5, 20(x2)` (formato S, código 0100011, funct3 010), con todos
+    sus bits.
+  en: Write in binary each field of `sw x5, 20(x2)` (S format, opcode 0100011, funct3 010), with all its
+    bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: constante, bits 11 a 5
+    en: constant, bits 11 to 5
+  - ?0000000
+- - rs2
+  - ?00101
+- - rs1
+  - ?00010
+- - funct3
+  - '010'
+- - es: constante, bits 4 a 0
+    en: constant, bits 4 to 0
+  - ?10100
+- - es: código
+    en: opcode
+  - '0100011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Escribe la constante con 12 bits y córtala en 7 y 5.
+  en: Write the constant with 12 bits and cut it into 7 and 5.
+explicacion:
+  es: 'Juntos: 0000000 00101 00010 010 10100 0100011 = 0x00512A23. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 0000000 00101 00010 010 10100 0100011 = 0x00512A23. See [[codificar-una-instruccion]].'

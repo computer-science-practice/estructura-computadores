@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- constantes-grandes
+enunciado:
+  es: Para dejar 0x00ABC123 en `x5` se usan `lui x5, A` y `addi x5, x5, B`. Completa las dos constantes,
+    en hexadecimal.
+  en: To leave 0x00ABC123 in `x5`, `lui x5, A` and `addi x5, x5, B` are used. Complete both constants,
+    in hexadecimal.
+columnas:
+- es: Constante
+  en: Constant
+- es: Valor
+  en: Value
+filas:
+- - A
+  - ?0xABC
+- - B
+  - ?0x123
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las 5 primeras cifras y las 3 últimas.
+  en: The first 5 digits and the last 3.
+explicacion:
+  es: '0x123 empieza por 0: no hay que compensar. Ver [[constantes-grandes]].'
+  en: '0x123 starts with 0: there is nothing to make up for. See [[constantes-grandes]].'

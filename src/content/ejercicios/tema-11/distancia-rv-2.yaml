@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- salto-relativo
+- formato-b
+enunciado:
+  es: Un `beq` de RISC-V está en 0x1000 y salta a 0xFE0. ¿Qué distancia lleva, en decimal?
+  en: A RISC-V `beq` is at 0x1000 and jumps to 0xFE0. What distance does it carry, in decimal?
+base: 10
+solucion: '-32'
+pistas:
+- es: Destino menos dirección del salto.
+  en: Destination minus address of the jump.
+explicacion:
+  es: 0xFE0 − 0x1000 = −32. Ver [[salto-relativo]].
+  en: 0xFE0 − 0x1000 = −32. See [[salto-relativo]].

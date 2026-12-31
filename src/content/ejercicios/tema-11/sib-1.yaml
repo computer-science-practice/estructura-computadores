@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- byte-sib
+enunciado:
+  es: Separa el byte SIB de `mov edx, [rsi + rax*8]`, que es `8B 14 C6`.
+  en: Split the SIB byte of `mov edx, [rsi + rax*8]`, which is `8B 14 C6`.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: Escala
+    en: Scale
+  - ?11
+- - es: Índice
+    en: Index
+  - ?000
+- - Base
+  - ?110
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: 'Escala, índice y base: 2, 3 y 3 bits.'
+  en: 'Scale, index and base: 2, 3 and 3 bits.'
+explicacion:
+  es: 'C6 = 11 000 110: escala 8, índice `rax` (0) y base `rsi` (6). Ver [[byte-sib]].'
+  en: 'C6 = 11 000 110: scale 8, index `rax` (0) and base `rsi` (6). See [[byte-sib]].'

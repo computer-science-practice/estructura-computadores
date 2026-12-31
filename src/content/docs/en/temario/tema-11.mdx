@@ -1,0 +1,280 @@
+---
+title: 'Topic 11. Encoding instructions'
+description: 'How an instruction becomes bytes: the RISC-V formats field by field, signed constants, relative jumps and the bytes of x86-64.'
+sidebar:
+  label: '11. Encoding instructions'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+import Diagrama from '@computer-science-practice/toolkit/components/Diagrama.astro';
+
+The assembler turns each line into a number, and that number is the only thing the processor reads. Here that work is done by hand, first with RISC-V, where everything takes 32 bits, and then with x86-64.
+
+## An instruction is a number
+
+<Explica concepto="campos-de-una-instruccion">
+
+
+The number of an instruction is divided into **fields**, groups of bits with a meaning:
+
+- the **opcode**, which says what to do;
+- the **registers** it uses, by their number;
+- a **constant**, if it has one.
+
+The processor looks at the opcode first, and with it knows what the other bits mean.
+
+
+</Explica>
+
+<Explica concepto="cuantos-bits-por-campo">
+
+
+With *n* bits, 2ⁿ things can be told apart. RISC-V has 32 registers, so each one needs **5 bits**: 2⁵ = 32.
+
+What is spent on one field is missing from another. In a 32-bit instruction with three registers, 15 are used, and 17 are left to say the operation. With two registers and a constant there are more bits for the constant, but never all 32.
+
+**Example.** An invented processor has 16-bit instructions, 8 registers and three operands. The registers take 3 · 3 = 9 bits, and 7 are left for the operation: 128 operations at most.
+
+
+</Explica>
+
+## The RISC-V formats
+
+<Explica concepto="formato-r">
+
+
+The **R format** is the one for calculations between registers, `add rd, rs1, rs2`:
+
+<Diagrama nombre="tema-11/formato-r" />
+
+`rd` is the destination register, and `rs1` and `rs2`, the input ones. The operation is divided into three fields: the opcode says "calculation between registers", and `funct3` and `funct7`, which one.
+
+
+</Explica>
+
+<Explica concepto="codigos-de-riscv">
+
+
+| Instruction | Format | Opcode | funct3 | funct7 |
+|---|---|---|---|---|
+| `add` | R | 0110011 | 000 | 0000000 |
+| `sub` | R | 0110011 | 000 | 0100000 |
+| `slt` | R | 0110011 | 010 | 0000000 |
+| `or` | R | 0110011 | 110 | 0000000 |
+| `and` | R | 0110011 | 111 | 0000000 |
+| `addi` | I | 0010011 | 000 | |
+| `lw` | I | 0000011 | 010 | |
+| `sw` | S | 0100011 | 010 | |
+| `beq` | B | 1100011 | 000 | |
+| `bne` | B | 1100011 | 001 | |
+| `jal` | J | 1101111 | | |
+
+There is no need to learn it: the exercises give what is needed.
+
+
+</Explica>
+
+<Explica concepto="codificar-una-instruccion">
+
+
+To turn an instruction into its number:
+
+1. Look up its format and its codes.
+2. Write each field in binary, with **all** its bits.
+3. Join them in the order of the format and group them in fours to turn them into hexadecimal.
+
+**Example.** `add x7, x5, x6`: rd = 7, rs1 = 5, rs2 = 6.
+
+| funct7 | rs2 | rs1 | funct3 | rd | opcode |
+|---|---|---|---|---|---|
+| 0000000 | 00110 | 00101 | 000 | 00111 | 0110011 |
+
+In fours: 0000 0000 0110 0010 1000 0011 1011 0011 = **0x006283B3**.
+
+The destination is written first in assembly, but in the number it goes almost at the end.
+
+
+</Explica>
+
+<Explica concepto="formato-i">
+
+
+The **I format** replaces `funct7` and `rs2` with a **12-bit** constant. It is the one for `addi rd, rs1, constant` and `lw rd, constant(rs1)`:
+
+<Diagrama nombre="tema-11/formato-i" />
+
+**Example.** `lw x7, 8(x5)`: 000000001000 · 00101 · 010 · 00111 · 0000011 = 0x0082A383.
+
+
+</Explica>
+
+<Explica concepto="constante-con-signo">
+
+
+The 12-bit constant is **signed**, in two's complement: it goes from −2048 to 2047. When using it, the processor **extends** it to 32 bits by repeating the first bit.
+
+**Example.** In `addi x7, x5, −3`, the constant is 111111111101 (0xFFD), and the instruction, 0xFFD28393. The processor extends it to 0xFFFFFFFD, which is −3.
+
+
+</Explica>
+
+<Explica concepto="formato-s">
+
+
+`sw rs2, constant(rs1)` uses two input registers and no destination. In the **S format** the place of `rd` is free, and the constant is split in two: the 7 high bits in front and the 5 low ones where `rd` would be.
+
+<Diagrama nombre="tema-11/formato-s" />
+
+**Example.** `sw x7, 8(x5)`: the constant is 0000000 01000, and the result is 0000000 · 00111 · 00101 · 010 · 01000 · 0100011 = 0x0072A423.
+
+This way `rs1` and `rs2` are **always in the same place**, and the processor can read the registers before knowing which instruction it is.
+
+
+</Explica>
+
+<Explica concepto="formato-b">
+
+
+Conditional jumps carry a distance in bytes from the **jump instruction itself**. As it is always even, its last bit is 0 and is not stored: 12 bits reach from −4096 to +4094 bytes.
+
+The **B format** is like S, but with the bits of the distance in another order:
+
+<Diagrama nombre="tema-11/formato-b" />
+
+**Example.** `beq x5, x6` to three instructions further on: 12 = 0 0 000000 0110 0. That gives 0 · 000000 · 00110 · 00101 · 000 · 0110 · 0 · 1100011 = 0x00628663.
+
+
+</Explica>
+
+<Explica concepto="constantes-grandes">
+
+
+Two formats carry a 20-bit constant:
+
+- **U**: `lui rd, c` puts the 20 bits in the **upper** part of `rd` and zeros in the 12 below.
+- **J**: `jal rd, distance` reaches ±1 MiB.
+
+A 32-bit number is loaded with two instructions. For 0x12345678:
+
+```asm
+lui  x5, 0x12345        # x5 = 0x12345000
+addi x5, x5, 0x678      # x5 = 0x12345678
+```
+
+`addi` extends its constant **with sign**. If the 12 bits below start with 1, it subtracts: 1 must be added to the one in `lui` to make up for it.
+
+
+</Explica>
+
+<Explica concepto="descodificar-una-instruccion">
+
+
+The other way round, from number to instruction:
+
+1. Turn the number into 32 bits.
+2. Look at the **last 7**: they say the format.
+3. Cut out the other fields, look up `funct3` and `funct7`, and write the registers.
+
+**Example.** 0x40628333 = 0100000 00110 00101 000 00110 0110011. Opcode 0110011 is a calculation between registers; with funct3 = 000 and funct7 = 0100000, `sub`. It is `sub x6, x5, x6`.
+
+
+</Explica>
+
+## Relative jumps
+
+<Explica concepto="salto-relativo">
+
+
+Jumps do not store the destination address but **how far to move**. Advantages: it takes fewer bits, and the program works in the same way if it is loaded at another address.
+
+- In **RISC-V** it is counted from the jump instruction itself: destination = PC + distance.
+- In **x86-64**, from the **next** instruction: destination = address of the jump + its length + distance.
+
+**Example.** A RISC-V jump at 0x100 to a label at 0xF0 carries −16. In x86-64, if that jump takes 2 bytes, it carries 0xF0 − 0x102 = −18.
+
+
+</Explica>
+
+## The bytes of x86-64
+
+<Explica concepto="partes-de-una-instruccion-x86">
+
+
+An x86-64 instruction has up to six parts, always in this order. Only the opcode is compulsory:
+
+| Part | Bytes | What for |
+|---|---|---|
+| prefixes | 0 or more | changing something, such as the size |
+| opcode | 1 to 3 | what to do |
+| ModRM | 0 or 1 | which registers or which address |
+| SIB | 0 or 1 | scale and index |
+| displacement | 0, 1, 2 or 4 | the number in the address |
+| constant | 0, 1, 2, 4 or 8 | the immediate operand |
+
+Numbers of several bytes go **backwards**, with the low byte first.
+
+**Example.** `add ecx, 1000` is `81 C1 E8 03 00 00`: opcode, ModRM and the constant 0x000003E8.
+
+
+</Explica>
+
+<Explica concepto="byte-modrm">
+
+
+The **ModRM** byte has three fields:
+
+| mod (2 bits) | reg (3 bits) | r/m (3 bits) |
+|---|---|---|
+| how r/m is read | a register | another register or an address |
+
+| mod | r/m is… |
+|---|---|
+| 11 | a register |
+| 00 | the address `[register]` |
+| 01 | `[register + d]`, with d of 1 byte |
+| 10 | `[register + d]`, with d of 4 bytes |
+
+With mod = 00 there is an exception: r/m = 101 is not `[rbp]` but an address relative to the program counter.
+
+Registers are numbered like this, not in alphabetical order:
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| `ax` | `cx` | `dx` | `bx` | `sp` | `bp` | `si` | `di` |
+
+**Example.** `mov eax, ebx` is written with opcode 89, "copy register reg into r/m": mod = 11, reg = 3 (`ebx`), r/m = 0 (`eax`). ModRM = 11 011 000 = D8, and the instruction is `89 D8`.
+
+
+</Explica>
+
+<Explica concepto="byte-sib">
+
+
+If r/m is 100 and mod is not 11, a **SIB** byte follows, for addresses with an index: 2 bits of scale (1, 2, 4 or 8, as 00, 01, 10 and 11), 3 of index and 3 of base.
+
+**Example.** `mov eax, [rbx + rcx*4]` is `8B 04 8B`. ModRM 04 = 00 000 100: destination `eax` and SIB next. SIB 8B = 10 001 011: scale 4, index `rcx`, base `rbx`.
+
+
+</Explica>
+
+<Explica concepto="prefijo-rex">
+
+
+With 3 bits only 8 registers can be told apart. For the other eight and for 64 bits, a **REX prefix** is added in front, the byte 0100WRXB:
+
+| Bit | If it is 1 |
+|---|---|
+| W | 64-bit operands |
+| R | the register in the reg field is one of `r8` to `r15` |
+| X | the same for the SIB index |
+| B | the same for r/m or the base |
+
+**Example.** `mov rax, rbx` is `48 89 D8`: the same as `mov eax, ebx` with the prefix 0100 1000 in front. That is why working with 32 bits takes a little less.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 11 exercises](../../ejercicios/tema-11/) you encode and decode RISC-V instructions and split x86-64 ones into parts.

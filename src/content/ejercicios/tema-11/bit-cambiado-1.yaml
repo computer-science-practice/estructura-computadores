@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- codigos-de-riscv
+- formato-r
+enunciado:
+  es: Un error de la memoria cambia el bit 30 de `add x5, x6, x7`. ¿Qué ejecuta el procesador?
+  en: A memory error changes bit 30 of `add x5, x6, x7`. What does the processor execute?
+opciones:
+- texto:
+    es: 'Nada: da un error'
+    en: 'Nothing: it gives an error'
+  porque:
+    es: Es una instrucción válida.
+    en: It is a valid instruction.
+- texto:
+    es: '`add x7, x6, x5`'
+    en: '`add x7, x6, x5`'
+  porque:
+    es: Los registros no están en ese bit.
+    en: The registers are not in that bit.
+- texto:
+    es: '`addi x5, x6, 7`'
+    en: '`addi x5, x6, 7`'
+  porque:
+    es: Cambiaría el código, en los bits 6 a 0.
+    en: That would change the opcode, in bits 6 to 0.
+- texto:
+    es: '`sub x5, x6, x7`'
+    en: '`sub x5, x6, x7`'
+  correcta: true
+  porque:
+    es: 'El bit 30 es el segundo de funct7: 0100000.'
+    en: 'Bit 30 is the second one of funct7: 0100000.'
+pistas:
+- es: Los bits 31 a 25 son funct7.
+  en: Bits 31 to 25 are funct7.
+explicacion:
+  es: '`add` y `sub` se diferencian en un solo bit. Ver [[codigos-de-riscv]].'
+  en: '`add` and `sub` differ in a single bit. See [[codigos-de-riscv]].'

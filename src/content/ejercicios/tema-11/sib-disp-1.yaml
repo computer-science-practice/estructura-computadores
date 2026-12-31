@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- byte-sib
+- partes-de-una-instruccion-x86
+enunciado:
+  es: '`mov eax, [rbx + rcx*4 + 16]` es `8B 44 8B 10`. Completa en binario los campos de ModRM y de SIB.'
+  en: '`mov eax, [rbx + rcx*4 + 16]` is `8B 44 8B 10`. Complete in binary the fields of ModRM and SIB.'
+columnas:
+- Byte
+- 2 bits
+- 3 bits
+- 3 bits
+filas:
+- - ModRM
+  - ?01
+  - ?000
+  - ?100
+- - SIB
+  - ?10
+  - ?001
+  - ?011
+casillas:
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: 44 = 0100 0100 y 8B = 1000 1011.
+  en: 44 = 0100 0100 and 8B = 1000 1011.
+explicacion:
+  es: 'mod = 01: detrás del SIB va un desplazamiento de un byte, 10 (16). Ver [[byte-sib]].'
+  en: 'mod = 01: after the SIB comes a one-byte displacement, 10 (16). See [[byte-sib]].'

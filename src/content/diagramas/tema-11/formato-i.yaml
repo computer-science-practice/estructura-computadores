@@ -1,0 +1,10 @@
+tipo: campos
+descripcion: 'Formato I, de izquierda a derecha: constante, 12 bits; rs1, 5; funct3, 3; rd, 5; código, 7.|I format, from left to right: constant, 12 bits; rs1, 5; funct3, 3; rd, 5; opcode, 7.'
+escala: 16
+filas:
+  - campos:
+      - { texto: 'constante|constant', ancho: 12, tono: 0, debajo: 12 bits }
+      - { texto: rs1, ancho: 5, tono: 2, debajo: '5' }
+      - { texto: funct3, ancho: 4, tono: 1, debajo: '3' }
+      - { texto: rd, ancho: 5, tono: 3, debajo: '5' }
+      - { texto: 'código|opcode', ancho: 7, tono: 1, debajo: 7 bits }

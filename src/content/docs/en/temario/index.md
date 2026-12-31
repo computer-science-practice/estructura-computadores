@@ -26,7 +26,7 @@ A full explanation of each topic in the subject.
 ## Inside the processor
 
 10. [Instruction sets: x86-64, ARM and RISC-V](tema-10/)
-11. Encoding instructions
+11. [Encoding instructions](tema-11/)
 12. The datapath
 13. The control unit, hardwired and microprogrammed
 14. Multiplying, dividing and computing with fractions

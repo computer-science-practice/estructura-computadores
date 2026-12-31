@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- formato-b
+- salto-relativo
+- codificar-una-instruccion
+enunciado:
+  es: Este bucle empieza en 0x400. ¿Qué distancia lleva el `bne`, y qué número es la instrucción? La distancia,
+    en decimal, y la instrucción, en hexadecimal (código 1100011, funct3 001).
+  en: This loop starts at 0x400. What distance does the `bne` carry, and which number is the instruction?
+    The distance, in decimal, and the instruction, in hexadecimal (opcode 1100011, funct3 001).
+figura:
+  codigo:
+    es: "otra: lw   x6, 0(x5)\n      add  x7, x7, x6\n      addi x5, x5, 4\n      addi x8, x8, -1\n  \
+      \    bne  x8, x0, otra"
+    en: "otra: lw   x6, 0(x5)\n      add  x7, x7, x6\n      addi x5, x5, 4\n      addi x8, x8, -1\n  \
+      \    bne  x8, x0, otra"
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Distancia
+    en: Distance
+  - ?-16
+- - es: Instrucción
+    en: Instruction
+  - ?0xFE0418E3
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El `bne` está en 0x410.
+  en: The `bne` is at 0x410.
+explicacion:
+  es: −16 con 13 bits es 1111111110000. Sale 1 111111 00000 01000 001 1000 1 1100011. Ver [[formato-b]].
+  en: −16 with 13 bits is 1111111110000. The result is 1 111111 00000 01000 001 1000 1 1100011. See [[formato-b]].

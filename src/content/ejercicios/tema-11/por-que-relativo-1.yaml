@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- salto-relativo
+enunciado:
+  es: Un programa con saltos relativos se carga 0x10000 bytes más arriba de lo previsto. ¿Qué pasa con
+    sus saltos?
+  en: A program with relative jumps is loaded 0x10000 bytes higher than expected. What happens to its
+    jumps?
+opciones:
+- texto:
+    es: Solo funcionan los que van hacia delante
+    en: Only forward ones work
+  porque:
+    es: Los dos sentidos son iguales.
+    en: Both directions are the same.
+- texto:
+    es: Hay que sumar 0x10000 a cada uno
+    en: 0x10000 must be added to each one
+  porque:
+    es: La distancia no ha cambiado.
+    en: The distance has not changed.
+- texto:
+    es: Van 0x10000 bytes más abajo
+    en: They go 0x10000 bytes lower
+  porque:
+    es: Eso pasaría con direcciones absolutas.
+    en: That would happen with absolute addresses.
+- texto:
+    es: Funcionan sin cambiar nada
+    en: They work without changing anything
+  correcta: true
+  porque:
+    es: El salto y su destino se mueven lo mismo.
+    en: The jump and its destination move by the same amount.
+pistas:
+- es: ¿Cambia la distancia entre los dos?
+  en: Does the distance between the two change?
+explicacion:
+  es: Por eso las bibliotecas pueden cargarse en cualquier sitio. Ver [[salto-relativo]].
+  en: That is why libraries can be loaded anywhere. See [[salto-relativo]].

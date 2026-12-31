@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- codificar-una-instruccion
+- formato-r
+enunciado:
+  es: Codifica `add x5, x6, x7` (formato R, código 0110011, funct3 000, funct7 0000000), en hexadecimal
+    con 8 cifras.
+  en: Encode `add x5, x6, x7` (R format, opcode 0110011, funct3 000, funct7 0000000), in hexadecimal with
+    8 digits.
+base: 16
+solucion: 007302B3
+cifras: 8
+pistas:
+- es: Escribe los campos en orden y agrúpalos de 4 en 4.
+  en: Write the fields in order and group them in fours.
+explicacion:
+  es: 0000000 00111 00110 000 00101 0110011. Ver [[codificar-una-instruccion]].
+  en: 0000000 00111 00110 000 00101 0110011. See [[codificar-una-instruccion]].

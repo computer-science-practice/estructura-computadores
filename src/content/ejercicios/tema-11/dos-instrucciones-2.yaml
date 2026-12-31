@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- constantes-grandes
+- constante-con-signo
+enunciado:
+  es: Para dejar 0x12345FFC en `x5` se usan `lui x5, A` y `addi x5, x5, B`. Completa A en hexadecimal
+    y B en decimal.
+  en: To leave 0x12345FFC in `x5`, `lui x5, A` and `addi x5, x5, B` are used. Complete A in hexadecimal
+    and B in decimal.
+columnas:
+- es: Constante
+  en: Constant
+- es: Valor
+  en: Value
+filas:
+- - A
+  - ?0x12346
+- - B
+  - ?-4
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 0xFFC, con signo, es −4.
+  en: 0xFFC, signed, is −4.
+explicacion:
+  es: '0x12346000 − 4 = 0x12345FFC: por eso A lleva 1 más. Ver [[constantes-grandes]].'
+  en: '0x12346000 − 4 = 0x12345FFC: that is why A is 1 more. See [[constantes-grandes]].'

@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- byte-sib
+- byte-modrm
+enunciado:
+  es: 'Completa los bytes de `mov eax, [rcx + rdx*2]`, en hexadecimal.
+
+
+    Los registros se numeran ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7, y de `r8` a `r15` igual,
+    con un bit más en REX.'
+  en: 'Complete the bytes of `mov eax, [rcx + rdx*2]`, in hexadecimal.
+
+
+    Registers are numbered ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7, and `r8` to `r15` likewise,
+    with one more bit in REX.'
+columnas:
+- es: Parte
+  en: Part
+- Byte
+filas:
+- - es: Código
+    en: Opcode
+  - 8B
+- - ModRM
+  - ?04
+- - SIB
+  - ?51
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: r/m = 100 avisa de que viene SIB.
+  en: r/m = 100 warns that SIB comes next.
+explicacion:
+  es: 'SIB = 01 010 001: escala, índice y base. Ver [[byte-sib]].'
+  en: 'SIB = 01 010 001: scale, index and base. See [[byte-sib]].'

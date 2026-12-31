@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- partes-de-una-instruccion-x86
+enunciado:
+  es: '`add ecx, 5` ocupa 3 bytes y `add ecx, 1000`, 6. ¿Por qué?'
+  en: '`add ecx, 5` takes 3 bytes and `add ecx, 1000`, 6. Why?'
+opciones:
+- texto:
+    es: El registro de destino es distinto
+    en: The destination register is different
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: Hay una versión con constante de un byte
+    en: There is a one-byte constant version
+  correcta: true
+  porque:
+    es: 5 cabe con signo en 1 byte; 1000 necesita 4, porque no la hay de 2 para 32 bits.
+    en: 5 fits, signed, in 1 byte; 1000 needs 4, because there is no 2-byte one for 32 bits.
+- texto:
+    es: La segunda son dos instrucciones
+    en: The second one is two instructions
+  porque:
+    es: Es una sola, con otra constante.
+    en: It is a single one, with another constant.
+- texto:
+    es: La segunda lleva un prefijo REX
+    en: The second one has a REX prefix
+  porque:
+    es: No usa 64 bits ni registros nuevos.
+    en: It uses neither 64 bits nor new registers.
+pistas:
+- es: Compara `83 C1 05` con `81 C1 E8 03 00 00`.
+  en: Compare `83 C1 05` with `81 C1 E8 03 00 00`.
+explicacion:
+  es: El código, 83 u 81, dice cuántos bytes tiene la constante. Ver [[partes-de-una-instruccion-x86]].
+  en: The opcode, 83 or 81, says how many bytes the constant has. See [[partes-de-una-instruccion-x86]].

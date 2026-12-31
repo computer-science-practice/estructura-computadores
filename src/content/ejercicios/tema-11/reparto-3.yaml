@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- cuantos-bits-por-campo
+enunciado:
+  es: Un procesador tiene 70 operaciones, 16 registros e instrucciones de tres registros. ¿Cuántos **bytes**
+    enteros necesita, como mínimo, cada instrucción?
+  en: A processor has 70 operations, 16 registers and three-register instructions. At least how many whole
+    **bytes** does each instruction need?
+base: 10
+solucion: '3'
+pistas:
+- es: 7 bits para la operación y 4 por registro.
+  en: 7 bits for the operation and 4 per register.
+explicacion:
+  es: '7 + 12 = 19 bits: con 2 bytes no llega. Ver [[cuantos-bits-por-campo]].'
+  en: '7 + 12 = 19 bits: 2 bytes are not enough. See [[cuantos-bits-por-campo]].'

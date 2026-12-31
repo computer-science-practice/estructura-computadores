@@ -1,0 +1,9 @@
+nombre: { es: "Formato S de RISC-V", en: "RISC-V S format" }
+tipo: definicion
+definicion:
+  es: "Es el de sw: los 7 bits altos de la constante, rs2, rs1, funct3, los 5 bits bajos de la constante y el código."
+  en: "It is the one for sw: the 7 high bits of the constant, rs2, rs1, funct3, the 5 low bits of the constant and the opcode."
+relacionados: [formato-i, formato-b]
+errores:
+  - es: "Confundir el registro que se guarda (rs2) con el de la dirección (rs1)."
+    en: "Confusing the register being stored (rs2) with the one for the address (rs1)."

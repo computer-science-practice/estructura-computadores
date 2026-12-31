@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- byte-modrm
+- partes-de-una-instruccion-x86
+enunciado:
+  es: 'Escribe los tres bytes de `add edi, [rbp + 16]`, en hexadecimal y separados por espacios. El código
+    es 03 y reg = `edi`.
+
+
+    Los registros se numeran ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+  en: 'Write the three bytes of `add edi, [rbp + 16]`, in hexadecimal and separated by spaces. The opcode
+    is 03 and reg = `edi`.
+
+
+    Registers are numbered ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+respuestas:
+  es:
+  - 03 7D 10
+  en:
+  - 03 7D 10
+pistas:
+- es: 'mod = 01: el desplazamiento cabe en un byte.'
+  en: 'mod = 01: the displacement fits in one byte.'
+explicacion:
+  es: ModRM = 01 111 101 = 7D, y el desplazamiento, 10. Ver [[byte-modrm]].
+  en: ModRM = 01 111 101 = 7D, and the displacement, 10. See [[byte-modrm]].

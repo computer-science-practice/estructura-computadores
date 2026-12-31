@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- partes-de-una-instruccion-x86
+enunciado:
+  es: ¿Cuál es la única parte obligatoria de una instrucción de x86-64?
+  en: Which is the only compulsory part of an x86-64 instruction?
+opciones:
+- texto:
+    es: El código de operación
+    en: The opcode
+  correcta: true
+  porque:
+    es: '`ret` es solo eso: C3.'
+    en: '`ret` is just that: C3.'
+- texto:
+    es: El byte ModRM
+    en: The ModRM byte
+  porque:
+    es: '`ret` no lo lleva.'
+    en: '`ret` does not have it.'
+- texto:
+    es: La constante
+    en: The constant
+  porque:
+    es: La mayoría no lleva.
+    en: Most have none.
+- texto:
+    es: El prefijo REX
+    en: The REX prefix
+  porque:
+    es: Solo para 64 bits o los registros nuevos.
+    en: Only for 64 bits or the new registers.
+pistas:
+- es: Piensa en `ret`.
+  en: Think of `ret`.
+explicacion:
+  es: Ver [[partes-de-una-instruccion-x86]].
+  en: See [[partes-de-una-instruccion-x86]].

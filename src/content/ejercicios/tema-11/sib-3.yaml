@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- byte-sib
+- prefijo-rex
+enunciado:
+  es: 'Completa los bytes de `add r10, [r8 + rcx*4]`, en hexadecimal.
+
+
+    Los registros se numeran ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7, y de `r8` a `r15` igual,
+    con un bit más en REX.'
+  en: 'Complete the bytes of `add r10, [r8 + rcx*4]`, in hexadecimal.
+
+
+    Registers are numbered ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7, and `r8` to `r15` likewise,
+    with one more bit in REX.'
+columnas:
+- es: Parte
+  en: Part
+- Byte
+filas:
+- - es: Prefijo REX
+    en: REX prefix
+  - ?4D
+- - es: Código
+    en: Opcode
+  - '03'
+- - ModRM
+  - ?14
+- - SIB
+  - ?88
+casillas:
+- texto
+- hex
+titulos: true
+pistas:
+- es: r/m = 100 avisa de que viene SIB.
+  en: r/m = 100 warns that SIB comes next.
+explicacion:
+  es: 'SIB = 10 001 000: escala, índice y base. Ver [[byte-sib]].'
+  en: 'SIB = 10 001 000: scale, index and base. See [[byte-sib]].'

@@ -1,0 +1,6 @@
+nombre: { es: "Byte SIB", en: "SIB byte" }
+tipo: definicion
+definicion:
+  es: "Escala (2 bits), índice (3) y base (3). Aparece cuando r/m vale 100 y mod no es 11."
+  en: "Scale (2 bits), index (3) and base (3). It appears when r/m is 100 and mod is not 11."
+relacionados: [byte-modrm, modo-indexado]

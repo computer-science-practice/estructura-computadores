@@ -1,0 +1,32 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- prefijo-rex
+enunciado:
+  es: '`mov eax, r12d` copia o suma el registro del campo reg, el segundo, en r/m, el primero. ¿Cuánto
+    valen los bits de su prefijo REX, 0100WRXB?'
+  en: '`mov eax, r12d` copies or adds the register in the reg field, the second one, into r/m, the first
+    one. What are the bits of its REX prefix, 0100WRXB?'
+columnas:
+- Bit
+- es: Valor
+  en: Value
+filas:
+- - W
+  - ?0
+- - R
+  - ?1
+- - X
+  - ?0
+- - B
+  - ?0
+casillas:
+- texto
+- bit
+titulos: true
+pistas:
+- es: W, 64 bits; R, reg nuevo; B, r/m nuevo.
+  en: W, 64 bits; R, new reg; B, new r/m.
+explicacion:
+  es: El prefijo es 44 y la instrucción, `44 89 E0`. Ver [[prefijo-rex]].
+  en: The prefix is 44 and the instruction, `44 89 E0`. See [[prefijo-rex]].

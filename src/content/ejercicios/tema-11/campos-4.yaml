@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formato-i
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `lw x12, 4(x2)` (formato I, código 0000011, funct3 010), con todos
+    sus bits.
+  en: Write in binary each field of `lw x12, 4(x2)` (I format, opcode 0000011, funct3 010), with all its
+    bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: constante
+    en: constant
+  - ?000000000100
+- - rs1
+  - ?00010
+- - funct3
+  - '010'
+- - rd
+  - ?01100
+- - es: código
+    en: opcode
+  - '0000011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Los registros, por su número y con 5 bits.
+  en: Registers, by their number and with 5 bits.
+explicacion:
+  es: 'Juntos: 000000000100 00010 010 01100 0000011 = 0x00412603. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 000000000100 00010 010 01100 0000011 = 0x00412603. See [[codificar-una-instruccion]].'

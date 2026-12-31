@@ -1,0 +1,9 @@
+nombre: { es: "Bits de cada campo", en: "Bits in each field" }
+tipo: regla
+definicion:
+  es: "Para distinguir k cosas hacen falta n bits, con 2ⁿ ≥ k. La suma de los campos no puede pasar de la longitud de la instrucción."
+  en: "To tell k things apart, n bits are needed, with 2ⁿ ≥ k. The sum of the fields cannot exceed the length of the instruction."
+ejemplo:
+  es: "32 registros: 5 bits."
+  en: "32 registers: 5 bits."
+relacionados: [campos-de-una-instruccion]

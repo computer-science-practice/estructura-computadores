@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- salto-relativo
+enunciado:
+  es: Un salto de x86-64 de 2 bytes está en 0x401010 y va a 0x401025. ¿Qué distancia lleva, en decimal?
+  en: An x86-64 jump of 2 bytes is at 0x401010 and goes to 0x401025. What distance does it carry, in decimal?
+base: 10
+solucion: '19'
+pistas:
+- es: Se cuenta desde la instrucción siguiente.
+  en: It is counted from the next instruction.
+explicacion:
+  es: 0x401025 − (0x401010 + 2) = 19. Ver [[salto-relativo]].
+  en: 0x401025 − (0x401010 + 2) = 19. See [[salto-relativo]].

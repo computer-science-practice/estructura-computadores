@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formato-r
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `add x9, x10, x11` (formato R, código 0110011, funct3 000, funct7
+    0000000), con todos sus bits.
+  en: Write in binary each field of `add x9, x10, x11` (R format, opcode 0110011, funct3 000, funct7 0000000),
+    with all its bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - funct7
+  - '0000000'
+- - rs2
+  - ?01011
+- - rs1
+  - ?01010
+- - funct3
+  - '000'
+- - rd
+  - ?01001
+- - es: código
+    en: opcode
+  - '0110011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Los registros, por su número y con 5 bits.
+  en: Registers, by their number and with 5 bits.
+explicacion:
+  es: 'Juntos: 0000000 01011 01010 000 01001 0110011 = 0x00B504B3. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 0000000 01011 01010 000 01001 0110011 = 0x00B504B3. See [[codificar-una-instruccion]].'

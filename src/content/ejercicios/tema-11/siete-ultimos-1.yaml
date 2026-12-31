@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- descodificar-una-instruccion
+enunciado:
+  es: Una instrucción de RISC-V es 0x00C5A283. Escribe en binario sus 7 últimos bits.
+  en: A RISC-V instruction is 0x00C5A283. Write its last 7 bits in binary.
+base: 2
+solucion: '0000011'
+cifras: 7
+pistas:
+- es: Las dos últimas cifras son 1000 0011.
+  en: The last two digits are 1000 0011.
+explicacion:
+  es: Es el código de `lw`. Ver [[descodificar-una-instruccion]].
+  en: It is the opcode for `lw`. See [[descodificar-una-instruccion]].

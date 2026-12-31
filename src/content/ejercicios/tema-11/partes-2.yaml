@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- partes-de-una-instruccion-x86
+enunciado:
+  es: '`add rdx, 100` es `48 83 C2 64`. Reparte sus bytes, separados por espacios.'
+  en: '`add rdx, 100` is `48 83 C2 64`. Share out its bytes, separated by spaces.'
+columnas:
+- es: Parte
+  en: Part
+- Bytes
+filas:
+- - es: Prefijo
+    en: Prefix
+  - ?48
+- - es: Código
+    en: Opcode
+  - ?83
+- - ModRM
+  - ?C2
+- - es: Constante
+    en: Constant
+  - ?64
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'El orden es siempre: prefijo, código, ModRM, SIB, desplazamiento, constante.'
+  en: 'The order is always: prefix, opcode, ModRM, SIB, displacement, constant.'
+explicacion:
+  es: El 48 pide 64 bits, y 100 = 0x64 cabe en un byte. Ver [[partes-de-una-instruccion-x86]].
+  en: The 48 asks for 64 bits, and 100 = 0x64 fits in one byte. See [[partes-de-una-instruccion-x86]].

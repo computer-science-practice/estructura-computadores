@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- descodificar-una-instruccion
+- codigos-de-riscv
+enunciado:
+  es: 'Descodifica 0x018BEB33. Los números, en decimal.
+
+
+    Los códigos: 0110011 con funct3 000 es `add` (funct7 0000000) o `sub` (0100000); con 010, `slt`; con
+    110, `or`; con 111, `and`. 0010011 es `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) o `bne` (001).'
+  en: 'Decode 0x018BEB33. Numbers, in decimal.
+
+
+    The codes: 0110011 with funct3 000 is `add` (funct7 0000000) or `sub` (0100000); with 010, `slt`;
+    with 110, `or`; with 111, `and`. 0010011 is `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) or `bne` (001).'
+columnas:
+- es: Campo
+  en: Field
+- es: Valor
+  en: Value
+filas:
+- - es: Instrucción
+    en: Instruction
+  - ?or
+- - rd
+  - ?x22
+- - rs1
+  - ?x23
+- - rs2
+  - ?x24
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Pasa a binario y corta desde la derecha: 7, 5, 3, 5…'
+  en: 'Turn it into binary and cut from the right: 7, 5, 3, 5…'
+explicacion:
+  es: '0000000 11000 10111 110 10110 0110011: `or x22, x23, x24`. Ver [[descodificar-una-instruccion]].'
+  en: '0000000 11000 10111 110 10110 0110011: `or x22, x23, x24`. See [[descodificar-una-instruccion]].'

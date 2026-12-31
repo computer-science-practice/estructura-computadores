@@ -1,0 +1,16 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- partes-de-una-instruccion-x86
+enunciado:
+  es: '`B8 05 00 00 00` es `mov eax, 5`: un byte de código y una constante. ¿Cuántos bytes ocupa la constante?'
+  en: '`B8 05 00 00 00` is `mov eax, 5`: one opcode byte and a constant. How many bytes does the constant
+    take?'
+base: 10
+solucion: '4'
+pistas:
+- es: Quita el código.
+  en: Remove the opcode.
+explicacion:
+  es: 05 00 00 00, con el byte bajo primero. Ver [[partes-de-una-instruccion-x86]].
+  en: 05 00 00 00, with the low byte first. See [[partes-de-una-instruccion-x86]].

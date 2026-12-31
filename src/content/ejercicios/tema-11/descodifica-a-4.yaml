@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- descodificar-una-instruccion
+- formato-i
+enunciado:
+  es: 'Descodifica 0xF9C82883. Los números, en decimal.
+
+
+    Los códigos: 0110011 con funct3 000 es `add` (funct7 0000000) o `sub` (0100000); con 010, `slt`; con
+    110, `or`; con 111, `and`. 0010011 es `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) o `bne` (001).'
+  en: 'Decode 0xF9C82883. Numbers, in decimal.
+
+
+    The codes: 0110011 with funct3 000 is `add` (funct7 0000000) or `sub` (0100000); with 010, `slt`;
+    with 110, `or`; with 111, `and`. 0010011 is `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) or `bne` (001).'
+columnas:
+- es: Campo
+  en: Field
+- es: Valor
+  en: Value
+filas:
+- - es: Instrucción
+    en: Instruction
+  - ?lw
+- - rd
+  - ?x17
+- - rs1
+  - ?x16
+- - es: Constante
+    en: Constant
+  - ?-100
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Junta los trozos de la constante antes de mirar el signo.
+  en: Join the pieces of the constant before looking at the sign.
+explicacion:
+  es: '111110011100 10000 010 10001 0000011: `lw x17, −100(x16)`. Ver [[descodificar-una-instruccion]].'
+  en: '111110011100 10000 010 10001 0000011: `lw x17, −100(x16)`. See [[descodificar-una-instruccion]].'

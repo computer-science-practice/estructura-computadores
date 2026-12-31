@@ -1,0 +1,50 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- salto-relativo
+- partes-de-una-instruccion-x86
+enunciado:
+  es: Con estas longitudes, completa la dirección de cada instrucción, en hexadecimal, y la distancia
+    que lleva `jnz`, en decimal.
+  en: With these lengths, complete the address of each instruction, in hexadecimal, and the distance carried
+    by `jnz`, in decimal.
+columnas:
+- es: Instrucción
+  en: Instruction
+- Bytes
+- es: Dirección
+  en: Address
+filas:
+- - '`xor eax, eax`'
+  - '2'
+  - '0x401000'
+- - '`mov ecx, 5`'
+  - '5'
+  - ?0x401002
+- - '`otra: add eax, ecx`'
+  - '2'
+  - ?0x401007
+- - '`dec ecx`'
+  - '2'
+  - ?0x401009
+- - '`jnz otra`'
+  - '2'
+  - ?0x40100B
+- - '`ret`'
+  - '1'
+  - ?0x40100D
+- - es: Distancia de `jnz`
+    en: Distance of `jnz`
+  - —
+  - ?-6
+casillas:
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: La distancia va desde la dirección de `ret` hasta `otra`.
+  en: The distance goes from the address of `ret` to `otra`.
+explicacion:
+  es: 'De 0x40100D a 0x401007 hay −6: el salto es `75 FA`. Ver [[salto-relativo]].'
+  en: 'From 0x40100D to 0x401007 it is −6: the jump is `75 FA`. See [[salto-relativo]].'

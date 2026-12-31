@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formato-i
+- constante-con-signo
+enunciado:
+  es: Codifica `addi x5, x5, −1` (formato I, código 0010011, funct3 000), en hexadecimal con 8 cifras.
+  en: Encode `addi x5, x5, −1` (I format, opcode 0010011, funct3 000), in hexadecimal with 8 digits.
+base: 16
+solucion: FFF28293
+cifras: 8
+pistas:
+- es: La constante, con 12 bits y en complemento a dos.
+  en: The constant, with 12 bits and in two's complement.
+explicacion:
+  es: 111111111111 00101 000 00101 0010011. Ver [[codificar-una-instruccion]].
+  en: 111111111111 00101 000 00101 0010011. See [[codificar-una-instruccion]].

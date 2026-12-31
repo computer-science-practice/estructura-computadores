@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formato-i
+- codificar-una-instruccion
+enunciado:
+  es: Escribe en binario cada campo de `addi x6, x7, 20` (formato I, código 0010011, funct3 000), con
+    todos sus bits.
+  en: Write in binary each field of `addi x6, x7, 20` (I format, opcode 0010011, funct3 000), with all
+    its bits.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: constante
+    en: constant
+  - ?000000010100
+- - rs1
+  - ?00111
+- - funct3
+  - '000'
+- - rd
+  - ?00110
+- - es: código
+    en: opcode
+  - '0010011'
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Los registros, por su número y con 5 bits.
+  en: Registers, by their number and with 5 bits.
+explicacion:
+  es: 'Juntos: 000000010100 00111 000 00110 0010011 = 0x01438313. Ver [[codificar-una-instruccion]].'
+  en: 'Together: 000000010100 00111 000 00110 0010011 = 0x01438313. See [[codificar-una-instruccion]].'

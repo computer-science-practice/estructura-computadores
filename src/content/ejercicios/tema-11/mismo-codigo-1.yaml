@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigos-de-riscv
+enunciado:
+  es: '`add` y `sub` tienen el mismo código de operación y el mismo funct3. ¿Qué los distingue?'
+  en: '`add` and `sub` have the same opcode and the same funct3. What tells them apart?'
+opciones:
+- texto:
+    es: funct7
+    en: funct7
+  correcta: true
+  porque:
+    es: 0000000 en `add` y 0100000 en `sub`.
+    en: 0000000 in `add` and 0100000 in `sub`.
+- texto:
+    es: El orden de los registros
+    en: The order of the registers
+  porque:
+    es: Es el mismo.
+    en: It is the same.
+- texto:
+    es: rd
+    en: rd
+  porque:
+    es: Es el registro de destino.
+    en: It is the destination register.
+- texto:
+    es: 'Nada: son la misma'
+    en: 'Nothing: they are the same'
+  porque:
+    es: Hacen cuentas distintas.
+    en: They do different calculations.
+pistas:
+- es: Queda un campo más.
+  en: There is one more field.
+explicacion:
+  es: Se diferencian en un solo bit. Ver [[codigos-de-riscv]].
+  en: They differ in a single bit. See [[codigos-de-riscv]].

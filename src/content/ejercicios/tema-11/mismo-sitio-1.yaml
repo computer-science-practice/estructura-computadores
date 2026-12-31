@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- formato-s
+- formato-b
+enunciado:
+  es: ¿Por qué en los formatos R, S y B están `rs1` y `rs2` siempre en los mismos bits?
+  en: Why are `rs1` and `rs2` always in the same bits in the R, S and B formats?
+opciones:
+- texto:
+    es: Para que el ensamblador sea más corto
+    en: So that the assembly is shorter
+  porque:
+    es: El texto no cambia.
+    en: The text does not change.
+- texto:
+    es: Para leer los registros sin esperar al código
+    en: To read the registers without waiting for the opcode
+  correcta: true
+  porque:
+    es: Se leen a la vez que se averigua la instrucción.
+    en: They are read while the instruction is being worked out.
+- texto:
+    es: Para que la constante quede seguida
+    en: So that the constant is in one piece
+  porque:
+    es: 'Al revés: por eso se parte.'
+    en: 'On the contrary: that is why it is split.'
+- texto:
+    es: Para que quepan más registros
+    en: So that more registers fit
+  porque:
+    es: Son 5 bits en todos los casos.
+    en: It is 5 bits in every case.
+pistas:
+- es: Piensa en el tiempo que se ahorra dentro del procesador.
+  en: Think of the time saved inside the processor.
+explicacion:
+  es: Se verá en el tema 12, al montar el camino de datos. Ver [[formato-s]].
+  en: It will be seen in topic 12, when building the data path. See [[formato-s]].

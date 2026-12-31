@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- cuantos-bits-por-campo
+enunciado:
+  es: 'Un procesador tiene instrucciones de 24 bits, 32 registros y dos operandos: dos registros y una
+    constante. El código de operación ocupa 6 bits. ¿Cuántos quedan para la constante?'
+  en: 'A processor has 24-bit instructions, 32 registers and two operands: two registers and a constant.
+    The opcode takes 6 bits. How many are left for the constant?'
+base: 10
+solucion: '8'
+pistas:
+- es: Dos registros de 5 bits.
+  en: Two registers of 5 bits.
+explicacion:
+  es: 24 − 6 − 2 · 5 = 8. Ver [[cuantos-bits-por-campo]].
+  en: 24 − 6 − 2 · 5 = 8. See [[cuantos-bits-por-campo]].

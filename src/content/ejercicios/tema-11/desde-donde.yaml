@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- salto-relativo
+enunciado:
+  es: En x86-64, la distancia de un salto se cuenta desde…
+  en: In x86-64, the distance of a jump is counted from…
+opciones:
+- texto:
+    es: la etiqueta de destino
+    en: the destination label
+  porque:
+    es: Es el otro extremo.
+    en: It is the other end.
+- texto:
+    es: el principio del programa
+    en: the start of the program
+  porque:
+    es: Sería una dirección absoluta.
+    en: That would be an absolute address.
+- texto:
+    es: el principio del propio salto
+    en: the start of the jump itself
+  porque:
+    es: Eso es en RISC-V.
+    en: That is in RISC-V.
+- texto:
+    es: la instrucción siguiente al salto
+    en: the instruction after the jump
+  correcta: true
+  porque:
+    es: Cuando se ejecuta el salto, el contador ya ha avanzado.
+    en: When the jump is executed, the counter has already moved on.
+pistas:
+- es: No es como en RISC-V.
+  en: It is not as in RISC-V.
+explicacion:
+  es: Ver [[salto-relativo]].
+  en: See [[salto-relativo]].

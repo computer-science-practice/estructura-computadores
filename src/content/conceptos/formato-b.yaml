@@ -1,0 +1,6 @@
+nombre: { es: "Formato B de RISC-V", en: "RISC-V B format" }
+tipo: definicion
+definicion:
+  es: "Es el de los saltos con condición. La distancia es par, va de −4096 a +4094 y sus bits se guardan en este orden: 12, 10 a 5, y después 4 a 1 y 11."
+  en: "It is the one for conditional jumps. The distance is even, goes from −4096 to +4094 and its bits are stored in this order: 12, 10 to 5, and then 4 to 1 and 11."
+relacionados: [salto-relativo, formato-s]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prefijo-rex
+enunciado:
+  es: ¿Para qué sirve el bit W del prefijo REX?
+  en: What is the W bit of the REX prefix for?
+opciones:
+- texto:
+    es: Para saltar hacia atrás
+    en: To jump backwards
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Para escribir en la memoria
+    en: To write to memory
+  porque:
+    es: W no es de *write*.
+    en: W does not stand for *write* here.
+- texto:
+    es: Para usar `r8` a `r15`
+    en: To use `r8` to `r15`
+  porque:
+    es: Eso son R, X y B.
+    en: That is R, X and B.
+- texto:
+    es: Para trabajar con 64 bits
+    en: To work with 64 bits
+  correcta: true
+  porque:
+    es: Sin él, lo normal son 32.
+    en: Without it, 32 is the default.
+pistas:
+- es: '`mov rax, rbx` lo lleva; `mov eax, ebx`, no.'
+  en: '`mov rax, rbx` has it; `mov eax, ebx` does not.'
+explicacion:
+  es: Ver [[prefijo-rex]].
+  en: See [[prefijo-rex]].

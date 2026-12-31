@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formato-r
+- formato-i
+- formato-s
+- formato-b
+enunciado:
+  es: ¿Qué formato de RISC-V usa cada una? Escribe la letra.
+  en: Which RISC-V format does each one use? Write the letter.
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Formato
+  en: Format
+filas:
+- - '`sub x5, x6, x7`'
+  - ?R
+- - '`lw x5, 0(x6)`'
+  - ?I
+- - '`sw x5, 0(x6)`'
+  - ?S
+- - '`bne x5, x6, otra`'
+  - ?B
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: R, I, S y B, una vez cada una.
+  en: R, I, S and B, once each.
+explicacion:
+  es: '`lw` y `sw` se parecen, pero solo `lw` tiene registro de destino. Ver [[formato-i]].'
+  en: '`lw` and `sw` look alike, but only `lw` has a destination register. See [[formato-i]].'

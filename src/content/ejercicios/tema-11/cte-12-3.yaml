@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- constante-con-signo
+enunciado:
+  es: La constante de 12 bits de una instrucción de RISC-V es 0xFF0. ¿Qué número es, en decimal?
+  en: The 12-bit constant of a RISC-V instruction is 0xFF0. Which number is it, in decimal?
+base: 10
+solucion: '-16'
+pistas:
+- es: Si el primer bit es 1, es negativo.
+  en: If the first bit is 1, it is negative.
+explicacion:
+  es: '111111110000: 4080 − 4096 = −16. Ver [[constante-con-signo]].'
+  en: '111111110000: 4080 − 4096 = −16. See [[constante-con-signo]].'

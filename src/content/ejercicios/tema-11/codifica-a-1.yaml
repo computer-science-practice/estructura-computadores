@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- formato-s
+- constante-con-signo
+enunciado:
+  es: Codifica `sw x7, −12(x2)` (formato S, código 0100011, funct3 010), en hexadecimal con 8 cifras.
+  en: Encode `sw x7, −12(x2)` (S format, opcode 0100011, funct3 010), in hexadecimal with 8 digits.
+base: 16
+solucion: FE712A23
+cifras: 8
+pistas:
+- es: Primero la constante en binario, con todos sus bits.
+  en: First the constant in binary, with all its bits.
+explicacion:
+  es: 1111111 00111 00010 010 10100 0100011. Ver [[codificar-una-instruccion]].
+  en: 1111111 00111 00010 010 10100 0100011. See [[codificar-una-instruccion]].

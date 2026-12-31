@@ -1,0 +1,22 @@
+tipo: numero
+dificultad: media
+conceptos:
+- byte-modrm
+enunciado:
+  es: '¿Qué byte ModRM lleva `mov edx, [rsi]`? El campo reg es `edx`. En hexadecimal.
+
+
+    Los registros se numeran ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+  en: 'Which ModRM byte does `mov edx, [rsi]` have? The reg field is `edx`. In hexadecimal.
+
+
+    Registers are numbered ax 0, cx 1, dx 2, bx 3, sp 4, bp 5, si 6, di 7.'
+base: 16
+solucion: '16'
+cifras: 2
+pistas:
+- es: 11, registro; 00, dirección; 01, dirección más un byte.
+  en: 11, register; 00, address; 01, address plus one byte.
+explicacion:
+  es: mod = 00, reg = 010, r/m = 110. La instrucción es `8B 16`. Ver [[byte-modrm]].
+  en: mod = 00, reg = 010, r/m = 110. The instruction is `8B 16`. See [[byte-modrm]].

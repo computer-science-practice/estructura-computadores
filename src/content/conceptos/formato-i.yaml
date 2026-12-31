@@ -1,0 +1,6 @@
+nombre: { es: "Formato I de RISC-V", en: "RISC-V I format" }
+tipo: definicion
+definicion:
+  es: "Constante (12), rs1 (5), funct3 (3), rd (5) y código (7). Es el de addi y lw."
+  en: "Constant (12), rs1 (5), funct3 (3), rd (5) and opcode (7). It is the one for addi and lw."
+relacionados: [constante-con-signo, formato-r]

@@ -1,0 +1,9 @@
+nombre: { es: "Salto relativo", en: "Relative jump" }
+tipo: regla
+definicion:
+  es: "Se guarda la distancia, no la dirección. RISC-V la cuenta desde el salto; x86-64, desde la instrucción siguiente."
+  en: "The distance is stored, not the address. RISC-V counts it from the jump; x86-64, from the next instruction."
+relacionados: [formato-b, modo-relativo]
+errores:
+  - es: "Contar en x86-64 desde el principio del salto."
+    en: "Counting in x86-64 from the start of the jump."

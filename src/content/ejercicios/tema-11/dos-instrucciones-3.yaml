@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- constantes-grandes
+enunciado:
+  es: ¿Qué queda en `x6` después de `lui x6, 0x00005` y `addi x6, x6, −256`? En hexadecimal.
+  en: What is left in `x6` after `lui x6, 0x00005` and `addi x6, x6, −256`? In hexadecimal.
+base: 16
+solucion: 4F00
+pistas:
+- es: 256 = 0x100.
+  en: 256 = 0x100.
+explicacion:
+  es: 0x5000 − 0x100 = 0x4F00. Ver [[constantes-grandes]].
+  en: 0x5000 − 0x100 = 0x4F00. See [[constantes-grandes]].

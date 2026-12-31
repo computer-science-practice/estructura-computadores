@@ -1,0 +1,9 @@
+nombre: { es: "Constante de 12 bits con signo", en: "Signed 12-bit constant" }
+tipo: regla
+definicion:
+  es: "Va de −2048 a 2047, en complemento a dos. El procesador la amplía a 32 bits repitiendo el primer bit."
+  en: "It goes from −2048 to 2047, in two's complement. The processor extends it to 32 bits by repeating the first bit."
+ejemplo:
+  es: "0xFFD es −3."
+  en: "0xFFD is −3."
+relacionados: [formato-i, ampliar-con-signo, constantes-grandes]

@@ -1,0 +1,6 @@
+nombre: { es: "Partes de una instrucción de x86-64", en: "Parts of an x86-64 instruction" }
+tipo: definicion
+definicion:
+  es: "Prefijos, código de operación, ModRM, SIB, desplazamiento y constante, en ese orden. Solo el código es obligatorio."
+  en: "Prefixes, opcode, ModRM, SIB, displacement and constant, in that order. Only the opcode is compulsory."
+relacionados: [byte-modrm, byte-sib, prefijo-rex, orden-de-los-bytes]

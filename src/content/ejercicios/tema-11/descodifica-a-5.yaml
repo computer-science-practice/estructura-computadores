@@ -1,0 +1,43 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- descodificar-una-instruccion
+- formato-r
+enunciado:
+  es: 'Descodifica 0x01BD2CB3. Los números, en decimal.
+
+
+    Los códigos: 0110011 con funct3 000 es `add` (funct7 0000000) o `sub` (0100000); con 010, `slt`; con
+    110, `or`; con 111, `and`. 0010011 es `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) o `bne` (001).'
+  en: 'Decode 0x01BD2CB3. Numbers, in decimal.
+
+
+    The codes: 0110011 with funct3 000 is `add` (funct7 0000000) or `sub` (0100000); with 010, `slt`;
+    with 110, `or`; with 111, `and`. 0010011 is `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) or `bne` (001).'
+columnas:
+- es: Campo
+  en: Field
+- es: Valor
+  en: Value
+filas:
+- - es: Instrucción
+    en: Instruction
+  - ?slt
+- - rd
+  - ?x25
+- - rs1
+  - ?x26
+- - rs2
+  - ?x27
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Junta los trozos de la constante antes de mirar el signo.
+  en: Join the pieces of the constant before looking at the sign.
+explicacion:
+  es: '0000000 11011 11010 010 11001 0110011: `slt x25, x26, x27`. Ver [[descodificar-una-instruccion]].'
+  en: '0000000 11011 11010 010 11001 0110011: `slt x25, x26, x27`. See [[descodificar-una-instruccion]].'

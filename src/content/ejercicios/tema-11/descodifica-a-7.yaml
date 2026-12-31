@@ -1,0 +1,44 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- descodificar-una-instruccion
+- formato-b
+enunciado:
+  es: 'Descodifica 0x000780E3. Los números, en decimal.
+
+
+    Los códigos: 0110011 con funct3 000 es `add` (funct7 0000000) o `sub` (0100000); con 010, `slt`; con
+    110, `or`; con 111, `and`. 0010011 es `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) o `bne` (001).'
+  en: 'Decode 0x000780E3. Numbers, in decimal.
+
+
+    The codes: 0110011 with funct3 000 is `add` (funct7 0000000) or `sub` (0100000); with 010, `slt`;
+    with 110, `or`; with 111, `and`. 0010011 is `addi`; 0000011, `lw`; 0100011, `sw`; 1100011, `beq` (funct3
+    000) or `bne` (001).'
+columnas:
+- es: Campo
+  en: Field
+- es: Valor
+  en: Value
+filas:
+- - es: Instrucción
+    en: Instruction
+  - ?beq
+- - rs1
+  - ?x15
+- - rs2
+  - ?x0
+- - es: Distancia
+    en: Distance
+  - ?2048
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Junta los trozos de la distancia: bit 12, bit 11, bits 10 a 5 y bits 4 a 1.'
+  en: 'Join the pieces of the distance: bit 12, bit 11, bits 10 to 5 and bits 4 to 1.'
+explicacion:
+  es: '0 000000 00000 01111 000 0000 1 1100011: `beq x15, x0, 2048`. Ver [[descodificar-una-instruccion]].'
+  en: '0 000000 00000 01111 000 0000 1 1100011: `beq x15, x0, 2048`. See [[descodificar-una-instruccion]].'

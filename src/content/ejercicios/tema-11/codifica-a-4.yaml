@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- formato-b
+- salto-relativo
+enunciado:
+  es: Codifica `bne x5, x0, 40` (formato B, código 1100011, funct3 001), en hexadecimal con 8 cifras.
+  en: Encode `bne x5, x0, 40` (B format, opcode 1100011, funct3 001), in hexadecimal with 8 digits.
+base: 16
+solucion: '02029463'
+cifras: 8
+pistas:
+- es: Primero la constante en binario, con todos sus bits.
+  en: First the constant in binary, with all its bits.
+explicacion:
+  es: 0 000001 00000 00101 001 0100 0 1100011. Ver [[codificar-una-instruccion]].
+  en: 0 000001 00000 00101 001 0100 0 1100011. See [[codificar-una-instruccion]].

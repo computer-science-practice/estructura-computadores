@@ -1,0 +1,6 @@
+nombre: { es: "Prefijo REX", en: "REX prefix" }
+tipo: definicion
+definicion:
+  es: "Byte 0100WRXB: W pide 64 bits, y R, X y B añaden el cuarto bit de los números de registro."
+  en: "Byte 0100WRXB: W asks for 64 bits, and R, X and B add the fourth bit of the register numbers."
+relacionados: [byte-modrm, byte-sib]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- campos-de-una-instruccion
+enunciado:
+  es: ¿Qué parte de una instrucción mira primero el procesador?
+  en: Which part of an instruction does the processor look at first?
+opciones:
+- texto:
+    es: La constante
+    en: The constant
+  porque:
+    es: Sin saber la operación, no se sabe si la hay.
+    en: Without knowing the operation, there is no telling whether there is one.
+- texto:
+    es: El código de operación
+    en: The opcode
+  correcta: true
+  porque:
+    es: Dice qué significan los demás bits.
+    en: It says what the other bits mean.
+- texto:
+    es: La dirección de la instrucción
+    en: The address of the instruction
+  porque:
+    es: No está dentro de la instrucción.
+    en: It is not inside the instruction.
+- texto:
+    es: El registro de destino
+    en: The destination register
+  porque:
+    es: Algunas instrucciones no tienen.
+    en: Some instructions have none.
+pistas:
+- es: ¿Cómo se sabe el formato?
+  en: How is the format known?
+explicacion:
+  es: Ver [[campos-de-una-instruccion]].
+  en: See [[campos-de-una-instruccion]].

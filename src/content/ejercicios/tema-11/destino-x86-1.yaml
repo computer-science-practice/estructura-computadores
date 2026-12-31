@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: media
+conceptos:
+- salto-relativo
+enunciado:
+  es: En la dirección 0x401050 está `75 F4`, un `jne` con una distancia de 1 byte con signo. ¿A qué dirección
+    salta? En hexadecimal.
+  en: At address 0x401050 there is `75 F4`, a `jne` with a signed 1-byte distance. Which address does
+    it jump to? In hexadecimal.
+base: 16
+solucion: '401046'
+pistas:
+- es: 0xF4 es −12.
+  en: 0xF4 is −12.
+explicacion:
+  es: 0x401052 − 12 = 0x401046. Ver [[salto-relativo]].
+  en: 0x401052 − 12 = 0x401046. See [[salto-relativo]].

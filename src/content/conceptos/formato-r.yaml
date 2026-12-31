@@ -1,0 +1,9 @@
+nombre: { es: "Formato R de RISC-V", en: "RISC-V R format" }
+tipo: definicion
+definicion:
+  es: "funct7 (7), rs2 (5), rs1 (5), funct3 (3), rd (5) y código (7). Es el de las cuentas entre registros."
+  en: "funct7 (7), rs2 (5), rs1 (5), funct3 (3), rd (5) and opcode (7). It is the one for calculations between registers."
+relacionados: [codificar-una-instruccion, codigos-de-riscv, formato-i]
+errores:
+  - es: "Poner los registros en el orden del ensamblador."
+    en: "Putting the registers in the order of the assembly."
