@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sumar-en-coma-flotante
+enunciado:
+  es: ¿Qué se hace primero al sumar dos números en coma flotante?
+  en: What is done first when adding two floating-point numbers?
+opciones:
+- texto:
+    es: Sumar los exponentes
+    en: Add the exponents
+  porque:
+    es: Eso es al multiplicar.
+    en: That is when multiplying.
+- texto:
+    es: Igualar los exponentes
+    en: Align the exponents
+  correcta: true
+  porque:
+    es: El menor se desplaza a la derecha.
+    en: The smaller one is shifted right.
+- texto:
+    es: Redondear los dos
+    en: Round both
+  porque:
+    es: Se redondea al final.
+    en: Rounding is at the end.
+- texto:
+    es: Normalizar el resultado
+    en: Normalise the result
+  porque:
+    es: Aún no hay resultado.
+    en: There is no result yet.
+pistas:
+- es: No se pueden sumar 5 · 10³ y 2 · 10¹ sin más.
+  en: 5 · 10³ and 2 · 10¹ cannot be added just like that.
+explicacion:
+  es: Ver [[sumar-en-coma-flotante]].
+  en: See [[sumar-en-coma-flotante]].

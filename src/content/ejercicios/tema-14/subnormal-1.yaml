@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valores-especiales
+enunciado:
+  es: ¿Para qué sirven los números subnormales?
+  en: What are subnormal numbers for?
+opciones:
+- texto:
+    es: Para tener más cifras exactas en los números normales
+    en: To have more exact digits in normal numbers
+  porque:
+    es: Tienen menos cifras, no más.
+    en: They have fewer digits, not more.
+- texto:
+    es: Para señalar que una cuenta no tiene resultado
+    en: To show that a calculation has no result
+  porque:
+    es: Eso es NaN.
+    en: That is NaN.
+- texto:
+    es: Para llenar el hueco entre el 0 y el menor número normal
+    en: To fill the gap between 0 and the smallest normal number
+  correcta: true
+  porque:
+    es: Así x − y solo da 0 si x = y.
+    en: That way x − y is only 0 if x = y.
+- texto:
+    es: Para guardar números mayores que el mayor número normal
+    en: To hold numbers larger than the largest normal number
+  porque:
+    es: Eso es infinito.
+    en: That is infinity.
+pistas:
+- es: Su exponente guardado es 0 y empiezan por 0,…
+  en: Their stored exponent is 0 and they start with 0.…
+explicacion:
+  es: A cambio, pierden precisión poco a poco. Ver [[valores-especiales]].
+  en: In exchange, they lose precision little by little. See [[valores-especiales]].

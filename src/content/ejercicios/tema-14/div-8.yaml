@@ -1,0 +1,53 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- division-con-restauracion
+enunciado:
+  es: 'Divide 50 entre 7 con restauración y 6 bits: R = 000000, Q = 110010 y D = 000111.'
+  en: 'Divide 50 by 7 with restoring division and 6 bits: R = 000000, Q = 110010 and D = 000111.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?000001
+  - ?000001
+  - ?100100
+- - '2'
+  - ?000011
+  - ?000011
+  - ?001000
+- - '3'
+  - ?000110
+  - ?000110
+  - ?010000
+- - '4'
+  - ?001100
+  - ?000101
+  - ?100001
+- - '5'
+  - ?001011
+  - ?000100
+  - ?000011
+- - '6'
+  - ?001000
+  - ?000001
+  - ?000111
+casillas:
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Si D cabe en R, se resta y entra un 1 en Q.
+  en: If D fits in R, it is subtracted and a 1 enters Q.
+explicacion:
+  es: Cociente 7 y resto 1. Ver [[division-con-restauracion]].
+  en: Quotient 7 and remainder 1. See [[division-con-restauracion]].

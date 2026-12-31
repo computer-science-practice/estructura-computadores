@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- valores-especiales
+enunciado:
+  es: En C, `x` vale NaN. ¿Qué da `x == x`?
+  en: In C, `x` is NaN. What does `x == x` give?
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: Es el único valor para el que no se cumple.
+    en: It is the only value for which it does not hold.
+- texto:
+    es: NaN
+    en: NaN
+  porque:
+    es: Una comparación da verdadero o falso.
+    en: A comparison gives true or false.
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: El programa sigue.
+    en: The program goes on.
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: Un NaN no es igual a nada, ni a sí mismo.
+    en: A NaN is not equal to anything, not even to itself.
+pistas:
+- es: Sirve para saber si un número es NaN.
+  en: It is a way of knowing whether a number is NaN.
+explicacion:
+  es: Ver [[valores-especiales]].
+  en: See [[valores-especiales]].

@@ -1,0 +1,62 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- multiplicador-secuencial
+enunciado:
+  es: 'Multiplica 45 · 37 con el multiplicador secuencial de 6 bits: M = 101101, Q = 100101 y P = 000000.
+    En "P tras sumar", pon delante el acarreo.'
+  en: 'Multiply 45 · 37 with the 6-bit sequential multiplier: M = 101101, Q = 100101 and P = 000000. In
+    "P after adding", put the carry in front.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Último bit de Q
+  en: Last bit of Q
+- es: P tras sumar
+  en: P after adding
+- P
+- Q
+filas:
+- - '1'
+  - '1'
+  - ?0101101
+  - ?010110
+  - ?110010
+- - '2'
+  - '0'
+  - ?0010110
+  - ?001011
+  - ?011001
+- - '3'
+  - '1'
+  - ?0111000
+  - ?011100
+  - ?001100
+- - '4'
+  - '0'
+  - ?0011100
+  - ?001110
+  - ?000110
+- - '5'
+  - '0'
+  - ?0001110
+  - ?000111
+  - ?000011
+- - '6'
+  - '1'
+  - ?0110100
+  - ?011010
+  - ?000001
+casillas:
+- texto
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: 'Cuidado con el acarreo: entra en P al desplazar.'
+  en: 'Mind the carry: it enters P when shifting.'
+explicacion:
+  es: 'P y Q juntos: 011010000001 = 1665. Ver [[multiplicador-secuencial]].'
+  en: 'P and Q together: 011010000001 = 1665. See [[multiplicador-secuencial]].'

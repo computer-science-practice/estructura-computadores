@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- decimales-en-x86-64
+enunciado:
+  es: En x86-64, ¿dónde devuelve su resultado una función `double media(...)`?
+  en: In x86-64, where does a function `double mean(...)` return its result?
+opciones:
+- texto:
+    es: En la pila
+    en: On the stack
+  porque:
+    es: No para un `double`.
+    en: Not for a `double`.
+- texto:
+    es: En `rdi`
+    en: In `rdi`
+  porque:
+    es: Es el primer parámetro entero.
+    en: It is the first integer parameter.
+- texto:
+    es: En `rax`
+    en: In `rax`
+  porque:
+    es: Ahí van los enteros y las direcciones.
+    en: Integers and addresses go there.
+- texto:
+    es: En `xmm0`
+    en: In `xmm0`
+  correcta: true
+  porque:
+    es: Los decimales tienen sus propios registros.
+    en: Decimals have their own registers.
+pistas:
+- es: No es un registro de los de siempre.
+  en: It is not one of the usual registers.
+explicacion:
+  es: Ver [[decimales-en-x86-64]].
+  en: See [[decimales-en-x86-64]].

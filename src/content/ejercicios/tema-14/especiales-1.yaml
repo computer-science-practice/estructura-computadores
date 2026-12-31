@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- valores-especiales
+enunciado:
+  es: ¿Qué da cada cuenta en coma flotante? Escribe 0, inf o nan.
+  en: What does each floating-point calculation give? Write 0, inf or nan.
+columnas:
+- es: Cuenta
+  en: Calculation
+- es: Resultado
+  en: Result
+filas:
+- - 1 / 0
+  - ?inf
+- - 0 / 0
+  - ?nan
+- - ∞ + 5
+  - ?inf
+- - ∞ − ∞
+  - ?nan
+- - 5 / ∞
+  - ?0
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: NaN es para lo que no tiene un valor claro.
+  en: NaN is for what has no clear value.
+explicacion:
+  es: 'No hay excepción: el programa sigue con esos valores. Ver [[valores-especiales]].'
+  en: 'There is no exception: the program goes on with those values. See [[valores-especiales]].'

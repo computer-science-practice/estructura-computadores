@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- por-que-dividir-es-lento
+enunciado:
+  es: Un divisor saca 4 bits del cociente en cada ciclo y necesita 2 ciclos más para empezar y acabar.
+    ¿Cuántos ciclos tarda con un cociente de 64 bits?
+  en: A divider gets 4 quotient bits in each cycle and needs 2 more cycles to start and finish. How many
+    cycles does it take with a 64-bit quotient?
+base: 10
+solucion: '18'
+pistas:
+- es: 64 / 4 y los 2 de más.
+  en: 64 / 4 and the 2 extra.
+explicacion:
+  es: 16 + 2 = 18. Ver [[por-que-dividir-es-lento]].
+  en: 16 + 2 = 18. See [[por-que-dividir-es-lento]].

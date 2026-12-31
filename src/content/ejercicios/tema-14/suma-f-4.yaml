@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- sumar-en-coma-flotante
+enunciado:
+  es: Suma 1,001₂ · 2⁰ + 1,1₂ · 2⁻⁴, con 6 bits de mantisa detrás de la coma en el resultado.
+  en: Add 1.001₂ · 2⁰ + 1.1₂ · 2⁻⁴, with 6 mantissa bits after the point in the result.
+columnas:
+- es: Paso
+  en: Step
+- es: Valor
+  en: Value
+filas:
+- - es: El menor, desplazado
+    en: The smaller one, shifted
+  - es: ?0,00011
+    en: ?0.00011
+- - es: Suma de las mantisas
+    en: Sum of the mantissas
+  - es: ?1,00111
+    en: ?1.00111
+- - es: Mantisa del resultado
+    en: Mantissa of the result
+  - es: ?1,00111
+    en: ?1.00111
+- - es: Exponente del resultado
+    en: Exponent of the result
+  - ?0
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El segundo se desplaza 4 puestos a la derecha.
+  en: The second one is shifted 4 places to the right.
+explicacion:
+  es: Vale 1,21875. Ver [[sumar-en-coma-flotante]].
+  en: It is 1.21875. See [[sumar-en-coma-flotante]].

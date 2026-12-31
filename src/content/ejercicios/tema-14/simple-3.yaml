@@ -1,0 +1,18 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formatos-de-coma-flotante
+enunciado:
+  es: Escribe 100 como `float` (1 bit de signo, 8 de exponente con exceso 127 y 23 de mantisa), en hexadecimal
+    con 8 cifras.
+  en: Write 100 as a `float` (1 sign bit, 8 exponent bits with bias 127 and 23 mantissa bits), in hexadecimal
+    with 8 digits.
+base: 16
+solucion: 42C80000
+cifras: 8
+pistas:
+- es: Junta los campos y agrupa de 4 en 4.
+  en: Join the fields and group them in fours.
+explicacion:
+  es: 0100 0010 1100 1000 0000 0000 0000 0000. Ver [[formatos-de-coma-flotante]].
+  en: 0100 0010 1100 1000 0000 0000 0000 0000. See [[formatos-de-coma-flotante]].

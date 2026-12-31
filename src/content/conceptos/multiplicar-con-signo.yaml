@@ -1,0 +1,6 @@
+nombre: { es: "Multiplicar con signo", en: "Signed multiplication" }
+tipo: regla
+definicion:
+  es: "La mitad baja del producto es la misma con signo y sin él; la alta, no."
+  en: "The low half of the product is the same signed and unsigned; the high half is not."
+relacionados: [mitades-del-producto, algoritmo-de-booth]

@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- multiplicar-en-coma-flotante
+enunciado:
+  es: Se multiplican dos `float` con exponentes guardados 130 y 125. ¿Qué exponente se guarda, si no hace
+    falta normalizar? El exceso es 127.
+  en: Two `float`s with stored exponents 130 and 125 are multiplied. Which exponent is stored, if no normalising
+    is needed? The bias is 127.
+base: 10
+solucion: '128'
+pistas:
+- es: El exceso está sumado dos veces.
+  en: The bias has been added twice.
+explicacion:
+  es: 130 + 125 − 127 = 128. Ver [[multiplicar-en-coma-flotante]].
+  en: 130 + 125 − 127 = 128. See [[multiplicar-en-coma-flotante]].

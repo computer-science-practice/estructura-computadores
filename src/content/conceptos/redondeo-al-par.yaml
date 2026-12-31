@@ -1,0 +1,6 @@
+nombre: { es: "Redondeo al más cercano", en: "Rounding to nearest" }
+tipo: regla
+definicion:
+  es: "Se elige el valor más cercano de los que caben; si está justo en medio, el que acaba en 0."
+  en: "The nearest value that fits is chosen; if it is exactly halfway, the one ending in 0."
+relacionados: [errores-de-redondeo]

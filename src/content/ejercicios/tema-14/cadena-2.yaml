@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- retardo-del-acarreo
+enunciado:
+  es: Un sumador en cadena de 16 bits tarda 40 ps en cada acarreo. ¿Cuánto tarda en total, en picosegundos?
+  en: A 16-bit chained adder takes 40 ps for each carry. How long does it take in total, in picoseconds?
+base: 10
+solucion: '640'
+pistas:
+- es: El acarreo pasa por todos los bits.
+  en: The carry goes through all the bits.
+explicacion:
+  es: 16 · 40 = 640 ps. Ver [[retardo-del-acarreo]].
+  en: 16 · 40 = 640 ps. See [[retardo-del-acarreo]].

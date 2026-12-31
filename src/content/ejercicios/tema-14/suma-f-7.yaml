@@ -1,0 +1,38 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sumar-en-coma-flotante
+enunciado:
+  es: Resta 1,00001₂ · 2³ − 1,11111₂ · 2², con 4 bits de mantisa detrás de la coma en el resultado.
+  en: Subtract 1.00001₂ · 2³ − 1.11111₂ · 2², with 4 mantissa bits after the point in the result.
+columnas:
+- es: Paso
+  en: Step
+- es: Valor
+  en: Value
+filas:
+- - es: El menor, desplazado
+    en: The smaller one, shifted
+  - es: ?0,111111
+    en: ?0.111111
+- - es: Resta de las mantisas
+    en: Difference of the mantissas
+  - es: ?0,000011
+    en: ?0.000011
+- - es: Mantisa del resultado
+    en: Mantissa of the result
+  - es: ?1,1
+    en: ?1.1
+- - es: Exponente del resultado
+    en: Exponent of the result
+  - ?-2
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El segundo se desplaza 1 puestos a la derecha.
+  en: The second one is shifted 1 places to the right.
+explicacion:
+  es: Vale 0,375. Ver [[sumar-en-coma-flotante]].
+  en: It is 0.375. See [[sumar-en-coma-flotante]].

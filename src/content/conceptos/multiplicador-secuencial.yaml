@@ -1,0 +1,9 @@
+nombre: { es: "Multiplicador secuencial", en: "Sequential multiplier" }
+tipo: metodo
+definicion:
+  es: "En cada ciclo, si el último bit de Q es 1, P ← P + M; después, P y Q se desplazan un puesto a la derecha. El producto queda en P y Q."
+  en: "In each cycle, if the last bit of Q is 1, P ← P + M; then P and Q shift one place right. The product ends up in P and Q."
+relacionados: [multiplicar-con-signo, algoritmo-de-booth, multiplicador-paralelo]
+errores:
+  - es: "Olvidar que el acarreo de la suma entra en P al desplazar."
+    en: "Forgetting that the carry of the addition enters P when shifting."

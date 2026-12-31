@@ -1,0 +1,29 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- algoritmo-de-booth
+enunciado:
+  es: ¿Cuántas sumas y restas hace en total el multiplicador secuencial con Q = 01111110, y cuántas Booth?
+  en: How many additions and subtractions in total does the sequential multiplier do with Q = 01111110,
+    and how many does Booth do?
+columnas:
+- es: Método
+  en: Method
+- es: Cuentas
+  en: Calculations
+filas:
+- - es: Secuencial
+    en: Sequential
+  - ?6
+- - Booth
+  - ?2
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Una racha son una resta y una suma.
+  en: A run is one subtraction and one addition.
+explicacion:
+  es: 01111110 = 128 − 2. Ver [[algoritmo-de-booth]].
+  en: 01111110 = 128 − 2. See [[algoritmo-de-booth]].

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- sumar-en-coma-flotante
+enunciado:
+  es: Para sumar 1,1₂ · 2⁶ y 1,01₂ · 2², ¿cuántos puestos se desplaza la mantisa del segundo?
+  en: To add 1.1₂ · 2⁶ and 1.01₂ · 2², how many places is the mantissa of the second one shifted?
+base: 10
+solucion: '4'
+pistas:
+- es: La diferencia de los exponentes.
+  en: The difference of the exponents.
+explicacion:
+  es: 6 − 2 = 4, hacia la derecha. Ver [[sumar-en-coma-flotante]].
+  en: 6 − 2 = 4, to the right. See [[sumar-en-coma-flotante]].

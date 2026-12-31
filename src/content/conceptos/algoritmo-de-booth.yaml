@@ -1,0 +1,9 @@
+nombre: { es: "Algoritmo de Booth", en: "Booth's algorithm" }
+tipo: metodo
+definicion:
+  es: "Mira el último bit de Q y el que salió antes: 10, resta M; 01, suma M; 00 y 11, nada. Después desplaza repitiendo el signo."
+  en: "It looks at the last bit of Q and the one that left before: 10, subtract M; 01, add M; 00 and 11, nothing. Then it shifts repeating the sign."
+relacionados: [multiplicador-secuencial, multiplicar-con-signo]
+errores:
+  - es: "Desplazar metiendo un 0 en vez del bit del signo."
+    en: "Shifting in a 0 instead of the sign bit."

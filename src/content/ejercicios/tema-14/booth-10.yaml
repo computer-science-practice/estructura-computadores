@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algoritmo-de-booth
+enunciado:
+  es: En Booth, el último bit de Q es 1 y el que salió antes era 0. ¿Qué se hace?
+  en: In Booth, the last bit of Q is 1 and the one that left before was 0. What is done?
+opciones:
+- texto:
+    es: Q ← Q − M
+    en: Q ← Q − M
+  porque:
+    es: Q solo se desplaza.
+    en: Q is only shifted.
+- texto:
+    es: P ← P + M
+    en: P ← P + M
+  porque:
+    es: Eso es cuando acaba, con 01.
+    en: That is when it ends, with 01.
+- texto:
+    es: Solo desplazar
+    en: Only shift
+  porque:
+    es: Eso, con 00 y con 11.
+    en: That is with 00 and 11.
+- texto:
+    es: P ← P − M
+    en: P ← P − M
+  correcta: true
+  porque:
+    es: Empieza una racha de unos.
+    en: A run of ones starts.
+pistas:
+- es: 0111 = 8 − 1.
+  en: 0111 = 8 − 1.
+explicacion:
+  es: Ver [[algoritmo-de-booth]].
+  en: See [[algoritmo-de-booth]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- errores-de-redondeo
+enunciado:
+  es: ¿Por qué no se comparan dos `double` calculados con `==`?
+  en: Why are two calculated `double`s not compared with `==`?
+opciones:
+- texto:
+    es: Porque pueden diferir en un poco por el redondeo
+    en: Because they may differ slightly due to rounding
+  correcta: true
+  porque:
+    es: Se mira si la diferencia es pequeña.
+    en: Check whether the difference is small.
+- texto:
+    es: Porque `==` compara solo la parte entera
+    en: Because `==` compares only the integer part
+  porque:
+    es: Compara todos los bits.
+    en: It compares all the bits.
+- texto:
+    es: Porque C no permite usar `==` con decimales
+    en: Because C does not allow `==` with decimals
+  porque:
+    es: Lo permite, y ahí está el peligro.
+    en: It does, and that is the danger.
+- texto:
+    es: Porque cada uno está en un registro distinto
+    en: Because each one is in a different register
+  porque:
+    es: Eso da igual.
+    en: That does not matter.
+pistas:
+- es: 0,1 + 0,2.
+  en: 0.1 + 0.2.
+explicacion:
+  es: Ver [[errores-de-redondeo]].
+  en: See [[errores-de-redondeo]].

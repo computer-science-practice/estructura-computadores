@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- mitades-del-producto
+enunciado:
+  es: En RISC-V, `x5` = 0xFFFFFFFF y `x6` = 2. ¿Qué dejan `mul`, `mulh` y `mulhu`? En hexadecimal, con
+    0x.
+  en: In RISC-V, `x5` = 0xFFFFFFFF and `x6` = 2. What do `mul`, `mulh` and `mulhu` leave? In hexadecimal,
+    with 0x.
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Resultado
+  en: Result
+filas:
+- - '`mul x7, x5, x6`'
+  - ?0xFFFFFFFE
+- - '`mulh x7, x5, x6`'
+  - ?0xFFFFFFFF
+- - '`mulhu x7, x5, x6`'
+  - ?0x1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Con signo es −1 · 2 = −2; sin signo, casi 2³³.
+  en: Signed it is −1 · 2 = −2; unsigned, almost 2³³.
+explicacion:
+  es: −2 en 64 bits es FFFFFFFF FFFFFFFE; sin signo, 00000001 FFFFFFFE. Ver [[mitades-del-producto]].
+  en: −2 in 64 bits is FFFFFFFF FFFFFFFE; unsigned, 00000001 FFFFFFFE. See [[mitades-del-producto]].

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- por-que-dividir-es-lento
+- multiplicador-paralelo
+enunciado:
+  es: Un bucle hace un millón de divisiones entre 10, de 26 ciclos cada una, sin nada a la vez. Cambiadas
+    por un producto (3 ciclos) y un desplazamiento (1), ¿cuántos millones de ciclos se ahorran? ¿Y cuántas
+    veces más rápido va si el resto del bucle son 6 ciclos por vuelta?
+  en: A loop does one million divisions by 10, of 26 cycles each, with nothing at the same time. Replaced
+    with a multiplication (3 cycles) and a shift (1), how many million cycles are saved? And how many
+    times faster is it if the rest of the loop is 6 cycles per iteration?
+columnas:
+- es: Qué
+  en: What
+- es: Valor
+  en: Value
+filas:
+- - es: Millones de ciclos ahorrados
+    en: Million cycles saved
+  - ?22
+- - es: Veces más rápido
+    en: Times faster
+  - es: ?3,2
+    en: ?3.2
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 26 + 6 frente a 4 + 6.
+  en: 26 + 6 against 4 + 6.
+explicacion:
+  es: 32 / 10 = 3,2. Ver [[por-que-dividir-es-lento]].
+  en: 32 / 10 = 3.2. See [[por-que-dividir-es-lento]].

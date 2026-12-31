@@ -1,0 +1,47 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- multiplicador-secuencial
+enunciado:
+  es: 'Multiplica 7 · 6 con el multiplicador secuencial de 3 bits: M = 111, Q = 110 y P = 000. En "P tras
+    sumar", pon delante el acarreo.'
+  en: 'Multiply 7 · 6 with the 3-bit sequential multiplier: M = 111, Q = 110 and P = 000. In "P after
+    adding", put the carry in front.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Último bit de Q
+  en: Last bit of Q
+- es: P tras sumar
+  en: P after adding
+- P
+- Q
+filas:
+- - '1'
+  - '0'
+  - ?0000
+  - ?000
+  - ?011
+- - '2'
+  - '1'
+  - ?0111
+  - ?011
+  - ?101
+- - '3'
+  - '1'
+  - ?1010
+  - ?101
+  - ?010
+casillas:
+- texto
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Suma solo cuando el último bit de Q es 1.
+  en: Add only when the last bit of Q is 1.
+explicacion:
+  es: 'P y Q juntos: 101010 = 42. Ver [[multiplicador-secuencial]].'
+  en: 'P and Q together: 101010 = 42. See [[multiplicador-secuencial]].'

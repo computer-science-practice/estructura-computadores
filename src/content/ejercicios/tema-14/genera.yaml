@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- acarreo-anticipado
+enunciado:
+  es: En una posición, los dos bits que se suman son 1 y 1. ¿Qué se sabe sin esperar?
+  en: In one position, the two bits being added are 1 and 1. What is known without waiting?
+opciones:
+- texto:
+    es: Que no dará acarreo
+    en: That it will not give a carry
+  porque:
+    es: 1 + 1 ya da 10.
+    en: 1 + 1 already gives 10.
+- texto:
+    es: Que hay desbordamiento
+    en: That there is an overflow
+  porque:
+    es: Solo importa en el último bit.
+    en: It only matters in the last bit.
+- texto:
+    es: Que el bit del resultado es 1
+    en: That the result bit is 1
+  porque:
+    es: Depende del acarreo que llegue.
+    en: It depends on the incoming carry.
+- texto:
+    es: Que dará acarreo
+    en: That it will give a carry
+  correcta: true
+  porque:
+    es: Genera uno, llegue lo que llegue.
+    en: It generates one, whatever arrives.
+pistas:
+- es: Genera o propaga.
+  en: Generate or propagate.
+explicacion:
+  es: Ver [[acarreo-anticipado]].
+  en: See [[acarreo-anticipado]].

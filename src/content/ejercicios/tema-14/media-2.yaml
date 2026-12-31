@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- formatos-de-coma-flotante
+enunciado:
+  es: 'Escribe −0,75 en precisión media: 1 bit de signo, 5 de exponente con exceso 15 y 10 de mantisa.'
+  en: 'Write −0.75 in half precision: 1 sign bit, 5 exponent bits with bias 15 and 10 mantissa bits.'
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: Signo
+    en: Sign
+  - ?1
+- - es: Exponente
+    en: Exponent
+  - ?01110
+- - es: Mantisa
+    en: Mantissa
+  - ?1000000000
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: Primero, 1,… · 2ᵉ. El 1 de delante no se guarda.
+  en: First, 1.… · 2ᵉ. The leading 1 is not stored.
+explicacion:
+  es: 1,1₂ · 2⁻¹, y −1 + 15 = 14. Ver [[formatos-de-coma-flotante]].
+  en: 1.1₂ · 2⁻¹, y −1 + 15 = 14. See [[formatos-de-coma-flotante]].

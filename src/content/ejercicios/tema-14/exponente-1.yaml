@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- formatos-de-coma-flotante
+enunciado:
+  es: ¿Qué exponente se guarda en un `double` para un número de la forma 1,… · 2⁵? El exceso es 1023.
+  en: Which exponent is stored in a `double` for a number of the form 1.… · 2⁵? The bias is 1023.
+base: 10
+solucion: '1028'
+pistas:
+- es: Se suma el exceso.
+  en: The bias is added.
+explicacion:
+  es: 5 + 1023 = 1028. Ver [[formatos-de-coma-flotante]].
+  en: 5 + 1023 = 1028. See [[formatos-de-coma-flotante]].

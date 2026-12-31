@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dividir-entre-cero
+enunciado:
+  es: ¿Qué pasa en RISC-V al dividir 7 entre 0?
+  en: What happens in RISC-V when dividing 7 by 0?
+opciones:
+- texto:
+    es: Se para con una excepción
+    en: It stops with an exception
+  porque:
+    es: Eso es en x86-64.
+    en: That is in x86-64.
+- texto:
+    es: Da un cociente con todo unos y sigue
+    en: It gives a quotient of all ones and goes on
+  correcta: true
+  porque:
+    es: 'No hay excepción: hay que comprobarlo antes.'
+    en: 'There is no exception: it must be checked beforehand.'
+- texto:
+    es: Da infinito, como con decimales
+    en: It gives infinity, as with decimals
+  porque:
+    es: Los enteros no tienen infinito.
+    en: Integers have no infinity.
+- texto:
+    es: Da 0 y sigue adelante
+    en: It gives 0 and goes on
+  porque:
+    es: El cociente es todo unos.
+    en: The quotient is all ones.
+pistas:
+- es: No es como x86-64.
+  en: It is not like x86-64.
+explicacion:
+  es: Ver [[dividir-entre-cero]].
+  en: See [[dividir-entre-cero]].

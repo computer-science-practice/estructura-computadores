@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- division-con-restauracion
+enunciado:
+  es: 'Divide 27 entre 6 con restauración y 5 bits: R = 00000, Q = 11011 y D = 00110.'
+  en: 'Divide 27 by 6 with restoring division and 5 bits: R = 00000, Q = 11011 and D = 00110.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?00001
+  - ?00001
+  - ?10110
+- - '2'
+  - ?00011
+  - ?00011
+  - ?01100
+- - '3'
+  - ?00110
+  - ?00000
+  - ?11001
+- - '4'
+  - ?00001
+  - ?00001
+  - ?10010
+- - '5'
+  - ?00011
+  - ?00011
+  - ?00100
+casillas:
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Si D cabe en R, se resta y entra un 1 en Q.
+  en: If D fits in R, it is subtracted and a 1 enters Q.
+explicacion:
+  es: Cociente 4 y resto 3. Ver [[division-con-restauracion]].
+  en: Quotient 4 and remainder 3. See [[division-con-restauracion]].

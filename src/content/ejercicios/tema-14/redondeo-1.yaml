@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- redondeo-al-par
+enunciado:
+  es: Redondea 1,1011₂ a 3 bits detrás de la coma.
+  en: Round 1.1011₂ to 3 bits after the point.
+base: 2
+solucion: '1.110'
+pistas:
+- es: 'Mira los bits que sobran: 10… es la mitad.'
+  en: 'Look at the extra bits: 10… is half.'
+explicacion:
+  es: 'Lo que sobra es 10, justo la mitad: se elige el que acaba en 0. Ver [[redondeo-al-par]].'
+  en: 'What is left over is 10, exactly half: the one ending in 0 is chosen. See [[redondeo-al-par]].'

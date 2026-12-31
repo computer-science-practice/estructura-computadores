@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- division-sin-restauracion
+enunciado:
+  es: 'Divide 13 entre 4 sin restauración, con 4 bits. Escribe R en decimal y Q en binario.
+
+
+    Empieza con R = 0 y Q = 1101. En cada ciclo se desplaza a la izquierda; si R era positivo o 0 se resta
+    4, y si era negativo se suma.'
+  en: 'Divide 13 by 4 without restoring, with 4 bits. Write R in decimal and Q in binary.
+
+
+    It starts with R = 0 and Q = 1101. In each cycle it is shifted left; if R was positive or 0, 4 is
+    subtracted, and if it was negative, it is added.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?1
+  - ?-3
+  - ?1010
+- - '2'
+  - ?-5
+  - ?-1
+  - ?0100
+- - '3'
+  - ?-2
+  - ?2
+  - ?1001
+- - '4'
+  - ?5
+  - ?1
+  - ?0011
+- - es: Resto corregido
+    en: Corrected remainder
+  - —
+  - ?1
+  - —
+casillas:
+- texto
+- valor
+- valor
+- bin
+titulos: true
+pistas:
+- es: Entra un 1 en Q si R queda positivo o 0.
+  en: A 1 enters Q if R ends up positive or 0.
+explicacion:
+  es: 13 = 4 · 3 + 1. El resto no hay que corregirlo. Ver [[division-sin-restauracion]].
+  en: 13 = 4 · 3 + 1. The remainder needs no correction. See [[division-sin-restauracion]].

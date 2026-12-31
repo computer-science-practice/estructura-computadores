@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- retardo-del-acarreo
+enunciado:
+  es: ¿Por qué es lento un sumador de 64 bits hecho con sumadores de un bit en cadena?
+  en: Why is a 64-bit adder made of chained one-bit adders slow?
+opciones:
+- texto:
+    es: Cada bit necesita un ciclo de reloj
+    en: Each bit needs a clock cycle
+  porque:
+    es: 'No hay reloj: son puertas.'
+    en: 'There is no clock: they are gates.'
+- texto:
+    es: Suma dos veces para comprobarlo
+    en: It adds twice to check
+  porque:
+    es: No comprueba nada.
+    en: It checks nothing.
+- texto:
+    es: Cada bit espera el acarreo del anterior
+    en: Each bit waits for the carry from the previous one
+  correcta: true
+  porque:
+    es: El último espera a los otros 63.
+    en: The last one waits for the other 63.
+- texto:
+    es: Tiene que leer 64 registros
+    en: It has to read 64 registers
+  porque:
+    es: Solo lee dos.
+    en: It reads only two.
+pistas:
+- es: ¿Qué pasa de un bit al siguiente?
+  en: What goes from one bit to the next?
+explicacion:
+  es: Ver [[retardo-del-acarreo]].
+  en: See [[retardo-del-acarreo]].

@@ -1,0 +1,27 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- errores-de-redondeo
+enunciado:
+  es: En un `float` se suman a = 2²⁴, b = 1 y c = 1. ¿Cuánto da cada orden?
+  en: In a `float`, a = 2²⁴, b = 1 and c = 1 are added. What does each order give?
+columnas:
+- es: Orden
+  en: Order
+- es: Resultado
+  en: Result
+filas:
+- - (a + b) + c
+  - ?16777216
+- - a + (b + c)
+  - ?16777218
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 2²⁴ = 16 777 216, y ahí solo caben los pares.
+  en: 2²⁴ = 16 777 216, and only even numbers fit there.
+explicacion:
+  es: En el primero se pierde el 1 dos veces. Conviene sumar primero los pequeños. Ver [[errores-de-redondeo]].
+  en: In the first one the 1 is lost twice. It is better to add the small ones first. See [[errores-de-redondeo]].

@@ -1,0 +1,6 @@
+nombre: { es: "Dividir entre cero", en: "Dividing by zero" }
+tipo: regla
+definicion:
+  es: "x86-64 provoca una excepción. RISC-V no avisa: da un cociente con todos los bits a 1 y el dividendo como resto."
+  en: "x86-64 causes an exception. RISC-V gives no warning: it gives a quotient with all bits at 1 and the dividend as the remainder."
+relacionados: [fallos-al-dividir]

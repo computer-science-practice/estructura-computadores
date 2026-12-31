@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- retardo-del-acarreo
+enunciado:
+  es: Un sumador en cadena de 32 bits tarda 25 ps en cada acarreo. ¿Cuánto tarda en total, en picosegundos?
+  en: A 32-bit chained adder takes 25 ps for each carry. How long does it take in total, in picoseconds?
+base: 10
+solucion: '800'
+pistas:
+- es: El acarreo pasa por todos los bits.
+  en: The carry goes through all the bits.
+explicacion:
+  es: 32 · 25 = 800 ps. Ver [[retardo-del-acarreo]].
+  en: 32 · 25 = 800 ps. See [[retardo-del-acarreo]].

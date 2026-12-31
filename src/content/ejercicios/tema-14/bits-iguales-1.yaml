@@ -1,0 +1,34 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- formatos-de-coma-flotante
+- valores-especiales
+enunciado:
+  es: Los mismos 32 bits, 0x7F800000, se leen como `int` y como `float`. ¿Y si se les suma 1 como entero
+    y se vuelven a leer como `float`? Escribe el entero en decimal, y en los otros, inf o nan.
+  en: The same 32 bits, 0x7F800000, are read as an `int` and as a `float`. And if 1 is added to them as
+    an integer and they are read as a `float` again? Write the integer in decimal, and for the others,
+    inf or nan.
+columnas:
+- es: Se leen como
+  en: Read as
+- es: Valor
+  en: Value
+filas:
+- - '`int`'
+  - ?2139095040
+- - '`float`'
+  - ?inf
+- - es: '`float`, tras sumar 1'
+    en: '`float`, after adding 1'
+  - ?nan
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: 'Exponente: 11111111.'
+  en: 'Exponent: 11111111.'
+explicacion:
+  es: Con la mantisa a 0 es infinito; con cualquier otra, NaN. Ver [[valores-especiales]].
+  en: With the mantissa at 0 it is infinity; with any other, NaN. See [[valores-especiales]].

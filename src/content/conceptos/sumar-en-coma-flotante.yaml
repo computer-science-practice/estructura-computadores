@@ -1,0 +1,9 @@
+nombre: { es: "Sumar en coma flotante", en: "Floating-point addition" }
+tipo: metodo
+definicion:
+  es: "Igualar los exponentes desplazando el menor, sumar las mantisas, normalizar y redondear."
+  en: "Align the exponents by shifting the smaller one, add the mantissas, normalise and round."
+relacionados: [redondeo-al-par, errores-de-redondeo]
+errores:
+  - es: "Sumar los exponentes: eso es al multiplicar."
+    en: "Adding the exponents: that is for multiplying."

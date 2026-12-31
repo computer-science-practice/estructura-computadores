@@ -1,0 +1,6 @@
+nombre: { es: "División sin restauración", en: "Non-restoring division" }
+tipo: metodo
+definicion:
+  es: "Si el resto queda negativo, en el ciclo siguiente se suma D en lugar de restarlo. Al final puede hacer falta una suma para corregir el resto."
+  en: "If the remainder is negative, D is added in the next cycle instead of subtracted. At the end an addition may be needed to correct the remainder."
+relacionados: [division-con-restauracion]

@@ -31,3 +31,4 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 11. [Codificar instrucciones](tema-11/) · [examen](tema-11/examen/)
 12. [El camino de datos](tema-12/) · [examen](tema-12/examen/)
 13. [La unidad de control, cableada y microprogramada](tema-13/) · [examen](tema-13/examen/)
+14. [Multiplicar, dividir y calcular con decimales](tema-14/) · [examen](tema-14/examen/)

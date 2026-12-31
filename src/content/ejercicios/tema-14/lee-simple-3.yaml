@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formatos-de-coma-flotante
+enunciado:
+  es: ¿Qué número es el `float` 0xC2C80000? Exponente de 8 bits con exceso 127. En decimal.
+  en: Which number is the `float` 0xC2C80000? 8-bit exponent with bias 127. In decimal.
+base: 10
+solucion: '-100'
+pistas:
+- es: Separa 1, 8 y 23 bits.
+  en: Split 1, 8 and 23 bits.
+explicacion:
+  es: Exponente 133 − 127 = 6. Ver [[formatos-de-coma-flotante]].
+  en: Exponent 133 − 127 = 6. See [[formatos-de-coma-flotante]].

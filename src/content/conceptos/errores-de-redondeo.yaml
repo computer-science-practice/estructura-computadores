@@ -1,0 +1,6 @@
+nombre: { es: "Errores de redondeo", en: "Rounding errors" }
+tipo: regla
+definicion:
+  es: "0,1 no es exacto en binario, el orden de las sumas cambia el resultado y los números pequeños se pierden al sumarlos con otros muy grandes. No se compara con ==."
+  en: "0.1 is not exact in binary, the order of additions changes the result and small numbers are lost when added to very large ones. Do not compare with ==."
+relacionados: [redondeo-al-par, sumar-en-coma-flotante]

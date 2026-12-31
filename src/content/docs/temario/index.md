@@ -29,7 +29,7 @@ Explicación completa de cada tema de la asignatura.
 11. [Codificar instrucciones](tema-11/)
 12. [El camino de datos](tema-12/)
 13. [La unidad de control, cableada y microprogramada](tema-13/)
-14. Multiplicar, dividir y calcular con decimales
+14. [Multiplicar, dividir y calcular con decimales](tema-14/)
 15. Segmentación
 16. Los riesgos de la segmentación
 

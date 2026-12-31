@@ -1,0 +1,6 @@
+nombre: { es: "Mitades del producto", en: "Halves of the product" }
+tipo: regla
+definicion:
+  es: "La baja: mul en RISC-V, imul en x86-64. La alta depende del signo: mulh y mulhu; imul de un operando y mul."
+  en: "The low one: mul in RISC-V, imul in x86-64. The high one depends on the sign: mulh and mulhu; one-operand imul and mul."
+relacionados: [producto-completo, multiplicar-con-signo]

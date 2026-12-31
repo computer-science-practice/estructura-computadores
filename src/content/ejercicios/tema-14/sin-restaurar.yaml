@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- division-sin-restauracion
+enunciado:
+  es: En la división sin restauración, un resto queda en −3 con divisor 5. ¿Qué se hace en el ciclo siguiente,
+    tras desplazar?
+  en: In non-restoring division, a remainder is left at −3 with divisor 5. What is done in the next cycle,
+    after shifting?
+opciones:
+- texto:
+    es: Empezar otra vez
+    en: Start again
+  porque:
+    es: No hace falta volver atrás.
+    en: There is no need to go back.
+- texto:
+    es: Sumar 5
+    en: Add 5
+  correcta: true
+  porque:
+    es: Da lo mismo que restaurar y volver a restar.
+    en: It gives the same as restoring and subtracting again.
+- texto:
+    es: Restar 5
+    en: Subtract 5
+  porque:
+    es: Eso, si el resto fuera positivo.
+    en: That is if the remainder were positive.
+- texto:
+    es: Sumar 3
+    en: Add 3
+  porque:
+    es: Se opera siempre con el divisor.
+    en: The divisor is always used.
+pistas:
+- es: 2(R + D) − D = 2R + D.
+  en: 2(R + D) − D = 2R + D.
+explicacion:
+  es: Ver [[division-sin-restauracion]].
+  en: See [[division-sin-restauracion]].

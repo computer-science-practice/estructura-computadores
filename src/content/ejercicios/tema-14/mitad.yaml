@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicar-con-signo
+- mitades-del-producto
+enunciado:
+  es: ¿Por qué RISC-V tiene una sola instrucción `mul` para la mitad baja y no una con signo y otra sin
+    él?
+  en: Why does RISC-V have a single `mul` instruction for the low half and not a signed and an unsigned
+    one?
+opciones:
+- texto:
+    es: Porque la otra se hace con `add`
+    en: Because the other one is done with `add`
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Porque `mul` convierte antes a positivo
+    en: Because `mul` converts to positive first
+  porque:
+    es: No hace falta.
+    en: There is no need.
+- texto:
+    es: Porque RISC-V no tiene números negativos
+    en: Because RISC-V has no negative numbers
+  porque:
+    es: Los tiene, en complemento a dos.
+    en: It does, in two's complement.
+- texto:
+    es: Porque esa mitad sale igual en los dos casos
+    en: Because that half is the same in both cases
+  correcta: true
+  porque:
+    es: Solo cambia la alta.
+    en: Only the high half changes.
+pistas:
+- es: 1111 · 1111 con 4 bits.
+  en: 1111 · 1111 with 4 bits.
+explicacion:
+  es: Ver [[multiplicar-con-signo]].
+  en: See [[multiplicar-con-signo]].

@@ -1,0 +1,9 @@
+nombre: { es: "Multiplicar en coma flotante", en: "Floating-point multiplication" }
+tipo: metodo
+definicion:
+  es: "Sumar los exponentes y quitar un exceso, multiplicar las mantisas, normalizar, redondear y poner el signo."
+  en: "Add the exponents and remove one bias, multiply the mantissas, normalise, round and set the sign."
+relacionados: [sumar-en-coma-flotante, formatos-de-coma-flotante]
+errores:
+  - es: "Olvidar restar el exceso, que se ha sumado dos veces."
+    en: "Forgetting to subtract the bias, which has been added twice."

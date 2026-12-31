@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- acarreo-anticipado
+- retardo-del-acarreo
+enunciado:
+  es: En cadena, cada bit añade 20 ps. Con acarreo anticipado en grupos de 4, cada nivel añade 60 ps.
+    Completa el retardo en picosegundos.
+  en: In a chain, each bit adds 20 ps. With carry lookahead in groups of 4, each level adds 60 ps. Complete
+    the delay in picoseconds.
+columnas:
+- Bits
+- es: En cadena
+  en: Chained
+- es: Anticipado
+  en: Lookahead
+filas:
+- - '4'
+  - ?80
+  - ?60
+- - '16'
+  - ?320
+  - ?120
+- - '64'
+  - ?1280
+  - ?180
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: '4¹, 4² y 4³: uno, dos y tres niveles.'
+  en: '4¹, 4² and 4³: one, two and three levels.'
+explicacion:
+  es: Con 64 bits es unas 7 veces más rápido. Ver [[acarreo-anticipado]].
+  en: With 64 bits it is about 7 times faster. See [[acarreo-anticipado]].

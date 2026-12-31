@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- multiplicador-paralelo
+- por-que-dividir-es-lento
+enunciado:
+  es: Multiplicar tarda 3 ciclos y se puede empezar un producto en cada uno; dividir tarda 18 y no se
+    puede empezar otra división hasta acabar. ¿Cuántos ciclos tardan 20 operaciones independientes de
+    cada tipo?
+  en: Multiplying takes 3 cycles and a product can start in each one; dividing takes 18 and another division
+    cannot start until it finishes. How many cycles do 20 independent operations of each kind take?
+columnas:
+- es: Operación
+  en: Operation
+- es: Ciclos
+  en: Cycles
+filas:
+- - es: Productos
+    en: Products
+  - ?22
+- - es: Divisiones
+    en: Divisions
+  - ?360
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: El último producto empieza en el ciclo 20.
+  en: The last product starts in cycle 20.
+explicacion:
+  es: 20 + 2 = 22 y 20 · 18 = 360. Ver [[multiplicador-paralelo]].
+  en: 20 + 2 = 22 and 20 · 18 = 360. See [[multiplicador-paralelo]].

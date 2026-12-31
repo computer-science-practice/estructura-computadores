@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- multiplicar-en-coma-flotante
+- redondeo-al-par
+enunciado:
+  es: Multiplica 1,1101₂ · 2¹ por −1,001₂ · 2², con 4 bits de mantisa detrás de la coma.
+  en: Multiply 1.1101₂ · 2¹ by −1.001₂ · 2², with 4 mantissa bits after the point.
+columnas:
+- es: Paso
+  en: Step
+- es: Valor
+  en: Value
+filas:
+- - es: Producto de las mantisas
+    en: Product of the mantissas
+  - es: ?10,0000101
+    en: ?10.0000101
+- - es: Suma de los exponentes
+    en: Sum of the exponents
+  - ?3
+- - es: Mantisa del resultado
+    en: Mantissa of the result
+  - ?1
+- - es: Exponente del resultado
+    en: Exponent of the result
+  - ?4
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Si el producto llega a 2, se desplaza un puesto y se suma 1 al exponente.
+  en: If the product reaches 2, shift one place and add 1 to the exponent.
+explicacion:
+  es: Vale −16; el exacto era −16,3125. Ver [[multiplicar-en-coma-flotante]].
+  en: It is −16; the exact value was −16.3125. See [[multiplicar-en-coma-flotante]].

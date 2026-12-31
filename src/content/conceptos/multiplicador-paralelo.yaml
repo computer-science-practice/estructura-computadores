@@ -1,0 +1,6 @@
+nombre: { es: "Multiplicador en árbol", en: "Tree multiplier" }
+tipo: definicion
+definicion:
+  es: "Genera todas las copias desplazadas a la vez y las suma por niveles. Tarda 3 o 4 ciclos y puede empezar un producto en cada uno."
+  en: "It generates all the shifted copies at once and adds them in levels. It takes 3 or 4 cycles and can start a product in each one."
+relacionados: [multiplicador-secuencial, latencia-y-productividad]

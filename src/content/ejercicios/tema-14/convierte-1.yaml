@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- decimales-en-x86-64
+enunciado:
+  es: '`xmm0` contiene 7,9. ¿Qué queda en `eax` después de `cvttsd2si eax, xmm0`?'
+  en: '`xmm0` holds 7.9. What is left in `eax` after `cvttsd2si eax, xmm0`?'
+base: 10
+solucion: '7'
+pistas:
+- es: Quita los decimales, no redondea.
+  en: It drops the decimals, it does not round.
+explicacion:
+  es: La segunda t es de truncar. Ver [[decimales-en-x86-64]].
+  en: The second t stands for truncate. See [[decimales-en-x86-64]].

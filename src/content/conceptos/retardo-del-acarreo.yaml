@@ -1,0 +1,6 @@
+nombre: { es: "Retardo del acarreo en cadena", en: "Ripple carry delay" }
+tipo: regla
+definicion:
+  es: "Cada sumador de un bit espera el acarreo del anterior, así que el retardo crece con el número de bits."
+  en: "Each one-bit adder waits for the carry from the previous one, so the delay grows with the number of bits."
+relacionados: [acarreo-anticipado, camino-critico]

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- por-que-dividir-es-lento
+enunciado:
+  es: ¿Por qué dividir es más lento que multiplicar?
+  en: Why is dividing slower than multiplying?
+opciones:
+- texto:
+    es: La memoria tarda más en dar los datos
+    en: Memory takes longer to give the data
+  porque:
+    es: Los datos están en registros.
+    en: The data is in registers.
+- texto:
+    es: Cada cifra depende del resto anterior
+    en: Each digit depends on the previous remainder
+  correcta: true
+  porque:
+    es: No se puede hacer todo a la vez.
+    en: It cannot all be done at once.
+- texto:
+    es: El cociente tiene más bits que el producto
+    en: The quotient has more bits than the product
+  porque:
+    es: Tiene menos.
+    en: It has fewer.
+- texto:
+    es: Los divisores son siempre negativos
+    en: Divisors are always negative
+  porque:
+    es: No lo son.
+    en: They are not.
+pistas:
+- es: ¿Se pueden calcular dos cifras del cociente a la vez?
+  en: Can two digits of the quotient be worked out at once?
+explicacion:
+  es: Ver [[por-que-dividir-es-lento]].
+  en: See [[por-que-dividir-es-lento]].

@@ -1,0 +1,35 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- mitades-del-producto
+- multiplicar-con-signo
+enunciado:
+  es: Con 4 bits se multiplica 1100 · 1010. Completa el producto de 8 bits como números sin signo y con
+    signo.
+  en: With 4 bits, 1100 · 1010 is multiplied. Complete the 8-bit product as unsigned and as signed numbers.
+columnas:
+- es: Números
+  en: Numbers
+- Decimal
+- es: Producto
+  en: Product
+filas:
+- - es: Sin signo
+    en: Unsigned
+  - ?120
+  - ?01111000
+- - es: Con signo
+    en: Signed
+  - ?24
+  - ?00011000
+casillas:
+- texto
+- valor
+- bin
+titulos: true
+pistas:
+- es: 1100 es 12 o −4; 1010, 10 o −6.
+  en: 1100 is 12 or −4; 1010, 10 or −6.
+explicacion:
+  es: La mitad baja es 1000 en los dos. Ver [[multiplicar-con-signo]].
+  en: The low half is 1000 in both. See [[multiplicar-con-signo]].

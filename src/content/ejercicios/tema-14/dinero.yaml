@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- errores-de-redondeo
+enunciado:
+  es: Una tienda suma precios en `float` y al final del día le faltan céntimos. ¿Cuál es el mejor arreglo?
+  en: A shop adds prices in `float` and at the end of the day some cents are missing. What is the best
+    fix?
+opciones:
+- texto:
+    es: Comparar el total con `==` cada hora
+    en: Compare the total with `==` every hour
+  porque:
+    es: Comparar no corrige nada.
+    en: Comparing fixes nothing.
+- texto:
+    es: Sumar primero los precios más altos
+    en: Add the highest prices first
+  porque:
+    es: Aún empeora el error.
+    en: It makes the error even worse.
+- texto:
+    es: Guardar los precios en céntimos, con enteros
+    en: Store prices in cents, as integers
+  correcta: true
+  porque:
+    es: Las sumas de enteros son exactas.
+    en: Integer additions are exact.
+- texto:
+    es: Redondear el total al final del día
+    en: Round the total at the end of the day
+  porque:
+    es: El error ya está dentro.
+    en: The error is already in there.
+pistas:
+- es: 0,10 no es exacto en binario.
+  en: 0.10 is not exact in binary.
+explicacion:
+  es: Ver [[errores-de-redondeo]].
+  en: See [[errores-de-redondeo]].

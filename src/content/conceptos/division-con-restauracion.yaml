@@ -1,0 +1,6 @@
+nombre: { es: "División con restauración", en: "Restoring division" }
+tipo: metodo
+definicion:
+  es: "En cada ciclo, R y Q se desplazan a la izquierda y se resta D. Si no cabe, se restaura R y entra un 0 en Q; si cabe, entra un 1."
+  en: "In each cycle, R and Q shift left and D is subtracted. If it does not fit, R is restored and a 0 enters Q; if it fits, a 1 enters."
+relacionados: [division-sin-restauracion, dividir]

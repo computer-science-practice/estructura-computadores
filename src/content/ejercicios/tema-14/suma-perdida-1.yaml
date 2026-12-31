@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- errores-de-redondeo
+- sumar-en-coma-flotante
+enunciado:
+  es: Un `float` tiene 24 bits de mantisa contando el 1 de delante. ¿Cuánto da cada suma, en `float`?
+  en: A `float` has 24 mantissa bits counting the leading 1. What does each addition give, in `float`?
+columnas:
+- es: Suma
+  en: Addition
+- es: Resultado
+  en: Result
+filas:
+- - 16 777 215 + 1
+  - ?16777216
+- - 16 777 216 + 1
+  - ?16777216
+- - 16 777 216 + 2
+  - ?16777218
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: 16 777 216 = 2²⁴. A partir de ahí solo caben los pares.
+  en: 16 777 216 = 2²⁴. From there on only even numbers fit.
+explicacion:
+  es: 16 777 217 está justo en medio de dos y se redondea al par. Ver [[errores-de-redondeo]].
+  en: 16 777 217 is exactly halfway between two and is rounded to even. See [[errores-de-redondeo]].

@@ -1,0 +1,58 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- division-sin-restauracion
+enunciado:
+  es: 'Divide 14 entre 3 sin restauración, con 4 bits. Escribe R en decimal y Q en binario.
+
+
+    Empieza con R = 0 y Q = 1110. En cada ciclo se desplaza a la izquierda; si R era positivo o 0 se resta
+    3, y si era negativo se suma.'
+  en: 'Divide 14 by 3 without restoring, with 4 bits. Write R in decimal and Q in binary.
+
+
+    It starts with R = 0 and Q = 1110. In each cycle it is shifted left; if R was positive or 0, 3 is
+    subtracted, and if it was negative, it is added.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?1
+  - ?-2
+  - ?1100
+- - '2'
+  - ?-3
+  - ?0
+  - ?1001
+- - '3'
+  - ?1
+  - ?-2
+  - ?0010
+- - '4'
+  - ?-4
+  - ?-1
+  - ?0100
+- - es: Resto corregido
+    en: Corrected remainder
+  - —
+  - ?2
+  - —
+casillas:
+- texto
+- valor
+- valor
+- bin
+titulos: true
+pistas:
+- es: Entra un 1 en Q si R queda positivo o 0.
+  en: A 1 enters Q if R ends up positive or 0.
+explicacion:
+  es: 14 = 3 · 4 + 2. El resto acaba en −1 y se corrige sumando 3. Ver [[division-sin-restauracion]].
+  en: 14 = 3 · 4 + 2. The remainder ends at −1 and is corrected by adding 3. See [[division-sin-restauracion]].

@@ -1,0 +1,296 @@
+---
+title: 'Topic 14. Multiplying, dividing and computing with fractions'
+description: 'How the processor multiplies and divides, step by step, and how it adds, multiplies and rounds numbers with decimals.'
+sidebar:
+  label: '14. Multiplying, dividing and computing with fractions'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Adding costs one cycle. Multiplying costs several, dividing quite a few more, and decimals have rules of their own. Here we see which circuits do those calculations and why the result is sometimes not exact.
+
+## Adding quickly
+
+<Explica concepto="retardo-del-acarreo">
+
+
+An *n*-bit adder made of *n* one-bit adders in a chain has a problem: each one waits for the **carry** from the previous one. The last bit is not ready until the carry has gone through all of them.
+
+**Example.** If each adder takes 20 ps to give its carry, a 64-bit one takes 64 · 20 = 1280 ps. Too much for a 250 ps cycle.
+
+
+</Explica>
+
+<Explica concepto="acarreo-anticipado">
+
+
+To avoid waiting, it is worked out in advance whether a group of bits will give a carry. In each position two things are looked at:
+
+- it **generates** a carry if both bits are 1, whatever comes in;
+- it **propagates** the one that arrives if one of the two is 1.
+
+With that, some gates work out the carries of a 4-bit group all at once, and the groups are combined with each other in the same way. The delay no longer grows with *n* and grows with the number of **levels**: for 64 bits in groups of 4, 3 are enough.
+
+
+</Explica>
+
+## Multiplying
+
+<Explica concepto="multiplicador-secuencial">
+
+
+Multiplying in binary is adding shifted copies. The **sequential multiplier** does one addition per cycle with three registers: `M`, the multiplicand; `Q`, the multiplier, and `P`, which starts at 0. In each cycle:
+
+1. if the last bit of `Q` is 1, P ← P + M;
+2. everything is shifted one place to the right: the carry enters `P`, and the last bit of `P` enters `Q`.
+
+With *n* bits it takes *n* cycles. The product, 2*n* bits long, ends up in `P` and `Q` together.
+
+**Example.** 11 · 6 with 4 bits: `M` = 1011 and `Q` = 0110.
+
+| Cycle | Last bit of Q | P after adding | P and Q after shifting |
+|---|---|---|---|
+| 1 | 0 | 0 0000 | 0000 0011 |
+| 2 | 1 | 0 1011 | 0101 1001 |
+| 3 | 1 | 1 0000 | 1000 0100 |
+| 4 | 0 | 0 1000 | 0100 0010 |
+
+The result is 0100 0010, which is 66. The bit in front is the carry of the addition.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-con-signo">
+
+
+The multiplier above is for unsigned numbers. With signs there are two ways:
+
+- remove the signs, multiply and change the sign of the product if they were different;
+- use a method that already takes two's complement into account, such as Booth's.
+
+**Example.** 1111 · 1111 with 4 bits is 15 · 15 = 225 unsigned and (−1) · (−1) = 1 signed. The 4 low bits are the same in both: 225 = 1110 **0001** and 1 = 0000 **0001**.
+
+
+</Explica>
+
+<Explica concepto="mitades-del-producto">
+
+
+The low half being the same has a consequence: if only that half is wanted, **one** instruction is enough for both cases. The high half needs others:
+
+| | Low half | High half, signed | High half, unsigned |
+|---|---|---|---|
+| RISC-V | `mul` | `mulh` | `mulhu` |
+| x86-64 | `imul` | one-operand `imul` (`edx`) | `mul` (`edx`) |
+
+
+</Explica>
+
+<Explica concepto="algoritmo-de-booth">
+
+
+**Booth's algorithm** takes advantage of runs of ones: 0111 is 8 − 1, so instead of three additions it does one subtraction and one addition. In each cycle it looks at the last bit of `Q` and the one that left before it, which starts at 0:
+
+| Last bit and the previous one | What it does |
+|---|---|
+| 10 | P ← P − M: a run starts |
+| 01 | P ← P + M: it ends |
+| 00 or 11 | nothing |
+
+Then it shifts right **repeating the sign bit**. It works for negative numbers without any change.
+
+**Example.** 3 · (−2) with 4 bits: `M` = 0011, −M = 1101 and `Q` = 1110.
+
+| Cycle | Bits | P after operating | P and Q after shifting |
+|---|---|---|---|
+| 1 | 00 | 0000 | 0000 0111 |
+| 2 | 10 | 1101 | 1110 1011 |
+| 3 | 11 | 1110 | 1111 0101 |
+| 4 | 11 | 1111 | 1111 1010 |
+
+The result is 1111 1010 = −6.
+
+
+</Explica>
+
+<Explica concepto="multiplicador-paralelo">
+
+
+Current processors do not go bit by bit. They generate all the shifted copies at once and add them in a **tree**: two by two or three by three, and again with what is left. With 64 copies a few levels are enough.
+
+Multiplying two integers then costs 3 or 4 cycles, and a new product can start in each cycle. In exchange, it takes up a lot of room on the chip.
+
+
+</Explica>
+
+## Dividing
+
+<Explica concepto="division-con-restauracion">
+
+
+Division is the usual one: bring down a digit, see if it fits and subtract. `R`, the remainder, starts at 0, and `Q` holds the dividend. In each cycle:
+
+1. `R` and `Q` are shifted together one place to the left;
+2. R ← R − D, where `D` is the divisor;
+3. if the result is negative, it did not fit: `R` is **restored** and a 0 enters `Q`. Otherwise, a 1 enters.
+
+At the end, `Q` holds the quotient and `R`, the remainder.
+
+**Example.** 13 / 4 with 4 bits: `Q` = 1101 and `D` = 0100.
+
+| Cycle | R after shifting | Does it fit? | R | Q |
+|---|---|---|---|---|
+| 1 | 0001 | no | 0001 | 1010 |
+| 2 | 0011 | no | 0011 | 0100 |
+| 3 | 0110 | yes | 0010 | 1001 |
+| 4 | 0101 | yes | 0001 | 0011 |
+
+Quotient 3 and remainder 1.
+
+
+</Explica>
+
+<Explica concepto="division-sin-restauracion">
+
+
+Restoring is a waste of time: `D` is added to go back and in the next cycle it is subtracted again. **Non-restoring** division leaves the remainder negative and in the next cycle **adds** `D` instead of subtracting it. It gives the same, because 2(R + D) − D = 2R + D. When it ends, if the remainder is negative, it is corrected with one last addition.
+
+
+</Explica>
+
+<Explica concepto="por-que-dividir-es-lento">
+
+
+One addition does not need the result of another to be done in a tree, but in a division each digit of the quotient **depends on the previous remainder**. Not everything can be done at once. Processors get 2, 3 or 4 bits per cycle, so dividing costs between 10 and 40 cycles, depending on the processor and the numbers.
+
+That is why compilers replace x / 8 with a shift, and x / 10 with a multiplication and a shift.
+
+
+</Explica>
+
+<Explica concepto="dividir-entre-cero">
+
+
+In x86-64, dividing by 0 causes an exception and the program stops. In RISC-V it does **not**: the quotient comes out with all its bits at 1 and the remainder is the dividend. Whoever writes the program has to check it beforehand.
+
+
+</Explica>
+
+## Numbers with decimals
+
+<Explica concepto="formatos-de-coma-flotante">
+
+
+A **floating-point** number holds sign, exponent and mantissa: ±1.mantissa · 2ᵉ. The leading 1 is not stored, and a **bias** is added to the exponent so that it needs no sign. The most used formats of the IEEE 754 standard:
+
+| | Sign | Exponent | Mantissa | Bias | Decimal digits |
+|---|---|---|---|---|---|
+| Half | 1 | 5 | 10 | 15 | about 3 |
+| Single (`float`) | 1 | 8 | 23 | 127 | about 7 |
+| Double (`double`) | 1 | 11 | 52 | 1023 | about 16 |
+
+**Example.** −6.5 = −1.101₂ · 2². In single: sign 1, exponent 2 + 127 = 129 = 10000001 and mantissa 101 and twenty zeros: 0xC0D00000.
+
+
+</Explica>
+
+<Explica concepto="valores-especiales">
+
+
+Exponents with all bits at 0 or at 1 are reserved:
+
+| Exponent | Mantissa | What it is |
+|---|---|---|
+| all 0 | 0 | **zero**, +0 or −0 |
+| all 0 | other than 0 | **subnormal** number: very small, with 0. in front instead of 1. |
+| all 1 | 0 | **infinity**: a result that does not fit, or dividing a number by 0 |
+| all 1 | other than 0 | **NaN** (*not a number*): 0/0, square root of −1, ∞ − ∞ |
+
+A NaN is not equal to anything, not even to itself. Any calculation with a NaN gives NaN.
+
+
+</Explica>
+
+<Explica concepto="sumar-en-coma-flotante">
+
+
+Mantissas cannot be added if the exponents are different. The steps are:
+
+1. **Align**: the one with the smaller exponent is shifted right until it has the larger one.
+2. **Add** (or subtract) the mantissas, with their leading 1.
+3. **Normalise**: leave a single 1 before the point again.
+4. **Round** to the bits that fit.
+
+**Example.** 5.5 + 0.625 = 1.011₂ · 2² + 1.01₂ · 2⁻¹. The second one is shifted 3 places: 0.00101₂ · 2². The sum is 1.10001₂ · 2² = 6.125, and it is already normalised.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-en-coma-flotante">
+
+
+Multiplying is simpler, because nothing has to be aligned:
+
+1. **Add the exponents**. With the biased ones, one bias has to be removed: e₁ + e₂ − 127.
+2. **Multiply the mantissas**, with their leading 1.
+3. **Normalise** and **round**.
+4. Sign: negative if they were different.
+
+**Example.** 3 · 3 = 1.1₂ · 2¹ times 1.1₂ · 2¹. The mantissas give 10.01₂ and the exponent, 2. It is normalised: 1.001₂ · 2³ = 9. In single, the stored exponents are 128 and 128: 128 + 128 − 127 = 129, and one more when normalising, 130.
+
+
+</Explica>
+
+<Explica concepto="redondeo-al-par">
+
+
+If the result does not fit, the **nearest** of those that fit is chosen. If it is exactly halfway, the one ending in 0: this is **rounding to even**, which prevents errors from always going the same way.
+
+**Example.** With 3 mantissa bits:
+
+| Result | It is | Becomes |
+|---|---|---|
+| 1.01001 | nearer to 1.010 | 1.010 |
+| 1.01011 | nearer to 1.011 | 1.011 |
+| 1.0101 | exactly halfway between 1.010 and 1.011 | 1.010 |
+| 1.0111 | exactly halfway between 1.011 and 1.100 | 1.100 |
+
+Three extra bits are enough to decide: the next two and one that says whether there was any 1 after them.
+
+
+</Explica>
+
+<Explica concepto="errores-de-redondeo">
+
+
+Each calculation can lose a little. What to remember when programming:
+
+- **0.1 is not exact** in binary. In `double`, 0.1 + 0.2 is not equal to 0.3. Decimals are compared with a margin, not with `==`.
+- **Order matters**: (10²⁰ − 10²⁰) + 1 = 1, but 10²⁰ + (−10²⁰ + 1) = 0, because the 1 is lost when aligning.
+- **A `float` stops counting** one by one from 2²⁴ = 16,777,216: 24 bits cannot do more.
+- **Money**, in cents and with integers.
+
+
+</Explica>
+
+<Explica concepto="decimales-en-x86-64">
+
+
+x86-64 does calculations with decimals in another 16 registers, `xmm0` to `xmm15`, and with instructions of their own:
+
+| Instruction | What it does |
+|---|---|
+| `movsd xmm0, [x]` | copies a `double` |
+| `addsd` · `subsd` · `mulsd` · `divsd` | the four calculations |
+| `cvtsi2sd xmm0, eax` | turns an integer into a `double` |
+| `cvttsd2si eax, xmm0` | turns a `double` into an integer, **dropping** the decimals |
+
+With `float`, they end in **ss** instead of **sd**. Parameters with decimals go in `xmm0` to `xmm7`, and the result, in `xmm0`. They do not accept constants: these have to be stored in memory.
+
+
+</Explica>
+
+## To practise
+
+Do 13 · 11 with the sequential multiplier and repeat the same product with Booth and 5 bits. Count how many additions and subtractions each one does.

@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- redondeo-al-par
+- formatos-de-coma-flotante
+enunciado:
+  es: Escribe 1/10 en precisión media (5 bits de exponente con exceso 15 y 10 de mantisa), redondeando
+    al más cercano.
+  en: Write 1/10 in half precision (5 exponent bits with bias 15 and 10 mantissa bits), rounding to the
+    nearest.
+columnas:
+- es: Campo
+  en: Field
+- Bits
+filas:
+- - es: Exponente
+    en: Exponent
+  - ?01011
+- - es: Mantisa
+    en: Mantissa
+  - ?1001100110
+casillas:
+- texto
+- bin
+titulos: true
+pistas:
+- es: 1/10 = 0,000110011…₂
+  en: 1/10 = 0.000110011…₂
+explicacion:
+  es: '1,1001100110|011…: lo que sobra es menos de la mitad. Ver [[redondeo-al-par]].'
+  en: '1.1001100110|011…: what is left over is less than half. See [[redondeo-al-par]].'

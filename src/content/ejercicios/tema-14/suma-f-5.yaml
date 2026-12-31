@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- sumar-en-coma-flotante
+- redondeo-al-par
+enunciado:
+  es: Suma 1,1011₂ · 2³ + 1,1101₂ · 2⁰, con 4 bits de mantisa detrás de la coma en el resultado.
+  en: Add 1.1011₂ · 2³ + 1.1101₂ · 2⁰, with 4 mantissa bits after the point in the result.
+columnas:
+- es: Paso
+  en: Step
+- es: Valor
+  en: Value
+filas:
+- - es: El menor, desplazado
+    en: The smaller one, shifted
+  - es: ?0,0011101
+    en: ?0.0011101
+- - es: Suma de las mantisas
+    en: Sum of the mantissas
+  - es: ?1,1110101
+    en: ?1.1110101
+- - es: Mantisa del resultado
+    en: Mantissa of the result
+  - es: ?1,1111
+    en: ?1.1111
+- - es: Exponente del resultado
+    en: Exponent of the result
+  - ?3
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: El segundo se desplaza 3 puestos a la derecha.
+  en: The second one is shifted 3 places to the right.
+explicacion:
+  es: Vale 15,5; el exacto era 15,3125. Ver [[sumar-en-coma-flotante]].
+  en: It is 15.5; the exact value was 15.3125. See [[sumar-en-coma-flotante]].

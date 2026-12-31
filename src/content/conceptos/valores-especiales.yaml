@@ -1,0 +1,6 @@
+nombre: { es: "Valores especiales", en: "Special values" }
+tipo: regla
+definicion:
+  es: "Exponente todo 0: cero o subnormal. Todo 1: infinito si la mantisa es 0, y NaN si no. Un NaN no es igual a sí mismo."
+  en: "Exponent all 0: zero or subnormal. All 1: infinity if the mantissa is 0, and NaN otherwise. A NaN is not equal to itself."
+relacionados: [formatos-de-coma-flotante]

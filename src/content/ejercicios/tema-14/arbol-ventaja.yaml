@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- multiplicador-paralelo
+enunciado:
+  es: Un multiplicador en árbol tarda 3 ciclos y puede empezar un producto en cada uno. ¿Cuánto tarda
+    en hacer 100 productos independientes?
+  en: A tree multiplier takes 3 cycles and can start a product in each one. How long does it take to do
+    100 independent products?
+opciones:
+- texto:
+    es: 100 ciclos
+    en: 100 cycles
+  porque:
+    es: El último todavía no habría acabado.
+    en: The last one would not have finished yet.
+- texto:
+    es: 34 ciclos
+    en: 34 cycles
+  porque:
+    es: No empieza tres a la vez.
+    en: It does not start three at once.
+- texto:
+    es: 102 ciclos
+    en: 102 cycles
+  correcta: true
+  porque:
+    es: El último empieza en el 100 y acaba 2 después.
+    en: The last one starts at 100 and ends 2 later.
+- texto:
+    es: 300 ciclos
+    en: 300 cycles
+  porque:
+    es: Eso, si esperase a acabar cada uno.
+    en: That would be if it waited for each one to finish.
+pistas:
+- es: ¿Cuándo empieza el último?
+  en: When does the last one start?
+explicacion:
+  es: Latencia y productividad no son lo mismo. Ver [[multiplicador-paralelo]].
+  en: Latency and throughput are not the same. See [[multiplicador-paralelo]].

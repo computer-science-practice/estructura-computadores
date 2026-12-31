@@ -1,0 +1,6 @@
+nombre: { es: "Formatos IEEE 754", en: "IEEE 754 formats" }
+tipo: definicion
+definicion:
+  es: "Signo, exponente con exceso y mantisa sin el 1 de delante. Simple: 1, 8 y 23 bits, exceso 127. Doble: 1, 11 y 52, exceso 1023."
+  en: "Sign, biased exponent and mantissa without its leading 1. Single: 1, 8 and 23 bits, bias 127. Double: 1, 11 and 52, bias 1023."
+relacionados: [valores-especiales, redondeo-al-par]

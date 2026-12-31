@@ -1,0 +1,30 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- decimales-en-x86-64
+enunciado:
+  es: 'Con `x` = 2,5 en la memoria y `eax` = 6, se ejecuta: `cvtsi2sd xmm0, eax` · `mulsd xmm0, [x]` ·
+    `addsd xmm0, [x]` · `cvttsd2si ecx, xmm0`. ¿Qué queda en `xmm0` y en `ecx`?'
+  en: 'With `x` = 2.5 in memory and `eax` = 6, this runs: `cvtsi2sd xmm0, eax` · `mulsd xmm0, [x]` · `addsd
+    xmm0, [x]` · `cvttsd2si ecx, xmm0`. What is left in `xmm0` and in `ecx`?'
+columnas:
+- es: Registro
+  en: Register
+- es: Valor
+  en: Value
+filas:
+- - '`xmm0`'
+  - es: ?17,5
+    en: ?17.5
+- - '`ecx`'
+  - ?17
+casillas:
+- texto
+- num
+titulos: true
+pistas:
+- es: 6 → 6,0 → ·2,5 → +2,5.
+  en: 6 → 6.0 → ·2.5 → +2.5.
+explicacion:
+  es: 6 · 2,5 + 2,5 = 17,5, y al convertir se quitan los decimales. Ver [[decimales-en-x86-64]].
+  en: 6 · 2.5 + 2.5 = 17.5, and converting drops the decimals. See [[decimales-en-x86-64]].

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- errores-de-redondeo
+- sumar-en-coma-flotante
+enunciado:
+  es: Un juego guarda el tiempo en un `float` en segundos y le suma 1/60 en cada imagen. Tras muchos días
+    encendido, el tiempo se para. ¿Por qué?
+  en: A game keeps the time in a `float` in seconds and adds 1/60 to it in each frame. After many days
+    switched on, the time stops. Why?
+opciones:
+- texto:
+    es: El `float` ha llegado a infinito y se queda ahí
+    en: The `float` has reached infinity and stays there
+  porque:
+    es: Infinito está muchísimo más lejos.
+    en: Infinity is far, far away.
+- texto:
+    es: El 1/60 se pierde al igualar los exponentes
+    en: The 1/60 is lost when the exponents are aligned
+  correcta: true
+  porque:
+    es: Es menos de media unidad del último bit.
+    en: It is less than half a unit of the last bit.
+- texto:
+    es: El tiempo se ha convertido en NaN al sumar
+    en: The time has become NaN when adding
+  porque:
+    es: Sumar normales no da NaN.
+    en: Adding normal numbers does not give NaN.
+- texto:
+    es: La mantisa ha vuelto a empezar desde cero
+    en: The mantissa has started from zero again
+  porque:
+    es: Eso pasa con los enteros.
+    en: That happens with integers.
+pistas:
+- es: ¿Cuánto vale el último bit de un `float` muy grande?
+  en: How much is the last bit of a very large `float` worth?
+explicacion:
+  es: A partir de 2¹⁹ s, unos 6 días, el último bit vale 1/16 y 1/60 es menos de la mitad. Ver [[errores-de-redondeo]].
+  en: From 2¹⁹ s, about 6 days, the last bit is worth 1/16 and 1/60 is less than half of that. See [[errores-de-redondeo]].

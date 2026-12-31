@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valores-especiales
+enunciado:
+  es: Un `float` tiene el exponente con todos los bits a 1 y la mantisa distinta de 0. ¿Qué es?
+  en: A `float` has an exponent with all bits at 1 and a mantissa other than 0. What is it?
+opciones:
+- texto:
+    es: NaN
+    en: NaN
+  correcta: true
+  porque:
+    es: No es un número.
+    en: It is not a number.
+- texto:
+    es: El mayor número
+    en: The largest number
+  porque:
+    es: Su exponente es 254.
+    en: Its exponent is 254.
+- texto:
+    es: Infinito
+    en: Infinity
+  porque:
+    es: Con la mantisa a 0.
+    en: With the mantissa at 0.
+- texto:
+    es: Cero
+    en: Zero
+  porque:
+    es: Con el exponente a 0.
+    en: With the exponent at 0.
+pistas:
+- es: Los exponentes todo unos están reservados.
+  en: All-ones exponents are reserved.
+explicacion:
+  es: Ver [[valores-especiales]].
+  en: See [[valores-especiales]].

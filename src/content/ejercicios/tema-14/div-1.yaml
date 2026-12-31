@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- division-con-restauracion
+enunciado:
+  es: 'Divide 7 entre 2 con restauración y 3 bits: R = 000, Q = 111 y D = 010.'
+  en: 'Divide 7 by 2 with restoring division and 3 bits: R = 000, Q = 111 and D = 010.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?001
+  - ?001
+  - ?110
+- - '2'
+  - ?011
+  - ?001
+  - ?101
+- - '3'
+  - ?011
+  - ?001
+  - ?011
+casillas:
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Si D cabe en R, se resta y entra un 1 en Q.
+  en: If D fits in R, it is subtracted and a 1 enters Q.
+explicacion:
+  es: Cociente 3 y resto 1. Ver [[division-con-restauracion]].
+  en: Quotient 3 and remainder 1. See [[division-con-restauracion]].

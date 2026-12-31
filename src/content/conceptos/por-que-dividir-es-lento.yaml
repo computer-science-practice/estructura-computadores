@@ -1,0 +1,6 @@
+nombre: { es: "Por qué dividir es lento", en: "Why dividing is slow" }
+tipo: regla
+definicion:
+  es: "Cada cifra del cociente depende del resto anterior, así que no se pueden calcular todas a la vez. Cuesta entre 10 y 40 ciclos."
+  en: "Each digit of the quotient depends on the previous remainder, so they cannot all be worked out at once. It costs between 10 and 40 cycles."
+relacionados: [multiplicador-paralelo, division-con-restauracion]

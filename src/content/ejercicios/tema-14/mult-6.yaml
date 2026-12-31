@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- multiplicador-secuencial
+enunciado:
+  es: 'Multiplica 25 · 6 con el multiplicador secuencial de 5 bits: M = 11001, Q = 00110 y P = 00000.
+    En "P tras sumar", pon delante el acarreo.'
+  en: 'Multiply 25 · 6 with the 5-bit sequential multiplier: M = 11001, Q = 00110 and P = 00000. In "P
+    after adding", put the carry in front.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Último bit de Q
+  en: Last bit of Q
+- es: P tras sumar
+  en: P after adding
+- P
+- Q
+filas:
+- - '1'
+  - '0'
+  - ?000000
+  - ?00000
+  - ?00011
+- - '2'
+  - '1'
+  - ?011001
+  - ?01100
+  - ?10001
+- - '3'
+  - '1'
+  - ?100101
+  - ?10010
+  - ?11000
+- - '4'
+  - '0'
+  - ?010010
+  - ?01001
+  - ?01100
+- - '5'
+  - '0'
+  - ?001001
+  - ?00100
+  - ?10110
+casillas:
+- texto
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Suma solo cuando el último bit de Q es 1.
+  en: Add only when the last bit of Q is 1.
+explicacion:
+  es: 'P y Q juntos: 0010010110 = 150. Ver [[multiplicador-secuencial]].'
+  en: 'P and Q together: 0010010110 = 150. See [[multiplicador-secuencial]].'

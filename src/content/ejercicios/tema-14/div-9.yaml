@@ -1,0 +1,49 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- division-con-restauracion
+enunciado:
+  es: 'Divide 23 entre 5 con restauración y 5 bits: R = 00000, Q = 10111 y D = 00101.'
+  en: 'Divide 23 by 5 with restoring division and 5 bits: R = 00000, Q = 10111 and D = 00101.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: R tras desplazar
+  en: R after shifting
+- es: R al acabar
+  en: R at the end
+- es: Q al acabar
+  en: Q at the end
+filas:
+- - '1'
+  - ?00001
+  - ?00001
+  - ?01110
+- - '2'
+  - ?00010
+  - ?00010
+  - ?11100
+- - '3'
+  - ?00101
+  - ?00000
+  - ?11001
+- - '4'
+  - ?00001
+  - ?00001
+  - ?10010
+- - '5'
+  - ?00011
+  - ?00011
+  - ?00100
+casillas:
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: Si D cabe en R, se resta y entra un 1 en Q.
+  en: If D fits in R, it is subtracted and a 1 enters Q.
+explicacion:
+  es: Cociente 4 y resto 3. Ver [[division-con-restauracion]].
+  en: Quotient 4 and remainder 3. See [[division-con-restauracion]].

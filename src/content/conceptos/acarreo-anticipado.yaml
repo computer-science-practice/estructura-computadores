@@ -1,0 +1,6 @@
+nombre: { es: "Sumador con acarreo anticipado", en: "Carry-lookahead adder" }
+tipo: definicion
+definicion:
+  es: "Calcula los acarreos de un grupo a la vez: una posición genera acarreo si los dos bits son 1 y propaga el que llega si uno lo es."
+  en: "It works out the carries of a group at once: a position generates a carry if both bits are 1 and propagates the incoming one if one of them is."
+relacionados: [retardo-del-acarreo]

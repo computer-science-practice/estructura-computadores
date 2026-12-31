@@ -1,0 +1,57 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- multiplicador-secuencial
+enunciado:
+  es: 'Multiplica 29 · 19 con el multiplicador secuencial de 5 bits: M = 11101, Q = 10011 y P = 00000.
+    En "P tras sumar", pon delante el acarreo.'
+  en: 'Multiply 29 · 19 with the 5-bit sequential multiplier: M = 11101, Q = 10011 and P = 00000. In "P
+    after adding", put the carry in front.'
+columnas:
+- es: Ciclo
+  en: Cycle
+- es: Último bit de Q
+  en: Last bit of Q
+- es: P tras sumar
+  en: P after adding
+- P
+- Q
+filas:
+- - '1'
+  - '1'
+  - ?011101
+  - ?01110
+  - ?11001
+- - '2'
+  - '1'
+  - ?101011
+  - ?10101
+  - ?11100
+- - '3'
+  - '0'
+  - ?010101
+  - ?01010
+  - ?11110
+- - '4'
+  - '0'
+  - ?001010
+  - ?00101
+  - ?01111
+- - '5'
+  - '1'
+  - ?100010
+  - ?10001
+  - ?00111
+casillas:
+- texto
+- texto
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: 'Cuidado con el acarreo: entra en P al desplazar.'
+  en: 'Mind the carry: it enters P when shifting.'
+explicacion:
+  es: 'P y Q juntos: 1000100111 = 551. Ver [[multiplicador-secuencial]].'
+  en: 'P and Q together: 1000100111 = 551. See [[multiplicador-secuencial]].'

@@ -1,0 +1,296 @@
+---
+title: 'Tema 14. Multiplicar, dividir y calcular con decimales'
+description: 'Cómo multiplica y divide el procesador, paso a paso, y cómo suma, multiplica y redondea números con decimales.'
+sidebar:
+  label: '14. Multiplicar, dividir y calcular con decimales'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Sumar cuesta un ciclo. Multiplicar cuesta varios, dividir bastantes más, y los decimales tienen sus propias reglas. Aquí se ve qué circuitos hacen esas cuentas y por qué a veces el resultado no es exacto.
+
+## Sumar deprisa
+
+<Explica concepto="retardo-del-acarreo">
+
+
+Un sumador de *n* bits hecho con *n* sumadores de un bit en cadena tiene un problema: cada uno espera el **acarreo** del anterior. El último bit no está listo hasta que el acarreo ha pasado por todos.
+
+**Ejemplo.** Si cada sumador tarda 20 ps en dar su acarreo, uno de 64 bits tarda 64 · 20 = 1280 ps. Demasiado para un ciclo de 250 ps.
+
+
+</Explica>
+
+<Explica concepto="acarreo-anticipado">
+
+
+Para no esperar, se calcula por adelantado si un grupo de bits va a dar acarreo. En cada posición se miran dos cosas:
+
+- **genera** acarreo si los dos bits son 1, venga lo que venga;
+- **propaga** el que le llegue si uno de los dos es 1.
+
+Con eso, unas puertas sacan de golpe los acarreos de un grupo de 4 bits, y los grupos se combinan igual entre ellos. El retardo deja de crecer con *n* y crece con el número de **niveles**: para 64 bits en grupos de 4 bastan 3.
+
+
+</Explica>
+
+## Multiplicar
+
+<Explica concepto="multiplicador-secuencial">
+
+
+Multiplicar en binario es sumar copias desplazadas. El **multiplicador secuencial** hace una suma por ciclo con tres registros: `M`, el multiplicando; `Q`, el multiplicador, y `P`, que empieza a 0. En cada ciclo:
+
+1. si el último bit de `Q` es 1, P ← P + M;
+2. se desplaza todo un puesto a la derecha: el acarreo entra en `P`, y el último bit de `P`, en `Q`.
+
+Con *n* bits son *n* ciclos. El producto, de 2*n* bits, queda en `P` y `Q` juntos.
+
+**Ejemplo.** 11 · 6 con 4 bits: `M` = 1011 y `Q` = 0110.
+
+| Ciclo | Último bit de Q | P tras sumar | P y Q tras desplazar |
+|---|---|---|---|
+| 1 | 0 | 0 0000 | 0000 0011 |
+| 2 | 1 | 0 1011 | 0101 1001 |
+| 3 | 1 | 1 0000 | 1000 0100 |
+| 4 | 0 | 0 1000 | 0100 0010 |
+
+Sale 0100 0010, que es 66. El bit de delante es el acarreo de la suma.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-con-signo">
+
+
+El multiplicador anterior es para números sin signo. Con signo hay dos caminos:
+
+- quitar los signos, multiplicar y cambiar el signo del producto si eran distintos;
+- usar un método que ya cuente con el complemento a dos, como el de Booth.
+
+**Ejemplo.** 1111 · 1111 con 4 bits es 15 · 15 = 225 sin signo y (−1) · (−1) = 1 con signo. Los 4 bits de abajo son iguales en los dos: 225 = 1110 **0001** y 1 = 0000 **0001**.
+
+
+</Explica>
+
+<Explica concepto="mitades-del-producto">
+
+
+Que la mitad baja sea la misma tiene una consecuencia: si solo se quiere esa mitad, basta **una** instrucción para los dos casos. Para la mitad alta hacen falta otras:
+
+| | Mitad baja | Mitad alta, con signo | Mitad alta, sin signo |
+|---|---|---|---|
+| RISC-V | `mul` | `mulh` | `mulhu` |
+| x86-64 | `imul` | `imul` de un operando (`edx`) | `mul` (`edx`) |
+
+
+</Explica>
+
+<Explica concepto="algoritmo-de-booth">
+
+
+El **algoritmo de Booth** aprovecha las rachas de unos: 0111 es 8 − 1, así que en lugar de tres sumas hace una resta y una suma. En cada ciclo mira el último bit de `Q` y el que salió antes, que empieza a 0:
+
+| Último bit y el anterior | Qué hace |
+|---|---|
+| 10 | P ← P − M: empieza una racha |
+| 01 | P ← P + M: acaba |
+| 00 o 11 | nada |
+
+Después desplaza a la derecha **repitiendo el bit del signo**. Vale para negativos sin tocar nada.
+
+**Ejemplo.** 3 · (−2) con 4 bits: `M` = 0011, −M = 1101 y `Q` = 1110.
+
+| Ciclo | Bits | P tras operar | P y Q tras desplazar |
+|---|---|---|---|
+| 1 | 00 | 0000 | 0000 0111 |
+| 2 | 10 | 1101 | 1110 1011 |
+| 3 | 11 | 1110 | 1111 0101 |
+| 4 | 11 | 1111 | 1111 1010 |
+
+Sale 1111 1010 = −6.
+
+
+</Explica>
+
+<Explica concepto="multiplicador-paralelo">
+
+
+Los procesadores actuales no van bit a bit. Generan todas las copias desplazadas a la vez y las suman en **árbol**: de dos en dos o de tres en tres, y otra vez con lo que queda. Con 64 copias bastan unos pocos niveles.
+
+Multiplicar dos enteros cuesta así 3 o 4 ciclos, y se puede empezar un producto en cada ciclo. A cambio, ocupa mucho sitio en el chip.
+
+
+</Explica>
+
+## Dividir
+
+<Explica concepto="division-con-restauracion">
+
+
+La división es la de siempre: bajar una cifra, ver si cabe y restar. `R`, el resto, empieza a 0, y `Q` contiene el dividendo. En cada ciclo:
+
+1. se desplazan `R` y `Q` juntos un puesto a la izquierda;
+2. R ← R − D, con `D` el divisor;
+3. si sale negativo, no cabía: se **restaura** `R` y entra un 0 en `Q`. Si no, entra un 1.
+
+Al final, `Q` tiene el cociente y `R`, el resto.
+
+**Ejemplo.** 13 / 4 con 4 bits: `Q` = 1101 y `D` = 0100.
+
+| Ciclo | R tras desplazar | ¿Cabe? | R | Q |
+|---|---|---|---|---|
+| 1 | 0001 | no | 0001 | 1010 |
+| 2 | 0011 | no | 0011 | 0100 |
+| 3 | 0110 | sí | 0010 | 1001 |
+| 4 | 0101 | sí | 0001 | 0011 |
+
+Cociente 3 y resto 1.
+
+
+</Explica>
+
+<Explica concepto="division-sin-restauracion">
+
+
+Restaurar es perder el tiempo: se suma `D` para volver atrás y en el ciclo siguiente se vuelve a restar. La división **sin restauración** deja el resto negativo y en el ciclo siguiente **suma** `D` en lugar de restarlo. Da lo mismo, porque 2(R + D) − D = 2R + D. Al acabar, si el resto quedó negativo, se corrige con una última suma.
+
+
+</Explica>
+
+<Explica concepto="por-que-dividir-es-lento">
+
+
+Una suma no necesita el resultado de otra para hacerse en árbol, pero en una división cada cifra del cociente **depende del resto anterior**. No se puede hacer todo a la vez. Los procesadores sacan 2, 3 o 4 bits por ciclo, así que dividir cuesta entre 10 y 40 ciclos, según el procesador y los números.
+
+Por eso los compiladores cambian x / 8 por un desplazamiento, y x / 10 por un producto y un desplazamiento.
+
+
+</Explica>
+
+<Explica concepto="dividir-entre-cero">
+
+
+En x86-64, dividir entre 0 provoca una excepción y el programa se para. En RISC-V **no**: el cociente sale con todos los bits a 1 y el resto es el dividendo. Quien programa tiene que comprobarlo antes.
+
+
+</Explica>
+
+## Números con decimales
+
+<Explica concepto="formatos-de-coma-flotante">
+
+
+Un número en **coma flotante** guarda signo, exponente y mantisa: ±1,mantisa · 2ᵉ. El 1 de delante no se guarda, y al exponente se le suma un **exceso** para no necesitar signo. Los formatos de la norma IEEE 754 que más se usan:
+
+| | Signo | Exponente | Mantisa | Exceso | Cifras decimales |
+|---|---|---|---|---|---|
+| Media | 1 | 5 | 10 | 15 | unas 3 |
+| Simple (`float`) | 1 | 8 | 23 | 127 | unas 7 |
+| Doble (`double`) | 1 | 11 | 52 | 1023 | unas 16 |
+
+**Ejemplo.** −6,5 = −1,101₂ · 2². En simple: signo 1, exponente 2 + 127 = 129 = 10000001 y mantisa 101 y veinte ceros: 0xC0D00000.
+
+
+</Explica>
+
+<Explica concepto="valores-especiales">
+
+
+Los exponentes con todos los bits a 0 o a 1 están reservados:
+
+| Exponente | Mantisa | Qué es |
+|---|---|---|
+| todo 0 | 0 | **cero**, +0 o −0 |
+| todo 0 | distinta de 0 | número **subnormal**: muy pequeño, con 0, delante en vez de 1, |
+| todo 1 | 0 | **infinito**: un resultado que no cabe, o dividir un número entre 0 |
+| todo 1 | distinta de 0 | **NaN** (*not a number*): 0/0, raíz de −1, ∞ − ∞ |
+
+Un NaN no es igual a nada, ni a sí mismo. Cualquier cuenta con un NaN da NaN.
+
+
+</Explica>
+
+<Explica concepto="sumar-en-coma-flotante">
+
+
+No se pueden sumar las mantisas si los exponentes son distintos. Los pasos son:
+
+1. **Igualar**: el de exponente menor se desplaza a la derecha hasta tener el del mayor.
+2. **Sumar** (o restar) las mantisas, con su 1 de delante.
+3. **Normalizar**: volver a dejar un solo 1 delante de la coma.
+4. **Redondear** a los bits que caben.
+
+**Ejemplo.** 5,5 + 0,625 = 1,011₂ · 2² + 1,01₂ · 2⁻¹. El segundo se desplaza 3 puestos: 0,00101₂ · 2². La suma es 1,10001₂ · 2² = 6,125, y ya está normalizada.
+
+
+</Explica>
+
+<Explica concepto="multiplicar-en-coma-flotante">
+
+
+Multiplicar es más sencillo, porque no hay que igualar nada:
+
+1. **Sumar los exponentes**. Con los que llevan exceso, hay que quitar uno: e₁ + e₂ − 127.
+2. **Multiplicar las mantisas**, con su 1 de delante.
+3. **Normalizar** y **redondear**.
+4. Signo: negativo si eran distintos.
+
+**Ejemplo.** 3 · 3 = 1,1₂ · 2¹ por 1,1₂ · 2¹. Las mantisas dan 10,01₂ y el exponente, 2. Se normaliza: 1,001₂ · 2³ = 9. En simple, los exponentes guardados son 128 y 128: 128 + 128 − 127 = 129, y uno más al normalizar, 130.
+
+
+</Explica>
+
+<Explica concepto="redondeo-al-par">
+
+
+Si el resultado no cabe, se elige el **más cercano** de los que caben. Si está justo en medio, el que acaba en 0: es el **redondeo al par**, que evita que los errores vayan siempre hacia el mismo lado.
+
+**Ejemplo.** Con 3 bits de mantisa:
+
+| Resultado | Está | Queda |
+|---|---|---|
+| 1,01001 | más cerca de 1,010 | 1,010 |
+| 1,01011 | más cerca de 1,011 | 1,011 |
+| 1,0101 | justo en medio de 1,010 y 1,011 | 1,010 |
+| 1,0111 | justo en medio de 1,011 y 1,100 | 1,100 |
+
+Para decidir basta con tres bits de más: los dos siguientes y uno que diga si detrás había algún 1.
+
+
+</Explica>
+
+<Explica concepto="errores-de-redondeo">
+
+
+Cada cuenta puede perder un poco. Lo que hay que recordar al programar:
+
+- **0,1 no es exacto** en binario. En `double`, 0,1 + 0,2 no es igual a 0,3. Los decimales se comparan con un margen, no con `==`.
+- **El orden importa**: (10²⁰ − 10²⁰) + 1 = 1, pero 10²⁰ + (−10²⁰ + 1) = 0, porque el 1 se pierde al igualar.
+- **Un `float` deja de contar** de uno en uno a partir de 2²⁴ = 16 777 216: 24 bits no dan para más.
+- **El dinero**, en céntimos y con enteros.
+
+
+</Explica>
+
+<Explica concepto="decimales-en-x86-64">
+
+
+x86-64 hace las cuentas con decimales en otros 16 registros, `xmm0` a `xmm15`, y con instrucciones propias:
+
+| Instrucción | Qué hace |
+|---|---|
+| `movsd xmm0, [x]` | copia un `double` |
+| `addsd` · `subsd` · `mulsd` · `divsd` | las cuatro cuentas |
+| `cvtsi2sd xmm0, eax` | pasa un entero a `double` |
+| `cvttsd2si eax, xmm0` | pasa un `double` a entero, **quitando** los decimales |
+
+Con `float`, acaban en **ss** en vez de en **sd**. Los parámetros con decimales van en `xmm0` a `xmm7`, y el resultado, en `xmm0`. No admiten constantes: hay que guardarlas en la memoria.
+
+
+</Explica>
+
+## Para practicar
+
+Haz 13 · 11 con el multiplicador secuencial y repite el mismo producto con Booth y 5 bits. Cuenta cuántas sumas y restas hace cada uno.

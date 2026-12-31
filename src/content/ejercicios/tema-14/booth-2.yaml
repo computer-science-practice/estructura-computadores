@@ -1,0 +1,51 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- algoritmo-de-booth
+enunciado:
+  es: 'Multiplica 6 · −3 con Booth y 4 bits: M = 0110, −M = 1010, Q = 1101 y P = 0000. En "Bits", el último
+    de Q y el que salió antes (al principio, 0).'
+  en: 'Multiply 6 · −3 with Booth and 4 bits: M = 0110, −M = 1010, Q = 1101 and P = 0000. In "Bits", the
+    last one of Q and the one that left before (0 at the start).'
+columnas:
+- es: Ciclo
+  en: Cycle
+- Bits
+- es: P tras operar
+  en: P after operating
+- P
+- Q
+filas:
+- - '1'
+  - ?10
+  - ?1010
+  - ?1101
+  - ?0110
+- - '2'
+  - ?01
+  - ?0011
+  - ?0001
+  - ?1011
+- - '3'
+  - ?10
+  - ?1011
+  - ?1101
+  - ?1101
+- - '4'
+  - ?11
+  - ?1101
+  - ?1110
+  - ?1110
+casillas:
+- texto
+- bin
+- bin
+- bin
+- bin
+titulos: true
+pistas:
+- es: 10, resta; 01, suma. Al desplazar se repite el signo.
+  en: 10, subtract; 01, add. When shifting, the sign is repeated.
+explicacion:
+  es: 'P y Q juntos: 11101110 = −18. Ver [[algoritmo-de-booth]].'
+  en: 'P and Q together: 11101110 = −18. See [[algoritmo-de-booth]].'

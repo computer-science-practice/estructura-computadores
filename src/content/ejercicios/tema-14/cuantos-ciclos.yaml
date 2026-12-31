@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- multiplicador-secuencial
+enunciado:
+  es: ¿Cuántos ciclos necesita el multiplicador secuencial de 32 bits, con una suma y un desplazamiento
+    por ciclo?
+  en: How many cycles does the 32-bit sequential multiplier need, with one addition and one shift per
+    cycle?
+opciones:
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Lo hace por pasos.
+    en: It does it in steps.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Eso son los bits para contar hasta 32.
+    en: Those are the bits to count up to 32.
+- texto:
+    es: '32'
+    en: '32'
+  correcta: true
+  porque:
+    es: Uno por cada bit de Q.
+    en: One for each bit of Q.
+- texto:
+    es: '64'
+    en: '64'
+  porque:
+    es: Eso son los bits del producto.
+    en: Those are the bits of the product.
+pistas:
+- es: Mira un bit de Q en cada ciclo.
+  en: It looks at one bit of Q in each cycle.
+explicacion:
+  es: Ver [[multiplicador-secuencial]].
+  en: See [[multiplicador-secuencial]].

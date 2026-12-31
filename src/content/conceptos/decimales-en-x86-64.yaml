@@ -1,0 +1,6 @@
+nombre: { es: "Decimales en x86-64", en: "Decimals in x86-64" }
+tipo: regla
+definicion:
+  es: "Se calculan en los registros xmm0 a xmm15, con instrucciones que acaban en sd para double y en ss para float."
+  en: "They are worked out in registers xmm0 to xmm15, with instructions ending in sd for double and in ss for float."
+relacionados: [formatos-de-coma-flotante, registros-de-x86-64]

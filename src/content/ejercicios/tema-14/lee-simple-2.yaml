@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: media
+conceptos:
+- formatos-de-coma-flotante
+enunciado:
+  es: ¿Qué número es el `float` 0xBE800000? Exponente de 8 bits con exceso 127. En decimal.
+  en: Which number is the `float` 0xBE800000? 8-bit exponent with bias 127. In decimal.
+base: 10
+solucion: '-0.25'
+pistas:
+- es: Separa 1, 8 y 23 bits.
+  en: Split 1, 8 and 23 bits.
+explicacion:
+  es: Exponente 125 − 127 = −2. Ver [[formatos-de-coma-flotante]].
+  en: Exponent 125 − 127 = −2. See [[formatos-de-coma-flotante]].
