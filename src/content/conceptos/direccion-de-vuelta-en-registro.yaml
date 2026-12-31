@@ -1,0 +1,9 @@
+nombre: { es: "Dirección de vuelta en un registro", en: "Return address in a register" }
+tipo: regla
+definicion:
+  es: "ARM la deja en x30 y RISC-V en ra (x1). Si la subrutina llama a otra, tiene que guardarla antes."
+  en: "ARM leaves it in x30 and RISC-V in ra (x1). If the subroutine calls another one, it must save it first."
+relacionados: [call-y-ret]
+errores:
+  - es: "Llamar a otra subrutina sin guardar ese registro."
+    en: "Calling another subroutine without saving that register."

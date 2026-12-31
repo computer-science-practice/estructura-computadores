@@ -1,0 +1,17 @@
+tipo: calculo
+dificultad: alta
+conceptos:
+- cual-es-mejor
+enunciado:
+  es: Un programa ejecuta 12 millones de instrucciones en x86-64, con CPI 1,4, a 3 GHz. En ARM son 15
+    millones, a 2,8 GHz. ¿Qué CPI tiene que tener ARM para tardar lo mismo?
+  en: A program runs 12 million instructions on x86-64, with CPI 1.4, at 3 GHz. On ARM it is 15 million,
+    at 2.8 GHz. What CPI must ARM have to take the same time?
+casillas:
+- respuesta: 1.04533333
+pistas:
+- es: Iguala los dos tiempos y despeja el CPI.
+  en: Make both times equal and solve for the CPI.
+explicacion:
+  es: 12 · 1,4 / 3 = 5,6 ms, y 5,6 · 2,8 / 15 ≈ 1,045. Ver [[cual-es-mejor]].
+  en: 12 · 1.4 / 3 = 5.6 ms, and 5.6 · 2.8 / 15 ≈ 1.045. See [[cual-es-mejor]].

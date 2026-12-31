@@ -1,0 +1,39 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- cual-es-mejor
+enunciado:
+  es: El mismo programa en dos procesadores a 2 GHz. Completa el tiempo de cada uno.
+  en: The same program on two 2 GHz processors. Complete the time of each one.
+columnas:
+- es: Procesador
+  en: Processor
+- es: Instrucciones
+  en: Instructions
+- CPI
+- es: Tiempo (ms)
+  en: Time (ms)
+filas:
+- - A (CISC)
+  - es: 40 millones
+    en: 40 million
+  - es: 1,5
+    en: '1.5'
+  - ?30
+- - B (RISC)
+  - es: 50 millones
+    en: 50 million
+  - '1'
+  - ?25
+casillas:
+- texto
+- texto
+- texto
+- valor
+titulos: true
+pistas:
+- es: Ciclos entre frecuencia.
+  en: Cycles divided by frequency.
+explicacion:
+  es: 60 millones de ciclos / 2000 millones por segundo = 30 ms, y 50 / 2000 = 25 ms. Ver [[cual-es-mejor]].
+  en: 60 million cycles / 2000 million per second = 30 ms, and 50 / 2000 = 25 ms. See [[cual-es-mejor]].

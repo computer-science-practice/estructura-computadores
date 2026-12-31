@@ -1,0 +1,32 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- registros-de-arm
+- leer-arm
+enunciado:
+  es: ¿Qué queda en `w1` al final? En decimal.
+  en: What is left in `w1` at the end? In decimal.
+figura:
+  codigo:
+    es: 'mov w1, #20
+
+      cbz w1, fin
+
+      sub w1, w1, #8
+
+      fin: add w1, w1, #1'
+    en: 'mov w1, #20
+
+      cbz w1, fin
+
+      sub w1, w1, #8
+
+      fin: add w1, w1, #1'
+base: 10
+solucion: '13'
+pistas:
+- es: '`cbz` solo salta si el registro es 0.'
+  en: '`cbz` only jumps if the register is 0.'
+explicacion:
+  es: 'No salta: 20 − 8 + 1 = 13. Ver [[leer-arm]].'
+  en: 'It does not jump: 20 − 8 + 1 = 13. See [[leer-arm]].'

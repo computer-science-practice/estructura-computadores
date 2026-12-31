@@ -1,0 +1,9 @@
+nombre: { es: "Leer ensamblador de ARM", en: "Reading ARM assembly" }
+tipo: metodo
+definicion:
+  es: "El destino va primero, salvo en str, donde va primero lo que se guarda. Las constantes llevan #."
+  en: "The destination goes first, except in str, where what is stored goes first. Constants carry a #."
+relacionados: [registros-de-arm, modos-de-arm]
+errores:
+  - es: "Leer str w0, [x1] como si cambiara w0."
+    en: "Reading str w0, [x1] as if it changed w0."

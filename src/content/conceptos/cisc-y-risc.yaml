@@ -1,0 +1,9 @@
+nombre: { es: "CISC y RISC", en: "CISC and RISC" }
+tipo: definicion
+definicion:
+  es: "CISC: muchas instrucciones, algunas complejas y de distinta longitud. RISC: pocas, sencillas y casi todas iguales de largas."
+  en: "CISC: many instructions, some complex and of different lengths. RISC: few, simple and almost all of the same length."
+ejemplo:
+  es: "x86-64 es CISC; ARM y RISC-V, RISC."
+  en: "x86-64 is CISC; ARM and RISC-V, RISC."
+relacionados: [carga-y-almacenamiento, longitud-de-instruccion, juego-de-instrucciones]

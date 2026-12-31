@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- carga-y-almacenamiento
+enunciado:
+  es: En RISC-V, ¿cuál de estas instrucciones accede a la memoria?
+  en: In RISC-V, which of these instructions accesses memory?
+opciones:
+- texto:
+    es: '`lw x5, 4(x6)`'
+    en: '`lw x5, 4(x6)`'
+  correcta: true
+  porque:
+    es: '*Load word*: carga 4 bytes.'
+    en: '*Load word*: it loads 4 bytes.'
+- texto:
+    es: '`addi x5, x6, 4`'
+    en: '`addi x5, x6, 4`'
+  porque:
+    es: Suma una constante.
+    en: It adds a constant.
+- texto:
+    es: '`add x5, x6, x7`'
+    en: '`add x5, x6, x7`'
+  porque:
+    es: Solo usa registros.
+    en: It only uses registers.
+- texto:
+    es: '`beq x5, x6, fin`'
+    en: '`beq x5, x6, fin`'
+  porque:
+    es: Compara dos registros.
+    en: It compares two registers.
+pistas:
+- es: Busca los paréntesis.
+  en: Look for the brackets.
+explicacion:
+  es: Ver [[carga-y-almacenamiento]].
+  en: See [[carga-y-almacenamiento]].

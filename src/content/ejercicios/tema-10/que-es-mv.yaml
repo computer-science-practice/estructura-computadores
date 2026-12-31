@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- pseudoinstrucciones
+enunciado:
+  es: '`mv a0, a1` es una pseudoinstrucción de RISC-V. ¿Qué significa eso?'
+  en: '`mv a0, a1` is a RISC-V pseudo-instruction. What does that mean?'
+opciones:
+- texto:
+    es: El ensamblador la cambia por otra que sí existe
+    en: The assembler replaces it with another one that does exist
+  correcta: true
+  porque:
+    es: Por `addi a0, a1, 0`.
+    en: With `addi a0, a1, 0`.
+- texto:
+    es: El procesador la ejecuta más despacio
+    en: The processor runs it more slowly
+  porque:
+    es: El procesador no llega a verla.
+    en: The processor never sees it.
+- texto:
+    es: Es un comentario
+    en: It is a comment
+  porque:
+    es: Produce una instrucción.
+    en: It produces an instruction.
+- texto:
+    es: Solo sirve en los simuladores
+    en: It only works in simulators
+  porque:
+    es: Sirve en cualquier ensamblador de RISC-V.
+    en: It works in any RISC-V assembler.
+pistas:
+- es: ¿Quién la entiende, el ensamblador o el procesador?
+  en: Who understands it, the assembler or the processor?
+explicacion:
+  es: Ver [[pseudoinstrucciones]].
+  en: See [[pseudoinstrucciones]].

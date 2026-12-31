@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- longitud-de-instruccion
+enunciado:
+  es: ¿Verdadero o falso? Las instrucciones de x86-64 ocupan todas 4 bytes.
+  en: True or false? x86-64 instructions all take 4 bytes.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Piensa en `ret` y en un `mov` con una constante de 64 bits.
+  en: Think of `ret` and of a `mov` with a 64-bit constant.
+explicacion:
+  es: Van de 1 a 15 bytes. Las de 4 son las de ARM de 64 bits. Ver [[longitud-de-instruccion]].
+  en: They take from 1 to 15 bytes. Those of 4 are the 64-bit ARM ones. See [[longitud-de-instruccion]].

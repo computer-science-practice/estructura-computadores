@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- direccion-de-vuelta-en-registro
+enunciado:
+  es: En ARM, ¿dónde deja `bl` la dirección de vuelta?
+  en: In ARM, where does `bl` leave the return address?
+opciones:
+- texto:
+    es: En `sp`
+    en: In `sp`
+  porque:
+    es: Es la cima de la pila.
+    en: It is the top of the stack.
+- texto:
+    es: En la pila
+    en: On the stack
+  porque:
+    es: Eso lo hace `call` en x86-64.
+    en: That is what `call` does in x86-64.
+- texto:
+    es: En `x30`
+    en: In `x30`
+  correcta: true
+  porque:
+    es: '`ret` salta a esa dirección.'
+    en: '`ret` jumps to that address.'
+- texto:
+    es: En `x0`
+    en: In `x0`
+  porque:
+    es: Ahí va el primer parámetro y el resultado.
+    en: The first parameter and the result go there.
+pistas:
+- es: Es un registro.
+  en: It is a register.
+explicacion:
+  es: Ver [[direccion-de-vuelta-en-registro]].
+  en: See [[direccion-de-vuelta-en-registro]].

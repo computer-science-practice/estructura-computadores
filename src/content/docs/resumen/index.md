@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## El procesador por dentro
 
-10. Juegos de instrucciones: x86-64, ARM y RISC-V
+10. [Juegos de instrucciones: x86-64, ARM y RISC-V](tema-10/)
 11. Codificar instrucciones
 12. El camino de datos
 13. La unidad de control, cableada y microprogramada

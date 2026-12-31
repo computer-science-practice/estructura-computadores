@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- direccion-de-vuelta-en-registro
+enunciado:
+  es: En RISC-V, una subrutina que **no** llama a otras puede volver sin tocar la memoria. ¿Qué ventaja
+    tiene sobre x86-64?
+  en: In RISC-V, a subroutine that does **not** call others can return without touching memory. What advantage
+    does it have over x86-64?
+opciones:
+- texto:
+    es: Puede llamarse a sí misma sin límite
+    en: It can call itself without limit
+  porque:
+    es: Para eso tendría que guardar `ra`.
+    en: For that it would have to save `ra`.
+- texto:
+    es: Se puede volver a cualquier sitio
+    en: It can return anywhere
+  porque:
+    es: Eso no es una ventaja.
+    en: That is not an advantage.
+- texto:
+    es: Se ahorran dos accesos a memoria
+    en: Two memory accesses are saved
+  correcta: true
+  porque:
+    es: '`call` guarda la vuelta en la pila y `ret` la lee.'
+    en: '`call` stores the return address on the stack and `ret` reads it.'
+- texto:
+    es: No hace falta decir adónde volver
+    en: There is no need to say where to return
+  porque:
+    es: Está en `ra`.
+    en: It is in `ra`.
+pistas:
+- es: ¿Qué hace `call` con la pila?
+  en: What does `call` do with the stack?
+explicacion:
+  es: Ver [[direccion-de-vuelta-en-registro]].
+  en: See [[direccion-de-vuelta-en-registro]].

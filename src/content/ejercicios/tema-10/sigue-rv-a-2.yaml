@@ -1,0 +1,21 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- instrucciones-de-riscv
+enunciado:
+  es: Al empezar, `x5` = 183. ¿Qué queda en `x7` al final? En decimal.
+  en: At the start, `x5` = 183. What is left in `x7` at the end? In decimal.
+figura:
+  codigo:
+    es: "      li   x7, 0\notra: andi x8, x5, 1\n      add  x7, x7, x8\n      srli x5, x5, 1\n      bnez\
+      \ x5, otra"
+    en: "      li   x7, 0\notra: andi x8, x5, 1\n      add  x7, x7, x8\n      srli x5, x5, 1\n      bnez\
+      \ x5, otra"
+base: 10
+solucion: '6'
+pistas:
+- es: '`srli` desplaza a la derecha con ceros.'
+  en: '`srli` shifts right with zeros.'
+explicacion:
+  es: 'Cuenta los unos de 183 = 10110111: 6. Ver [[instrucciones-de-riscv]].'
+  en: 'It counts the ones in 183 = 10110111: 6. See [[instrucciones-de-riscv]].'

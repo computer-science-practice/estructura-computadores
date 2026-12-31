@@ -1,0 +1,6 @@
+nombre: { es: "Direcciones en ARM", en: "Addresses in ARM" }
+tipo: definicion
+definicion:
+  es: "Registro más constante, registro más registro desplazado, y con avance del puntero: después de leer, [x1], #4, o antes, [x1, #4]!."
+  en: "Register plus constant, register plus shifted register, and moving the pointer: after reading, [x1], #4, or before, [x1, #4]!."
+relacionados: [leer-arm, modo-indexado]

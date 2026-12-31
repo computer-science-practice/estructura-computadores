@@ -1,0 +1,46 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- modos-de-arm
+- un-programa-en-los-tres
+enunciado:
+  es: 'Al empezar, `x0` = 0x2000. Desde 0x2000 hay estos enteros de 4 bytes: 6, 7, 8, 9. ¿Qué número queda
+    en la dirección 0x2004?'
+  en: 'At the start, `x0` = 0x2000. From 0x2000 there are these 4-byte integers: 6, 7, 8, 9. What number
+    is left at address 0x2004?'
+figura:
+  codigo:
+    es: 'add x1, x0, #12
+
+      otra: ldr w2, [x0]
+
+      ldr w3, [x1]
+
+      str w3, [x0], #4
+
+      str w2, [x1], #-4
+
+      cmp x0, x1
+
+      b.lo otra'
+    en: 'add x1, x0, #12
+
+      otra: ldr w2, [x0]
+
+      ldr w3, [x1]
+
+      str w3, [x0], #4
+
+      str w2, [x1], #-4
+
+      cmp x0, x1
+
+      b.lo otra'
+base: 10
+solucion: '8'
+pistas:
+- es: '`b.lo` salta si es menor, sin signo: son direcciones.'
+  en: '`b.lo` jumps if lower, unsigned: they are addresses.'
+explicacion:
+  es: 'Da la vuelta a los cuatro elementos: en la posición 1 queda 8. Ver [[modos-de-arm]].'
+  en: 'It reverses the four elements: position 1 ends up with 8. See [[modos-de-arm]].'

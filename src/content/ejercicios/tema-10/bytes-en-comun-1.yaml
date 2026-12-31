@@ -1,0 +1,17 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- longitud-de-instruccion
+enunciado:
+  es: Un programa de RISC-V tiene 600 instrucciones. Con la ampliación comprimida, el 55 % pasa a ocupar
+    2 bytes. ¿Cuántos bytes ocupa el programa?
+  en: A RISC-V program has 600 instructions. With the compressed extension, 55% of them take 2 bytes.
+    How many bytes does the program take?
+base: 10
+solucion: '1740'
+pistas:
+- es: 330 de 2 bytes y 270 de 4.
+  en: 330 of 2 bytes and 270 of 4.
+explicacion:
+  es: 330 · 2 + 270 · 4 = 1740, en lugar de 2400. Ver [[longitud-de-instruccion]].
+  en: 330 · 2 + 270 · 4 = 1740, instead of 2400. See [[longitud-de-instruccion]].

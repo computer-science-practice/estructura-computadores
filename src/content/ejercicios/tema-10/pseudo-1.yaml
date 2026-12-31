@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- pseudoinstrucciones
+enunciado:
+  es: ¿Por qué instrucción de verdad cambia el ensamblador cada una? Escribe solo el nombre.
+  en: Which real instruction does the assembler replace each one with? Write only the name.
+columnas:
+- es: Pseudoinstrucción
+  en: Pseudo-instruction
+- es: De verdad
+  en: Real one
+filas:
+- - '`li a0, 12`'
+  - ?addi
+- - '`j otra`'
+  - ?jal
+- - '`ret`'
+  - ?jalr
+- - '`bnez a0, otra`'
+  - ?bne
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Todas usan `x0`.
+  en: They all use `x0`.
+explicacion:
+  es: '`j` es un `jal` que tira la dirección de vuelta a `x0`. Ver [[pseudoinstrucciones]].'
+  en: '`j` is a `jal` that throws the return address away into `x0`. See [[pseudoinstrucciones]].'

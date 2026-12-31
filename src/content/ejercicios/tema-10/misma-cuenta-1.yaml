@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- numero-de-operandos
+enunciado:
+  es: Para `c = a + b`, con `a` en `ebx` y `b` en `ecx` y sin perder ninguno, x86-64 usa `mov eax, ebx`
+    y `add eax, ecx`. ¿Por qué en RISC-V basta con una?
+  en: For `c = a + b`, with `a` in `ebx` and `b` in `ecx` and without losing either, x86-64 uses `mov
+    eax, ebx` and `add eax, ecx`. Why is one enough in RISC-V?
+opciones:
+- texto:
+    es: Suma los dos números a la vez
+    en: It adds both numbers at once
+  porque:
+    es: x86-64 también.
+    en: So does x86-64.
+- texto:
+    es: Tiene más memoria
+    en: It has more memory
+  porque:
+    es: Todo está en registros.
+    en: Everything is in registers.
+- texto:
+    es: El resultado va en otro operando
+    en: The result goes in another operand
+  correcta: true
+  porque:
+    es: 'Tres operandos: `add x7, x5, x6`.'
+    en: 'Three operands: `add x7, x5, x6`.'
+- texto:
+    es: Las copias son gratis
+    en: Copies are free
+  porque:
+    es: No hay ninguna copia.
+    en: There is no copy.
+pistas:
+- es: Cuenta los operandos.
+  en: Count the operands.
+explicacion:
+  es: En x86-64 también se puede con `lea eax, [rbx + rcx]`. Ver [[numero-de-operandos]].
+  en: In x86-64 it can also be done with `lea eax, [rbx + rcx]`. See [[numero-de-operandos]].

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- direccion-de-vuelta-en-registro
+enunciado:
+  es: Una subrutina de RISC-V llama a otra con `jal ra, g` y después hace `ret`, sin haber tocado la pila.
+    ¿Qué pasa?
+  en: A RISC-V subroutine calls another one with `jal ra, g` and then does `ret`, without having touched
+    the stack. What happens?
+opciones:
+- texto:
+    es: La pila se llena
+    en: The stack fills up
+  porque:
+    es: No se usa la pila.
+    en: The stack is not used.
+- texto:
+    es: '`g` no puede volver'
+    en: '`g` cannot return'
+  porque:
+    es: '`g` vuelve bien.'
+    en: '`g` returns correctly.'
+- texto:
+    es: '`ret` salta detrás del `jal`, sin fin'
+    en: '`ret` jumps after the `jal`, for ever'
+  correcta: true
+  porque:
+    es: '`ra` guarda la vuelta de la segunda llamada, no la de la primera.'
+    en: '`ra` holds the return address of the second call, not that of the first.'
+- texto:
+    es: Vuelve bien a quien la llamó a ella
+    en: It returns correctly to its own caller
+  porque:
+    es: Esa dirección se ha perdido.
+    en: That address has been lost.
+pistas:
+- es: ¿Cuántas direcciones caben en `ra`?
+  en: How many addresses fit in `ra`?
+explicacion:
+  es: Antes de llamar hay que guardar `ra` en la pila. Ver [[direccion-de-vuelta-en-registro]].
+  en: Before calling, `ra` must be saved on the stack. See [[direccion-de-vuelta-en-registro]].

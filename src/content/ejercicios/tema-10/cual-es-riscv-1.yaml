@@ -1,0 +1,52 @@
+tipo: test
+dificultad: baja
+conceptos:
+- un-programa-en-los-tres
+- instrucciones-de-riscv
+enunciado:
+  es: ¿De qué procesador es este código?
+  en: Which processor is this code for?
+figura:
+  codigo:
+    es: 'lw   a1, 0(a0)
+
+      addi a1, a1, 1
+
+      sw   a1, 0(a0)'
+    en: 'lw   a1, 0(a0)
+
+      addi a1, a1, 1
+
+      sw   a1, 0(a0)'
+opciones:
+- texto:
+    es: Sirve en los tres
+    en: It works on all three
+  porque:
+    es: Cada procesador tiene su propio juego.
+    en: Each processor has its own set.
+- texto:
+    es: ARM
+    en: ARM
+  porque:
+    es: Escribiría `ldr w1, [x0]`.
+    en: It would write `ldr w1, [x0]`.
+- texto:
+    es: RISC-V
+    en: RISC-V
+  correcta: true
+  porque:
+    es: '`lw`, `sw` y la dirección como 0(a0).'
+    en: '`lw`, `sw` and the address as 0(a0).'
+- texto:
+    es: x86-64
+    en: x86-64
+  porque:
+    es: Bastaría con `inc dword [rdi]`.
+    en: '`inc dword [rdi]` would be enough.'
+pistas:
+- es: Fíjate en cómo se escribe la dirección.
+  en: Look at how the address is written.
+explicacion:
+  es: Suma 1 a un entero de la memoria. Ver [[un-programa-en-los-tres]].
+  en: It adds 1 to an integer in memory. See [[un-programa-en-los-tres]].

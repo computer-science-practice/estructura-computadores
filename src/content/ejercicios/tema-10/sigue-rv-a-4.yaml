@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- instrucciones-de-riscv
+- carga-y-almacenamiento
+enunciado:
+  es: 'Al empezar, `x10` = 0x1000. Desde 0x1000 hay estos enteros de 4 bytes: 11, 22, 33, 44, 55. ¿Qué
+    número queda en la dirección 0x100C?'
+  en: 'At the start, `x10` = 0x1000. From 0x1000 there are these 4-byte integers: 11, 22, 33, 44, 55.
+    What number is left at address 0x100C?'
+figura:
+  codigo:
+    es: "      addi x6, x10, 16\notra: bge  x10, x6, fin\n      lw   x7, 0(x10)\n      lw   x8, 0(x6)\n\
+      \      sw   x8, 0(x10)\n      sw   x7, 0(x6)\n      addi x10, x10, 4\n      addi x6, x6, -4\n  \
+      \    j    otra\nfin:"
+    en: "      addi x6, x10, 16\notra: bge  x10, x6, fin\n      lw   x7, 0(x10)\n      lw   x8, 0(x6)\n\
+      \      sw   x8, 0(x10)\n      sw   x7, 0(x6)\n      addi x10, x10, 4\n      addi x6, x6, -4\n  \
+      \    j    otra\nfin:"
+base: 10
+solucion: '22'
+pistas:
+- es: Un puntero sube y el otro baja.
+  en: One pointer goes up and the other goes down.
+explicacion:
+  es: 'Da la vuelta al vector: en la posición 3 queda el que estaba en la 1, 22. Ver [[carga-y-almacenamiento]].'
+  en: 'It reverses the array: position 3 ends up with what was in position 1, 22. See [[carga-y-almacenamiento]].'

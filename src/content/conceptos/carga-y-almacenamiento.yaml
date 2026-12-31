@@ -1,0 +1,6 @@
+nombre: { es: "Arquitectura de carga y almacenamiento", en: "Load/store architecture" }
+tipo: definicion
+definicion:
+  es: "Solo las instrucciones de cargar y guardar acceden a la memoria; las cuentas se hacen entre registros."
+  en: "Only load and store instructions access memory; arithmetic is done between registers."
+relacionados: [cisc-y-risc, una-memoria-por-instruccion]

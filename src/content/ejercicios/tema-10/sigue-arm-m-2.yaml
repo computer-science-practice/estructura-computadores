@@ -1,0 +1,41 @@
+tipo: numero
+dificultad: media
+conceptos:
+- modos-de-arm
+enunciado:
+  es: 'Al empezar, `x0` = 0x2000, `w5` = 0. Desde 0x2000 hay estos enteros de 4 bytes: 4, -7, 10, 3, 6.
+    ¿Qué queda en `w5` al final? En decimal.'
+  en: 'At the start, `x0` = 0x2000, `w5` = 0. From 0x2000 there are these 4-byte integers: 4, -7, 10,
+    3, 6. What is left in `w5` at the end? In decimal.'
+figura:
+  codigo:
+    es: 'mov w3, #0
+
+      otra: ldr w4, [x0, x3, lsl #2]
+
+      add w5, w5, w4
+
+      add w3, w3, #2
+
+      cmp w3, #5
+
+      b.lt otra'
+    en: 'mov w3, #0
+
+      otra: ldr w4, [x0, x3, lsl #2]
+
+      add w5, w5, w4
+
+      add w3, w3, #2
+
+      cmp w3, #5
+
+      b.lt otra'
+base: 10
+solucion: '20'
+pistas:
+- es: El índice avanza de dos en dos.
+  en: The index moves on two at a time.
+explicacion:
+  es: 'Suma los elementos 0, 2 y 4: 4 + 10 + 6 = 20. Ver [[modos-de-arm]].'
+  en: 'It adds elements 0, 2 and 4: 4 + 10 + 6 = 20. See [[modos-de-arm]].'

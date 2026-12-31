@@ -1,0 +1,6 @@
+nombre: { es: "Saltar según una condición, en cada uno", en: "Jumping on a condition, in each one" }
+tipo: regla
+definicion:
+  es: "x86-64 y ARM comparan y después miran los indicadores. RISC-V no tiene indicadores: el salto compara."
+  en: "x86-64 and ARM compare and then look at the flags. RISC-V has no flags: the jump compares."
+relacionados: [saltos-condicionales, indicadores, instrucciones-de-riscv]

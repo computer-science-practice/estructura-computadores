@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- direccion-de-vuelta-en-registro
+enunciado:
+  es: Un programa hace un millón de llamadas a una subrutina que no llama a nadie ni usa la pila. ¿Cuántos
+    accesos a memoria se hacen solo para llamar y volver?
+  en: A program makes one million calls to a subroutine that calls nobody and does not use the stack.
+    How many memory accesses are made just to call and return?
+columnas:
+- es: Procesador
+  en: Processor
+- es: Accesos (millones)
+  en: Accesses (millions)
+filas:
+- - x86-64
+  - ?2
+- - ARM
+  - ?0
+- - RISC-V
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: '`call` guarda y `ret` lee.'
+  en: '`call` stores and `ret` reads.'
+explicacion:
+  es: En los otros dos la vuelta está en un registro. Ver [[direccion-de-vuelta-en-registro]].
+  en: In the other two the return address is in a register. See [[direccion-de-vuelta-en-registro]].

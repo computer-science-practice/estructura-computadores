@@ -1,0 +1,27 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- instrucciones-de-riscv
+enunciado:
+  es: ¿Qué queda en `x7` al final? En decimal.
+  en: What is left in `x7` at the end? In decimal.
+figura:
+  codigo:
+    es: 'addi x5, x0, 6
+
+      addi x6, x5, -2
+
+      add  x7, x5, x6'
+    en: 'addi x5, x0, 6
+
+      addi x6, x5, -2
+
+      add  x7, x5, x6'
+base: 10
+solucion: '10'
+pistas:
+- es: '`x0` vale 0.'
+  en: '`x0` is 0.'
+explicacion:
+  es: 6 + (6 − 2) = 10. Ver [[instrucciones-de-riscv]].
+  en: 6 + (6 − 2) = 10. See [[instrucciones-de-riscv]].

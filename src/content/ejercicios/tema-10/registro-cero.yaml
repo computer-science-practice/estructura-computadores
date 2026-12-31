@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-de-riscv
+enunciado:
+  es: En RISC-V, ¿qué queda en `x0` después de `addi x0, x0, 7`?
+  en: In RISC-V, what is left in `x0` after `addi x0, x0, 7`?
+opciones:
+- texto:
+    es: '0'
+    en: '0'
+  correcta: true
+  porque:
+    es: '`x0` vale siempre 0.'
+    en: '`x0` is always 0.'
+- texto:
+    es: Lo que hubiera antes
+    en: Whatever was there before
+  porque:
+    es: Antes también había un 0.
+    en: There was a 0 before too.
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Lo que se escribe en `x0` se pierde.
+    en: What is written to `x0` is lost.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: 'Es correcta y no hace nada: así se escribe `nop`.'
+    en: 'It is correct and does nothing: that is how `nop` is written.'
+pistas:
+- es: Es un registro especial.
+  en: It is a special register.
+explicacion:
+  es: Ver [[registros-de-riscv]].
+  en: See [[registros-de-riscv]].

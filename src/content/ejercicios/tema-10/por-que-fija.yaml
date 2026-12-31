@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- longitud-de-instruccion
+enunciado:
+  es: ¿Qué gana un procesador con instrucciones de longitud fija?
+  en: What does a processor gain from fixed-length instructions?
+opciones:
+- texto:
+    es: Los programas ocupan menos
+    en: Programs take less room
+  porque:
+    es: Suelen ocupar más.
+    en: They usually take more.
+- texto:
+    es: Sabe dónde empieza cada una
+    en: It knows where each one starts
+  correcta: true
+  porque:
+    es: Y puede leer varias a la vez.
+    en: And it can read several at once.
+- texto:
+    es: Caben constantes más grandes
+    en: Larger constants fit
+  porque:
+    es: Caben más pequeñas.
+    en: Smaller ones fit.
+- texto:
+    es: Hacen falta menos registros
+    en: Fewer registers are needed
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+pistas:
+- es: ¿Dónde empieza la quinta instrucción?
+  en: Where does the fifth instruction start?
+explicacion:
+  es: En 4 · 4 = 16. Con longitud variable, hay que mirar las cuatro anteriores. Ver [[longitud-de-instruccion]].
+  en: At 4 · 4 = 16. With variable length, the previous four must be looked at. See [[longitud-de-instruccion]].

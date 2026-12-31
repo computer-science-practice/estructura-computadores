@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- pseudoinstrucciones
+- instrucciones-de-riscv
+enunciado:
+  es: En RISC-V, `li a0, 5` es una instrucción, pero `li a0, 100000` se convierte en dos. ¿Por qué?
+  en: In RISC-V, `li a0, 5` is one instruction, but `li a0, 100000` becomes two. Why?
+opciones:
+- texto:
+    es: Porque los números pares necesitan dos
+    en: Because even numbers need two
+  porque:
+    es: No depende de eso.
+    en: It does not depend on that.
+- texto:
+    es: Porque `a0` tiene 16 bits
+    en: Because `a0` has 16 bits
+  porque:
+    es: Tiene 32.
+    en: It has 32.
+- texto:
+    es: En `addi` solo caben constantes de −2048 a 2047
+    en: In `addi` only constants from −2048 to 2047 fit
+  correcta: true
+  porque:
+    es: Las más grandes se ponen en dos partes.
+    en: Larger ones are set in two parts.
+- texto:
+    es: Porque 100000 no cabe en 32 bits
+    en: Because 100000 does not fit in 32 bits
+  porque:
+    es: Cabe de sobra.
+    en: It fits easily.
+pistas:
+- es: La instrucción entera mide 32 bits.
+  en: The whole instruction takes 32 bits.
+explicacion:
+  es: Ver [[pseudoinstrucciones]].
+  en: See [[pseudoinstrucciones]].

@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- instrucciones-de-riscv
+- registros-de-riscv
+enunciado:
+  es: ¿Qué función de C es?
+  en: Which C function is it?
+figura:
+  codigo:
+    es: "f:   sw   a1, 8(a0)\n     ret"
+    en: "f:   sw   a1, 8(a0)\n     ret"
+opciones:
+- texto:
+    es: '`void f(int *p, int n) { p[2] = n; }`'
+    en: '`void f(int *p, int n) { p[2] = n; }`'
+  correcta: true
+  porque:
+    es: Guarda `a1` 8 bytes más allá de `a0`.
+    en: It stores `a1` 8 bytes beyond `a0`.
+- texto:
+    es: '`void f(int *p, int n) { p = n + 8; }`'
+    en: '`void f(int *p, int n) { p = n + 8; }`'
+  porque:
+    es: Los paréntesis indican una dirección.
+    en: The brackets indicate an address.
+- texto:
+    es: '`void f(int *p, int n) { p[8] = n; }`'
+    en: '`void f(int *p, int n) { p[8] = n; }`'
+  porque:
+    es: 'El 8 son bytes: dos `int`.'
+    en: 'The 8 is bytes: two `int`.'
+- texto:
+    es: '`int f(int *p) { return p[2]; }`'
+    en: '`int f(int *p) { return p[2]; }`'
+  porque:
+    es: Sería `lw`.
+    en: That would be `lw`.
+pistas:
+- es: '`a0` y `a1` son los parámetros.'
+  en: '`a0` and `a1` are the parameters.'
+explicacion:
+  es: En `sw` va primero lo que se guarda. Ver [[registros-de-riscv]].
+  en: In `sw`, what is stored goes first. See [[registros-de-riscv]].

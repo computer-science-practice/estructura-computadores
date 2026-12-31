@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- un-programa-en-los-tres
+enunciado:
+  es: Con las tres subrutinas `suma` del temario y n = 100, ¿cuántas instrucciones se ejecutan en cada
+    una, contando todas?
+  en: With the three `suma` subroutines from the lesson and n = 100, how many instructions are executed
+    in each one, counting them all?
+columnas:
+- es: Procesador
+  en: Processor
+- es: Instrucciones
+  en: Instructions
+filas:
+- - x86-64
+  - ?402
+- - ARM
+  - ?403
+- - RISC-V
+  - ?503
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las de antes del bucle, n vueltas y las de después.
+  en: Those before the loop, n iterations and those after.
+explicacion:
+  es: 'El principio y el final casi no cuentan: lo que pesa es la vuelta. Ver [[un-programa-en-los-tres]].'
+  en: 'The start and the end hardly count: what matters is the iteration. See [[un-programa-en-los-tres]].'

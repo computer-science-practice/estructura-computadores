@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- leer-arm
+- instrucciones-de-riscv
+enunciado:
+  es: ¿Qué instrucción de x86-64 hace lo mismo? Escribe solo su nombre.
+  en: Which x86-64 instruction does the same? Write only its name.
+columnas:
+- es: ARM o RISC-V
+  en: ARM or RISC-V
+- x86-64
+filas:
+- - '`bl sub`'
+  - ?call
+- - '`ldr x0, [x1]`'
+  - ?mov
+- - '`eor w0, w1, w2`'
+  - ?xor
+- - '`b otra`'
+  - ?jmp
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Llamar, copiar desde la memoria, o exclusivo, saltar.
+  en: Call, copy from memory, exclusive or, jump.
+explicacion:
+  es: En x86-64, `mov` sirve para cargar y para guardar. Ver [[leer-arm]].
+  en: In x86-64, `mov` is used for both loading and storing. See [[leer-arm]].

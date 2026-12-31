@@ -1,0 +1,40 @@
+tipo: numero
+dificultad: media
+conceptos:
+- saltar-segun-una-condicion
+- leer-arm
+enunciado:
+  es: Al empezar, `w0` = 20, `w1` = 6. ¿Qué queda en `w2` al final? En decimal.
+  en: At the start, `w0` = 20, `w1` = 6. What is left in `w2` at the end? In decimal.
+figura:
+  codigo:
+    es: 'mov w2, #0
+
+      otra: subs w0, w0, w1
+
+      b.lt fin
+
+      add w2, w2, #1
+
+      b otra
+
+      fin:'
+    en: 'mov w2, #0
+
+      otra: subs w0, w0, w1
+
+      b.lt fin
+
+      add w2, w2, #1
+
+      b otra
+
+      fin:'
+base: 10
+solucion: '3'
+pistas:
+- es: Resta 6 mientras el resultado no sea negativo.
+  en: It subtracts 6 while the result is not negative.
+explicacion:
+  es: Es la división entera 20 / 6 = 3. Ver [[saltar-segun-una-condicion]].
+  en: It is the integer division 20 / 6 = 3. See [[saltar-segun-una-condicion]].

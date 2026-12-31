@@ -1,0 +1,42 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- instrucciones-de-riscv
+enunciado:
+  es: Al empezar, `x5` = 3 y `x6` = 10. Completa los registros después de cada instrucción.
+  en: At the start, `x5` = 3 and `x6` = 10. Complete the registers after each instruction.
+columnas:
+- es: Instrucción
+  en: Instruction
+- '`x5`'
+- '`x6`'
+- '`x7`'
+filas:
+- - '`add x7, x5, x6`'
+  - ?3
+  - ?10
+  - ?13
+- - '`sub x5, x5, x7`'
+  - ?-10
+  - ?10
+  - ?13
+- - '`and x6, x6, x7`'
+  - ?-10
+  - ?8
+  - ?13
+- - '`slt x7, x5, x6`'
+  - ?-10
+  - ?8
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+- valor
+titulos: true
+pistas:
+- es: 13 en binario es 1101, y 10, 1010.
+  en: 13 in binary is 1101, and 10, 1010.
+explicacion:
+  es: 10 y 13, bit a bit, da 8; y −10 < 8, así que `slt` deja un 1. Ver [[instrucciones-de-riscv]].
+  en: 10 and 13, bit by bit, gives 8; and −10 < 8, so `slt` leaves a 1. See [[instrucciones-de-riscv]].

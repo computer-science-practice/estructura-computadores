@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: media
+conceptos:
+- carga-y-almacenamiento
+enunciado:
+  es: '`v[i] = v[i] + w[i]` en RISC-V, con las direcciones de los dos elementos ya en registros. ¿Cuántas
+    instrucciones hacen falta de cada tipo?'
+  en: '`v[i] = v[i] + w[i]` in RISC-V, with the addresses of both elements already in registers. How many
+    instructions of each kind are needed?'
+columnas:
+- es: Tipo
+  en: Kind
+- es: Cuántas
+  en: How many
+filas:
+- - '`lw`'
+  - ?2
+- - '`add`'
+  - ?1
+- - '`sw`'
+  - ?1
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Las cuentas solo trabajan con registros.
+  en: Arithmetic only works with registers.
+explicacion:
+  es: 'En x86-64 bastan dos: `mov eax, [rsi]` y `add [rdi], eax`. Ver [[carga-y-almacenamiento]].'
+  en: 'In x86-64 two are enough: `mov eax, [rsi]` and `add [rdi], eax`. See [[carga-y-almacenamiento]].'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- longitud-de-instruccion
+- cual-es-mejor
+enunciado:
+  es: Un mismo programa ocupa 30 KB en x86-64 y 42 KB en un RISC de longitud fija. ¿En qué puede perjudicar
+    al segundo?
+  en: The same program takes 30 KB on x86-64 and 42 KB on a fixed-length RISC. How may that hurt the second
+    one?
+opciones:
+- texto:
+    es: No puede usar registros de 64 bits
+    en: It cannot use 64-bit registers
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: Sus instrucciones son más difíciles de separar
+    en: Its instructions are harder to split
+  porque:
+    es: 'Son más fáciles: todas miden 4 bytes.'
+    en: 'They are easier: they all take 4 bytes.'
+- texto:
+    es: Ejecuta por fuerza más instrucciones por segundo
+    en: It necessarily runs more instructions per second
+  porque:
+    es: Eso no se deduce del tamaño.
+    en: That does not follow from the size.
+- texto:
+    es: Hay que traer más bytes de instrucciones de la memoria
+    en: More instruction bytes have to be fetched from memory
+  correcta: true
+  porque:
+    es: Y caben menos en la caché.
+    en: And fewer fit in the cache.
+pistas:
+- es: ¿De dónde se leen las instrucciones?
+  en: Where are instructions read from?
+explicacion:
+  es: Por eso RISC-V tiene una ampliación con instrucciones de 2 bytes. Ver [[longitud-de-instruccion]].
+  en: That is why RISC-V has an extension with 2-byte instructions. See [[longitud-de-instruccion]].

@@ -1,0 +1,62 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-de-vuelta-en-registro
+- modos-de-arm
+enunciado:
+  es: 'Al empezar, `x20` = 12296. Desde 0x3000 hay estos enteros de 4 bytes: 0, 0. Con sitio de sobra
+    en la pila, ¿qué queda en `w0` al final?'
+  en: 'At the start, `x20` = 12296. From 0x3000 there are these 4-byte integers: 0, 0. With plenty of
+    room on the stack, what is left in `w0` at the end?'
+figura:
+  codigo:
+    es: 'mov w0, #4
+
+      bl f
+
+      b fin
+
+      f: str x30, [x20, #-8]!
+
+      add w0, w0, #1
+
+      bl g
+
+      ldr x30, [x20], #8
+
+      ret
+
+      g: add w0, w0, w0
+
+      ret
+
+      fin:'
+    en: 'mov w0, #4
+
+      bl f
+
+      b fin
+
+      f: str x30, [x20, #-8]!
+
+      add w0, w0, #1
+
+      bl g
+
+      ldr x30, [x20], #8
+
+      ret
+
+      g: add w0, w0, w0
+
+      ret
+
+      fin:'
+base: 10
+solucion: '10'
+pistas:
+- es: '`x20` hace aquí de cima de la pila.'
+  en: '`x20` acts here as the top of the stack.'
+explicacion:
+  es: '(4 + 1) · 2 = 10. `[x20, #-8]!` hace sitio y guarda, como un `push`. Ver [[direccion-de-vuelta-en-registro]].'
+  en: '(4 + 1) · 2 = 10. `[x20, #-8]!` makes room and stores, like a `push`. See [[direccion-de-vuelta-en-registro]].'

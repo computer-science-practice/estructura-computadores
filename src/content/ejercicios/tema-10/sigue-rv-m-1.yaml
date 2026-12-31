@@ -1,0 +1,24 @@
+tipo: numero
+dificultad: media
+conceptos:
+- un-programa-en-los-tres
+- instrucciones-de-riscv
+enunciado:
+  es: 'Al empezar, `a0` = 0x1000, `a1` = 3. Desde 0x1000 hay estos enteros de 4 bytes: 4, -7, 10, 3, 6.
+    ¿Qué queda en `a2` al final? En decimal.'
+  en: 'At the start, `a0` = 0x1000, `a1` = 3. From 0x1000 there are these 4-byte integers: 4, -7, 10,
+    3, 6. What is left in `a2` at the end? In decimal.'
+figura:
+  codigo:
+    es: "suma: li   a2, 0\notra: lw   a3, 0(a0)\n      add  a2, a2, a3\n      addi a0, a0, 4\n      addi\
+      \ a1, a1, -1\n      bnez a1, otra"
+    en: "suma: li   a2, 0\notra: lw   a3, 0(a0)\n      add  a2, a2, a3\n      addi a0, a0, 4\n      addi\
+      \ a1, a1, -1\n      bnez a1, otra"
+base: 10
+solucion: '7'
+pistas:
+- es: '`a1` cuenta las vueltas.'
+  en: '`a1` counts the iterations.'
+explicacion:
+  es: '4 − 7 + 10 = 7: solo los tres primeros. Ver [[un-programa-en-los-tres]].'
+  en: '4 − 7 + 10 = 7: only the first three. See [[un-programa-en-los-tres]].'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- registros-de-arm
+enunciado:
+  es: En ARM de 64 bits, `w3` es…
+  en: In 64-bit ARM, `w3` is…
+opciones:
+- texto:
+    es: un registro de 16 bits
+    en: a 16-bit register
+  porque:
+    es: Tiene 32.
+    en: It has 32.
+- texto:
+    es: la mitad alta de `x3`
+    en: the upper half of `x3`
+  porque:
+    es: Es la baja.
+    en: It is the lower one.
+- texto:
+    es: un registro distinto de `x3`
+    en: a register other than `x3`
+  porque:
+    es: Es el mismo, visto con 32 bits.
+    en: It is the same one, seen with 32 bits.
+- texto:
+    es: la mitad baja de `x3`
+    en: the lower half of `x3`
+  correcta: true
+  porque:
+    es: Como `eax` y `rax`.
+    en: Like `eax` and `rax`.
+pistas:
+- es: Se parece a algo de x86-64.
+  en: It resembles something in x86-64.
+explicacion:
+  es: Ver [[registros-de-arm]].
+  en: See [[registros-de-arm]].

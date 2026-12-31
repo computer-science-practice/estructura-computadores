@@ -1,0 +1,33 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- numero-de-operandos
+enunciado:
+  es: ¿Cuántos operandos se escriben en cada suma?
+  en: How many operands are written in each addition?
+columnas:
+- es: Suma
+  en: Addition
+- es: Operandos
+  en: Operands
+filas:
+- - '`add x7, x5, x6`'
+  - ?3
+- - '`add eax, ebx`'
+  - ?2
+- - es: '`add b` (acumulador)'
+    en: '`add b` (accumulator)'
+  - ?1
+- - es: '`add` (pila)'
+    en: '`add` (stack)'
+  - ?0
+casillas:
+- texto
+- valor
+titulos: true
+pistas:
+- es: Cuenta los que se escriben, no los que se usan.
+  en: Count those written, not those used.
+explicacion:
+  es: 'Todas suman dos números: cambia cuáles se dan por sabidos. Ver [[numero-de-operandos]].'
+  en: 'They all add two numbers: what changes is which ones are taken for granted. See [[numero-de-operandos]].'

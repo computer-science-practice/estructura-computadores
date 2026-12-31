@@ -1,0 +1,30 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- instrucciones-de-riscv
+- carga-y-almacenamiento
+enunciado:
+  es: 'Al empezar, `x10` = 0x1000. Desde 0x1000 hay estos enteros de 4 bytes: 12, 20, 30. ¿Qué queda en
+    `x7` al final? En decimal.'
+  en: 'At the start, `x10` = 0x1000. From 0x1000 there are these 4-byte integers: 12, 20, 30. What is
+    left in `x7` at the end? In decimal.'
+figura:
+  codigo:
+    es: 'lw   x5, 0(x10)
+
+      lw   x6, 8(x10)
+
+      sub  x7, x6, x5'
+    en: 'lw   x5, 0(x10)
+
+      lw   x6, 8(x10)
+
+      sub  x7, x6, x5'
+base: 10
+solucion: '18'
+pistas:
+- es: 'El 8 son bytes: dos enteros más allá.'
+  en: 'The 8 is bytes: two integers further on.'
+explicacion:
+  es: 30 − 12 = 18. Ver [[instrucciones-de-riscv]].
+  en: 30 − 12 = 18. See [[instrucciones-de-riscv]].

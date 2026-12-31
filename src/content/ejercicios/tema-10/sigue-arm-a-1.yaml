@@ -1,0 +1,46 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- modos-de-arm
+- saltar-segun-una-condicion
+enunciado:
+  es: 'Al empezar, `x0` = 0x2000, `w1` = 5. Desde 0x2000 hay estos enteros de 4 bytes: 8, -3, 5, -9, 1.
+    ¿Qué queda en `w2` al final? En decimal.'
+  en: 'At the start, `x0` = 0x2000, `w1` = 5. From 0x2000 there are these 4-byte integers: 8, -3, 5, -9,
+    1. What is left in `w2` at the end? In decimal.'
+figura:
+  codigo:
+    es: 'mov w2, #0
+
+      otra: ldr w3, [x0], #4
+
+      cmp w3, #0
+
+      b.lt sig
+
+      add w2, w2, w3
+
+      sig: subs w1, w1, #1
+
+      b.ne otra'
+    en: 'mov w2, #0
+
+      otra: ldr w3, [x0], #4
+
+      cmp w3, #0
+
+      b.lt sig
+
+      add w2, w2, w3
+
+      sig: subs w1, w1, #1
+
+      b.ne otra'
+base: 10
+solucion: '14'
+pistas:
+- es: Se salta algunos elementos.
+  en: It skips some elements.
+explicacion:
+  es: 'Suma los que no son negativos: 8 + 5 + 1 = 14. Ver [[modos-de-arm]].'
+  en: 'It adds those that are not negative: 8 + 5 + 1 = 14. See [[modos-de-arm]].'

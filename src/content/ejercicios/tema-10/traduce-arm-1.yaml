@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-arm
+- un-programa-en-los-tres
+enunciado:
+  es: ¿Qué función de C es?
+  en: Which C function is it?
+figura:
+  codigo:
+    es: "f:   cmp  w0, w1\n     b.gt fin\n     mov  w0, w1\nfin: ret"
+    en: "f:   cmp  w0, w1\n     b.gt fin\n     mov  w0, w1\nfin: ret"
+opciones:
+- texto:
+    es: '`int f(int a, int b) { return a > b ? a : b; }`'
+    en: '`int f(int a, int b) { return a > b ? a : b; }`'
+  correcta: true
+  porque:
+    es: Si a > b, no cambia nada; si no, copia b.
+    en: If a > b, nothing changes; otherwise, b is copied.
+- texto:
+    es: '`int f(int a, int b) { return a > b; }`'
+    en: '`int f(int a, int b) { return a > b; }`'
+  porque:
+    es: El resultado es a o b, no 0 o 1.
+    en: The result is a or b, not 0 or 1.
+- texto:
+    es: '`int f(int a, int b) { return a < b ? a : b; }`'
+    en: '`int f(int a, int b) { return a < b ? a : b; }`'
+  porque:
+    es: Se queda con a cuando es **mayor**.
+    en: It keeps a when it is **greater**.
+- texto:
+    es: '`int f(int a, int b) { return a - b; }`'
+    en: '`int f(int a, int b) { return a - b; }`'
+  porque:
+    es: '`cmp` no guarda la resta.'
+    en: '`cmp` does not store the subtraction.'
+pistas:
+- es: '`w0` es el primer parámetro y también el resultado.'
+  en: '`w0` is the first parameter and also the result.'
+explicacion:
+  es: '`b.gt` salta si es mayor. Ver [[leer-arm]].'
+  en: '`b.gt` jumps if greater. See [[leer-arm]].'

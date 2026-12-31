@@ -1,0 +1,37 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- numero-de-operandos
+enunciado:
+  es: En una máquina de pila, sin operandos en las cuentas, se ejecuta `push a` · `push b` · `add` · `push
+    c` · `mul` con a = 2, b = 3 y c = 4. Completa la pila después de cada una, con la cima a la derecha
+    y un espacio entre números.
+  en: On a stack machine, without operands in its calculations, `push a` · `push b` · `add` · `push c`
+    · `mul` runs with a = 2, b = 3 and c = 4. Complete the stack after each one, with the top on the right
+    and a space between numbers.
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Pila
+  en: Stack
+filas:
+- - '`push a`'
+  - '2'
+- - '`push b`'
+  - ?2 3
+- - '`add`'
+  - ?5
+- - '`push c`'
+  - ?5 4
+- - '`mul`'
+  - ?20
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: Cada cuenta saca dos números y guarda uno.
+  en: Each calculation takes out two numbers and stores one.
+explicacion:
+  es: Calcula (a + b) · c sin nombrar ningún registro. Ver [[numero-de-operandos]].
+  en: It works out (a + b) · c without naming any register. See [[numero-de-operandos]].

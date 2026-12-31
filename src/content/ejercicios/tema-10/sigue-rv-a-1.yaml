@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- un-programa-en-los-tres
+- instrucciones-de-riscv
+enunciado:
+  es: 'Al empezar, `a0` = 0x1000, `a1` = 6. Desde 0x1000 hay estos enteros de 4 bytes: 5, 12, -20, 31,
+    8, 30. ¿Qué queda en `a0` al final? En decimal.'
+  en: 'At the start, `a0` = 0x1000, `a1` = 6. From 0x1000 there are these 4-byte integers: 5, 12, -20,
+    31, 8, 30. What is left in `a0` at the end? In decimal.'
+figura:
+  codigo:
+    es: "f:    lw   a2, 0(a0)\notra: addi a1, a1, -1\n      beq  a1, x0, fin\n      addi a0, a0, 4\n \
+      \     lw   a3, 0(a0)\n      bge  a2, a3, otra\n      mv   a2, a3\n      j    otra\nfin:  mv   a0,\
+      \ a2"
+    en: "f:    lw   a2, 0(a0)\notra: addi a1, a1, -1\n      beq  a1, x0, fin\n      addi a0, a0, 4\n \
+      \     lw   a3, 0(a0)\n      bge  a2, a3, otra\n      mv   a2, a3\n      j    otra\nfin:  mv   a0,\
+      \ a2"
+base: 10
+solucion: '31'
+pistas:
+- es: Se queda con uno de los elementos.
+  en: It keeps one of the elements.
+explicacion:
+  es: 'Es el mayor del vector: 31. Ver [[un-programa-en-los-tres]].'
+  en: 'It is the largest in the array: 31. See [[un-programa-en-los-tres]].'

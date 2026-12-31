@@ -1,0 +1,9 @@
+nombre: { es: "Registros de RISC-V", en: "RISC-V registers" }
+tipo: definicion
+definicion:
+  es: "32 registros, x0 a x31. x0 vale siempre 0, x1 (ra) lleva la vuelta y x10 a x17 (a0 a a7), los parámetros."
+  en: "32 registers, x0 to x31. x0 is always 0, x1 (ra) holds the return address and x10 to x17 (a0 to a7), the parameters."
+relacionados: [instrucciones-de-riscv, pseudoinstrucciones, registros-de-x86-64]
+errores:
+  - es: "Creer que se puede guardar algo en x0."
+    en: "Thinking that something can be stored in x0."

@@ -1,0 +1,15 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- longitud-de-instruccion
+enunciado:
+  es: Una subrutina de ARM de 64 bits tiene 35 instrucciones. ¿Cuántos bytes ocupa?
+  en: A 64-bit ARM subroutine has 35 instructions. How many bytes does it take?
+base: 10
+solucion: '140'
+pistas:
+- es: Todas miden lo mismo.
+  en: They all take the same.
+explicacion:
+  es: 35 · 4 = 140. Ver [[longitud-de-instruccion]].
+  en: 35 · 4 = 140. See [[longitud-de-instruccion]].

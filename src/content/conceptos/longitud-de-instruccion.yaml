@@ -1,0 +1,6 @@
+nombre: { es: "Longitud de las instrucciones", en: "Length of the instructions" }
+tipo: definicion
+definicion:
+  es: "En x86-64, de 1 a 15 bytes. En ARM de 64 bits, 4. En RISC-V, 4, o 2 en la ampliación comprimida."
+  en: "In x86-64, 1 to 15 bytes. In 64-bit ARM, 4. In RISC-V, 4, or 2 in the compressed extension."
+relacionados: [cisc-y-risc, un-programa-en-los-tres]

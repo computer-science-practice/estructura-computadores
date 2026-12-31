@@ -1,0 +1,6 @@
+nombre: { es: "Registros de ARM de 64 bits", en: "64-bit ARM registers" }
+tipo: definicion
+definicion:
+  es: "31 registros, x0 a x30, o w0 a w30 para sus 32 bits bajos. x0 a x7 son parámetros y x30, la dirección de vuelta."
+  en: "31 registers, x0 to x30, or w0 to w30 for their low 32 bits. x0 to x7 are parameters and x30, the return address."
+relacionados: [leer-arm, escribir-en-32-bits]

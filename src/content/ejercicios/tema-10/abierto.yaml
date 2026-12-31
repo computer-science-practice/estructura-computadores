@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cual-es-mejor
+enunciado:
+  es: ¿Cuál de los tres es una norma abierta, que se puede usar sin pagar licencia?
+  en: Which of the three is an open standard, which can be used without paying for a licence?
+opciones:
+- texto:
+    es: RISC-V
+    en: RISC-V
+  correcta: true
+  porque:
+    es: Cualquiera puede diseñar un procesador con él.
+    en: Anyone can design a processor with it.
+- texto:
+    es: ARM
+    en: ARM
+  porque:
+    es: Licencia sus diseños a quien los paga.
+    en: It licenses its designs to those who pay.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Uno de ellos sí.
+    en: One of them is.
+- texto:
+    es: x86-64
+    en: x86-64
+  porque:
+    es: Lo fabrican sobre todo dos empresas.
+    en: It is mostly made by two companies.
+pistas:
+- es: Es el más reciente.
+  en: It is the newest one.
+explicacion:
+  es: Ver [[cual-es-mejor]].
+  en: See [[cual-es-mejor]].

@@ -1,0 +1,31 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- leer-arm
+enunciado:
+  es: ¿Qué queda en `w0` al final? En decimal.
+  en: What is left in `w0` at the end? In decimal.
+figura:
+  codigo:
+    es: 'mov w0, #9
+
+      mov w1, #4
+
+      sub w2, w0, w1
+
+      add w0, w2, w2'
+    en: 'mov w0, #9
+
+      mov w1, #4
+
+      sub w2, w0, w1
+
+      add w0, w2, w2'
+base: 10
+solucion: '10'
+pistas:
+- es: El destino es el primero.
+  en: The destination comes first.
+explicacion:
+  es: 9 − 4 = 5, y 5 + 5 = 10. Ver [[leer-arm]].
+  en: 9 − 4 = 5, and 5 + 5 = 10. See [[leer-arm]].

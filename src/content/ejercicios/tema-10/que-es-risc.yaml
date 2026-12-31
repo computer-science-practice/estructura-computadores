@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cisc-y-risc
+enunciado:
+  es: ¿Qué caracteriza a un juego de instrucciones RISC?
+  en: What characterises a RISC instruction set?
+opciones:
+- texto:
+    es: Que no puede usar la memoria principal
+    en: That it cannot use main memory
+  porque:
+    es: La usa, con cargas y almacenamientos.
+    en: It uses it, with loads and stores.
+- texto:
+    es: Muchas instrucciones, algunas muy complejas y de distinta longitud
+    en: Many instructions, some very complex and of different lengths
+  porque:
+    es: Eso es CISC.
+    en: That is CISC.
+- texto:
+    es: Que el procesador va siempre más deprisa
+    en: That the processor is always faster
+  porque:
+    es: La rapidez depende de más cosas.
+    en: Speed depends on more things.
+- texto:
+    es: Pocas instrucciones, sencillas y casi todas iguales de largas
+    en: Few instructions, simple and almost all of the same length
+  correcta: true
+  porque:
+    es: Como ARM y RISC-V.
+    en: Like ARM and RISC-V.
+pistas:
+- es: La R es de "reducido".
+  en: The R stands for "reduced".
+explicacion:
+  es: Ver [[cisc-y-risc]].
+  en: See [[cisc-y-risc]].

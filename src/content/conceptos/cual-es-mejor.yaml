@@ -1,0 +1,6 @@
+nombre: { es: "Comparar juegos de instrucciones", en: "Comparing instruction sets" }
+tipo: regla
+definicion:
+  es: "El tiempo es instrucciones × CPI × ciclo: el juego de instrucciones solo decide una parte."
+  en: "The time is instructions × CPI × cycle: the instruction set only decides part of it."
+relacionados: [de-que-depende-el-tiempo, cisc-y-risc]

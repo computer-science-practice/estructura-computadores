@@ -1,0 +1,19 @@
+tipo: numero
+dificultad: media
+conceptos:
+- instrucciones-de-riscv
+enunciado:
+  es: Contando todas las que se ejecutan, ¿cuántas instrucciones son?
+  en: Counting every one that is executed, how many instructions are there?
+figura:
+  codigo:
+    es: "      li   x5, 5\notra: addi x5, x5, -1\n      bnez x5, otra"
+    en: "      li   x5, 5\notra: addi x5, x5, -1\n      bnez x5, otra"
+base: 10
+solucion: '11'
+pistas:
+- es: Dos instrucciones por vuelta.
+  en: Two instructions per iteration.
+explicacion:
+  es: 1 + 5 · 2 = 11. Ver [[instrucciones-de-riscv]].
+  en: 1 + 5 · 2 = 11. See [[instrucciones-de-riscv]].

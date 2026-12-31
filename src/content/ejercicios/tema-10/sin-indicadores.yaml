@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- saltar-segun-una-condicion
+enunciado:
+  es: ¿Qué juego de instrucciones **no** tiene indicadores (ZF, SF…)?
+  en: Which instruction set does **not** have flags (ZF, SF…)?
+opciones:
+- texto:
+    es: ARM
+    en: ARM
+  porque:
+    es: '`cmp` y las acabadas en s los cambian.'
+    en: '`cmp` and those ending in s change them.'
+- texto:
+    es: Todos los tienen
+    en: They all have them
+  porque:
+    es: Uno de los tres compara y salta a la vez.
+    en: One of the three compares and jumps at once.
+- texto:
+    es: RISC-V
+    en: RISC-V
+  correcta: true
+  porque:
+    es: El salto compara los dos registros.
+    en: The jump compares the two registers.
+- texto:
+    es: x86-64
+    en: x86-64
+  porque:
+    es: Casi todas las cuentas los cambian.
+    en: Almost all arithmetic changes them.
+pistas:
+- es: ¿En cuál se escribe `blt x5, x6, otra`?
+  en: In which one do you write `blt x5, x6, otra`?
+explicacion:
+  es: Ver [[saltar-segun-una-condicion]].
+  en: See [[saltar-segun-una-condicion]].

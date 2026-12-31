@@ -1,0 +1,6 @@
+nombre: { es: "Reconocer el mismo programa", en: "Recognising the same program" }
+tipo: metodo
+definicion:
+  es: "Se buscan las mismas piezas: poner a cero, leer, operar, avanzar, contar y saltar."
+  en: "Look for the same pieces: set to zero, read, operate, move on, count and jump."
+relacionados: [leer-arm, instrucciones-de-riscv]

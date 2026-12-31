@@ -25,7 +25,7 @@ A condensed version of each topic, for revision.
 
 ## Inside the processor
 
-10. Instruction sets: x86-64, ARM and RISC-V
+10. [Instruction sets: x86-64, ARM and RISC-V](tema-10/)
 11. Encoding instructions
 12. The datapath
 13. The control unit, hardwired and microprogrammed

@@ -1,0 +1,6 @@
+nombre: { es: "Instrucciones de RISC-V", en: "RISC-V instructions" }
+tipo: definicion
+definicion:
+  es: "Cuentas entre registros (add) o con una constante (addi), carga y almacenamiento (lw, sw), saltos (beq, bne, blt, bge) y llamadas (jal, jalr)."
+  en: "Arithmetic between registers (add) or with a constant (addi), load and store (lw, sw), jumps (beq, bne, blt, bge) and calls (jal, jalr)."
+relacionados: [registros-de-riscv, saltar-segun-una-condicion]

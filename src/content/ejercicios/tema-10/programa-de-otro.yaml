@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- cual-es-mejor
+- un-programa-en-los-tres
+enunciado:
+  es: Un juego compilado para un móvil con ARM se copia en un ordenador con x86-64 y no arranca. ¿Qué
+    hace falta?
+  en: A game compiled for an ARM phone is copied to an x86-64 computer and does not start. What is needed?
+opciones:
+- texto:
+    es: Más memoria
+    en: More memory
+  porque:
+    es: El problema no es el sitio.
+    en: Room is not the problem.
+- texto:
+    es: Cambiarle el nombre
+    en: Renaming it
+  porque:
+    es: El contenido sería el mismo.
+    en: The contents would be the same.
+- texto:
+    es: Un procesador x86-64 más rápido
+    en: A faster x86-64 processor
+  porque:
+    es: Tampoco entendería ARM.
+    en: It would not understand ARM either.
+- texto:
+    es: Volver a compilarlo o traducirlo
+    en: Compiling it again or translating it
+  correcta: true
+  porque:
+    es: Los bytes de ARM no son instrucciones de x86-64.
+    en: ARM bytes are not x86-64 instructions.
+pistas:
+- es: El juego de instrucciones es un acuerdo.
+  en: The instruction set is an agreement.
+explicacion:
+  es: Ver [[cual-es-mejor]].
+  en: See [[cual-es-mejor]].

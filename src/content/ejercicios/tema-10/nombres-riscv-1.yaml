@@ -1,0 +1,31 @@
+tipo: tabla
+dificultad: baja
+conceptos:
+- registros-de-riscv
+enunciado:
+  es: ¿Qué registro numerado es cada uno?
+  en: Which numbered register is each one?
+columnas:
+- es: Nombre
+  en: Name
+- es: Registro
+  en: Register
+filas:
+- - '`zero`'
+  - ?x0
+- - '`ra`'
+  - ?x1
+- - '`sp`'
+  - ?x2
+- - '`a0`'
+  - ?x10
+casillas:
+- texto
+- texto
+titulos: true
+pistas:
+- es: '`a0` a `a7` empiezan en el 10.'
+  en: '`a0` to `a7` start at 10.'
+explicacion:
+  es: Los nombres dicen para qué se usa cada uno. Ver [[registros-de-riscv]].
+  en: The names say what each one is used for. See [[registros-de-riscv]].

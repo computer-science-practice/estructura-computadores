@@ -1,0 +1,268 @@
+---
+title: 'Topic 10. Instruction sets: x86-64, ARM and RISC-V'
+description: 'What sets x86-64, ARM and RISC-V apart: fixed or variable length instructions, memory access, registers, flags and the same program written for all three.'
+sidebar:
+  label: '10. Instruction sets: x86-64, ARM and RISC-V'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The instruction set is the agreement between the program and the processor. There are several, and a program translated for one does not work on another. Three of them share almost everything: **x86-64**, in most desktop computers and servers; **ARM**, in mobile phones and more and more computers; and **RISC-V**, newer and open, in many small devices.
+
+This topic compares them. From the next one on, RISC-V is used to look inside a processor, because it is the simplest of the three.
+
+## Two ways of designing it
+
+<Explica concepto="cisc-y-risc">
+
+
+- **CISC**: many instructions, some able to do several things at once, and of different lengths. This is x86-64.
+- **RISC**: few instructions, simple and almost all of the same length. These are ARM and RISC-V.
+
+| | CISC | RISC |
+|---|---|---|
+| The same program | fewer instructions | more instructions |
+| Each instruction | harder for the processor to read | easy to read |
+
+The difference is less noticeable than it used to be: a current x86-64 processor splits each instruction internally into simple steps, similar to those of RISC.
+
+
+</Explica>
+
+<Explica concepto="carga-y-almacenamiento">
+
+
+In x86-64, almost any instruction can have an operand in memory: `add eax, [rdi]`. In ARM and RISC-V, no: only those that **load** and **store** touch memory, and arithmetic is always done between registers. They are called **load/store** architectures.
+
+```asm
+add dword [rdi], 1       ; x86-64: one instruction
+```
+
+```asm
+lw   x5, 0(x10)          # RISC-V: three
+addi x5, x5, 1
+sw   x5, 0(x10)
+```
+
+The work is the same: x86-64 also reads, adds and writes.
+
+
+</Explica>
+
+<Explica concepto="numero-de-operandos">
+
+
+Instruction sets also differ in how many operands are written in a calculation. For `c = a + b`:
+
+| Operands | How it works | Example |
+|---|---|---|
+| three | two for input and one for output | `add x7, x5, x6` (ARM, RISC-V) |
+| two | the first one is also the result | `add eax, ebx` (x86-64) |
+| one | the other is always a fixed register, the **accumulator** | `add b` |
+| zero | they are taken from a stack | `add` |
+
+With three operands no input value is lost, and copies are saved.
+
+
+</Explica>
+
+<Explica concepto="longitud-de-instruccion">
+
+
+- In **x86-64** an instruction takes from **1 to 15 bytes**. The most used ones are short and the program takes little room.
+- In 64-bit **ARM**, always **4 bytes**.
+- In **RISC-V**, 4 bytes; an optional extension adds 2-byte versions of the most used ones.
+
+With a fixed length, the processor knows where each instruction starts without reading the previous one, and can easily read several at once.
+
+
+</Explica>
+
+## RISC-V
+
+<Explica concepto="registros-de-riscv">
+
+
+RISC-V has **32 registers**, `x0` to `x31`, of 32 bits in the small version (RV32I, the one in these topics) and of 64 in the large one. **`x0` is always 0**: whatever is written to it is lost.
+
+They also have a name according to their use, which is the one seen in programs:
+
+| Name | Register | Use |
+|---|---|---|
+| `zero` | `x0` | always 0 |
+| `ra` | `x1` | return address |
+| `sp` | `x2` | top of the stack |
+| `t0` to `t6` | `x5` to `x7`, `x28` to `x31` | may be lost in a call |
+| `s0` to `s11` | `x8`, `x9`, `x18` to `x27` | preserved |
+| `a0` to `a7` | `x10` to `x17` | parameters; `a0`, also the result |
+
+
+</Explica>
+
+<Explica concepto="instrucciones-de-riscv">
+
+
+These are enough to follow the coming topics:
+
+| Instruction | What it does |
+|---|---|
+| `add x7, x5, x6` | x7 = x5 + x6; likewise `sub`, `and`, `or`, `xor`, `slt` |
+| `addi x7, x5, −3` | x7 = x5 − 3; the constant, from −2048 to 2047 |
+| `lw x7, 8(x5)` | x7 = 4 bytes from address x5 + 8 |
+| `sw x7, 8(x5)` | stores x7 at address x5 + 8 |
+| `beq x5, x6, fin` | jumps to `fin` if they are equal; also `bne`, `blt`, `bge` |
+| `jal x1, sub` | jumps to `sub` and leaves the return address in x1 |
+| `jalr x0, 0(x1)` | jumps to the address in x1: returning |
+
+`slt` (*set if less than*) leaves a 1 if the first is smaller and a 0 otherwise.
+
+
+</Explica>
+
+<Explica concepto="pseudoinstrucciones">
+
+
+Some of those seen in programs do not exist in the processor: the assembler replaces them with others.
+
+| Written | It is |
+|---|---|
+| `li a0, 5` | `addi a0, x0, 5` |
+| `mv a0, a1` | `addi a0, a1, 0` |
+| `j otra` | `jal x0, otra` |
+| `bnez a0, otra` | `bne a0, x0, otra` |
+| `ret` | `jalr x0, 0(ra)` |
+
+Almost all of them take advantage of `x0` being 0.
+
+
+</Explica>
+
+## ARM
+
+<Explica concepto="registros-de-arm">
+
+
+64-bit ARM (AArch64) has **31 registers**, `x0` to `x30`. With the names `w0` to `w30` their low 32 bits are used, like `eax` and `rax`, and writing to one also sets the other half to zero.
+
+`x0` to `x7` hold the parameters, and `x0`, the result. `x30` holds the return address. `sp` is the top of the stack and `xzr`, a register that is always 0.
+
+
+</Explica>
+
+<Explica concepto="leer-arm">
+
+
+| Instruction | What it does |
+|---|---|
+| `mov w0, #5` | w0 = 5: constants carry a # |
+| `add w0, w1, w2` | w0 = w1 + w2 |
+| `ldr w0, [x1]` | loads 4 bytes from address x1; with `x0`, 8 |
+| `str w0, [x1]` | stores at address x1; the order is not that of x86-64 |
+| `cmp w0, w1` · `b.lt otra` | compares and jumps if lower; `b.eq`, `b.ne`, `b.gt`… |
+| `cbz w0, fin` | jumps if it is 0; `cbnz`, if it is not |
+| `bl sub` · `ret` | calls and returns |
+
+
+</Explica>
+
+<Explica concepto="modos-de-arm">
+
+
+ARM has more ways of giving an address than RISC-V, which only has register plus constant:
+
+| Written | Address | Afterwards |
+|---|---|---|
+| `[x1, #8]` | x1 + 8 | |
+| `[x1, x2, lsl #2]` | x1 + 4 · x2 | |
+| `[x1], #4` | x1 | x1 = x1 + 4 |
+| `[x1, #4]!` | x1 + 4 | x1 = x1 + 4 |
+
+The third one reads an element and moves the pointer on in a single instruction.
+
+
+</Explica>
+
+## The most noticeable differences
+
+<Explica concepto="saltar-segun-una-condicion">
+
+
+- **x86-64**: one instruction compares and leaves the result in the flags; the next one jumps. Almost all arithmetic changes the flags.
+- **ARM**: the same, but only `cmp` and those ending in **s**, such as `subs`, change them.
+- **RISC-V**: **it has no flags**. The jump instruction itself compares two registers: `blt x5, x6, otra`.
+
+
+</Explica>
+
+<Explica concepto="direccion-de-vuelta-en-registro">
+
+
+`call` stores the return address on the stack. ARM and RISC-V leave it in a **register**: `x30` (`bl`) or `ra` (`jal`).
+
+A subroutine that calls nobody does not touch memory to return. If it calls another one, it must first save that register on the stack, because the new call overwrites it.
+
+
+</Explica>
+
+<Explica concepto="un-programa-en-los-tres">
+
+
+The sum of an array of `n` `int`, with `n` ≥ 1:
+
+```asm
+; x86-64
+suma:   xor eax, eax
+otra:   add eax, [rdi]
+        add rdi, 4
+        dec esi
+        jnz otra
+        ret
+```
+
+```asm
+// ARM
+suma:   mov  w2, #0
+otra:   ldr  w3, [x0], #4
+        add  w2, w2, w3
+        subs w1, w1, #1
+        b.ne otra
+        mov  w0, w2
+        ret
+```
+
+```asm
+# RISC-V
+suma:   li   a2, 0
+otra:   lw   a3, 0(a0)
+        add  a2, a2, a3
+        addi a0, a0, 4
+        addi a1, a1, -1
+        bnez a1, otra
+        mv   a0, a2
+        ret
+```
+
+| | x86-64 | ARM | RISC-V |
+|---|---|---|---|
+| Instructions per iteration | 4 | 4 | 5 |
+| Bytes of the subroutine | 13 | 28 | 32 |
+
+The same things can be recognised in all three: setting the sum to zero, reading, adding, moving on, counting and jumping.
+
+
+</Explica>
+
+<Explica concepto="cual-es-mejor">
+
+
+The instruction set does not decide the speed on its own. The time is still **instructions × CPI × cycle length**: whoever needs more instructions can make up for it with a lower CPI.
+
+Other things matter: the design of the processor, power use, the programs that already exist and the **licences**. x86-64 is mostly made by two companies; ARM licenses its designs to those who pay for them; and RISC-V is an **open** standard that anyone can use for free.
+
+
+</Explica>
+
+## To practise
+
+In the [topic 10 exercises](../../ejercicios/tema-10/) you read short programs for all three and say what they do. No code is written for ARM and RISC-V: it is read.

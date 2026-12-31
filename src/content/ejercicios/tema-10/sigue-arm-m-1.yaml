@@ -1,0 +1,34 @@
+tipo: numero
+dificultad: media
+conceptos:
+- modos-de-arm
+- leer-arm
+enunciado:
+  es: 'Al empezar, `x0` = 0x2000. Desde 0x2000 hay estos enteros de 4 bytes: 10, 20, 35. ¿Qué queda en
+    `w3` al final? En decimal.'
+  en: 'At the start, `x0` = 0x2000. From 0x2000 there are these 4-byte integers: 10, 20, 35. What is left
+    in `w3` at the end? In decimal.'
+figura:
+  codigo:
+    es: 'ldr w1, [x0], #4
+
+      ldr w2, [x0], #4
+
+      ldr w3, [x0]
+
+      sub w3, w3, w1'
+    en: 'ldr w1, [x0], #4
+
+      ldr w2, [x0], #4
+
+      ldr w3, [x0]
+
+      sub w3, w3, w1'
+base: 10
+solucion: '25'
+pistas:
+- es: 'Cada `[x0], #4` lee y después avanza.'
+  en: 'Each `[x0], #4` reads and then moves on.'
+explicacion:
+  es: 'Lee 10, 20 y 35: 35 − 10 = 25. Ver [[modos-de-arm]].'
+  en: 'It reads 10, 20 and 35: 35 − 10 = 25. See [[modos-de-arm]].'

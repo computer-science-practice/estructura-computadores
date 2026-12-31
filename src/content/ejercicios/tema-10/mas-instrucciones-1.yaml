@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cual-es-mejor
+enunciado:
+  es: Un programa necesita más instrucciones en RISC-V que en x86-64. ¿Es más lento?
+  en: A program needs more instructions on RISC-V than on x86-64. Is it slower?
+opciones:
+- texto:
+    es: Sí, siempre
+    en: Yes, always
+  porque:
+    es: Puede tener un CPI menor.
+    en: It may have a lower CPI.
+- texto:
+    es: No se puede saber solo con eso
+    en: That alone is not enough to tell
+  correcta: true
+  porque:
+    es: Faltan el CPI y la duración del ciclo.
+    en: The CPI and the cycle length are missing.
+- texto:
+    es: Tardan lo mismo
+    en: They take the same
+  porque:
+    es: Sería una casualidad.
+    en: That would be a coincidence.
+- texto:
+    es: No, es más rápido por ser RISC
+    en: No, it is faster for being RISC
+  porque:
+    es: RISC no asegura nada.
+    en: RISC guarantees nothing.
+pistas:
+- es: Tiempo = instrucciones × CPI × ciclo.
+  en: Time = instructions × CPI × cycle.
+explicacion:
+  es: Es la fórmula del tema 2. Ver [[cual-es-mejor]].
+  en: It is the formula from topic 2. See [[cual-es-mejor]].

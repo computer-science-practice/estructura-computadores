@@ -1,0 +1,9 @@
+nombre: { es: "Pseudoinstrucción", en: "Pseudo-instruction" }
+tipo: definicion
+definicion:
+  es: "Instrucción que acepta el ensamblador y que cambia por una o varias de verdad."
+  en: "Instruction accepted by the assembler, which replaces it with one or more real ones."
+ejemplo:
+  es: "mv a0, a1 es addi a0, a1, 0."
+  en: "mv a0, a1 is addi a0, a1, 0."
+relacionados: [instrucciones-de-riscv, registros-de-riscv]

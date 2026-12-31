@@ -1,0 +1,54 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-arm
+- saltar-segun-una-condicion
+enunciado:
+  es: '`csel w0, w1, w2, lt` copia `w1` en `w0` si se cumple la condición y `w2` si no. ¿Qué calcula este
+    código?'
+  en: '`csel w0, w1, w2, lt` copies `w1` into `w0` if the condition is met and `w2` otherwise. What does
+    this code work out?'
+figura:
+  codigo:
+    es: 'neg  w1, w0
+
+      cmp  w0, #0
+
+      csel w0, w1, w0, lt'
+    en: 'neg  w1, w0
+
+      cmp  w0, #0
+
+      csel w0, w1, w0, lt'
+opciones:
+- texto:
+    es: El valor absoluto de `w0`
+    en: The absolute value of `w0`
+  correcta: true
+  porque:
+    es: Si es negativo, se queda con el opuesto.
+    en: If it is negative, the opposite is kept.
+- texto:
+    es: El opuesto de `w0`
+    en: The opposite of `w0`
+  porque:
+    es: Solo si es negativo.
+    en: Only if it is negative.
+- texto:
+    es: Siempre 0
+    en: Always 0
+  porque:
+    es: Solo si `w0` es 0.
+    en: Only if `w0` is 0.
+- texto:
+    es: El signo de `w0`
+    en: The sign of `w0`
+  porque:
+    es: Daría −1, 0 o 1.
+    en: It would give −1, 0 or 1.
+pistas:
+- es: Prueba con −4 y con 4.
+  en: Try with −4 and with 4.
+explicacion:
+  es: Es como `cmovcc` de x86-64, con el destino aparte. Ver [[leer-arm]].
+  en: It is like x86-64's `cmovcc`, with a separate destination. See [[leer-arm]].

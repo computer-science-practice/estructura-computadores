@@ -1,0 +1,26 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- direccion-de-vuelta-en-registro
+- registros-de-riscv
+enunciado:
+  es: 'Al empezar, `sp` = 12296. Desde 0x3000 hay estos enteros de 4 bytes: 0, 0. Con sitio de sobra en
+    la pila, ¿qué queda en `a0` al final?'
+  en: 'At the start, `sp` = 12296. From 0x3000 there are these 4-byte integers: 0, 0. With plenty of room
+    on the stack, what is left in `a0` at the end?'
+figura:
+  codigo:
+    es: "      li   a0, 3\n      call f\n      j    fin\nf:    addi sp, sp, -8\n      sw   ra, 0(sp)\n\
+      \      sw   a0, 4(sp)\n      call g\n      lw   a1, 4(sp)\n      lw   ra, 0(sp)\n      addi sp,\
+      \ sp, 8\n      add  a0, a0, a1\n      ret\ng:    slli a0, a0, 3\n      ret\nfin:"
+    en: "      li   a0, 3\n      call f\n      j    fin\nf:    addi sp, sp, -8\n      sw   ra, 0(sp)\n\
+      \      sw   a0, 4(sp)\n      call g\n      lw   a1, 4(sp)\n      lw   ra, 0(sp)\n      addi sp,\
+      \ sp, 8\n      add  a0, a0, a1\n      ret\ng:    slli a0, a0, 3\n      ret\nfin:"
+base: 10
+solucion: '27'
+pistas:
+- es: '`f` guarda en la pila `ra` y su parámetro.'
+  en: '`f` saves `ra` and its parameter on the stack.'
+explicacion:
+  es: 3 · 8 + 3 = 27. Ver [[direccion-de-vuelta-en-registro]].
+  en: 3 · 8 + 3 = 27. See [[direccion-de-vuelta-en-registro]].

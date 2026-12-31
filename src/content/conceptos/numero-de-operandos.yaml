@@ -1,0 +1,6 @@
+nombre: { es: "Número de operandos", en: "Number of operands" }
+tipo: definicion
+definicion:
+  es: "Una cuenta puede escribirse con tres operandos, con dos (uno es también el resultado), con uno (y un acumulador) o con ninguno (y una pila)."
+  en: "A calculation can be written with three operands, two (one is also the result), one (and an accumulator) or none (and a stack)."
+relacionados: [cisc-y-risc]

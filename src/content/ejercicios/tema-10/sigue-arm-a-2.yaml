@@ -1,0 +1,52 @@
+tipo: numero
+dificultad: alta
+conceptos:
+- leer-arm
+- registros-de-arm
+enunciado:
+  es: Al empezar, `w0` = 3, `w1` = 13. ¿Qué queda en `w0` al final? En decimal.
+  en: At the start, `w0` = 3, `w1` = 13. What is left in `w0` at the end? In decimal.
+figura:
+  codigo:
+    es: 'mov w2, #1
+
+      otra: cbz w1, fin
+
+      and w3, w1, #1
+
+      cbz w3, par
+
+      mul w2, w2, w0
+
+      par: mul w0, w0, w0
+
+      lsr w1, w1, #1
+
+      b otra
+
+      fin: mov w0, w2'
+    en: 'mov w2, #1
+
+      otra: cbz w1, fin
+
+      and w3, w1, #1
+
+      cbz w3, par
+
+      mul w2, w2, w0
+
+      par: mul w0, w0, w0
+
+      lsr w1, w1, #1
+
+      b otra
+
+      fin: mov w0, w2'
+base: 10
+solucion: '1594323'
+pistas:
+- es: 'Sigue `w1` en binario: 1101.'
+  en: 'Follow `w1` in binary: 1101.'
+explicacion:
+  es: 'Es 3¹³ hecho con pocas multiplicaciones: 3 · 3⁴ · 3⁸ = 1594323. Ver [[leer-arm]].'
+  en: 'It is 3¹³ with few multiplications: 3 · 3⁴ · 3⁸ = 1594323. See [[leer-arm]].'

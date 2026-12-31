@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- cisc-y-risc
+enunciado:
+  es: ¿Cómo ejecuta un procesador x86-64 actual `add [rdi], eax`?
+  en: How does a current x86-64 processor run `add [rdi], eax`?
+opciones:
+- texto:
+    es: Pide al sistema que la haga
+    en: It asks the system to do it
+  porque:
+    es: El sistema no interviene.
+    en: The system does not take part.
+- texto:
+    es: La cambia por código de ARM
+    en: It replaces it with ARM code
+  porque:
+    es: Son pasos internos, no otro juego de instrucciones.
+    en: They are internal steps, not another instruction set.
+- texto:
+    es: La parte por dentro en pasos sencillos
+    en: It splits it internally into simple steps
+  correcta: true
+  porque:
+    es: Por dentro se parece a un RISC.
+    en: Inside, it resembles a RISC.
+- texto:
+    es: En un solo paso, sin leer la memoria
+    en: In a single step, without reading memory
+  porque:
+    es: Hay que leer el dato para sumarlo.
+    en: The data must be read in order to add it.
+pistas:
+- es: ¿Qué tres cosas hace la instrucción?
+  en: What three things does the instruction do?
+explicacion:
+  es: Ver [[cisc-y-risc]].
+  en: See [[cisc-y-risc]].

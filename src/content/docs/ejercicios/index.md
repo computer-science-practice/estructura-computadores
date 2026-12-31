@@ -24,3 +24,7 @@ momento y dicen qué falla. Los números hexadecimales se pueden escribir con `0
 7. [Vectores, matrices y estructuras](tema-7/) · [examen](tema-7/examen/)
 8. [La pila y las subrutinas](tema-8/) · [examen](tema-8/examen/)
 9. [Unir C y ensamblador, y llamar al sistema](tema-9/) · [examen](tema-9/examen/)
+
+## El procesador por dentro
+
+10. [Juegos de instrucciones: x86-64, ARM y RISC-V](tema-10/) · [examen](tema-10/examen/)

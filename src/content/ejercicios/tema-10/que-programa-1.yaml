@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- un-programa-en-los-tres
+- modos-de-arm
+enunciado:
+  es: Este código de ARM recibe una dirección en `x0`. ¿Qué devuelve?
+  en: This ARM code receives an address in `x0`. What does it return?
+figura:
+  codigo:
+    es: "f:    mov  x1, x0\notra: ldrb w2, [x1], #1\n      cbnz w2, otra\n      sub  x0, x1, x0\n    \
+      \  sub  x0, x0, #1\n      ret"
+    en: "f:    mov  x1, x0\notra: ldrb w2, [x1], #1\n      cbnz w2, otra\n      sub  x0, x1, x0\n    \
+      \  sub  x0, x0, #1\n      ret"
+opciones:
+- texto:
+    es: La dirección del final de un texto
+    en: The address of the end of a text
+  porque:
+    es: Al final se resta el principio.
+    en: At the end the start is subtracted.
+- texto:
+    es: El último carácter de un texto
+    en: The last character of a text
+  porque:
+    es: El resultado sale de direcciones.
+    en: The result comes from addresses.
+- texto:
+    es: La longitud de un texto
+    en: The length of a text
+  correcta: true
+  porque:
+    es: Avanza hasta el byte a 0 y resta las direcciones, menos el 0.
+    en: It moves on to the 0 byte and subtracts the addresses, minus the 0.
+- texto:
+    es: La suma de los bytes de un texto
+    en: The sum of the bytes of a text
+  porque:
+    es: No se suma `w2` a nada.
+    en: '`w2` is not added to anything.'
+pistas:
+- es: '`ldrb` lee un byte, y `[x1], #1` avanza.'
+  en: '`ldrb` reads one byte, and `[x1], #1` moves on.'
+explicacion:
+  es: Es `strlen`. El puntero queda una posición detrás del 0, y por eso se resta 1. Ver [[un-programa-en-los-tres]].
+  en: It is `strlen`. The pointer ends up one position after the 0, which is why 1 is subtracted. See
+    [[un-programa-en-los-tres]].

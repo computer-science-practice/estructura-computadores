@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- instrucciones-de-riscv
+- saltar-segun-una-condicion
+enunciado:
+  es: ¿Qué hace esta subrutina de RISC-V, con la dirección de un vector en `a0` y `n` en `a1`?
+  en: What does this RISC-V subroutine do, with the address of an array in `a0` and `n` in `a1`?
+figura:
+  codigo:
+    es: "f:    li   a2, 0\notra: lw   a3, 0(a0)\n      slt  a4, a3, x0\n      add  a2, a2, a4\n      addi\
+      \ a0, a0, 4\n      addi a1, a1, -1\n      bnez a1, otra\n      mv   a0, a2\n      ret"
+    en: "f:    li   a2, 0\notra: lw   a3, 0(a0)\n      slt  a4, a3, x0\n      add  a2, a2, a4\n      addi\
+      \ a0, a0, 4\n      addi a1, a1, -1\n      bnez a1, otra\n      mv   a0, a2\n      ret"
+opciones:
+- texto:
+    es: Suma los elementos negativos
+    en: It adds the negative elements
+  porque:
+    es: Se suma `a4`, que es 0 o 1.
+    en: '`a4`, which is 0 or 1, is added.'
+- texto:
+    es: Cuenta los elementos iguales a 0
+    en: It counts the elements equal to 0
+  porque:
+    es: '`slt` compara con "menor".'
+    en: '`slt` compares with "less than".'
+- texto:
+    es: Busca el menor
+    en: It looks for the smallest
+  porque:
+    es: No guarda ningún elemento.
+    en: It keeps no element.
+- texto:
+    es: Cuenta los elementos negativos
+    en: It counts the negative elements
+  correcta: true
+  porque:
+    es: '`slt` deja un 1 si el elemento es menor que 0.'
+    en: '`slt` leaves a 1 if the element is less than 0.'
+pistas:
+- es: ¿Qué valores puede tener `a4`?
+  en: What values can `a4` have?
+explicacion:
+  es: Contar con `slt` ahorra un salto dentro del bucle. Ver [[instrucciones-de-riscv]].
+  en: Counting with `slt` saves a jump inside the loop. See [[instrucciones-de-riscv]].

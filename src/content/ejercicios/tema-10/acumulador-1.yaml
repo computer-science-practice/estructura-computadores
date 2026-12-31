@@ -1,0 +1,41 @@
+tipo: tabla
+dificultad: alta
+conceptos:
+- numero-de-operandos
+enunciado:
+  es: 'En una máquina de un operando, con un acumulador, se calcula `d = (a − b) · c`: `load a` · `sub
+    b` · `mul c` · `store d`. Con a = 9, b = 4 y c = 3, completa el acumulador.'
+  en: 'On a one-operand machine, with an accumulator, `d = (a − b) · c` is worked out: `load a` · `sub
+    b` · `mul c` · `store d`. With a = 9, b = 4 and c = 3, complete the accumulator.'
+columnas:
+- es: Instrucción
+  en: Instruction
+- es: Acumulador
+  en: Accumulator
+- es: Accesos a datos en memoria
+  en: Accesses to data in memory
+filas:
+- - '`load a`'
+  - ?9
+  - ?1
+- - '`sub b`'
+  - ?5
+  - ?1
+- - '`mul c`'
+  - ?15
+  - ?1
+- - '`store d`'
+  - ?15
+  - ?1
+casillas:
+- texto
+- valor
+- valor
+titulos: true
+pistas:
+- es: El operando que se escribe está siempre en memoria.
+  en: The operand written is always in memory.
+explicacion:
+  es: 'Con un solo registro, cada instrucción va a la memoria: por eso hoy hay 16 o 32. Ver [[numero-de-operandos]].'
+  en: 'With a single register, every instruction goes to memory: that is why there are 16 or 32 today.
+    See [[numero-de-operandos]].'

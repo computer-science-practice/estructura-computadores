@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- saltar-segun-una-condicion
+- leer-arm
+enunciado:
+  es: 'Al pasar un bucle de x86-64 a ARM se escribe esto y no para bien: `sub w1, w1, #1` · `b.ne otra`.
+    ¿Qué falta?'
+  en: 'When moving a loop from x86-64 to ARM, this is written and it does not stop properly: `sub w1,
+    w1, #1` · `b.ne otra`. What is missing?'
+opciones:
+- texto:
+    es: '`b.ne` compara con la memoria'
+    en: '`b.ne` compares with memory'
+  porque:
+    es: Mira los indicadores.
+    en: It looks at the flags.
+- texto:
+    es: Tendría que ser `subs`
+    en: It should be `subs`
+  correcta: true
+  porque:
+    es: En ARM solo los cambian `cmp` y las acabadas en s.
+    en: In ARM only `cmp` and those ending in s change them.
+- texto:
+    es: Tendría que ser `b.eq`
+    en: It should be `b.eq`
+  porque:
+    es: Se repite mientras **no** sea 0.
+    en: It repeats while it is **not** 0.
+- texto:
+    es: 'La constante no lleva #'
+    en: 'Constants do not carry a #'
+  porque:
+    es: Sí la lleva.
+    en: They do.
+pistas:
+- es: En x86-64, `dec` sí cambia ZF.
+  en: In x86-64, `dec` does change ZF.
+explicacion:
+  es: También vale `sub` seguido de `cbnz w1, otra`. Ver [[saltar-segun-una-condicion]].
+  en: '`sub` followed by `cbnz w1, otra` also works. See [[saltar-segun-una-condicion]].'

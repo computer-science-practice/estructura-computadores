@@ -1,0 +1,34 @@
+tipo: numero
+dificultad: baja
+conceptos:
+- leer-arm
+- modos-de-arm
+enunciado:
+  es: 'Al empezar, `x1` = 0x2000. Desde 0x2000 hay estos enteros de 4 bytes: 7, 5, 0. ¿Qué número queda
+    en la dirección 0x2008?'
+  en: 'At the start, `x1` = 0x2000. From 0x2000 there are these 4-byte integers: 7, 5, 0. What number
+    is left at address 0x2008?'
+figura:
+  codigo:
+    es: 'ldr w0, [x1]
+
+      ldr w2, [x1, #4]
+
+      add w0, w0, w2
+
+      str w0, [x1, #8]'
+    en: 'ldr w0, [x1]
+
+      ldr w2, [x1, #4]
+
+      add w0, w0, w2
+
+      str w0, [x1, #8]'
+base: 10
+solucion: '12'
+pistas:
+- es: '`str` guarda su primer operando.'
+  en: '`str` stores its first operand.'
+explicacion:
+  es: 7 + 5 = 12. Ver [[leer-arm]].
+  en: 7 + 5 = 12. See [[leer-arm]].

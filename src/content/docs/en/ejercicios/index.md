@@ -24,3 +24,7 @@ instantly and tell you what is wrong. Hexadecimal numbers can be written with or
 7. [Arrays, matrices and structures](tema-7/) · [exam](tema-7/examen/)
 8. [The stack and subroutines](tema-8/) · [exam](tema-8/examen/)
 9. [Joining C and assembly, and calling the system](tema-9/) · [exam](tema-9/examen/)
+
+## Inside the processor
+
+10. [Instruction sets: x86-64, ARM and RISC-V](tema-10/) · [exam](tema-10/examen/)
